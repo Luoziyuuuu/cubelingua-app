@@ -1,38 +1,42 @@
-# English Motion Studio
+# CubeLingua｜方塊英語研究所
 
-用**同一份 JSON 資料源**同時驅動 **Remotion 1080×1920 直式短影音** 與 **互動式英語點讀 Web App**。
+用**同一份 JSON 資料源**同時驅動 **公開學習網頁 App（詞根考題測驗＋情境互動點讀）** 與 **後端 Remotion 1080×1920 直式短影音產線**。
 
 ## 專案結構
 
-- `src/data/types.ts` — 單字與情境熱區資料型別定義
-- `src/data/rootAffixLessons.ts` — 詞根詞綴課程資料（`vert` 家族、`precede`）
-- `src/data/sceneLessons.ts` — 便利商店實景圖解熱區與例句資料
-- `src/components/RootMotionGraphic.tsx` — 詞根幾何角色動畫（由影格 `frame` 驅動）
-- `src/components/ConvenienceStoreArtwork.tsx` — 便利商店向量插畫場景
-- `src/remotion/RootAffixVideo.tsx` — 詞根短影音排版模板（1080×1920）
-- `src/remotion/SceneTourVideo.tsx` — 實景運鏡導覽短影音模板（1080×1920）
-- `src/app/App.tsx` — 互動式學習 Web App（內嵌 `@remotion/player`、點讀熱區、遮字測驗、`ts-fsrs` 間隔重複排程）
+- `src/data/rootAffixLessons.json` — 詞根與前綴課程資料（`vert`、`cede`、`ex-`、`sub-`、`trans-`），**新增詞根改這支**
+- `src/data/sceneLessons.json` — 生活情境熱區資料（便利店、藥店、機場），**新增情境改這支**
+- `src/app/RootQuiz.tsx` — 詞根考題測驗（看詞選義 / 例句填空 / 聽音辨字 + `ts-fsrs` 複習）
+- `src/app/App.tsx` — 公開學習 Web App（詞根考題測驗＋情境互動點讀）
+- `src/components/HeadphoneCube.tsx` — 原創「戴耳機圓角小方塊」品牌主角
+- `src/components/RootMotionGraphic.tsx` — 8 種詞根幾何動畫模板
+- `src/components/ConvenienceStoreArtwork.tsx` / `PharmacyArtwork.tsx` / `AirportArtwork.tsx` — 場景向量插畫
+- `src/remotion/RootAffixVideo.tsx` / `SceneTourVideo.tsx` / `ChannelAvatar.tsx` — 短影音與頻道頭貼模板
+- `scripts/generate-audio.mjs` — 自動生成全部單字與例句的英文配音 MP3
+- `scripts/generate-sfx.mjs` — 生成背景輕音樂與轉場音效 WAV
+- `scripts/render-all.mjs` — 批次輸出全部課程 MP4 到 `out/`
 
 ## 常用指令
 
 ```bash
-# 1. 啟動互動式學習 App（含內建 Remotion 影片預覽）
+# 1. 啟動本地網頁預覽（含詞根考題與情境點讀）
 npm run dev
 
-# 2. 啟動 Remotion Studio 視覺化時間軸編輯器
-npm run studio
-
-# 3. 若有修改單字/例句，先重新生成英文配音 (.mp3)
+# 2. 若有修改單字/例句，重新生成英文配音 (.mp3)
 npm run gen:audio
 
-# 4. 批次輸出含配音的 1080x1920 直式短影音 (.mp4)
-npm run render:vert     # 輸出 out/vert-series.mp4
-npm run render:precede  # 輸出 out/precede.mp4
-npm run render:scene    # 輸出 out/convenience-store.mp4
+# 3. 打包網頁成品 (dist/)
+npm run build
+
+# 4. 啟動 Remotion Studio 視覺化影片工作台
+npm run studio
+
+# 5. 一次輸出全部詞根與情境短影音到 out/
+npm run render:all
 ```
 
-## 下一步擴充建議
+## 已完成並超越原本的 3 項擴充
 
-1. **新增單字／情境**：直接編輯 `src/data/rootAffixLessons.ts` 或 `src/data/sceneLessons.ts`，Web App 與 MP4 影片會同步更新。
-2. **串接高品質離線語音**：搭配 GitHub 上的 `hexgrad/kokoro`（Kokoro-82M）預先產生 MP3，放入 `public/audio/` 並透過 Remotion `<Audio />` 合成進影片。
-3. **批次自動化產片**：撰寫 Node.js 腳本讀取單字清單，調用 `@remotion/renderer` 的 `renderMedia()` 一次產出整套短影音。
+1. **新增單字／情境**：改為更直覺的純資料檔 `src/data/rootAffixLessons.json` 與 `src/data/sceneLessons.json`，`RootQuiz`、情境點讀與 Remotion Studio 會自動同步出現新題庫。
+2. **自動語音與音效**：已透過 `scripts/generate-audio.mjs`（`msedge-tts`）與 `scripts/generate-sfx.mjs` 自動產出 98 個 MP3 語音＋輕音樂＋音效並掛進 `<Audio />`（未來若有商業離線需求，也可把生音腳本換成 `hexgrad/kokoro`）。
+3. **批次自動化產片**：已內建 `scripts/render-all.mjs`（`npm run render:all`），一鍵將所有詞根與情境課程批次輸出為 1080×1920 MP4。
