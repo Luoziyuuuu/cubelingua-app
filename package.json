@@ -1,0 +1,38 @@
+{
+  "name": "english-motion-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "English situational learning video generator (Remotion) & interactive point-and-learn App sharing one JSON data source",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "studio": "remotion studio src/remotion/index.ts",
+    "gen:audio": "node scripts/generate-audio.mjs",
+    "gen:sfx": "node scripts/generate-sfx.mjs",
+    "render:all": "node scripts/render-all.mjs",
+    "render:vert": "remotion render src/remotion/index.ts RootAffix-vert-family out/vert-series.mp4",
+    "render:cede": "remotion render src/remotion/index.ts RootAffix-cede-family out/cede-series.mp4",
+    "render:ex": "remotion render src/remotion/index.ts RootAffix-ex-prefix out/ex-prefix.mp4",
+    "render:sub": "remotion render src/remotion/index.ts RootAffix-sub-prefix out/sub-prefix.mp4",
+    "render:trans": "remotion render src/remotion/index.ts RootAffix-trans-prefix out/trans-prefix.mp4",
+    "render:precede": "remotion render src/remotion/index.ts RootAffixPrecede out/precede.mp4",
+    "render:scene": "remotion render src/remotion/index.ts SceneTour out/convenience-store.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/player": "^4.0.0",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0",
+    "ts-fsrs": "^4.4.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "msedge-tts": "^2.1.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

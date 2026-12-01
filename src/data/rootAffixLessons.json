@@ -1,0 +1,375 @@
+[
+  {
+    "id": "vert-family",
+    "title": "詞根 vert 家族（轉）",
+    "subtitle": "跟著幾何動畫記住詞根 vert（轉），一次串起 4 個高頻核心單字。",
+    "rootLabel": "vert = 轉 (turn)",
+    "cards": [
+      {
+        "id": "vert",
+        "word": "vert",
+        "partOfSpeech": "詞根",
+        "ipa": "/vɜːrt/",
+        "meaningZh": "轉",
+        "parts": [{ "text": "vert", "meaning": "轉 (turn)", "highlight": true }],
+        "exampleEn": "Words built on vert all carry the core idea of turning.",
+        "exampleZh": "由 vert 構成的單字，核心概念都離不開「轉」。",
+        "highlightToken": "vert",
+        "animation": "root-spin",
+        "durationSec": 5.0
+      },
+      {
+        "id": "invert",
+        "word": "invert",
+        "partOfSpeech": "動詞",
+        "ipa": "/ɪnˈvɜːrt/",
+        "meaningZh": "使顛倒",
+        "otherMeanings": ["倒置", "使反向"],
+        "parts": [
+          { "text": "in", "meaning": "向內 / 翻轉", "highlight": false },
+          { "text": "vert", "meaning": "轉", "highlight": true }
+        ],
+        "exampleEn": "If you invert the bottle, the last drops will come out.",
+        "exampleZh": "如果你把瓶子倒過來，最後幾滴就會流出來。",
+        "highlightToken": "invert",
+        "animation": "invert-flip",
+        "durationSec": 5.5
+      },
+      {
+        "id": "divert",
+        "word": "divert",
+        "partOfSpeech": "動詞",
+        "ipa": "/daɪˈvɜːrt/",
+        "meaningZh": "使轉向",
+        "otherMeanings": ["轉移（注意力）", "挪用", "使娛樂"],
+        "parts": [
+          { "text": "di", "meaning": "離開", "highlight": false },
+          { "text": "vert", "meaning": "轉", "highlight": true }
+        ],
+        "exampleEn": "Police had to divert traffic onto a side street.",
+        "exampleZh": "警方不得不將車流引導轉向旁邊的街道。",
+        "highlightToken": "divert",
+        "animation": "divert-branch",
+        "durationSec": 5.5
+      },
+      {
+        "id": "revert",
+        "word": "revert",
+        "partOfSpeech": "動詞",
+        "ipa": "/rɪˈvɜːrt/",
+        "meaningZh": "恢復；重回",
+        "otherMeanings": ["回到原狀", "歸還"],
+        "parts": [
+          { "text": "re", "meaning": "往回", "highlight": false },
+          { "text": "vert", "meaning": "轉", "highlight": true }
+        ],
+        "exampleEn": "The settings will revert to default after a restart.",
+        "exampleZh": "重新啟動後，設定會恢復成預設值。",
+        "highlightToken": "revert",
+        "animation": "revert-back",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "cede-family",
+    "title": "詞根 cede 家族（走／退）",
+    "subtitle": "同樣是「走 (cede)」，走在前面是先於，往後退是退讓與消退。",
+    "rootLabel": "cede = 走 (go / yield)",
+    "cards": [
+      {
+        "id": "cede",
+        "word": "cede",
+        "partOfSpeech": "詞根 / 動詞",
+        "ipa": "/siːd/",
+        "meaningZh": "走；讓步",
+        "otherMeanings": ["割讓", "放棄"],
+        "parts": [{ "text": "cede", "meaning": "走 / 退讓", "highlight": true }],
+        "exampleEn": "The team refused to cede any ground to their rivals.",
+        "exampleZh": "這支隊伍拒絕向對手讓出任何領地。",
+        "highlightToken": "cede",
+        "animation": "precede-walk",
+        "durationSec": 5.5
+      },
+      {
+        "id": "precede",
+        "word": "precede",
+        "partOfSpeech": "動詞",
+        "ipa": "/prɪˈsiːd/",
+        "meaningZh": "先於",
+        "otherMeanings": ["在...之前發生", "走在...前面"],
+        "parts": [
+          { "text": "pre", "meaning": "在前", "highlight": false },
+          { "text": "cede", "meaning": "走", "highlight": true }
+        ],
+        "exampleEn": "A short speech will precede the award ceremony.",
+        "exampleZh": "頒獎典禮開始前會有一段簡短致詞。",
+        "highlightToken": "precede",
+        "animation": "precede-walk",
+        "durationSec": 5.5
+      },
+      {
+        "id": "recede",
+        "word": "recede",
+        "partOfSpeech": "動詞",
+        "ipa": "/rɪˈsiːd/",
+        "meaningZh": "後退；消退",
+        "otherMeanings": ["（水位）退去", "（記憶）淡去"],
+        "parts": [
+          { "text": "re", "meaning": "往回", "highlight": false },
+          { "text": "cede", "meaning": "走", "highlight": true }
+        ],
+        "exampleEn": "The floodwaters began to recede after the storm stopped.",
+        "exampleZh": "暴風雨停止後，洪水開始退去。",
+        "highlightToken": "recede",
+        "animation": "revert-back",
+        "durationSec": 5.5
+      },
+      {
+        "id": "secede",
+        "word": "secede",
+        "partOfSpeech": "動詞",
+        "ipa": "/sɪˈsiːd/",
+        "meaningZh": "退出；脫離",
+        "otherMeanings": ["從組織中分離"],
+        "parts": [
+          { "text": "se", "meaning": "分開", "highlight": false },
+          { "text": "cede", "meaning": "走", "highlight": true }
+        ],
+        "exampleEn": "Several members decided to secede from the union.",
+        "exampleZh": "好幾位成員決定退出這個聯盟。",
+        "highlightToken": "secede",
+        "animation": "divert-branch",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "ex-prefix",
+    "title": "前綴 ex- 家族（向外）",
+    "subtitle": "ex- 代表「向外、出來」，一口氣記住出口、離開、排除與揭露。",
+    "rootLabel": "ex- = 向外 (out)",
+    "cards": [
+      {
+        "id": "export",
+        "word": "export",
+        "partOfSpeech": "動詞",
+        "ipa": "/ɪkˈspɔːrt/",
+        "meaningZh": "出口；輸出",
+        "otherMeanings": ["匯出（檔案）"],
+        "parts": [
+          { "text": "ex", "meaning": "向外", "highlight": true },
+          { "text": "port", "meaning": "搬運", "highlight": false }
+        ],
+        "exampleEn": "Taiwan exports semiconductors around the world.",
+        "exampleZh": "台灣將半導體出口到世界各地。",
+        "highlightToken": "export",
+        "animation": "ex-out",
+        "durationSec": 5.5
+      },
+      {
+        "id": "exclude",
+        "word": "exclude",
+        "partOfSpeech": "動詞",
+        "ipa": "/ɪkˈskluːd/",
+        "meaningZh": "排除；不包括",
+        "otherMeanings": ["把...關在外面"],
+        "parts": [
+          { "text": "ex", "meaning": "向外", "highlight": true },
+          { "text": "clude", "meaning": "關閉", "highlight": false }
+        ],
+        "exampleEn": "The ticket price excludes food and drinks.",
+        "exampleZh": "這張票價不包含食物與飲料。",
+        "highlightToken": "exclude",
+        "animation": "ex-out",
+        "durationSec": 5.5
+      },
+      {
+        "id": "exit",
+        "word": "exit",
+        "partOfSpeech": "動詞 / 名詞",
+        "ipa": "/ˈeksɪt/",
+        "meaningZh": "離開；出口",
+        "otherMeanings": ["退場"],
+        "parts": [
+          { "text": "ex", "meaning": "向外", "highlight": true },
+          { "text": "it", "meaning": "走", "highlight": false }
+        ],
+        "exampleEn": "Please exit the building through the side door.",
+        "exampleZh": "請從側門離開這棟建築物。",
+        "highlightToken": "exit",
+        "animation": "ex-out",
+        "durationSec": 5.5
+      },
+      {
+        "id": "expose",
+        "word": "expose",
+        "partOfSpeech": "動詞",
+        "ipa": "/ɪkˈspəʊz/",
+        "meaningZh": "暴露；揭露",
+        "otherMeanings": ["使接觸到"],
+        "parts": [
+          { "text": "ex", "meaning": "向外", "highlight": true },
+          { "text": "pose", "meaning": "放置", "highlight": false }
+        ],
+        "exampleEn": "The report helped expose the truth behind the rumor.",
+        "exampleZh": "這份報導揭露了謠言背後的真相。",
+        "highlightToken": "expose",
+        "animation": "ex-out",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "sub-prefix",
+    "title": "前綴 sub- 家族（在下方）",
+    "subtitle": "sub- 代表「在下方、向下」，串起地鐵、潛艇、潛入與字幕。",
+    "rootLabel": "sub- = 在下方 (under)",
+    "cards": [
+      {
+        "id": "subway",
+        "word": "subway",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈsʌbweɪ/",
+        "meaningZh": "地鐵；地下道",
+        "otherMeanings": ["地下通道"],
+        "parts": [
+          { "text": "sub", "meaning": "在下方", "highlight": true },
+          { "text": "way", "meaning": "路", "highlight": false }
+        ],
+        "exampleEn": "Taking the subway is faster than driving at rush hour.",
+        "exampleZh": "尖峰時間搭地鐵比開車快多了。",
+        "highlightToken": "subway",
+        "animation": "sub-under",
+        "durationSec": 5.5
+      },
+      {
+        "id": "submarine",
+        "word": "submarine",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˌsʌbməˈriːn/",
+        "meaningZh": "潛水艇",
+        "otherMeanings": ["海底的"],
+        "parts": [
+          { "text": "sub", "meaning": "在下方", "highlight": true },
+          { "text": "marine", "meaning": "海", "highlight": false }
+        ],
+        "exampleEn": "The submarine dived deep beneath the ocean surface.",
+        "exampleZh": "潛水艇潛入海面深處。",
+        "highlightToken": "submarine",
+        "animation": "sub-under",
+        "durationSec": 5.5
+      },
+      {
+        "id": "submerge",
+        "word": "submerge",
+        "partOfSpeech": "動詞",
+        "ipa": "/səbˈmɜːrdʒ/",
+        "meaningZh": "潛入水中；淹沒",
+        "otherMeanings": ["浸沒"],
+        "parts": [
+          { "text": "sub", "meaning": "向下", "highlight": true },
+          { "text": "merge", "meaning": "沉沒", "highlight": false }
+        ],
+        "exampleEn": "Heavy rain threatened to submerge the coastal road.",
+        "exampleZh": "大雨差點淹沒了沿海公路。",
+        "highlightToken": "submerge",
+        "animation": "sub-under",
+        "durationSec": 5.5
+      },
+      {
+        "id": "subtitle",
+        "word": "subtitle",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈsʌbtaɪtl/",
+        "meaningZh": "字幕；副標題",
+        "otherMeanings": ["加上字幕"],
+        "parts": [
+          { "text": "sub", "meaning": "在下方", "highlight": true },
+          { "text": "title", "meaning": "標題", "highlight": false }
+        ],
+        "exampleEn": "Watching movies with English subtitles helps listening.",
+        "exampleZh": "看電影搭配英文字幕對聽力很有幫助。",
+        "highlightToken": "subtitle",
+        "animation": "sub-under",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "trans-prefix",
+    "title": "前綴 trans- 家族（跨越）",
+    "subtitle": "trans- 代表「跨越、從一邊到另一邊」，記住運輸、轉乘、翻譯與傳送。",
+    "rootLabel": "trans- = 跨越 (across)",
+    "cards": [
+      {
+        "id": "transport",
+        "word": "transport",
+        "partOfSpeech": "動詞 / 名詞",
+        "ipa": "/trænˈspɔːrt/",
+        "meaningZh": "運輸；運送",
+        "otherMeanings": ["交通工具"],
+        "parts": [
+          { "text": "trans", "meaning": "跨越", "highlight": true },
+          { "text": "port", "meaning": "搬運", "highlight": false }
+        ],
+        "exampleEn": "Cargo ships transport goods across the ocean.",
+        "exampleZh": "貨輪跨越大洋運送貨物。",
+        "highlightToken": "transport",
+        "animation": "trans-across",
+        "durationSec": 5.5
+      },
+      {
+        "id": "transfer",
+        "word": "transfer",
+        "partOfSpeech": "動詞",
+        "ipa": "/trænsˈfɜːr/",
+        "meaningZh": "轉移；轉乘；轉帳",
+        "otherMeanings": ["調動"],
+        "parts": [
+          { "text": "trans", "meaning": "跨越", "highlight": true },
+          { "text": "fer", "meaning": "拿／帶", "highlight": false }
+        ],
+        "exampleEn": "You can transfer to the blue line at the next station.",
+        "exampleZh": "你可以在下一站轉乘藍線。",
+        "highlightToken": "transfer",
+        "animation": "trans-across",
+        "durationSec": 5.5
+      },
+      {
+        "id": "translate",
+        "word": "translate",
+        "partOfSpeech": "動詞",
+        "ipa": "/trænzˈleɪt/",
+        "meaningZh": "翻譯",
+        "otherMeanings": ["轉化為"],
+        "parts": [
+          { "text": "trans", "meaning": "跨越", "highlight": true },
+          { "text": "late", "meaning": "搬運", "highlight": false }
+        ],
+        "exampleEn": "Can you translate this menu into English for me?",
+        "exampleZh": "你可以幫我把這份菜單翻譯成英文嗎？",
+        "highlightToken": "translate",
+        "animation": "trans-across",
+        "durationSec": 5.5
+      },
+      {
+        "id": "transmit",
+        "word": "transmit",
+        "partOfSpeech": "動詞",
+        "ipa": "/trænzˈmɪt/",
+        "meaningZh": "傳送；傳播",
+        "otherMeanings": ["發射訊號"],
+        "parts": [
+          { "text": "trans", "meaning": "跨越", "highlight": true },
+          { "text": "mit", "meaning": "送出", "highlight": false }
+        ],
+        "exampleEn": "Satellites transmit signals across continents in seconds.",
+        "exampleZh": "衛星幾秒內就能跨洲傳送訊號。",
+        "highlightToken": "transmit",
+        "animation": "trans-across",
+        "durationSec": 5.5
+      }
+    ]
+  }
+]

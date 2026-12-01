@@ -1,0 +1,381 @@
+import React from 'react';
+import { interpolate, spring } from 'remotion';
+import { RootAnimationKind } from '../data/types';
+import { HeadphoneCube } from './HeadphoneCube';
+
+interface RootMotionGraphicProps {
+  animation: RootAnimationKind;
+  frame: number;
+  fps: number;
+  durationInFrames: number;
+}
+
+const ACCENT_MINT = '#2dd4bf';
+const ACCENT_AMBER = '#fbbf24';
+const TRACK_COLOR = '#475569';
+
+const StudioTrack: React.FC<{ x1?: number; x2?: number; y?: number }> = ({
+  x1 = 40,
+  x2 = 760,
+  y = 415,
+}) => (
+  <g>
+    <line
+      x1={x1}
+      y1={y}
+      x2={x2}
+      y2={y}
+      stroke={TRACK_COLOR}
+      strokeWidth={7}
+      strokeLinecap="round"
+    />
+    {/* Subtle tick marks for an original studio stage feel */}
+    {[120, 260, 400, 540, 680].map(
+      (tx) =>
+        tx >= x1 &&
+        tx <= x2 && (
+          <line
+            key={tx}
+            x1={tx}
+            y1={y - 6}
+            x2={tx}
+            y2={y + 6}
+            stroke="#64748b"
+            strokeWidth={3}
+            strokeLinecap="round"
+          />
+        )
+    )}
+  </g>
+);
+
+const MintStepMark: React.FC<{ x: number; y: number; opacity: number }> = ({
+  x,
+  y,
+  opacity,
+}) => (
+  <g transform={`translate(${x}, ${y})`} opacity={opacity}>
+    <rect x={-14} y={-6} width={28} height={12} rx={6} fill={ACCENT_MINT} />
+  </g>
+);
+
+export const RootMotionGraphic: React.FC<RootMotionGraphicProps> = ({
+  animation,
+  frame,
+  fps,
+  durationInFrames,
+}) => {
+  const entrance = spring({
+    frame,
+    fps,
+    config: { damping: 14, stiffness: 120 },
+  });
+
+  if (animation === 'root-spin') {
+    const spin = interpolate(frame, [0, durationInFrames], [0, -360], {
+      extrapolateRight: 'clamp',
+    });
+    const pulse = 0.94 + 0.06 * Math.sin((frame / fps) * Math.PI * 2);
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <StudioTrack />
+        <g transform={`translate(400, 225) rotate(${spin})`}>
+          <path
+            d="M 10 -150 A 150 150 0 1 1 -118 -92"
+            fill="none"
+            stroke={ACCENT_MINT}
+            strokeWidth={22}
+            strokeLinecap="round"
+          />
+          <polygon points="-150,-122 -90,-130 -116,-68" fill={ACCENT_MINT} />
+        </g>
+        <HeadphoneCube cx={400} cy={225} size={118} happy scale={entrance * pulse} />
+      </svg>
+    );
+  }
+
+  if (animation === 'invert-flip') {
+    const flipAngle = interpolate(frame, [15, Math.min(70, durationInFrames - 15)], [0, 180], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const arcDraw = interpolate(frame, [10, 60], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <StudioTrack />
+        <g opacity={arcDraw}>
+          <path
+            d="M 245 270 A 165 165 0 0 1 555 265"
+            fill="none"
+            stroke={ACCENT_AMBER}
+            strokeWidth={22}
+            strokeDasharray={600}
+            strokeDashoffset={600 * (1 - arcDraw)}
+            strokeLinecap="round"
+          />
+          <polygon points="582,250 520,254 552,308" fill={ACCENT_AMBER} />
+        </g>
+        <HeadphoneCube
+          cx={400}
+          cy={346}
+          size={116}
+          rotationDeg={flipAngle}
+          surprised={flipAngle > 90}
+          scale={entrance}
+        />
+      </svg>
+    );
+  }
+
+  if (animation === 'divert-branch') {
+    const moveX = interpolate(frame, [0, 55], [140, 340], {
+      extrapolateRight: 'clamp',
+    });
+    const curveT = interpolate(frame, [45, durationInFrames - 15], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const buddyX = moveX + curveT * 145;
+    const buddyY = 346 - Math.sin(curveT * Math.PI * 0.7) * 120;
+    const buddyRot = curveT * 38;
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <StudioTrack x1={40} x2={520} />
+        <path
+          d="M 390 400 A 110 110 0 1 1 565 340"
+          fill="none"
+          stroke={ACCENT_MINT}
+          strokeWidth={22}
+          strokeDasharray={520}
+          strokeDashoffset={520 * (1 - curveT)}
+          strokeLinecap="round"
+        />
+        {curveT > 0.2 && (
+          <polygon
+            points="585,365 535,342 574,312"
+            fill={ACCENT_MINT}
+            opacity={interpolate(curveT, [0.2, 0.45], [0, 1], { extrapolateRight: 'clamp' })}
+          />
+        )}
+        <HeadphoneCube
+          cx={buddyX}
+          cy={buddyY}
+          size={114}
+          rotationDeg={buddyRot}
+          scale={entrance}
+        />
+      </svg>
+    );
+  }
+
+  if (animation === 'revert-back') {
+    const goRight = interpolate(frame, [0, 45], [210, 540], {
+      extrapolateRight: 'clamp',
+    });
+    const returnPhase = interpolate(frame, [50, durationInFrames - 15], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const cx = returnPhase > 0 ? interpolate(returnPhase, [0, 1], [540, 220]) : goRight;
+    const cy = returnPhase > 0 ? 346 - Math.sin(returnPhase * Math.PI) * 110 : 346;
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <StudioTrack />
+        <rect
+          x={172}
+          y={296}
+          width={96}
+          height={96}
+          rx={22}
+          fill="none"
+          stroke="#64748b"
+          strokeWidth={5}
+          strokeDasharray="10 8"
+        />
+        <path
+          d="M 540 265 Q 380 125 225 265"
+          fill="none"
+          stroke={ACCENT_AMBER}
+          strokeWidth={20}
+          strokeDasharray={480}
+          strokeDashoffset={480 * (1 - returnPhase)}
+          strokeLinecap="round"
+        />
+        {returnPhase > 0.25 && (
+          <polygon points="205,283 220,235 255,269" fill={ACCENT_AMBER} />
+        )}
+        <HeadphoneCube
+          cx={cx}
+          cy={cy}
+          size={112}
+          rotationDeg={-returnPhase * 360}
+          happy={returnPhase > 0.85}
+          scale={entrance}
+        />
+      </svg>
+    );
+  }
+
+  if (animation === 'ex-out') {
+    const exitProgress = interpolate(frame, [15, Math.min(95, durationInFrames - 15)], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const buddyX = interpolate(exitProgress, [0, 1], [235, 590]);
+    const bounce = Math.sin(exitProgress * Math.PI) * 35;
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <StudioTrack />
+        <path
+          d="M 340 215 L 145 215 L 145 412 L 340 412"
+          fill="#1e293b"
+          fillOpacity={0.85}
+          stroke="#94a3b8"
+          strokeWidth={10}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+        <line
+          x1={290}
+          y1={155}
+          x2={interpolate(exitProgress, [0, 1], [310, 580])}
+          y2={155}
+          stroke={ACCENT_MINT}
+          strokeWidth={20}
+          strokeLinecap="round"
+        />
+        {exitProgress > 0.15 && (
+          <polygon
+            points={`${interpolate(exitProgress, [0, 1], [335, 615])},155 ${interpolate(exitProgress, [0, 1], [295, 560])},125 ${interpolate(exitProgress, [0, 1], [295, 560])},185`}
+            fill={ACCENT_MINT}
+          />
+        )}
+        <HeadphoneCube
+          cx={buddyX}
+          cy={346 - bounce}
+          size={112}
+          happy={exitProgress > 0.75}
+          scale={entrance}
+        />
+      </svg>
+    );
+  }
+
+  if (animation === 'sub-under') {
+    const diveProgress = interpolate(frame, [15, Math.min(95, durationInFrames - 15)], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const buddyX = interpolate(diveProgress, [0, 1], [210, 560]);
+    const buddyY = interpolate(diveProgress, [0, 0.45, 1], [165, 325, 325]);
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <rect x={40} y={240} width={720} height={190} rx={18} fill="#0ea5e9" fillOpacity={0.14} />
+        <line x1={40} y1={240} x2={760} y2={240} stroke="#94a3b8" strokeWidth={7} strokeLinecap="round" />
+        <path
+          d="M 210 130 Q 260 330 520 325"
+          fill="none"
+          stroke={ACCENT_MINT}
+          strokeWidth={20}
+          strokeDasharray={520}
+          strokeDashoffset={520 * (1 - diveProgress)}
+          strokeLinecap="round"
+        />
+        {diveProgress > 0.4 && (
+          <polygon points="555,325 505,298 505,352" fill={ACCENT_MINT} />
+        )}
+        <HeadphoneCube
+          cx={buddyX}
+          cy={buddyY}
+          size={108}
+          surprised={diveProgress > 0.2 && diveProgress < 0.7}
+          happy={diveProgress >= 0.7}
+          scale={entrance}
+        />
+      </svg>
+    );
+  }
+
+  if (animation === 'trans-across') {
+    const crossProgress = interpolate(frame, [15, Math.min(100, durationInFrames - 15)], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const buddyX = interpolate(crossProgress, [0, 1], [175, 625]);
+    const buddyY = 305 - Math.sin(crossProgress * Math.PI) * 165;
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <rect x={60} y={365} width={230} height={54} rx={14} fill="#334155" stroke="#64748b" strokeWidth={3} />
+        <rect x={510} y={365} width={230} height={54} rx={14} fill="#334155" stroke="#64748b" strokeWidth={3} />
+        <path
+          d="M 185 255 Q 400 35 615 255"
+          fill="none"
+          stroke={ACCENT_AMBER}
+          strokeWidth={20}
+          strokeDasharray={620}
+          strokeDashoffset={620 * (1 - crossProgress)}
+          strokeLinecap="round"
+        />
+        {crossProgress > 0.3 && (
+          <polygon points="635,278 582,260 620,225" fill={ACCENT_AMBER} />
+        )}
+        <HeadphoneCube
+          cx={buddyX}
+          cy={buddyY}
+          size={108}
+          rotationDeg={crossProgress * 360}
+          happy={crossProgress > 0.85}
+          scale={entrance}
+        />
+      </svg>
+    );
+  }
+
+  // precede-walk: primary coral headphone cube steps ahead of secondary slate headphone cube
+  const grayX = interpolate(frame, [10, 95], [140, 305], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const primaryX = interpolate(frame, [10, 105], [190, 465], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const bounceGray = Math.abs(Math.sin((frame / fps) * Math.PI * 2.2)) * 12;
+  const bouncePrimary = Math.abs(Math.sin((frame / fps) * Math.PI * 2.6 + 1)) * 14;
+
+  const steps = [80, 145, 210, 275, 340, 405];
+
+  return (
+    <svg viewBox="0 0 800 460" className="w-full h-full">
+      <StudioTrack />
+      {/* Target goal block */}
+      <rect x={580} y={304} width={145} height={106} rx={20} fill="#334155" stroke="#64748b" strokeWidth={4} />
+      {steps.map((sx, idx) => {
+        const visible = interpolate(primaryX, [sx - 20, sx + 25], [0, 0.9], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
+        return (
+          <MintStepMark
+            key={sx}
+            x={sx}
+            y={394 + (idx % 2 === 0 ? -5 : 5)}
+            opacity={visible}
+          />
+        );
+      })}
+      <HeadphoneCube cx={grayX} cy={340 - bounceGray} size={106} variant="secondary" />
+      <HeadphoneCube cx={primaryX} cy={344 - bouncePrimary} size={110} happy={primaryX > 410} />
+    </svg>
+  );
+};

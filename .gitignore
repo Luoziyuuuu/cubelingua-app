@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build & Remotion cache / rendered MP4 outputs (too large for GitHub)
+dist/
+out/
+.remotion/
+
+# Logs & local env
+*.log
+.env
+.env.*.local
+.DS_Store
+Thumbs.db

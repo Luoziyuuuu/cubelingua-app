@@ -1,0 +1,345 @@
+[
+  {
+    "id": "convenience-store",
+    "title": "Convenience Store",
+    "titleZh": "便利店情境英語",
+    "description": "點擊場景中的物品聆聽發音、查看音標與例句，也可開啟遮字測驗與 FSRS 記憶複習。",
+    "hotspots": [
+      {
+        "id": "entrance",
+        "word": "entrance",
+        "ipa": "/ˈentrəns/",
+        "meaningZh": "入口",
+        "category": "store",
+        "exampleEn": "Meet me at the store entrance in five minutes.",
+        "exampleZh": "五分鐘後在超商入口等我。",
+        "box": { "x": 5, "y": 8, "w": 28, "h": 27 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "beverage-cooler",
+        "word": "beverage cooler",
+        "ipa": "/ˈbevərɪdʒ ˈkuːlər/",
+        "meaningZh": "飲料冷藏櫃",
+        "category": "drink",
+        "exampleEn": "Grab a cold tea from the beverage cooler.",
+        "exampleZh": "去飲料冷藏櫃拿一瓶冰茶吧。",
+        "box": { "x": 41, "y": 7, "w": 54, "h": 27 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "oden",
+        "word": "oden",
+        "ipa": "/ˈəʊden/",
+        "meaningZh": "關東煮",
+        "category": "food",
+        "exampleEn": "Hot oden is great on a chilly night.",
+        "exampleZh": "微涼的夜晚吃熱呼呼的關東煮最棒了。",
+        "box": { "x": 8, "y": 40, "w": 25, "h": 23 },
+        "labelSide": "top"
+      },
+      {
+        "id": "boxed-meal",
+        "word": "boxed meal",
+        "ipa": "/bɒkst miːl/",
+        "meaningZh": "盒飯／便當",
+        "category": "food",
+        "exampleEn": "Let us pick up a boxed meal for lunch.",
+        "exampleZh": "我們買個便當當午餐吧。",
+        "box": { "x": 40, "y": 41, "w": 24, "h": 22 },
+        "labelSide": "top"
+      },
+      {
+        "id": "microwave",
+        "word": "microwave",
+        "ipa": "/ˈmaɪkrəweɪv/",
+        "meaningZh": "微波爐",
+        "category": "food",
+        "exampleEn": "Could you heat up my bento in the microwave?",
+        "exampleZh": "可以幫我用微波爐加熱便當嗎？",
+        "box": { "x": 71, "y": 41, "w": 24, "h": 20 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "cashier",
+        "word": "cashier",
+        "ipa": "/kæˈʃɪər/",
+        "meaningZh": "收銀員",
+        "category": "checkout",
+        "exampleEn": "The cashier greeted every customer with a smile.",
+        "exampleZh": "收銀員微笑著向每位顧客打招呼。",
+        "box": { "x": 8, "y": 69, "w": 18, "h": 22 },
+        "labelSide": "top"
+      },
+      {
+        "id": "cash-register",
+        "word": "cash register",
+        "ipa": "/kæʃ ˈredʒɪstər/",
+        "meaningZh": "收銀機",
+        "category": "checkout",
+        "exampleEn": "Please pay at the cash register over there.",
+        "exampleZh": "請到那邊的收銀機結帳。",
+        "box": { "x": 28, "y": 72, "w": 17, "h": 17 },
+        "labelSide": "top"
+      },
+      {
+        "id": "receipt",
+        "word": "receipt",
+        "ipa": "/rɪˈsiːt/",
+        "meaningZh": "收據／發票",
+        "category": "checkout",
+        "exampleEn": "Would you like your receipt in the bag?",
+        "exampleZh": "發票要幫您放進袋子裡嗎？",
+        "box": { "x": 30, "y": 90, "w": 15, "h": 8 },
+        "labelSide": "top"
+      },
+      {
+        "id": "rice-ball",
+        "word": "rice ball",
+        "ipa": "/raɪs bɔːl/",
+        "meaningZh": "飯糰",
+        "category": "food",
+        "exampleEn": "I always buy a tuna rice ball for breakfast.",
+        "exampleZh": "我早餐常常買一個鮪魚飯糰。",
+        "box": { "x": 52, "y": 69, "w": 18, "h": 13 },
+        "labelSide": "top"
+      },
+      {
+        "id": "snacks",
+        "word": "snacks",
+        "ipa": "/snæks/",
+        "meaningZh": "零食",
+        "category": "food",
+        "exampleEn": "We bought chips and snacks for movie night.",
+        "exampleZh": "我們買了洋芋片和零食準備看電影。",
+        "box": { "x": 72, "y": 69, "w": 23, "h": 16 },
+        "labelSide": "top"
+      },
+      {
+        "id": "shopping-bag",
+        "word": "shopping bag",
+        "ipa": "/ˈʃɒpɪŋ bæɡ/",
+        "meaningZh": "購物袋",
+        "category": "checkout",
+        "exampleEn": "Do you need a shopping bag for two dollars?",
+        "exampleZh": "您需要加購兩元的購物袋嗎？",
+        "box": { "x": 56, "y": 84, "w": 22, "h": 13 },
+        "labelSide": "top"
+      }
+    ]
+  },
+  {
+    "id": "pharmacy",
+    "title": "Pharmacy",
+    "titleZh": "藥店情境英語",
+    "description": "學習在國外藥局看診拿藥必備的 10 個高頻單字與實用會話。",
+    "hotspots": [
+      {
+        "id": "prescription",
+        "word": "prescription",
+        "ipa": "/prɪˈskrɪpʃən/",
+        "meaningZh": "處方箋",
+        "category": "medical",
+        "exampleEn": "I need to pick up a prescription from the pharmacy.",
+        "exampleZh": "我需要去藥局領處方藥。",
+        "box": { "x": 6, "y": 9, "w": 22, "h": 25 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "cough-syrup",
+        "word": "cough syrup",
+        "ipa": "/kɔːf ˈsɪrəp/",
+        "meaningZh": "止咳糖漿",
+        "category": "medical",
+        "exampleEn": "Take one spoonful of cough syrup after dinner.",
+        "exampleZh": "晚餐後服用一湯匙止咳糖漿。",
+        "box": { "x": 34, "y": 9, "w": 24, "h": 25 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "capsule",
+        "word": "capsule",
+        "ipa": "/ˈkæpsjuːl/",
+        "meaningZh": "膠囊",
+        "category": "medical",
+        "exampleEn": "Swallow the capsule whole with warm water.",
+        "exampleZh": "請配溫開水整顆吞服膠囊。",
+        "box": { "x": 66, "y": 9, "w": 28, "h": 25 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "pharmacist",
+        "word": "pharmacist",
+        "ipa": "/ˈfɑːrməsɪst/",
+        "meaningZh": "藥劑師",
+        "category": "medical",
+        "exampleEn": "Ask the pharmacist if this medicine causes drowsiness.",
+        "exampleZh": "問問藥劑師這顆藥會不會讓人想睡覺。",
+        "box": { "x": 8, "y": 39, "w": 26, "h": 26 },
+        "labelSide": "top"
+      },
+      {
+        "id": "pills",
+        "word": "pills",
+        "ipa": "/pɪlz/",
+        "meaningZh": "藥片／藥丸",
+        "category": "medical",
+        "exampleEn": "Take two pills every six hours for pain.",
+        "exampleZh": "如果疼痛，每六小時服用兩顆藥片。",
+        "box": { "x": 40, "y": 42, "w": 24, "h": 22 },
+        "labelSide": "top"
+      },
+      {
+        "id": "thermometer",
+        "word": "thermometer",
+        "ipa": "/θərˈmɑːmɪtər/",
+        "meaningZh": "體溫計",
+        "category": "medical",
+        "exampleEn": "Use a thermometer to check if you have a fever.",
+        "exampleZh": "用體溫計量看看有沒有發燒。",
+        "box": { "x": 70, "y": 40, "w": 24, "h": 24 },
+        "labelSide": "top"
+      },
+      {
+        "id": "band-aid",
+        "word": "band-aid",
+        "ipa": "/ˈbænd eɪd/",
+        "meaningZh": "創口貼／OK繃",
+        "category": "medical",
+        "exampleEn": "Put a clean band-aid over the small cut.",
+        "exampleZh": "在小傷口上貼一塊乾淨的 OK 繃。",
+        "box": { "x": 6, "y": 71, "w": 24, "h": 21 },
+        "labelSide": "top"
+      },
+      {
+        "id": "gauze",
+        "word": "gauze",
+        "ipa": "/ɡɔːz/",
+        "meaningZh": "紗布",
+        "category": "medical",
+        "exampleEn": "Wrap the injured ankle gently with sterile gauze.",
+        "exampleZh": "用無菌紗布輕輕包紮受傷的腳踝。",
+        "box": { "x": 34, "y": 71, "w": 20, "h": 21 },
+        "labelSide": "top"
+      },
+      {
+        "id": "mask",
+        "word": "mask",
+        "ipa": "/mæsk/",
+        "meaningZh": "口罩",
+        "category": "medical",
+        "exampleEn": "Wearing a mask helps protect yourself and others.",
+        "exampleZh": "戴口罩有助於保護自己與他人。",
+        "box": { "x": 58, "y": 71, "w": 18, "h": 21 },
+        "labelSide": "top"
+      },
+      {
+        "id": "first-aid-kit",
+        "word": "first-aid kit",
+        "ipa": "/ˌfɜːrst ˈeɪd kɪt/",
+        "meaningZh": "急救箱",
+        "category": "medical",
+        "exampleEn": "Every car and home should keep a first-aid kit.",
+        "exampleZh": "每輛車與每個家庭都應該準備一個急救箱。",
+        "box": { "x": 79, "y": 71, "w": 17, "h": 21 },
+        "labelSide": "top"
+      }
+    ]
+  },
+  {
+    "id": "airport",
+    "title": "Airport",
+    "titleZh": "機場搭機情境英語",
+    "description": "出國旅遊報到、過安檢與登機必學的 8 個核心機場情境單字。",
+    "hotspots": [
+      {
+        "id": "airplane",
+        "word": "airplane",
+        "ipa": "/ˈeərpleɪn/",
+        "meaningZh": "飛機",
+        "category": "travel",
+        "exampleEn": "Our airplane is scheduled to take off at noon.",
+        "exampleZh": "我們的飛機預計在中午起飛。",
+        "box": { "x": 5, "y": 8, "w": 46, "h": 26 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "departure-board",
+        "word": "departure board",
+        "ipa": "/dɪˈpɑːrtʃər bɔːrd/",
+        "meaningZh": "航班時刻表",
+        "category": "travel",
+        "exampleEn": "Check the departure board for your gate number.",
+        "exampleZh": "去航班時刻表確認你的登機門號碼。",
+        "box": { "x": 55, "y": 8, "w": 40, "h": 26 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "check-in-counter",
+        "word": "check-in counter",
+        "ipa": "/ˈtʃek ɪn ˈkaʊntər/",
+        "meaningZh": "報到櫃檯",
+        "category": "travel",
+        "exampleEn": "Please arrive at the check-in counter two hours early.",
+        "exampleZh": "請提前兩小時抵達報到櫃檯。",
+        "box": { "x": 5, "y": 40, "w": 32, "h": 25 },
+        "labelSide": "top"
+      },
+      {
+        "id": "passport",
+        "word": "passport",
+        "ipa": "/ˈpæspɔːrt/",
+        "meaningZh": "護照",
+        "category": "travel",
+        "exampleEn": "Keep your passport safe before going through customs.",
+        "exampleZh": "通關前請妥善保管你的護照。",
+        "box": { "x": 41, "y": 42, "w": 16, "h": 22 },
+        "labelSide": "top"
+      },
+      {
+        "id": "boarding-pass",
+        "word": "boarding pass",
+        "ipa": "/ˈbɔːrdɪŋ pæs/",
+        "meaningZh": "登機證",
+        "category": "travel",
+        "exampleEn": "Show your boarding pass at the gate.",
+        "exampleZh": "請在登機門出示您的登機證。",
+        "box": { "x": 61, "y": 42, "w": 33, "h": 22 },
+        "labelSide": "top"
+      },
+      {
+        "id": "luggage",
+        "word": "luggage",
+        "ipa": "/ˈlʌɡɪdʒ/",
+        "meaningZh": "行李箱",
+        "category": "travel",
+        "exampleEn": "Do not leave your luggage unattended at the airport.",
+        "exampleZh": "在機場請勿讓您的行李無人看管。",
+        "box": { "x": 6, "y": 70, "w": 24, "h": 25 },
+        "labelSide": "top"
+      },
+      {
+        "id": "security-check",
+        "word": "security check",
+        "ipa": "/sɪˈkjʊrəti tʃek/",
+        "meaningZh": "安全檢查",
+        "category": "travel",
+        "exampleEn": "Take out your laptop during the security check.",
+        "exampleZh": "過安檢時請將筆記型電腦拿出來。",
+        "box": { "x": 35, "y": 70, "w": 30, "h": 25 },
+        "labelSide": "top"
+      },
+      {
+        "id": "boarding-gate",
+        "word": "boarding gate",
+        "ipa": "/ˈbɔːrdɪŋ ɡeɪt/",
+        "meaningZh": "登機門",
+        "category": "travel",
+        "exampleEn": "Passengers are lining up at boarding gate twelve.",
+        "exampleZh": "旅客們正在十二號登機門排隊。",
+        "box": { "x": 69, "y": 70, "w": 26, "h": 25 },
+        "labelSide": "top"
+      }
+    ]
+  }
+]

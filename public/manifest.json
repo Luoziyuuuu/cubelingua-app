@@ -1,0 +1,16 @@
+{
+  "name": "CubeLingua 方塊英語研究所",
+  "short_name": "CubeLingua",
+  "description": "英語詞根動畫與情境互動點讀學習 App",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#2dd4bf",
+  "icons": [
+    {
+      "src": "/avatar.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}
