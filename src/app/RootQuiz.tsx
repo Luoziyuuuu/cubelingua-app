@@ -206,45 +206,47 @@ export const RootQuiz: React.FC<RootQuizProps> = ({ reviewMap, onRate }) => {
           </div>
         </div>
 
-        {/* Family Filter */}
-        <div className="pill-row" style={{ marginBottom: 10 }}>
-          <button
-            className={`pill-btn ${selectedFamilyId === 'all' ? 'active' : ''}`}
-            onClick={() => handleFamilyChange('all')}
-          >
-            全部詞根混合（{allItems.length}）
-          </button>
-          {rootAffixLessons.map((lesson) => (
-            <button
-              key={lesson.id}
-              className={`pill-btn ${selectedFamilyId === lesson.id ? 'active' : ''}`}
-              onClick={() => handleFamilyChange(lesson.id)}
+        {/* Compact Dropdown Controls (scales cleanly to 100+ root families) */}
+        <div className="quiz-controls-bar">
+          <div className="control-group">
+            <label htmlFor="family-select" className="control-label">
+              詞根家族
+            </label>
+            <select
+              id="family-select"
+              className="quiz-select"
+              value={selectedFamilyId}
+              onChange={(e) => handleFamilyChange(e.target.value)}
             >
-              {lesson.title}
-            </button>
-          ))}
-        </div>
-
-        {/* Question Type Filter + Hint Toggle */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {[
-              { id: 'mixed', label: '混合題型' },
-              { id: 'meaning', label: '看詞選義' },
-              { id: 'fill-blank', label: '例句填空' },
-              { id: 'listening', label: '聽音辨字' },
-            ].map((item) => (
-              <button
-                key={item.id}
-                className={`icon-btn ${quizTypeFilter === item.id ? 'btn-teal-active' : ''}`}
-                onClick={() => handleTypeChange(item.id as 'mixed' | QuizQuestionType)}
-              >
-                {item.label}
-              </button>
-            ))}
+              <option value="all">全部詞根混合（{allItems.length} 題）</option>
+              {rootAffixLessons.map((lesson) => (
+                <option key={lesson.id} value={lesson.id}>
+                  {lesson.title}（{lesson.cards.length} 題）
+                </option>
+              ))}
+            </select>
           </div>
 
-          <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: '0.88rem', color: '#cbd5e1', cursor: 'pointer' }}>
+          <div className="control-group">
+            <label htmlFor="type-select" className="control-label">
+              題型
+            </label>
+            <select
+              id="type-select"
+              className="quiz-select"
+              value={quizTypeFilter}
+              onChange={(e) =>
+                handleTypeChange(e.target.value as 'mixed' | QuizQuestionType)
+              }
+            >
+              <option value="mixed">混合題型</option>
+              <option value="meaning">看詞選義</option>
+              <option value="fill-blank">例句填空</option>
+              <option value="listening">聽音辨字</option>
+            </select>
+          </div>
+
+          <label className="hint-toggle">
             <input
               type="checkbox"
               checked={showRootHint}
