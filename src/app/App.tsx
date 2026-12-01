@@ -270,10 +270,9 @@ export const App: React.FC = () => {
                     onClick={() => handleHotspotClick(spot.id)}
                   >
                     {showLabels && (
-                      <span
-                        className={`hotspot-tag ${spot.labelSide === 'bottom' ? 'bottom' : 'top'}`}
-                      >
-                        {spot.word} · {spot.meaningZh}
+                      <span className="hotspot-tag">
+                        <span className="tag-en">{spot.word}</span>
+                        <span className="tag-zh">{spot.meaningZh}</span>
                       </span>
                     )}
                   </button>

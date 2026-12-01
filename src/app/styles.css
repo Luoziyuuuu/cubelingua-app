@@ -190,42 +190,66 @@ body {
   background: rgba(37, 99, 235, 0.04);
   cursor: pointer;
   transition: all 0.15s ease;
-  padding: 0;
+  padding: 2px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
 }
 
 .hotspot-box:hover,
 .hotspot-box.active {
   border: 3px solid #2563eb;
   background: rgba(37, 99, 235, 0.16);
+  z-index: 10;
 }
 
 .hotspot-box.correct {
   border: 3px solid #16a34a;
   background: rgba(22, 163, 74, 0.2);
+  z-index: 10;
 }
 
 .hotspot-tag {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  background: rgba(255, 255, 255, 0.95);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  background: rgba(255, 255, 255, 0.94);
   color: #0f172a;
   border: 1.5px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 3px 8px;
-  font-size: 0.76rem;
+  border-radius: 7px;
+  padding: 2px 6px;
+  font-size: clamp(9px, 2.2vw, 12px);
+  line-height: 1.15;
   font-weight: 700;
-  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.16);
+  text-align: center;
+  word-break: break-word;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
   pointer-events: none;
 }
 
-.hotspot-tag.top {
-  bottom: calc(100% + 4px);
+.hotspot-box.active .hotspot-tag {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1e3a8a;
 }
 
-.hotspot-tag.bottom {
-  top: calc(100% + 4px);
+.tag-zh {
+  font-size: 0.85em;
+  color: #475569;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .hotspot-tag {
+    padding: 2px 4px;
+    border-radius: 5px;
+    font-size: clamp(8.5px, 2.4vw, 10.5px);
+  }
+  .tag-zh {
+    display: none;
+  }
 }
 
 .fsrs-row {
