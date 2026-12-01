@@ -136,16 +136,24 @@ export const App: React.FC = () => {
       {tab === 'scene-app' && (
         <div className="grid-2">
           <div className="panel">
-            <div className="pill-row">
-              {sceneLessons.map((scene, idx) => (
-                <button
-                  key={scene.id}
-                  className={`pill-btn ${selectedSceneIdx === idx ? 'active' : ''}`}
-                  onClick={() => switchScene(idx)}
+            <div className="quiz-controls-bar" style={{ marginBottom: 14 }}>
+              <div className="control-group">
+                <label htmlFor="scene-select" className="control-label">
+                  情境場景
+                </label>
+                <select
+                  id="scene-select"
+                  className="quiz-select"
+                  value={selectedSceneIdx}
+                  onChange={(e) => switchScene(Number(e.target.value))}
                 >
-                  {scene.titleZh}（{scene.title}）
-                </button>
-              ))}
+                  {sceneLessons.map((scene, idx) => (
+                    <option key={scene.id} value={idx}>
+                      {scene.titleZh}（{scene.title} · {scene.hotspots.length} 字）
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
 
             <div
@@ -365,20 +373,24 @@ export const App: React.FC = () => {
             </div>
 
             <div style={{ marginTop: 22 }}>
-              <div style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: 8 }}>
-                場景單字總覽（點擊切換）：
-              </div>
-              <div className="pill-row">
-                {activeScene.hotspots.map((spot) => (
-                  <button
-                    key={spot.id}
-                    className={`pill-btn ${spot.id === activeHotspot.id ? 'active' : ''}`}
-                    onClick={() => handleHotspotClick(spot.id)}
-                  >
-                    {spot.word}
-                  </button>
+              <label
+                htmlFor="scene-word-select"
+                style={{ display: 'block', fontSize: '0.85rem', color: '#94a3b8', marginBottom: 8 }}
+              >
+                場景單字快速切換（共 {activeScene.hotspots.length} 個）：
+              </label>
+              <select
+                id="scene-word-select"
+                className="quiz-select"
+                value={activeHotspot.id}
+                onChange={(e) => handleHotspotClick(e.target.value)}
+              >
+                {activeScene.hotspots.map((spot, idx) => (
+                  <option key={spot.id} value={spot.id}>
+                    {idx + 1}. {spot.word} — {spot.meaningZh}
+                  </option>
                 ))}
-              </div>
+              </select>
             </div>
           </aside>
         </div>
