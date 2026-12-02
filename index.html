@@ -12,7 +12,23 @@
     <title>CubeLingua 方塊英語 — 英語情境學習影片與互動 App</title>
   </head>
   <body class="bg-slate-950 text-slate-100">
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot-splash" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#090d16;color:#cbd5e1;font-family:system-ui,sans-serif;padding:24px;text-align:center;">
+        <div style="font-size:1.15rem;font-weight:700;color:#2dd4bf;">CubeLingua 載入中…</div>
+        <div id="boot-fallback" style="display:none;margin-top:8px;">
+          <p style="margin:0 0 12px;font-size:0.9rem;color:#94a3b8;">頁面資源正在同步或版本剛更新，請點擊下方按鈕刷新最新版：</p>
+          <button onclick="window.location.replace('/?t=' + Date.now())" style="padding:10px 18px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;">重新載入 CubeLingua</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      setTimeout(function () {
+        if (!window.__CUBELINGUA_MOUNTED__) {
+          var fb = document.getElementById('boot-fallback');
+          if (fb) fb.style.display = 'block';
+        }
+      }, 3500);
+    </script>
     <script type="module" src="/src/app/main.tsx"></script>
   </body>
 </html>

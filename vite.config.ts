@@ -10,7 +10,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          'vendor-react': ['react', 'react-dom'],
+          'react-core': ['react', 'react-dom'],
           'vendor-fsrs': ['ts-fsrs'],
           'vendor-icons': ['lucide-react'],
         },
