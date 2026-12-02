@@ -627,7 +627,7 @@ export const App: React.FC = () => {
             </div>
             <div style={{ color: '#cbd5e1', fontSize: '0.9rem', lineHeight: 1.7, marginTop: 14 }}>
               <p>
-                <strong>CubeLingua 方塊英語研究所</strong> 透過詞根幾何動畫測驗、6 大生活情境互動點讀與 1,000+ 主題單字圖鑑，協助學習者輕鬆累積實用英語。
+                <strong>CubeLingua 方塊英語研究所</strong> 透過詞根幾何動畫測驗、{sceneLessons.length} 大生活情境互動點讀與 1,200+ 主題單字圖鑑，協助學習者輕鬆累積實用英語。
               </p>
               <p>
                 <strong>資料儲存說明：</strong>您在本網站的闖關星等、方塊金幣、造型解鎖紀錄與 FSRS 複習進度，皆僅儲存於您個人瀏覽器的本機儲存空間（<code>localStorage</code>），不會上傳至第三方伺服器。

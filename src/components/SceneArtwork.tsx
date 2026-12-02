@@ -30,6 +30,26 @@ const RestaurantArtwork = lazy(() =>
     default: m.RestaurantArtwork,
   }))
 );
+const HotelArtwork = lazy(() =>
+  import('./HotelArtwork').then((m) => ({
+    default: m.HotelArtwork,
+  }))
+);
+const SubwayArtwork = lazy(() =>
+  import('./SubwayArtwork').then((m) => ({
+    default: m.SubwayArtwork,
+  }))
+);
+const SupermarketArtwork = lazy(() =>
+  import('./SupermarketArtwork').then((m) => ({
+    default: m.SupermarketArtwork,
+  }))
+);
+const GymArtwork = lazy(() =>
+  import('./GymArtwork').then((m) => ({
+    default: m.GymArtwork,
+  }))
+);
 
 interface SceneArtworkProps {
   sceneId: string;
@@ -46,6 +66,10 @@ export const SceneArtwork: React.FC<SceneArtworkProps> = ({
     if (sceneId === 'cafe') return <CafeArtwork className={className} />;
     if (sceneId === 'office') return <OfficeArtwork className={className} />;
     if (sceneId === 'restaurant') return <RestaurantArtwork className={className} />;
+    if (sceneId === 'hotel') return <HotelArtwork className={className} />;
+    if (sceneId === 'subway') return <SubwayArtwork className={className} />;
+    if (sceneId === 'supermarket') return <SupermarketArtwork className={className} />;
+    if (sceneId === 'gym') return <GymArtwork className={className} />;
     return <ConvenienceStoreArtwork className={className} />;
   };
 

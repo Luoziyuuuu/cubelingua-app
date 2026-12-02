@@ -20,7 +20,7 @@ import {
   loadVocabPack,
 } from '../data/vocabBank';
 import { getRootWordAudioUrl } from '../data/audioManifest';
-import { VocabVectorBadge } from '../components/VocabVectorBadge';
+import { VocabVectorBadge, preloadEmojiSprites } from '../components/VocabVectorBadge';
 import { RootMotionGraphic } from '../components/RootMotionGraphic';
 import { CubeLoadout } from './gameState';
 import { speakEnglish } from './speech';
@@ -89,6 +89,10 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
   const [pickedId, setPickedId] = useState<string | null>(null);
   const [quizScore, setQuizScore] = useState<number>(0);
   const [quizFinished, setQuizFinished] = useState<boolean>(false);
+
+  useEffect(() => {
+    preloadEmojiSprites();
+  }, []);
 
   useEffect(() => {
     setCategory(initialCategory);

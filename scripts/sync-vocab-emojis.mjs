@@ -7,6 +7,7 @@ const PACKS_DIR = path.join(ROOT, 'src', 'data', 'packs');
 const ROOTS_JSON = path.join(ROOT, 'src', 'data', 'rootAffixLessons.json');
 const OUT_EMOJI_DIR = path.join(ROOT, 'public', 'emoji');
 const OUT_MAP_JSON = path.join(ROOT, 'src', 'data', 'vocabPictures.json');
+const OUT_SPRITES_JSON = path.join(ROOT, 'src', 'data', 'emojiSprites.json');
 
 /**
  * High-precision exact word -> Twemoji hex codepoint overrides.
@@ -714,9 +715,10 @@ for (const lesson of rootLessons) {
   }
 }
 
-// Verify and copy every referenced SVG to public/emoji/
+// Verify and copy every referenced SVG to public/emoji/ AND pack instant sprite JSON
 fs.mkdirSync(OUT_EMOJI_DIR, { recursive: true });
 const missing = [];
+const spriteMap = {};
 let copied = 0;
 for (const hex of usedHexes) {
   const src = path.join(TWEMOJI_DIR, `${hex}.svg`);
@@ -725,6 +727,14 @@ for (const hex of usedHexes) {
     missing.push(hex);
   } else {
     fs.copyFileSync(src, dst);
+    const svgText = fs.readFileSync(src, 'utf8');
+    if (svgText.includes('<defs') || svgText.includes('id=')) {
+      throw new Error(`Unsafe SVG id/defs in ${hex}.svg`);
+    }
+    spriteMap[hex] = svgText
+      .replace(/^<svg[^>]*>/i, '')
+      .replace(/<\/svg>\s*$/i, '')
+      .trim();
     copied++;
   }
 }
@@ -735,6 +745,9 @@ if (missing.length > 0) {
 }
 
 fs.writeFileSync(OUT_MAP_JSON, JSON.stringify(wordPictureMap, null, 2), 'utf8');
+fs.writeFileSync(OUT_SPRITES_JSON, JSON.stringify(spriteMap), 'utf8');
 console.log(
-  `Synced ${Object.keys(wordPictureMap).length} words -> ${copied} unique Twemoji SVGs in public/emoji/`
+  `Synced ${Object.keys(wordPictureMap).length} words -> ${copied} unique Twemoji SVGs + instant sprite (${(
+    fs.statSync(OUT_SPRITES_JSON).size / 1024
+  ).toFixed(1)} KB raw)`
 );

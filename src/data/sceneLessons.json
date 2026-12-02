@@ -13,7 +13,12 @@
         "category": "store",
         "exampleEn": "Meet me at the store entrance in five minutes.",
         "exampleZh": "五分鐘後在超商入口等我。",
-        "box": { "x": 5, "y": 8, "w": 28, "h": 27 },
+        "box": {
+          "x": 5,
+          "y": 8,
+          "w": 28,
+          "h": 27
+        },
         "labelSide": "bottom"
       },
       {
@@ -24,7 +29,12 @@
         "category": "drink",
         "exampleEn": "Grab a cold tea from the beverage cooler.",
         "exampleZh": "去飲料冷藏櫃拿一瓶冰茶吧。",
-        "box": { "x": 41, "y": 7, "w": 54, "h": 27 },
+        "box": {
+          "x": 41,
+          "y": 7,
+          "w": 54,
+          "h": 27
+        },
         "labelSide": "bottom"
       },
       {
@@ -35,7 +45,12 @@
         "category": "food",
         "exampleEn": "Hot oden is great on a chilly night.",
         "exampleZh": "微涼的夜晚吃熱呼呼的關東煮最棒了。",
-        "box": { "x": 8, "y": 40, "w": 25, "h": 23 },
+        "box": {
+          "x": 8,
+          "y": 40,
+          "w": 25,
+          "h": 23
+        },
         "labelSide": "top"
       },
       {
@@ -46,7 +61,12 @@
         "category": "food",
         "exampleEn": "Let us pick up a boxed meal for lunch.",
         "exampleZh": "我們買個便當當午餐吧。",
-        "box": { "x": 40, "y": 41, "w": 24, "h": 22 },
+        "box": {
+          "x": 40,
+          "y": 41,
+          "w": 24,
+          "h": 22
+        },
         "labelSide": "top"
       },
       {
@@ -57,7 +77,12 @@
         "category": "food",
         "exampleEn": "Could you heat up my bento in the microwave?",
         "exampleZh": "可以幫我用微波爐加熱便當嗎？",
-        "box": { "x": 71, "y": 41, "w": 24, "h": 20 },
+        "box": {
+          "x": 71,
+          "y": 41,
+          "w": 24,
+          "h": 20
+        },
         "labelSide": "bottom"
       },
       {
@@ -68,7 +93,12 @@
         "category": "checkout",
         "exampleEn": "The cashier greeted every customer with a smile.",
         "exampleZh": "收銀員微笑著向每位顧客打招呼。",
-        "box": { "x": 8, "y": 69, "w": 18, "h": 22 },
+        "box": {
+          "x": 8,
+          "y": 69,
+          "w": 18,
+          "h": 22
+        },
         "labelSide": "top"
       },
       {
@@ -79,7 +109,12 @@
         "category": "checkout",
         "exampleEn": "Please pay at the cash register over there.",
         "exampleZh": "請到那邊的收銀機結帳。",
-        "box": { "x": 28, "y": 72, "w": 17, "h": 17 },
+        "box": {
+          "x": 28,
+          "y": 72,
+          "w": 17,
+          "h": 17
+        },
         "labelSide": "top"
       },
       {
@@ -90,7 +125,12 @@
         "category": "checkout",
         "exampleEn": "Would you like your receipt in the bag?",
         "exampleZh": "發票要幫您放進袋子裡嗎？",
-        "box": { "x": 30, "y": 90, "w": 15, "h": 8 },
+        "box": {
+          "x": 30,
+          "y": 90,
+          "w": 15,
+          "h": 8
+        },
         "labelSide": "top"
       },
       {
@@ -101,7 +141,12 @@
         "category": "food",
         "exampleEn": "I always buy a tuna rice ball for breakfast.",
         "exampleZh": "我早餐常常買一個鮪魚飯糰。",
-        "box": { "x": 52, "y": 69, "w": 18, "h": 13 },
+        "box": {
+          "x": 52,
+          "y": 69,
+          "w": 18,
+          "h": 13
+        },
         "labelSide": "top"
       },
       {
@@ -112,7 +157,12 @@
         "category": "food",
         "exampleEn": "We bought chips and snacks for movie night.",
         "exampleZh": "我們買了洋芋片和零食準備看電影。",
-        "box": { "x": 72, "y": 69, "w": 23, "h": 16 },
+        "box": {
+          "x": 72,
+          "y": 69,
+          "w": 23,
+          "h": 16
+        },
         "labelSide": "top"
       },
       {
@@ -123,7 +173,12 @@
         "category": "checkout",
         "exampleEn": "Do you need a shopping bag for two dollars?",
         "exampleZh": "您需要加購兩元的購物袋嗎？",
-        "box": { "x": 56, "y": 84, "w": 22, "h": 13 },
+        "box": {
+          "x": 56,
+          "y": 84,
+          "w": 22,
+          "h": 13
+        },
         "labelSide": "top"
       }
     ]
@@ -142,7 +197,12 @@
         "category": "medical",
         "exampleEn": "I need to pick up a prescription from the pharmacy.",
         "exampleZh": "我需要去藥局領處方藥。",
-        "box": { "x": 6, "y": 9, "w": 22, "h": 25 },
+        "box": {
+          "x": 6,
+          "y": 9,
+          "w": 22,
+          "h": 25
+        },
         "labelSide": "bottom"
       },
       {
@@ -153,7 +213,12 @@
         "category": "medical",
         "exampleEn": "Take one spoonful of cough syrup after dinner.",
         "exampleZh": "晚餐後服用一湯匙止咳糖漿。",
-        "box": { "x": 34, "y": 9, "w": 24, "h": 25 },
+        "box": {
+          "x": 34,
+          "y": 9,
+          "w": 24,
+          "h": 25
+        },
         "labelSide": "bottom"
       },
       {
@@ -164,7 +229,12 @@
         "category": "medical",
         "exampleEn": "Swallow the capsule whole with warm water.",
         "exampleZh": "請配溫開水整顆吞服膠囊。",
-        "box": { "x": 66, "y": 9, "w": 28, "h": 25 },
+        "box": {
+          "x": 66,
+          "y": 9,
+          "w": 28,
+          "h": 25
+        },
         "labelSide": "bottom"
       },
       {
@@ -175,7 +245,12 @@
         "category": "medical",
         "exampleEn": "Ask the pharmacist if this medicine causes drowsiness.",
         "exampleZh": "問問藥劑師這顆藥會不會讓人想睡覺。",
-        "box": { "x": 8, "y": 39, "w": 26, "h": 26 },
+        "box": {
+          "x": 8,
+          "y": 39,
+          "w": 26,
+          "h": 26
+        },
         "labelSide": "top"
       },
       {
@@ -186,7 +261,12 @@
         "category": "medical",
         "exampleEn": "Take two pills every six hours for pain.",
         "exampleZh": "如果疼痛，每六小時服用兩顆藥片。",
-        "box": { "x": 40, "y": 42, "w": 24, "h": 22 },
+        "box": {
+          "x": 40,
+          "y": 42,
+          "w": 24,
+          "h": 22
+        },
         "labelSide": "top"
       },
       {
@@ -197,7 +277,12 @@
         "category": "medical",
         "exampleEn": "Use a thermometer to check if you have a fever.",
         "exampleZh": "用體溫計量看看有沒有發燒。",
-        "box": { "x": 70, "y": 40, "w": 24, "h": 24 },
+        "box": {
+          "x": 70,
+          "y": 40,
+          "w": 24,
+          "h": 24
+        },
         "labelSide": "top"
       },
       {
@@ -208,7 +293,12 @@
         "category": "medical",
         "exampleEn": "Put a clean band-aid over the small cut.",
         "exampleZh": "在小傷口上貼一塊乾淨的 OK 繃。",
-        "box": { "x": 6, "y": 71, "w": 24, "h": 21 },
+        "box": {
+          "x": 6,
+          "y": 71,
+          "w": 24,
+          "h": 21
+        },
         "labelSide": "top"
       },
       {
@@ -219,7 +309,12 @@
         "category": "medical",
         "exampleEn": "Wrap the injured ankle gently with sterile gauze.",
         "exampleZh": "用無菌紗布輕輕包紮受傷的腳踝。",
-        "box": { "x": 34, "y": 71, "w": 20, "h": 21 },
+        "box": {
+          "x": 34,
+          "y": 71,
+          "w": 20,
+          "h": 21
+        },
         "labelSide": "top"
       },
       {
@@ -230,7 +325,12 @@
         "category": "medical",
         "exampleEn": "Wearing a mask helps protect yourself and others.",
         "exampleZh": "戴口罩有助於保護自己與他人。",
-        "box": { "x": 58, "y": 71, "w": 18, "h": 21 },
+        "box": {
+          "x": 58,
+          "y": 71,
+          "w": 18,
+          "h": 21
+        },
         "labelSide": "top"
       },
       {
@@ -241,7 +341,12 @@
         "category": "medical",
         "exampleEn": "Every car and home should keep a first-aid kit.",
         "exampleZh": "每輛車與每個家庭都應該準備一個急救箱。",
-        "box": { "x": 79, "y": 71, "w": 17, "h": 21 },
+        "box": {
+          "x": 79,
+          "y": 71,
+          "w": 17,
+          "h": 21
+        },
         "labelSide": "top"
       }
     ]
@@ -260,7 +365,12 @@
         "category": "travel",
         "exampleEn": "Our airplane is scheduled to take off at noon.",
         "exampleZh": "我們的飛機預計在中午起飛。",
-        "box": { "x": 5, "y": 8, "w": 46, "h": 26 },
+        "box": {
+          "x": 5,
+          "y": 8,
+          "w": 46,
+          "h": 26
+        },
         "labelSide": "bottom"
       },
       {
@@ -271,7 +381,12 @@
         "category": "travel",
         "exampleEn": "Check the departure board for your gate number.",
         "exampleZh": "去航班時刻表確認你的登機門號碼。",
-        "box": { "x": 55, "y": 8, "w": 40, "h": 26 },
+        "box": {
+          "x": 55,
+          "y": 8,
+          "w": 40,
+          "h": 26
+        },
         "labelSide": "bottom"
       },
       {
@@ -282,7 +397,12 @@
         "category": "travel",
         "exampleEn": "Please arrive at the check-in counter two hours early.",
         "exampleZh": "請提前兩小時抵達報到櫃檯。",
-        "box": { "x": 5, "y": 40, "w": 32, "h": 25 },
+        "box": {
+          "x": 5,
+          "y": 40,
+          "w": 32,
+          "h": 25
+        },
         "labelSide": "top"
       },
       {
@@ -293,7 +413,12 @@
         "category": "travel",
         "exampleEn": "Keep your passport safe before going through customs.",
         "exampleZh": "通關前請妥善保管你的護照。",
-        "box": { "x": 41, "y": 42, "w": 16, "h": 22 },
+        "box": {
+          "x": 41,
+          "y": 42,
+          "w": 16,
+          "h": 22
+        },
         "labelSide": "top"
       },
       {
@@ -304,7 +429,12 @@
         "category": "travel",
         "exampleEn": "Show your boarding pass at the gate.",
         "exampleZh": "請在登機門出示您的登機證。",
-        "box": { "x": 61, "y": 42, "w": 33, "h": 22 },
+        "box": {
+          "x": 61,
+          "y": 42,
+          "w": 33,
+          "h": 22
+        },
         "labelSide": "top"
       },
       {
@@ -315,7 +445,12 @@
         "category": "travel",
         "exampleEn": "Do not leave your luggage unattended at the airport.",
         "exampleZh": "在機場請勿讓您的行李無人看管。",
-        "box": { "x": 6, "y": 70, "w": 24, "h": 25 },
+        "box": {
+          "x": 6,
+          "y": 70,
+          "w": 24,
+          "h": 25
+        },
         "labelSide": "top"
       },
       {
@@ -326,7 +461,12 @@
         "category": "travel",
         "exampleEn": "Take out your laptop during the security check.",
         "exampleZh": "過安檢時請將筆記型電腦拿出來。",
-        "box": { "x": 35, "y": 70, "w": 30, "h": 25 },
+        "box": {
+          "x": 35,
+          "y": 70,
+          "w": 30,
+          "h": 25
+        },
         "labelSide": "top"
       },
       {
@@ -337,7 +477,12 @@
         "category": "travel",
         "exampleEn": "Passengers are lining up at boarding gate twelve.",
         "exampleZh": "旅客們正在十二號登機門排隊。",
-        "box": { "x": 69, "y": 70, "w": 26, "h": 25 },
+        "box": {
+          "x": 69,
+          "y": 70,
+          "w": 26,
+          "h": 25
+        },
         "labelSide": "top"
       }
     ]
@@ -356,7 +501,12 @@
         "category": "daily",
         "exampleEn": "Look at the menu board above the counter to choose a drink.",
         "exampleZh": "看看櫃檯上方的菜單板來選一杯飲料吧。",
-        "box": { "x": 5, "y": 7, "w": 28, "h": 27 },
+        "box": {
+          "x": 5,
+          "y": 7,
+          "w": 28,
+          "h": 27
+        },
         "labelSide": "bottom"
       },
       {
@@ -367,7 +517,12 @@
         "category": "daily",
         "exampleEn": "The barista makes fresh coffee with the espresso machine.",
         "exampleZh": "咖啡師用義式咖啡機煮出新鮮咖啡。",
-        "box": { "x": 37, "y": 8, "w": 29, "h": 26 },
+        "box": {
+          "x": 37,
+          "y": 8,
+          "w": 29,
+          "h": 26
+        },
         "labelSide": "bottom"
       },
       {
@@ -378,7 +533,12 @@
         "category": "daily",
         "exampleEn": "Pick a slice of cake from the cake display.",
         "exampleZh": "從甜點櫃裡挑一塊蛋糕吧。",
-        "box": { "x": 69, "y": 8, "w": 26, "h": 26 },
+        "box": {
+          "x": 69,
+          "y": 8,
+          "w": 26,
+          "h": 26
+        },
         "labelSide": "bottom"
       },
       {
@@ -389,7 +549,12 @@
         "category": "daily",
         "exampleEn": "The barista drew a cute heart on my coffee.",
         "exampleZh": "咖啡師在我的咖啡上拉了一顆可愛的愛心。",
-        "box": { "x": 8, "y": 38, "w": 26, "h": 25 },
+        "box": {
+          "x": 8,
+          "y": 38,
+          "w": 26,
+          "h": 25
+        },
         "labelSide": "top"
       },
       {
@@ -400,7 +565,12 @@
         "category": "daily",
         "exampleEn": "Could I have an iced oat milk latte, please?",
         "exampleZh": "請給我一杯冰燕麥奶拿鐵好嗎？",
-        "box": { "x": 41, "y": 42, "w": 24, "h": 21 },
+        "box": {
+          "x": 41,
+          "y": 42,
+          "w": 24,
+          "h": 21
+        },
         "labelSide": "top"
       },
       {
@@ -411,7 +581,12 @@
         "category": "daily",
         "exampleEn": "A warm croissant pairs perfectly with black coffee.",
         "exampleZh": "熱騰騰的可頌配黑咖啡最搭了。",
-        "box": { "x": 70, "y": 43, "w": 24, "h": 20 },
+        "box": {
+          "x": 70,
+          "y": 43,
+          "w": 24,
+          "h": 20
+        },
         "labelSide": "top"
       },
       {
@@ -422,7 +597,12 @@
         "category": "daily",
         "exampleEn": "May I get my coffee in a takeaway cup?",
         "exampleZh": "可以幫我用外帶杯裝咖啡嗎？",
-        "box": { "x": 7, "y": 70, "w": 21, "h": 25 },
+        "box": {
+          "x": 7,
+          "y": 70,
+          "w": 21,
+          "h": 25
+        },
         "labelSide": "top"
       },
       {
@@ -433,7 +613,12 @@
         "category": "daily",
         "exampleEn": "Do you need a paper straw for your iced drink?",
         "exampleZh": "您的冰飲需要紙吸管嗎？",
-        "box": { "x": 32, "y": 70, "w": 18, "h": 25 },
+        "box": {
+          "x": 32,
+          "y": 70,
+          "w": 18,
+          "h": 25
+        },
         "labelSide": "top"
       },
       {
@@ -444,7 +629,12 @@
         "category": "daily",
         "exampleEn": "Grab a napkin from the counter if you spill.",
         "exampleZh": "如果不小心灑出來，可以去櫃檯拿餐巾紙。",
-        "box": { "x": 54, "y": 72, "w": 19, "h": 22 },
+        "box": {
+          "x": 54,
+          "y": 72,
+          "w": 19,
+          "h": 22
+        },
         "labelSide": "top"
       },
       {
@@ -455,7 +645,12 @@
         "category": "daily",
         "exampleEn": "She dropped some coins into the tip jar.",
         "exampleZh": "她把一些零錢投進小費箱裡。",
-        "box": { "x": 77, "y": 72, "w": 17, "h": 22 },
+        "box": {
+          "x": 77,
+          "y": 72,
+          "w": 17,
+          "h": 22
+        },
         "labelSide": "top"
       }
     ]
@@ -474,7 +669,12 @@
         "category": "business",
         "exampleEn": "Let us sketch the project timeline on the whiteboard.",
         "exampleZh": "我們把專案時程畫在白板上吧。",
-        "box": { "x": 5, "y": 7, "w": 33, "h": 26 },
+        "box": {
+          "x": 5,
+          "y": 7,
+          "w": 33,
+          "h": 26
+        },
         "labelSide": "bottom"
       },
       {
@@ -485,7 +685,12 @@
         "category": "business",
         "exampleEn": "Check my calendar before booking the client call.",
         "exampleZh": "預約客戶通話前先看一下我的行事曆。",
-        "box": { "x": 42, "y": 8, "w": 24, "h": 25 },
+        "box": {
+          "x": 42,
+          "y": 8,
+          "w": 24,
+          "h": 25
+        },
         "labelSide": "bottom"
       },
       {
@@ -496,7 +701,12 @@
         "category": "business",
         "exampleEn": "Our weekly sync is in meeting room B.",
         "exampleZh": "我們的每週同步會議在 B 會議室。",
-        "box": { "x": 69, "y": 7, "w": 26, "h": 27 },
+        "box": {
+          "x": 69,
+          "y": 7,
+          "w": 26,
+          "h": 27
+        },
         "labelSide": "bottom"
       },
       {
@@ -507,7 +717,12 @@
         "category": "business",
         "exampleEn": "Having a second monitor boosts productivity.",
         "exampleZh": "多接一個電腦螢幕能提升工作效率。",
-        "box": { "x": 6, "y": 38, "w": 29, "h": 25 },
+        "box": {
+          "x": 6,
+          "y": 38,
+          "w": 29,
+          "h": 25
+        },
         "labelSide": "top"
       },
       {
@@ -518,7 +733,12 @@
         "category": "business",
         "exampleEn": "Bring your laptop to the presentation.",
         "exampleZh": "簡報時請帶著你的筆電。",
-        "box": { "x": 39, "y": 39, "w": 27, "h": 24 },
+        "box": {
+          "x": 39,
+          "y": 39,
+          "w": 27,
+          "h": 24
+        },
         "labelSide": "top"
       },
       {
@@ -529,7 +749,12 @@
         "category": "business",
         "exampleEn": "She prefers a quiet wireless keyboard at work.",
         "exampleZh": "她上班時比較喜歡安靜的無線鍵盤。",
-        "box": { "x": 69, "y": 46, "w": 26, "h": 17 },
+        "box": {
+          "x": 69,
+          "y": 46,
+          "w": 26,
+          "h": 17
+        },
         "labelSide": "top"
       },
       {
@@ -540,7 +765,12 @@
         "category": "business",
         "exampleEn": "The printer is out of paper again.",
         "exampleZh": "印表機又沒紙了。",
-        "box": { "x": 6, "y": 70, "w": 30, "h": 25 },
+        "box": {
+          "x": 6,
+          "y": 70,
+          "w": 30,
+          "h": 25
+        },
         "labelSide": "top"
       },
       {
@@ -551,7 +781,12 @@
         "category": "business",
         "exampleEn": "Put all signed contracts in the yellow folder.",
         "exampleZh": "把所有簽好的合約放進黃色資料夾。",
-        "box": { "x": 41, "y": 72, "w": 24, "h": 23 },
+        "box": {
+          "x": 41,
+          "y": 72,
+          "w": 24,
+          "h": 23
+        },
         "labelSide": "top"
       },
       {
@@ -562,7 +797,12 @@
         "category": "business",
         "exampleEn": "Every developer has a favorite coffee mug on their desk.",
         "exampleZh": "每位工程師桌上都有一個最愛的馬克杯。",
-        "box": { "x": 70, "y": 70, "w": 24, "h": 25 },
+        "box": {
+          "x": 70,
+          "y": 70,
+          "w": 24,
+          "h": 25
+        },
         "labelSide": "top"
       }
     ]
@@ -581,7 +821,12 @@
         "category": "travel",
         "exampleEn": "Excuse me, waiter, could we order now?",
         "exampleZh": "不好意思服務生，我們現在可以點餐了嗎？",
-        "box": { "x": 6, "y": 7, "w": 26, "h": 26 },
+        "box": {
+          "x": 6,
+          "y": 7,
+          "w": 26,
+          "h": 26
+        },
         "labelSide": "bottom"
       },
       {
@@ -592,7 +837,12 @@
         "category": "travel",
         "exampleEn": "Do you have an English menu available?",
         "exampleZh": "請問這裡有英文菜單嗎？",
-        "box": { "x": 37, "y": 8, "w": 26, "h": 25 },
+        "box": {
+          "x": 37,
+          "y": 8,
+          "w": 26,
+          "h": 25
+        },
         "labelSide": "bottom"
       },
       {
@@ -603,7 +853,12 @@
         "category": "travel",
         "exampleEn": "I would like a fresh green salad with olive oil.",
         "exampleZh": "我想要一份淋橄欖油的新鮮蔬菜沙拉。",
-        "box": { "x": 68, "y": 9, "w": 27, "h": 24 },
+        "box": {
+          "x": 68,
+          "y": 9,
+          "w": 27,
+          "h": 24
+        },
         "labelSide": "bottom"
       },
       {
@@ -614,7 +869,12 @@
         "category": "travel",
         "exampleEn": "How would you like your steak cooked? Medium rare, please.",
         "exampleZh": "請問牛排要幾分熟？三分熟，謝謝。",
-        "box": { "x": 6, "y": 38, "w": 32, "h": 25 },
+        "box": {
+          "x": 6,
+          "y": 38,
+          "w": 32,
+          "h": 25
+        },
         "labelSide": "top"
       },
       {
@@ -625,7 +885,12 @@
         "category": "travel",
         "exampleEn": "We ordered pumpkin soup as an appetizer.",
         "exampleZh": "我們點了南瓜濃湯當作開胃前菜。",
-        "box": { "x": 42, "y": 39, "w": 26, "h": 24 },
+        "box": {
+          "x": 42,
+          "y": 39,
+          "w": 26,
+          "h": 24
+        },
         "labelSide": "top"
       },
       {
@@ -636,7 +901,12 @@
         "category": "travel",
         "exampleEn": "The waiter poured red wine into the wine glass.",
         "exampleZh": "服務生將紅酒倒入紅酒杯中。",
-        "box": { "x": 72, "y": 38, "w": 22, "h": 25 },
+        "box": {
+          "x": 72,
+          "y": 38,
+          "w": 22,
+          "h": 25
+        },
         "labelSide": "top"
       },
       {
@@ -647,7 +917,12 @@
         "category": "travel",
         "exampleEn": "Could I have a clean fork and knife, please?",
         "exampleZh": "可以麻煩給我一副乾淨的刀叉嗎？",
-        "box": { "x": 6, "y": 70, "w": 28, "h": 25 },
+        "box": {
+          "x": 6,
+          "y": 70,
+          "w": 28,
+          "h": 25
+        },
         "labelSide": "top"
       },
       {
@@ -658,7 +933,12 @@
         "category": "travel",
         "exampleEn": "Save some room for ice cream dessert!",
         "exampleZh": "留一點胃吃冰淇淋甜點吧！",
-        "box": { "x": 38, "y": 70, "w": 27, "h": 25 },
+        "box": {
+          "x": 38,
+          "y": 70,
+          "w": 27,
+          "h": 25
+        },
         "labelSide": "top"
       },
       {
@@ -669,7 +949,588 @@
         "category": "travel",
         "exampleEn": "Could we have the bill when you have a moment?",
         "exampleZh": "方便的時候可以幫我們結帳拿帳單嗎？",
-        "box": { "x": 69, "y": 70, "w": 25, "h": 25 },
+        "box": {
+          "x": 69,
+          "y": 70,
+          "w": 25,
+          "h": 25
+        },
+        "labelSide": "top"
+      }
+    ]
+  },
+  {
+    "id": "hotel",
+    "title": "Hotel & Check-In",
+    "titleZh": "飯店大廳與客房英語",
+    "description": "學會訂房入住、推行李車、感應房卡與房內用品等 9 個旅遊必備字。",
+    "hotspots": [
+      {
+        "id": "reception",
+        "word": "reception",
+        "ipa": "/rɪˈsepʃən/",
+        "meaningZh": "飯店櫃台",
+        "category": "travel",
+        "exampleEn": "Check in at reception after 3 PM.",
+        "exampleZh": "下午三點後可在櫃台辦理入住。",
+        "box": {
+          "x": 5,
+          "y": 8,
+          "w": 33,
+          "h": 24
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "chandelier",
+        "word": "chandelier",
+        "ipa": "/ˌʃændəˈlɪr/",
+        "meaningZh": "水晶吊燈",
+        "category": "daily",
+        "exampleEn": "A bright chandelier hangs in the hotel lobby.",
+        "exampleZh": "飯店大廳掛著一盞明亮的吊燈。",
+        "box": {
+          "x": 41,
+          "y": 4,
+          "w": 22,
+          "h": 20
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "elevator",
+        "word": "elevator",
+        "ipa": "/ˈelɪveɪtər/",
+        "meaningZh": "電梯",
+        "category": "travel",
+        "exampleEn": "Take the elevator to the eighth floor.",
+        "exampleZh": "搭乘電梯前往八樓。",
+        "box": {
+          "x": 69,
+          "y": 7,
+          "w": 25,
+          "h": 26
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "luggage-cart",
+        "word": "luggage cart",
+        "ipa": "/ˈlʌɡɪdʒ kɑːrt/",
+        "meaningZh": "行李推車",
+        "category": "travel",
+        "exampleEn": "Put the heavy suitcases on the luggage cart.",
+        "exampleZh": "把沉重的行李箱放到行李推車上。",
+        "box": {
+          "x": 8,
+          "y": 38,
+          "w": 25,
+          "h": 25
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "keycard",
+        "word": "keycard",
+        "ipa": "/ˈkiːkɑːrd/",
+        "meaningZh": "感應房卡",
+        "category": "travel",
+        "exampleEn": "Tap your keycard on the door lock.",
+        "exampleZh": "把感應房卡輕靠門鎖感應。",
+        "box": {
+          "x": 40,
+          "y": 42,
+          "w": 21,
+          "h": 14
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "bellhop",
+        "word": "bellhop",
+        "ipa": "/ˈbelhɑːp/",
+        "meaningZh": "飯店行李員",
+        "category": "travel",
+        "exampleEn": "The bellhop helped carry our bags upstairs.",
+        "exampleZh": "行李員幫忙把我們的行李送到樓上。",
+        "box": {
+          "x": 73,
+          "y": 36,
+          "w": 16,
+          "h": 26
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "queen-bed",
+        "word": "queen bed",
+        "ipa": "/kwiːn bed/",
+        "meaningZh": "雙人床",
+        "category": "travel",
+        "exampleEn": "We booked a quiet room with a queen bed.",
+        "exampleZh": "我們訂了一間附雙人床的安靜房間。",
+        "box": {
+          "x": 6,
+          "y": 69,
+          "w": 40,
+          "h": 23
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "pillow-set",
+        "word": "pillow",
+        "ipa": "/ˈpɪloʊ/",
+        "meaningZh": "枕頭",
+        "category": "daily",
+        "exampleEn": "May I request an extra soft pillow?",
+        "exampleZh": "請問可以多要一顆軟枕頭嗎？",
+        "box": {
+          "x": 50,
+          "y": 73,
+          "w": 20,
+          "h": 17
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "hairdryer",
+        "word": "hairdryer",
+        "ipa": "/ˈherdraɪər/",
+        "meaningZh": "吹風機",
+        "category": "daily",
+        "exampleEn": "The hairdryer is inside the bathroom drawer.",
+        "exampleZh": "吹風機放在浴室的抽屜裡。",
+        "box": {
+          "x": 75,
+          "y": 72,
+          "w": 20,
+          "h": 20
+        },
+        "labelSide": "top"
+      }
+    ]
+  },
+  {
+    "id": "subway",
+    "title": "Subway Station",
+    "titleZh": "捷運站與大眾運輸",
+    "description": "出國搭地鐵不迷路！從看路線圖、買票、刷卡進閘門到月台候車共 8 個核心字。",
+    "hotspots": [
+      {
+        "id": "route-map",
+        "word": "route map",
+        "ipa": "/ruːt mæp/",
+        "meaningZh": "捷運路線圖",
+        "category": "travel",
+        "exampleEn": "Check the route map for the red line transfer.",
+        "exampleZh": "看一下路線圖確認紅線轉乘站。",
+        "box": {
+          "x": 5,
+          "y": 7,
+          "w": 33,
+          "h": 24
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "ticket-machine",
+        "word": "ticket machine",
+        "ipa": "/ˈtɪkɪt məʃiːn/",
+        "meaningZh": "自動售票機",
+        "category": "travel",
+        "exampleEn": "Buy a single-journey token at the ticket machine.",
+        "exampleZh": "在自動售票機購買單程票。",
+        "box": {
+          "x": 42,
+          "y": 6,
+          "w": 23,
+          "h": 27
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "exit-sign",
+        "word": "exit sign",
+        "ipa": "/ˈeksɪt saɪn/",
+        "meaningZh": "出口標示牌",
+        "category": "travel",
+        "exampleEn": "Follow the green exit sign toward the museum.",
+        "exampleZh": "沿著綠色出口標示牌前往博物館。",
+        "box": {
+          "x": 70,
+          "y": 10,
+          "w": 25,
+          "h": 14
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "turnstile",
+        "word": "turnstile",
+        "ipa": "/ˈtɜːrnstaɪl/",
+        "meaningZh": "驗票閘門",
+        "category": "travel",
+        "exampleEn": "Wait for the turnstile gate to open fully.",
+        "exampleZh": "等驗票閘門完全打開再通過。",
+        "box": {
+          "x": 7,
+          "y": 40,
+          "w": 29,
+          "h": 22
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "metro-card",
+        "word": "metro card",
+        "ipa": "/ˈmetroʊ kɑːrd/",
+        "meaningZh": "交通儲值卡",
+        "category": "travel",
+        "exampleEn": "Scan your metro card on the reader.",
+        "exampleZh": "把交通卡放在感應區逼一下。",
+        "box": {
+          "x": 40,
+          "y": 42,
+          "w": 23,
+          "h": 15
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "escalator",
+        "word": "escalator",
+        "ipa": "/ˈeskəleɪtər/",
+        "meaningZh": "電扶梯",
+        "category": "travel",
+        "exampleEn": "Hold the handrail while riding the escalator.",
+        "exampleZh": "搭乘電扶梯時請緊握扶手。",
+        "box": {
+          "x": 68,
+          "y": 38,
+          "w": 27,
+          "h": 25
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "subway-train",
+        "word": "subway train",
+        "ipa": "/ˈsʌbweɪ treɪn/",
+        "meaningZh": "捷運列車",
+        "category": "travel",
+        "exampleEn": "The next subway train arrives in two minutes.",
+        "exampleZh": "下一班捷運列車兩分鐘後進站。",
+        "box": {
+          "x": 6,
+          "y": 69,
+          "w": 55,
+          "h": 24
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "platform-bench",
+        "word": "platform bench",
+        "ipa": "/ˈplætfɔːrm bentʃ/",
+        "meaningZh": "月台候車椅",
+        "category": "travel",
+        "exampleEn": "Take a seat on the platform bench while waiting.",
+        "exampleZh": "等車時先在月台長椅上休息一下。",
+        "box": {
+          "x": 67,
+          "y": 76,
+          "w": 27,
+          "h": 16
+        },
+        "labelSide": "top"
+      }
+    ]
+  },
+  {
+    "id": "supermarket",
+    "title": "Supermarket Aisle",
+    "titleZh": "生鮮超市採買情境",
+    "description": "走進歐美超市！認識蔬果、麵包、價格標籤、購物推車與自助結帳等 9 個實用單字。",
+    "hotspots": [
+      {
+        "id": "fresh-fruit",
+        "word": "fresh fruit",
+        "ipa": "/freʃ fruːt/",
+        "meaningZh": "新鮮水果",
+        "category": "daily",
+        "exampleEn": "Seasonal fresh fruit is near the entrance.",
+        "exampleZh": "當季新鮮水果擺在入口處附近。",
+        "box": {
+          "x": 6,
+          "y": 12,
+          "w": 30,
+          "h": 20
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "bakery-bread",
+        "word": "bakery bread",
+        "ipa": "/ˈbeɪkəri bred/",
+        "meaningZh": "現烤麵包",
+        "category": "daily",
+        "exampleEn": "Pick up some warm bakery bread for breakfast.",
+        "exampleZh": "買一點溫熱的現烤麵包當早餐。",
+        "box": {
+          "x": 39,
+          "y": 10,
+          "w": 29,
+          "h": 23
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "price-tag",
+        "word": "price tag",
+        "ipa": "/praɪs tæɡ/",
+        "meaningZh": "價格標籤",
+        "category": "daily",
+        "exampleEn": "Always check the price tag for member discounts.",
+        "exampleZh": "記得看一下價格標籤上的會員折扣。",
+        "box": {
+          "x": 74,
+          "y": 10,
+          "w": 20,
+          "h": 21
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "shopping-cart",
+        "word": "shopping cart",
+        "ipa": "/ˈʃɑːpɪŋ kɑːrt/",
+        "meaningZh": "購物推車",
+        "category": "daily",
+        "exampleEn": "Grab a shopping cart before walking down the aisle.",
+        "exampleZh": "進賣場走道前先推一台購物車。",
+        "box": {
+          "x": 7,
+          "y": 40,
+          "w": 29,
+          "h": 22
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "dairy-milk",
+        "word": "dairy",
+        "ipa": "/ˈderi/",
+        "meaningZh": "乳製品／鮮乳",
+        "category": "daily",
+        "exampleEn": "Milk and yogurt are in the dairy section.",
+        "exampleZh": "牛奶和優格都在乳製品區。",
+        "box": {
+          "x": 41,
+          "y": 40,
+          "w": 22,
+          "h": 20
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "checkout-lane",
+        "word": "checkout lane",
+        "ipa": "/ˈtʃekaʊt leɪn/",
+        "meaningZh": "結帳通道",
+        "category": "daily",
+        "exampleEn": "Please line up at the express checkout lane.",
+        "exampleZh": "請在快速結帳通道排隊結帳。",
+        "box": {
+          "x": 69,
+          "y": 40,
+          "w": 26,
+          "h": 21
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "broccoli",
+        "word": "vegetables",
+        "ipa": "/ˈvedʒtəbəlz/",
+        "meaningZh": "生鮮蔬菜",
+        "category": "daily",
+        "exampleEn": "Wash fresh vegetables thoroughly before cooking.",
+        "exampleZh": "烹調前先將生鮮蔬菜徹底清洗乾淨。",
+        "box": {
+          "x": 10,
+          "y": 69,
+          "w": 22,
+          "h": 22
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "frozen-food",
+        "word": "frozen food",
+        "ipa": "/ˈfroʊzən fuːd/",
+        "meaningZh": "冷凍食品",
+        "category": "daily",
+        "exampleEn": "Buy frozen food last so it stays cold.",
+        "exampleZh": "冷凍食品留到最後再拿才能保鮮。",
+        "box": {
+          "x": 40,
+          "y": 69,
+          "w": 26,
+          "h": 22
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "barcode-scanner",
+        "word": "barcode scanner",
+        "ipa": "/ˈbɑːrkoʊd skænər/",
+        "meaningZh": "條碼掃描器",
+        "category": "tech",
+        "exampleEn": "Hold the item under the barcode scanner.",
+        "exampleZh": "把商品條碼對準條碼掃描器掃描。",
+        "box": {
+          "x": 70,
+          "y": 71,
+          "w": 23,
+          "h": 21
+        },
+        "labelSide": "top"
+      }
+    ]
+  },
+  {
+    "id": "gym",
+    "title": "Fitness Gym",
+    "titleZh": "健身房運動英語",
+    "description": "上健身房必學！認識跑步機、啞鈴、壺鈴、瑜珈墊、運動水壺與置物櫃等 8 個實用單字。",
+    "hotspots": [
+      {
+        "id": "treadmill",
+        "word": "treadmill",
+        "ipa": "/ˈtredmɪl/",
+        "meaningZh": "跑步機",
+        "category": "daily",
+        "exampleEn": "Warm up for ten minutes on the treadmill.",
+        "exampleZh": "先在跑步機上慢跑熱身十分鐘。",
+        "box": {
+          "x": 8,
+          "y": 9,
+          "w": 30,
+          "h": 23
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "wall-clock",
+        "word": "wall clock",
+        "ipa": "/wɔːl klɑːk/",
+        "meaningZh": "牆上掛鐘",
+        "category": "daily",
+        "exampleEn": "Glance at the wall clock to time your rest.",
+        "exampleZh": "看一下牆上的掛鐘計算組間休息時間。",
+        "box": {
+          "x": 43,
+          "y": 9,
+          "w": 22,
+          "h": 20
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "locker-room",
+        "word": "lockers",
+        "ipa": "/ˈlɑːkərz/",
+        "meaningZh": "健身房置物櫃",
+        "category": "daily",
+        "exampleEn": "Store your backpack safely inside the lockers.",
+        "exampleZh": "把後背包安全鎖在置物櫃裡。",
+        "box": {
+          "x": 69,
+          "y": 7,
+          "w": 25,
+          "h": 26
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "dumbbell",
+        "word": "dumbbell",
+        "ipa": "/ˈdʌmbel/",
+        "meaningZh": "啞鈴",
+        "category": "daily",
+        "exampleEn": "Start with a lighter dumbbell to learn good form.",
+        "exampleZh": "先用較輕的啞鈴練習正確姿勢。",
+        "box": {
+          "x": 7,
+          "y": 43,
+          "w": 28,
+          "h": 15
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "kettlebell",
+        "word": "kettlebell",
+        "ipa": "/ˈketlbel/",
+        "meaningZh": "壺鈴",
+        "category": "daily",
+        "exampleEn": "Kettlebell swings build great core stability.",
+        "exampleZh": "壺鈴擺盪能有效訓練核心穩定度。",
+        "box": {
+          "x": 43,
+          "y": 40,
+          "w": 18,
+          "h": 20
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "yoga-mat",
+        "word": "yoga mat",
+        "ipa": "/ˈjoʊɡə mæt/",
+        "meaningZh": "瑜珈墊",
+        "category": "daily",
+        "exampleEn": "Roll out a yoga mat for stretching after lifting.",
+        "exampleZh": "重訓後鋪開瑜珈墊做伸展放鬆。",
+        "box": {
+          "x": 69,
+          "y": 47,
+          "w": 26,
+          "h": 11
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "water-bottle",
+        "word": "water bottle",
+        "ipa": "/ˈwɔːtər bɑːtl/",
+        "meaningZh": "運動水壺",
+        "category": "daily",
+        "exampleEn": "Keep a water bottle nearby to stay hydrated.",
+        "exampleZh": "隨手放著運動水壺提醒自己補充水分。",
+        "box": {
+          "x": 17,
+          "y": 69,
+          "w": 19,
+          "h": 23
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "sports-towel",
+        "word": "towel",
+        "ipa": "/ˈtaʊəl/",
+        "meaningZh": "運動毛巾",
+        "category": "daily",
+        "exampleEn": "Remember to wipe the bench with your towel.",
+        "exampleZh": "用完器材記得用毛巾擦拭長椅。",
+        "box": {
+          "x": 53,
+          "y": 71,
+          "w": 36,
+          "h": 18
+        },
         "labelSide": "top"
       }
     ]
