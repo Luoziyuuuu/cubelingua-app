@@ -1,6 +1,34 @@
 :root {
   color-scheme: dark;
   font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  --bg-app: #090d16;
+  --bg-rail: #0b1120;
+  --bg-panel: #111827;
+  --bg-inset: #0f172a;
+  --bg-control: #1e293b;
+  --border-subtle: #1e293b;
+  --border-strong: #334155;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-gold: #fde047;
+  --text-teal: #2dd4bf;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-app: #f1f5f9;
+  --bg-rail: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-inset: #f8fafc;
+  --bg-control: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-gold: #b45309;
+  --text-teal: #0f766e;
 }
 
 * {
@@ -9,8 +37,9 @@
 
 body {
   margin: 0;
-  background: #090d16;
-  color: #f1f5f9;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* ==================== GAME SHELL: LEFT ICON RAIL + SLIM HUD ==================== */
@@ -1166,4 +1195,213 @@ body {
   align-items: center;
   gap: 14px;
   margin-top: 20px;
+}
+
+/* ==================== DAY / LIGHT MODE OVERRIDES ==================== */
+html[data-theme="light"] .side-rail {
+  background: var(--bg-rail);
+  border-right-color: var(--border-subtle);
+  box-shadow: 2px 0 12px rgba(15, 23, 42, 0.04);
+}
+
+@media (max-width: 767px) {
+  html[data-theme="light"] .side-rail,
+  html[data-theme="light"] .side-rail.expanded {
+    background: rgba(255, 255, 255, 0.96);
+    border-top-color: var(--border-subtle);
+  }
+}
+
+html[data-theme="light"] .rail-toggle-btn {
+  color: #475569;
+}
+
+html[data-theme="light"] .rail-toggle-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .rail-nav-btn {
+  color: #64748b;
+}
+
+html[data-theme="light"] .rail-nav-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .rail-nav-btn.active {
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.45);
+  color: #1d4ed8;
+}
+
+html[data-theme="light"] .rail-nav-btn.shop-highlight {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(244, 114, 182, 0.16));
+  border-color: rgba(217, 119, 6, 0.45);
+  color: #b45309;
+}
+
+html[data-theme="light"] .topbar {
+  border-bottom-color: var(--border-strong);
+}
+
+html[data-theme="light"] .brand h1 {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .avatar-btn,
+html[data-theme="light"] .hero-mascot-btn {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+html[data-theme="light"] .panel,
+html[data-theme="light"] .home-mode-card,
+html[data-theme="light"] .stage-card,
+html[data-theme="light"] .wb-card,
+html[data-theme="light"] .modal-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #0f172a;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme="light"] .home-hero {
+  background: radial-gradient(circle at 15% 20%, #e0f2fe, #ffffff 72%);
+}
+
+html[data-theme="light"] .daily-goal-box,
+html[data-theme="light"] .pack-card,
+html[data-theme="light"] .quiz-option-btn,
+html[data-theme="light"] .quiz-select,
+html[data-theme="light"] .shop-item-btn,
+html[data-theme="light"] .result-stat-box,
+html[data-theme="light"] .word-card,
+html[data-theme="light"] .next-q-inline-bar {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .quiz-option-btn:hover:not(:disabled),
+html[data-theme="light"] .word-card:hover,
+html[data-theme="light"] .stage-card:hover,
+html[data-theme="light"] .home-mode-card:hover {
+  border-color: #2563eb;
+}
+
+html[data-theme="light"] .quiz-option-btn.correct {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: #16a34a;
+  color: #14532d;
+}
+
+html[data-theme="light"] .quiz-option-btn.wrong {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: #dc2626;
+  color: #7f1d1d;
+}
+
+html[data-theme="light"] .icon-btn,
+html[data-theme="light"] .pill-btn,
+html[data-theme="light"] .tab-btn,
+html[data-theme="light"] .puzzle-tile-btn {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+html[data-theme="light"] .icon-btn:hover,
+html[data-theme="light"] .pill-btn:hover,
+html[data-theme="light"] .tab-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .tab-btn.active,
+html[data-theme="light"] .pill-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+html[data-theme="light"] .stat-badge {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .stat-badge.streak,
+html[data-theme="light"] .stat-badge.coin-btn {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+html[data-theme="light"] .quiz-type-tag {
+  background: rgba(15, 118, 110, 0.12);
+  border-color: rgba(15, 118, 110, 0.35);
+  color: #0f766e;
+}
+
+html[data-theme="light"] .morpheme-pill {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+html[data-theme="light"] .morpheme-pill.highlight {
+  background: rgba(15, 118, 110, 0.14);
+  border-color: rgba(15, 118, 110, 0.4);
+  color: #0f766e;
+}
+
+html[data-theme="light"] .round-progress-track {
+  background: #e2e8f0;
+}
+
+html[data-theme="light"] .option-index {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+html[data-theme="light"] .home-mode-card p,
+html[data-theme="light"] .app-footer,
+html[data-theme="light"] .footer-link-btn {
+  color: #64748b;
+}
+
+html[data-theme="light"] .mode-cta {
+  color: #0f766e;
+}
+
+html[data-theme="light"] .btn-teal-active {
+  background: rgba(15, 118, 110, 0.12);
+  border-color: #0f766e;
+  color: #0f766e;
+}
+
+html[data-theme="light"] .btn-amber-glow {
+  background: #fef3c7;
+  border-color: #d97706;
+  color: #92400e;
+}
+
+html[data-theme="light"] .shop-tryon-bar {
+  background: #fffbeb;
+  border-color: #f59e0b;
+}
+
+html[data-theme="light"] .shop-preview-box {
+  background: radial-gradient(circle at 50% 40%, #dbeafe 0%, #eff6ff 100%);
+  border-color: #bfdbfe;
+}
+
+html[data-theme="light"] .fsrs-btn {
+  color: #0f172a;
+}
+
+html[data-theme="light"] .app-footer {
+  border-top-color: #e2e8f0;
 }

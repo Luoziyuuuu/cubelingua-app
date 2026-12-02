@@ -152,8 +152,8 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
           <svg width={166} height={166} viewBox="-115 -135 230 235">
             <HeadphoneCube cx={0} cy={12} size={112} happy loadout={draft} />
           </svg>
-          <div style={{ fontSize: '0.86rem', color: '#94a3b8' }}>
-            點選任何未解鎖配件都能<strong style={{ color: '#fde68a' }}>免費預覽試穿</strong>，滿意後再按下方確認購買！
+          <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
+            點選任何未解鎖配件都能<strong style={{ color: 'var(--text-gold)' }}>免費預覽試穿</strong>，滿意後再按下方確認購買！
           </div>
         </div>
 
@@ -161,10 +161,10 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
         {pendingItems.length > 0 && (
           <div className="shop-tryon-bar">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-              <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#fde68a' }}>
+              <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-gold)' }}>
                 ✨ 試穿中（尚未付款）：{pendingItems.map((i) => `${i.name} (${i.price}🪙)`).join(' ＋ ')}
               </div>
-              <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#ffffff' }}>
+              <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                 合計：{pendingTotalCost} 🪙
               </div>
             </div>
@@ -203,7 +203,7 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
         {/* Shop Categories */}
         {sections.map((sec) => (
           <div key={sec.slot} style={{ marginTop: 18 }}>
-            <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#cbd5e1', marginBottom: 8 }}>
+            <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 8 }}>
               {sec.title}
             </div>
             <div className="shop-grid">
@@ -227,13 +227,13 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
                     />
                     <div style={{ textAlign: 'left', flex: 1 }}>
                       <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>{item.name}</div>
-                      <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                         {previewing ? (
                           <span style={{ color: '#fbbf24', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 700 }}>
                             <Sparkles size={12} /> 試穿中（未買 · {item.price} 🪙）
                           </span>
                         ) : equipped ? (
-                          <span style={{ color: '#2dd4bf', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                          <span style={{ color: 'var(--text-teal)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                             <Check size={12} /> 穿戴中
                           </span>
                         ) : unlocked ? (

@@ -181,7 +181,7 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
             主題單字快測 · {currentPackMeta?.title ?? '全部主題'}
           </span>
           {!quizFinished && (
-            <span style={{ color: '#94a3b8', fontSize: '0.88rem', fontWeight: 700 }}>
+            <span style={{ color: 'var(--text-muted)', fontSize: '0.88rem', fontWeight: 700 }}>
               {quizIndex + 1} / {quizQueue.length}
             </span>
           )}
@@ -190,8 +190,8 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
         {quizFinished ? (
           <div style={{ textAlign: 'center', padding: '20px 10px' }}>
             <h2 style={{ margin: '0 0 8px' }}>主題快測完成！</h2>
-            <p style={{ color: '#94a3b8', fontSize: '1rem' }}>
-              答對 <strong style={{ color: '#2dd4bf' }}>{quizScore} / {quizQueue.length}</strong> 題
+            <p style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>
+              答對 <strong style={{ color: 'var(--text-teal)' }}>{quizScore} / {quizQueue.length}</strong> 題
               （獲得 <strong style={{ color: '#fbbf24' }}>+{quizScore * 4} 🪙</strong>）
             </p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 18 }}>
@@ -229,10 +229,10 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
             </div>
 
             <div style={{ textAlign: 'center', padding: '4px 0 18px' }}>
-              <div style={{ fontSize: '2.1rem', fontWeight: 800, color: '#f8fafc' }}>
+              <div style={{ fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                 {currentQ.target.word}
               </div>
-              <div style={{ color: '#94a3b8', fontSize: '0.92rem', marginTop: 4 }}>
+              <div style={{ color: 'var(--text-muted)', fontSize: '0.92rem', marginTop: 4 }}>
                 {currentQ.target.partOfSpeech}
               </div>
               <button
@@ -311,9 +311,9 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
                   </button>
                 </div>
 
-                <div style={{ padding: 12, borderRadius: 12, background: '#0f172a', border: '1px solid #1e293b', borderLeft: '4px solid #38bdf8' }}>
+                <div style={{ padding: 12, borderRadius: 12, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)', borderLeft: '4px solid #38bdf8' }}>
                   <div>{currentQ.target.exampleEn}</div>
-                  <div style={{ color: '#94a3b8', fontSize: '0.86rem', marginTop: 4 }}>
+                  <div style={{ color: 'var(--text-muted)', fontSize: '0.86rem', marginTop: 4 }}>
                     {currentQ.target.exampleZh}
                   </div>
                 </div>
@@ -352,7 +352,7 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
           </div>
 
           <div className="control-group">
-            <Search size={16} color="#94a3b8" />
+            <Search size={16} color="var(--text-muted)" />
             <input
               type="search"
               className="quiz-select"
@@ -375,7 +375,7 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
           </button>
         </div>
 
-        <div style={{ marginTop: 10, fontSize: '0.84rem', color: '#94a3b8', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+        <div style={{ marginTop: 10, fontSize: '0.84rem', color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
           <span>
             目前顯示：{filtered.length} 個單字（第 {safePage} / {totalPages} 頁）
           </span>
@@ -384,11 +384,11 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
       </div>
 
       {loading ? (
-        <div className="panel" style={{ textAlign: 'center', padding: 40, color: '#94a3b8' }}>
+        <div className="panel" style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>
           載入單字圖鑑中...
         </div>
       ) : visible.length === 0 ? (
-        <div className="panel" style={{ textAlign: 'center', padding: 40, color: '#94a3b8' }}>
+        <div className="panel" style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>
           找不到符合「{searchQuery}」的單字，試試其他關鍵字或切換「全部主題合輯」。
         </div>
       ) : (
@@ -403,13 +403,13 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
                       <VocabVectorBadge entry={item} />
                       <div style={{ minWidth: 0 }}>
-                        <div style={{ fontSize: '1.16rem', fontWeight: 800, color: '#f8fafc', wordBreak: 'break-word' }}>
+                        <div style={{ fontSize: '1.16rem', fontWeight: 800, color: 'var(--text-primary)', wordBreak: 'break-word' }}>
                           {item.word}{' '}
-                          <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 500 }}>
+                          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 500 }}>
                             {item.partOfSpeech}
                           </span>
                         </div>
-                        <div style={{ fontSize: '1rem', fontWeight: 700, color: '#fde047', marginTop: 2 }}>
+                        <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-gold)', marginTop: 2 }}>
                           {item.meaningZh}
                         </div>
                       </div>
@@ -447,9 +447,9 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
                     </div>
                   )}
 
-                  <div style={{ marginTop: 10, padding: '8px 10px', borderRadius: 10, background: '#0f172a', fontSize: '0.86rem', lineHeight: 1.45 }}>
-                    <div style={{ color: '#e2e8f0' }}>{item.exampleEn}</div>
-                    <div style={{ color: '#94a3b8', marginTop: 4, fontSize: '0.8rem' }}>
+                  <div style={{ marginTop: 10, padding: '8px 10px', borderRadius: 10, background: 'var(--bg-inset)', fontSize: '0.86rem', lineHeight: 1.45 }}>
+                    <div style={{ color: 'var(--text-primary)' }}>{item.exampleEn}</div>
+                    <div style={{ color: 'var(--text-muted)', marginTop: 4, fontSize: '0.8rem' }}>
                       {item.exampleZh}
                     </div>
                   </div>
@@ -466,7 +466,7 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
 
                     <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                       {review && (
-                        <span style={{ fontSize: '0.74rem', color: '#2dd4bf' }}>
+                        <span style={{ fontSize: '0.74rem', color: 'var(--text-teal)' }}>
                           {formatDueDelta(review.card.due)}
                         </span>
                       )}
@@ -498,7 +498,7 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
               >
                 <ChevronLeft size={16} /> 上一頁
               </button>
-              <span style={{ color: '#cbd5e1', fontSize: '0.9rem', fontWeight: 700 }}>
+              <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', fontWeight: 700 }}>
                 第 {safePage} / {totalPages} 頁
               </span>
               <button
@@ -522,12 +522,12 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
           <div className="modal-card" style={{ maxWidth: 480 }} onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.3rem', color: '#2dd4bf' }}>
+                <h3 style={{ margin: 0, fontSize: '1.3rem', color: 'var(--text-teal)' }}>
                   {animPreviewEntry.word}{' '}
-                  <span style={{ fontSize: '0.9rem', color: '#fde047' }}>{animPreviewEntry.meaningZh}</span>
+                  <span style={{ fontSize: '0.9rem', color: 'var(--text-gold)' }}>{animPreviewEntry.meaningZh}</span>
                 </h3>
                 {animPreviewEntry.rootTag && (
-                  <div style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: 2 }}>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 2 }}>
                     詞根拆解：{animPreviewEntry.rootTag}
                   </div>
                 )}
@@ -558,9 +558,9 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
               </div>
             )}
 
-            <div style={{ marginTop: 12, padding: 12, borderRadius: 12, background: '#0f172a', fontSize: '0.9rem' }}>
+            <div style={{ marginTop: 12, padding: 12, borderRadius: 12, background: 'var(--bg-inset)', fontSize: '0.9rem' }}>
               <div>{animPreviewEntry.exampleEn}</div>
-              <div style={{ color: '#94a3b8', fontSize: '0.82rem', marginTop: 4 }}>{animPreviewEntry.exampleZh}</div>
+              <div style={{ color: 'var(--text-muted)', fontSize: '0.82rem', marginTop: 4 }}>{animPreviewEntry.exampleZh}</div>
             </div>
           </div>
         </div>

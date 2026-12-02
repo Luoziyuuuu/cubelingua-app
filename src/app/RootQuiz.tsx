@@ -451,12 +451,12 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
               const maxPossible = rootAffixLessons.length * 3;
               const masteryPct = Math.round((earnedTotal / maxPossible) * 100);
               return (
-                <div style={{ marginBottom: 14, paddingBottom: 12, borderBottom: '1px solid #1e293b' }}>
+                <div style={{ marginBottom: 14, paddingBottom: 12, borderBottom: '1px solid var(--border-subtle)' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, fontSize: '0.86rem' }}>
-                    <span style={{ fontWeight: 700, color: '#cbd5e1' }}>
+                    <span style={{ fontWeight: 700, color: 'var(--text-secondary)' }}>
                       🗺️ 關卡征服進度（{rootAffixLessons.length} 關 · {allItems.length} 字）
                     </span>
-                    <span style={{ color: '#2dd4bf', fontWeight: 800 }}>
+                    <span style={{ color: 'var(--text-teal)', fontWeight: 800 }}>
                       {masteryPct}%
                     </span>
                   </div>
@@ -574,10 +574,10 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                     </div>
                   </div>
                   <h3 style={{ margin: '10px 0 4px', fontSize: '1.12rem' }}>{lesson.title}</h3>
-                  <div style={{ color: '#2dd4bf', fontSize: '0.86rem', fontWeight: 700 }}>
+                  <div style={{ color: 'var(--text-teal)', fontSize: '0.86rem', fontWeight: 700 }}>
                     {lesson.rootLabel} · {lesson.cards.length} 個核心字
                   </div>
-                  <p style={{ color: '#94a3b8', fontSize: '0.85rem', lineHeight: 1.45, margin: '8px 0 14px' }}>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.45, margin: '8px 0 14px' }}>
                     {lesson.subtitle}
                   </p>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
@@ -636,7 +636,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                   本局 +{roundCoins} 🪙
                 </span>
                 {!rushMode && (
-                  <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: 700 }}>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)', fontWeight: 700 }}>
                     {roundIndex + 1} / {roundTotal}
                   </span>
                 )}
@@ -710,7 +710,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                       </span>
                     ))}
                   </div>
-                  <div style={{ color: '#94a3b8', marginTop: 4 }}>
+                  <div style={{ color: 'var(--text-muted)', marginTop: 4 }}>
                     {target.card.partOfSpeech} · {target.card.ipa}
                   </div>
                   <button
@@ -728,7 +728,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
 
               {type === 'fill-blank' && (
                 <>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fde047', marginBottom: 10 }}>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-gold)', marginBottom: 10 }}>
                     中文提示：{target.card.meaningZh}
                   </div>
                   <div className="sentence-prompt-box">
@@ -738,7 +738,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                       target.card.word
                     )}
                   </div>
-                  <div style={{ color: '#94a3b8', fontSize: '0.9rem', marginTop: 8 }}>
+                  <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: 8 }}>
                     {target.card.exampleZh}
                   </div>
                 </>
@@ -764,10 +764,10 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
 
               {type === 'assemble' && (
                 <>
-                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#fde047' }}>
+                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: 'var(--text-gold)' }}>
                     請拼出：「{target.card.meaningZh}」
                   </div>
-                  <div style={{ color: '#94a3b8', fontSize: '0.88rem', marginTop: 4 }}>
+                  <div style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginTop: 4 }}>
                     提示：{target.card.parts.map((p) => p.meaning).join(' + ')}
                   </div>
                   {/* Assembly Slots */}
@@ -857,7 +857,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                               {opt.card.meaningZh}
                             </div>
                             {opt.card.otherMeanings && (
-                              <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
+                              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                                 {opt.card.otherMeanings.join(' · ')}
                               </div>
                             )}
@@ -867,7 +867,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                             <div style={{ fontWeight: 800, fontSize: '1.08rem' }}>
                               {opt.card.word}
                             </div>
-                            <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
+                            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
                               {opt.card.ipa}
                             </div>
                           </>
@@ -942,15 +942,15 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                     size={54}
                   />
                   <div>
-                    <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#2dd4bf' }}>
+                    <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--text-teal)' }}>
                       {target.card.word}
                     </div>
-                    <div style={{ color: '#94a3b8', marginTop: 2 }}>
+                    <div style={{ color: 'var(--text-muted)', marginTop: 2 }}>
                       {target.card.partOfSpeech} · {target.card.ipa}
                     </div>
                   </div>
                 </div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fde047', marginTop: 8 }}>
+                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-gold)', marginTop: 8 }}>
                   {target.card.meaningZh}
                 </div>
 
@@ -980,15 +980,15 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                     marginTop: 14,
                     padding: 14,
                     borderRadius: 12,
-                    background: '#0f172a',
-                    border: '1px solid #1e293b',
+                    background: 'var(--bg-inset)',
+                    border: '1px solid var(--border-subtle)',
                     borderLeft: '4px solid #2dd4bf',
                   }}
                 >
                   <div style={{ fontSize: '0.96rem', lineHeight: 1.5 }}>
                     {target.card.exampleEn}
                   </div>
-                  <div style={{ fontSize: '0.86rem', color: '#94a3b8', marginTop: 6 }}>
+                  <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: 6 }}>
                     {target.card.exampleZh}
                   </div>
                 </div>
@@ -997,7 +997,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                   <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
                     記憶熟悉度（FSRS 排程）
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: 4 }}>
+                  <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 4 }}>
                     {currentReview
                       ? `下次複習：${formatDueDelta(currentReview.card.due)}（已複習 ${currentReview.card.reps} 次）`
                       : '標記熟悉程度，系統會在遺忘前提醒你複習：'}
@@ -1019,7 +1019,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                 </div>
               </>
             ) : (
-              <div style={{ color: '#94a3b8', lineHeight: 1.7, fontSize: '0.92rem' }}>
+              <div style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.92rem' }}>
                 <p style={{ marginTop: 0 }}>
                   觀察左方的 **耳機小方塊動畫**，答對可累積 Combo 連擊與方塊金幣！
                 </p>

@@ -85,10 +85,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <h2 style={{ margin: '0 0 6px', fontSize: '1.55rem' }}>
               今天想怎麼玩英文？
             </h2>
-            <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.6 }}>
-              <strong style={{ color: '#2dd4bf' }}>{rootAffixLessons.length} 關純詞根動畫闖關</strong> ×{' '}
+            <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6 }}>
+              <strong style={{ color: 'var(--text-teal)' }}>{rootAffixLessons.length} 關純詞根動畫闖關</strong> ×{' '}
               <strong style={{ color: '#38bdf8' }}>{sceneLessons.length} 大實景互動點讀</strong> ×{' '}
-              <strong style={{ color: '#f8fafc' }}>{totalWords}+ 主題單字圖鑑</strong>
+              <strong style={{ color: 'var(--text-primary)' }}>{totalWords}+ 主題單字圖鑑</strong>
               <br />
               不用死背，用幾何拆字與情境聲音記進腦海！
             </p>
@@ -99,14 +99,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="daily-goal-box">
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem', fontWeight: 700 }}>
             <span>今日學習目標</span>
-            <span style={{ color: '#2dd4bf' }}>
+            <span style={{ color: 'var(--text-teal)' }}>
               {gameProgress.todayAnswered} / {DAILY_GOAL} 題
             </span>
           </div>
           <div className="round-progress-track" style={{ margin: '10px 0' }}>
             <div className="round-progress-fill" style={{ width: `${goalPct}%` }} />
           </div>
-          <div style={{ fontSize: '0.82rem', color: '#94a3b8', marginBottom: 12 }}>
+          <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: 12 }}>
             {goalDone
               ? bonusClaimedToday
                 ? '太棒了！今日目標與 +20 金幣寶箱已完成 🎉'
@@ -199,7 +199,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
           <div>
             <h3 style={{ margin: 0, fontSize: '1.08rem' }}>精選五大主題單字包（共 {totalWords} 字）</h3>
-            <p style={{ margin: '2px 0 0', color: '#94a3b8', fontSize: '0.84rem' }}>
+            <p style={{ margin: '2px 0 0', color: 'var(--text-muted)', fontSize: '0.84rem' }}>
               點擊任一主題直接瀏覽單字圖鑑或啟動該主題測驗
             </p>
           </div>
@@ -221,7 +221,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </span>
               </div>
               <h4 style={{ margin: '10px 0 4px', fontSize: '1.02rem' }}>{pack.title}</h4>
-              <p style={{ margin: '0 0 12px', color: '#94a3b8', fontSize: '0.82rem', lineHeight: 1.45 }}>
+              <p style={{ margin: '0 0 12px', color: 'var(--text-muted)', fontSize: '0.82rem', lineHeight: 1.45 }}>
                 {pack.subtitle}
               </p>
               <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>

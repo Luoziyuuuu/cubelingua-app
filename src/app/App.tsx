@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import {
   BookOpen,
   Eye,
@@ -8,8 +8,10 @@ import {
   Home,
   MapPin,
   Menu,
+  Moon,
   ShieldCheck,
   Shirt,
+  Sun,
   Trophy,
   Volume2,
   VolumeX,
@@ -67,6 +69,22 @@ export const App: React.FC = () => {
   const [shopOpen, setShopOpen] = useState(false);
   const [sfxEnabled, setSfxEnabled] = useState(true);
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      return localStorage.getItem('cubelingua_theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('cubelingua_theme', theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
 
   // Scene App state
   const activeScene = sceneLessons[selectedSceneIdx];
@@ -291,6 +309,19 @@ export const App: React.FC = () => {
             >
               {sfxEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
             </button>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+              title={theme === 'dark' ? '切換日間模式' : '切換夜間模式'}
+              aria-label="切換日間或夜間模式"
+            >
+              {theme === 'dark' ? (
+                <Sun size={14} color="#fbbf24" />
+              ) : (
+                <Moon size={14} color="#4f46e5" />
+              )}
+            </button>
           </div>
         </header>
 
@@ -329,7 +360,7 @@ export const App: React.FC = () => {
       {tab === 'word-bank' && (
         <Suspense
           fallback={
-            <div className="panel" style={{ textAlign: 'center', padding: 40, color: '#94a3b8' }}>
+            <div className="panel" style={{ textAlign: 'center', padding: 40, color: 'var(--text-muted)' }}>
               載入主題單字圖鑑中...
             </div>
           }
@@ -384,7 +415,7 @@ export const App: React.FC = () => {
                 <h2 style={{ margin: 0, fontSize: '1.2rem' }}>
                   {activeScene.title} · {activeScene.titleZh}
                 </h2>
-                <p style={{ margin: '4px 0 0', color: '#94a3b8', fontSize: '0.88rem' }}>
+                <p style={{ margin: '4px 0 0', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
                   {activeScene.description}
                 </p>
               </div>
@@ -440,7 +471,7 @@ export const App: React.FC = () => {
                     請在圖中點出：「{quizTarget.word}」
                   </div>
                   {quizFeedback && (
-                    <div style={{ color: '#fde047', fontSize: '0.88rem', marginTop: 4 }}>
+                    <div style={{ color: 'var(--text-gold)', fontSize: '0.88rem', marginTop: 4 }}>
                       {quizFeedback}
                     </div>
                   )}
@@ -496,7 +527,7 @@ export const App: React.FC = () => {
           </div>
 
           <aside className="panel">
-            <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: 6 }}>
+            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: 6 }}>
               點選單字詳情 + ts-fsrs 間隔重複記憶排程
             </div>
             <h2 style={{ margin: '0 0 6px', fontSize: '1.7rem' }}>
@@ -505,7 +536,7 @@ export const App: React.FC = () => {
             <div style={{ color: '#93c5fd', fontSize: '1rem', marginBottom: 8 }}>
               {activeHotspot.ipa}
             </div>
-            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#fde047' }}>
+            <div style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--text-gold)' }}>
               {activeHotspot.meaningZh}
             </div>
 
@@ -536,14 +567,14 @@ export const App: React.FC = () => {
                 marginTop: 16,
                 padding: 14,
                 borderRadius: 12,
-                background: '#0f172a',
-                border: '1px solid #1e293b',
+                background: 'var(--bg-inset)',
+                border: '1px solid var(--border-subtle)',
               }}
             >
               <div style={{ fontSize: '0.96rem', lineHeight: 1.5 }}>
                 {activeHotspot.exampleEn}
               </div>
-              <div style={{ fontSize: '0.88rem', color: '#94a3b8', marginTop: 6 }}>
+              <div style={{ fontSize: '0.88rem', color: 'var(--text-muted)', marginTop: 6 }}>
                 {activeHotspot.exampleZh}
               </div>
             </div>
@@ -552,7 +583,7 @@ export const App: React.FC = () => {
               <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
                 記憶熟悉度評分（FSRS 排程）
               </div>
-              <div style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: 4 }}>
+              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 4 }}>
                 {currentReview
                   ? `下次複習：${formatDueDelta(currentReview.card.due)}（已複習 ${currentReview.card.reps} 次）`
                   : '尚未評分，請選擇你對這個單字的熟悉程度：'}
@@ -588,7 +619,7 @@ export const App: React.FC = () => {
             <div style={{ marginTop: 22 }}>
               <label
                 htmlFor="scene-word-select"
-                style={{ display: 'block', fontSize: '0.85rem', color: '#94a3b8', marginBottom: 8 }}
+                style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: 8 }}
               >
                 場景單字快速切換（共 {activeScene.hotspots.length} 個）：
               </label>
@@ -640,7 +671,7 @@ export const App: React.FC = () => {
                 <X size={16} />
               </button>
             </div>
-            <div style={{ color: '#cbd5e1', fontSize: '0.9rem', lineHeight: 1.7, marginTop: 14 }}>
+            <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.7, marginTop: 14 }}>
               <p>
                 <strong>CubeLingua 方塊英語研究所</strong> 透過詞根幾何動畫測驗、{sceneLessons.length} 大生活情境互動點讀與 1,200+ 主題單字圖鑑，協助學習者輕鬆累積實用英語。
               </p>
