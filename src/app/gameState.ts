@@ -56,6 +56,7 @@ export interface GameProgressState {
   dailyStreak: number;
   lastPlayedDate: string | null; // YYYY-MM-DD
   todayAnswered: number;
+  dailyBonusClaimedDate?: string | null;
 }
 
 export const SHOP_ITEMS: ShopItem[] = [
@@ -120,6 +121,7 @@ const DEFAULT_STATE: GameProgressState = {
   dailyStreak: 0,
   lastPlayedDate: null,
   todayAnswered: 0,
+  dailyBonusClaimedDate: null,
 };
 
 export function getTodayKey(): string {
@@ -224,4 +226,19 @@ export function recordStageClear(
   };
   saveGameProgress(nextState);
   return { nextState, stars };
+}
+
+export function claimDailyBonus(
+  state: GameProgressState,
+  bonusCoins = 20
+): GameProgressState {
+  const today = getTodayKey();
+  if (state.dailyBonusClaimedDate === today) return state;
+  const next: GameProgressState = {
+    ...state,
+    coins: state.coins + bonusCoins,
+    dailyBonusClaimedDate: today,
+  };
+  saveGameProgress(next);
+  return next;
 }

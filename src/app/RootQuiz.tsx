@@ -394,6 +394,38 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
   const fsrsKey = `root-${target.card.id}`;
   const currentReview = reviewMap[fsrsKey];
 
+  // Keyboard shortcuts during active quiz (1-4 select option, Enter next question, R replay audio)
+  useEffect(() => {
+    if (playMode !== 'playing') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        speakEnglish(target.card.word, getRootWordAudioUrl(target.card.id));
+        return;
+      }
+
+      if (answered && e.key === 'Enter') {
+        e.preventDefault();
+        handleNextStep();
+        return;
+      }
+
+      if (!answered && type !== 'assemble') {
+        const idx = ['1', '2', '3', '4'].indexOf(e.key);
+        if (idx >= 0 && options[idx]) {
+          e.preventDefault();
+          handleChoiceAnswer(options[idx].card.id);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playMode, answered, type, options, target.card.id, hearts, roundIndex, rushMode]);
+
   return (
     <div className="quiz-layout">
       {/* Persistent Game HUD */}
@@ -448,6 +480,29 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
       {/* ==================== STAGE MAP VIEW ==================== */}
       {playMode === 'stage-map' && (
         <div className="stage-map-wrap">
+          {(() => {
+            const earnedTotal = rootAffixLessons.reduce(
+              (acc, l) => acc + (gameProgress.stageRecords[l.id]?.stars ?? 0),
+              0
+            );
+            const maxPossible = rootAffixLessons.length * 3;
+            const masteryPct = Math.round((earnedTotal / maxPossible) * 100);
+            return (
+              <div className="panel" style={{ marginBottom: 14, padding: '14px 18px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, flexWrap: 'wrap', gap: 8 }}>
+                  <span style={{ fontWeight: 800, fontSize: '0.96rem' }}>
+                    🗺️ 24 關純詞根征服進度
+                  </span>
+                  <span style={{ color: '#fbbf24', fontWeight: 800, fontSize: '0.92rem' }}>
+                    ⭐ {earnedTotal} / {maxPossible} 顆星（{masteryPct}%）
+                  </span>
+                </div>
+                <div className="round-progress-track">
+                  <div className="round-progress-fill" style={{ width: `${masteryPct}%`, background: 'linear-gradient(90deg, #fbbf24, #2dd4bf)' }} />
+                </div>
+              </div>
+            );
+          })()}
           <div className="panel" style={{ marginBottom: 16 }}>
             <div className="quiz-controls-bar">
               <div className="control-group">

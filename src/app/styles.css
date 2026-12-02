@@ -13,10 +13,110 @@ body {
   color: #f1f5f9;
 }
 
+/* ==================== GAME SHELL: LEFT ICON RAIL + SLIM HUD ==================== */
+.game-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.side-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 78px;
+  background: #0b1120;
+  border-right: 1px solid #1e293b;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px 8px 16px;
+  gap: 6px;
+  z-index: 40;
+  transition: width 0.18s ease;
+}
+
+.side-rail.expanded {
+  width: 192px;
+}
+
+.rail-toggle-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.rail-toggle-btn:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.rail-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.side-rail.expanded .rail-nav-btn {
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 11px 14px;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.rail-nav-btn:hover {
+  background: rgba(30, 41, 59, 0.75);
+  color: #f8fafc;
+}
+
+.rail-nav-btn.active {
+  background: rgba(37, 99, 235, 0.22);
+  border-color: rgba(59, 130, 246, 0.65);
+  color: #ffffff;
+}
+
+.rail-nav-btn.shop-highlight {
+  margin-top: auto;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(244, 114, 182, 0.14));
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.rail-nav-btn.shop-highlight:hover {
+  border-color: #fbbf24;
+  color: #ffffff;
+}
+
 .app-shell {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding: 24px 20px 56px;
+  flex: 1;
+  margin-left: 78px;
+  max-width: 1280px;
+  padding: 14px 22px 56px;
+  transition: margin-left 0.18s ease;
+}
+
+.game-layout.rail-expanded .app-shell {
+  margin-left: 192px;
 }
 
 .topbar {
@@ -24,23 +124,64 @@ body {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
-  padding-bottom: 18px;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
   border-bottom: 1px solid #1e293b;
 }
 
 .brand h1 {
   margin: 0;
-  font-size: 1.45rem;
+  font-size: 1.22rem;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
-.brand p {
-  margin: 4px 0 0;
-  color: #94a3b8;
-  font-size: 0.9rem;
+.hud-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 767px) {
+  .side-rail,
+  .side-rail.expanded {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100% !important;
+    height: 64px;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+    border-right: none;
+    border-top: 1px solid #1e293b;
+    background: rgba(11, 17, 32, 0.96);
+    backdrop-filter: blur(10px);
+  }
+
+  .rail-toggle-btn {
+    display: none;
+  }
+
+  .side-rail.expanded .rail-nav-btn,
+  .rail-nav-btn {
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6px 4px;
+    gap: 3px;
+    font-size: 0.7rem;
+    margin-top: 0 !important;
+  }
+
+  .app-shell,
+  .game-layout.rail-expanded .app-shell {
+    margin-left: 0;
+    padding: 12px 12px 86px;
+  }
 }
 
 .tabs {

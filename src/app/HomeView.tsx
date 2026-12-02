@@ -2,6 +2,7 @@ import React from 'react';
 import {
   BookOpen,
   Flame,
+  Gift,
   MapPin,
   Shirt,
   Sparkles,
@@ -11,7 +12,8 @@ import {
 import { HeadphoneCube } from '../components/HeadphoneCube';
 import { VOCAB_PACKS, VocabCategoryId } from '../data/vocabBank';
 import { sceneLessons } from '../data/sceneLessons';
-import { GameProgressState } from './gameState';
+import { GameProgressState, getTodayKey } from './gameState';
+import { playUnlockSparkle } from './gameSfx';
 
 interface HomeViewProps {
   gameProgress: GameProgressState;
@@ -22,6 +24,7 @@ interface HomeViewProps {
   onGoScenes: (sceneIdx?: number) => void;
   onGoWordBank: (packId?: VocabCategoryId) => void;
   onOpenShop: () => void;
+  onClaimDailyBonus: () => void;
 }
 
 const DAILY_GOAL = 10;
@@ -35,9 +38,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onGoScenes,
   onGoWordBank,
   onOpenShop,
+  onClaimDailyBonus,
 }) => {
   const totalWords = VOCAB_PACKS.reduce((acc, p) => acc + p.countHint, 0);
   const goalPct = Math.min(100, Math.round((gameProgress.todayAnswered / DAILY_GOAL) * 100));
+  const goalDone = gameProgress.todayAnswered >= DAILY_GOAL;
+  const bonusClaimedToday = gameProgress.dailyBonusClaimedDate === getTodayKey();
 
   return (
     <div className="home-wrap">
@@ -74,15 +80,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
           <div>
             <div className="quiz-type-tag" style={{ marginBottom: 8, display: 'inline-block' }}>
-              CubeLingua · 你的隨身英語遊樂場
+              CubeLingua · 方塊英語研究所
             </div>
             <h2 style={{ margin: '0 0 6px', fontSize: '1.55rem' }}>
               今天想怎麼玩英文？
             </h2>
-            <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.55 }}>
-              內建 <strong style={{ color: '#f8fafc' }}>{totalWords} 個精選單字</strong>、
-              <strong style={{ color: '#f8fafc' }}>{sceneLessons.length} 大生活情境</strong>與詞根闖關遊戲，
-              不用死背也能記進腦海。
+            <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.6 }}>
+              <strong style={{ color: '#2dd4bf' }}>24 關純詞根動畫闖關</strong> ×{' '}
+              <strong style={{ color: '#38bdf8' }}>{sceneLessons.length} 大實景互動點讀</strong> ×{' '}
+              <strong style={{ color: '#f8fafc' }}>{totalWords}+ 主題單字圖鑑</strong>
+              <br />
+              不用死背，用幾何拆字與情境聲音記進腦海！
             </p>
 
             <div className="hud-stats" style={{ marginTop: 14 }}>
@@ -121,18 +129,41 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div className="round-progress-fill" style={{ width: `${goalPct}%` }} />
           </div>
           <div style={{ fontSize: '0.82rem', color: '#94a3b8', marginBottom: 12 }}>
-            {gameProgress.todayAnswered >= DAILY_GOAL
-              ? '太棒了！今日學習目標已完成 🎉'
-              : `再答 ${DAILY_GOAL - gameProgress.todayAnswered} 題就能完成今日目標！`}
+            {goalDone
+              ? bonusClaimedToday
+                ? '太棒了！今日目標與 +20 金幣寶箱已完成 🎉'
+                : '目標達成！快領取今日 +20 金幣獎勵寶箱 🎁'
+              : `再答 ${DAILY_GOAL - gameProgress.todayAnswered} 題就能領今日寶箱！`}
           </div>
-          <button
-            type="button"
-            className="tab-btn active"
-            style={{ width: '100%', justifyContent: 'center' }}
-            onClick={() => onGoQuiz()}
-          >
-            <Sparkles size={16} /> 立刻開始闖關
-          </button>
+          {goalDone && !bonusClaimedToday ? (
+            <button
+              type="button"
+              className="tab-btn active"
+              style={{
+                width: '100%',
+                justifyContent: 'center',
+                background: 'linear-gradient(135deg, #eab308, #f97316)',
+                borderColor: '#facc15',
+                color: '#0f172a',
+                fontWeight: 800,
+              }}
+              onClick={() => {
+                playUnlockSparkle();
+                onClaimDailyBonus();
+              }}
+            >
+              <Gift size={16} /> 領取今日目標寶箱 (+20 🪙)
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="tab-btn active"
+              style={{ width: '100%', justifyContent: 'center' }}
+              onClick={() => onGoQuiz()}
+            >
+              <Sparkles size={16} /> 立刻開始闖關
+            </button>
+          )}
         </div>
       </section>
 

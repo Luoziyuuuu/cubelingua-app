@@ -3,14 +3,17 @@ import {
   BookOpen,
   Eye,
   EyeOff,
+  Flame,
   HelpCircle,
   Home,
   MapPin,
+  Menu,
   ShieldCheck,
   Shirt,
   Trophy,
   Volume2,
   X,
+  Zap,
 } from 'lucide-react';
 import { rootAffixLessons } from '../data/rootAffixLessons';
 import { sceneLessons } from '../data/sceneLessons';
@@ -30,7 +33,12 @@ import {
   loadReviewMap,
   rateVocabularyItem,
 } from './fsrsHelper';
-import { GameProgressState, loadGameProgress, recordAnsweredQuestion } from './gameState';
+import {
+  GameProgressState,
+  claimDailyBonus,
+  loadGameProgress,
+  recordAnsweredQuestion,
+} from './gameState';
 
 const CubeShopModal = lazy(() =>
   import('./CubeShopModal').then((m) => ({ default: m.CubeShopModal }))
@@ -43,6 +51,7 @@ type TabMode = 'home' | 'root-quiz' | 'scene-app' | 'word-bank';
 
 export const App: React.FC = () => {
   const [tab, setTab] = useState<TabMode>('home');
+  const [railExpanded, setRailExpanded] = useState(false);
   const [selectedSceneIdx, setSelectedSceneIdx] = useState(0);
   const [wordBankCat, setWordBankCat] = useState<VocabCategoryId | 'all'>('daily');
   const [wordBankQuizNonce, setWordBankQuizNonce] = useState<number>(0);
@@ -152,63 +161,124 @@ export const App: React.FC = () => {
 
   const currentReview = reviewMap[activeHotspot.id];
 
-  return (
-    <div className="app-shell">
-      <header className="topbar">
-        <div className="brand" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <button
-            type="button"
-            className="avatar-btn"
-            onClick={() => setShopOpen(true)}
-            title="點擊幫耳機小方塊試穿＆換造型"
-          >
-            <svg width={50} height={46} viewBox="-90 -95 180 180">
-              <HeadphoneCube cx={0} cy={8} size={96} happy loadout={gameProgress.loadout} />
-            </svg>
-            <span className="avatar-badge">換裝</span>
-          </button>
-          <div>
-            <h1 style={{ cursor: 'pointer' }} onClick={() => setTab('home')}>
-              CubeLingua · 方塊英語研究所
-            </h1>
-            <p>24 關純詞根動畫闖關 × 6 大實景互動點讀 × 1,200+ 主題單字圖鑑</p>
-          </div>
-        </div>
+  const pageLabel =
+    tab === 'home'
+      ? '主畫面大廳'
+      : tab === 'root-quiz'
+      ? '24 關詞根闖關'
+      : tab === 'scene-app'
+      ? `實景互動 · ${activeScene.title}`
+      : '主題單字圖鑑';
 
-        <nav className="tabs">
-          <button
-            className={`tab-btn ${tab === 'home' ? 'active' : ''}`}
-            onClick={() => setTab('home')}
-          >
-            <Home size={16} /> 主畫面
-          </button>
-          <button
-            className={`tab-btn ${tab === 'root-quiz' ? 'active' : ''}`}
-            onClick={() => setTab('root-quiz')}
-          >
-            <Trophy size={16} /> 詞根闖關
-          </button>
-          <button
-            className={`tab-btn ${tab === 'scene-app' ? 'active' : ''}`}
-            onClick={() => setTab('scene-app')}
-          >
-            <MapPin size={16} /> 情境點讀
-          </button>
-          <button
-            className={`tab-btn ${tab === 'word-bank' ? 'active' : ''}`}
-            onClick={() => setTab('word-bank')}
-          >
-            <BookOpen size={16} /> 單字圖鑑
-          </button>
-          <button
-            type="button"
-            className="tab-btn tab-btn-shop"
-            onClick={() => setShopOpen(true)}
-          >
-            <Shirt size={16} /> 造型屋 · 🪙 {gameProgress.coins}
-          </button>
-        </nav>
-      </header>
+  return (
+    <div className={`game-layout ${railExpanded ? 'rail-expanded' : ''}`}>
+      {/* Game-style Vertical Icon Rail (Desktop) & Bottom Bar (Mobile) */}
+      <aside className={`side-rail ${railExpanded ? 'expanded' : ''}`} aria-label="主導覽列">
+        <button
+          type="button"
+          className="rail-toggle-btn"
+          onClick={() => setRailExpanded((v) => !v)}
+          title={railExpanded ? '收合側邊欄' : '展開側邊欄'}
+          aria-label="切換側邊欄寬度"
+        >
+          <Menu size={20} />
+        </button>
+
+        <button
+          type="button"
+          className={`rail-nav-btn ${tab === 'home' ? 'active' : ''}`}
+          onClick={() => setTab('home')}
+        >
+          <Home size={22} />
+          <span>首頁</span>
+        </button>
+
+        <button
+          type="button"
+          className={`rail-nav-btn ${tab === 'root-quiz' ? 'active' : ''}`}
+          onClick={() => setTab('root-quiz')}
+        >
+          <Trophy size={22} />
+          <span>詞根</span>
+        </button>
+
+        <button
+          type="button"
+          className={`rail-nav-btn ${tab === 'scene-app' ? 'active' : ''}`}
+          onClick={() => setTab('scene-app')}
+        >
+          <MapPin size={22} />
+          <span>情境</span>
+        </button>
+
+        <button
+          type="button"
+          className={`rail-nav-btn ${tab === 'word-bank' ? 'active' : ''}`}
+          onClick={() => setTab('word-bank')}
+        >
+          <BookOpen size={22} />
+          <span>圖鑑</span>
+        </button>
+
+        <button
+          type="button"
+          className="rail-nav-btn shop-highlight"
+          onClick={() => setShopOpen(true)}
+        >
+          <Shirt size={22} />
+          <span>造型屋</span>
+        </button>
+      </aside>
+
+      <div className="app-shell">
+        <header className="topbar">
+          <div className="brand" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <button
+              type="button"
+              className="avatar-btn"
+              onClick={() => setShopOpen(true)}
+              title="點擊幫耳機小方塊試穿＆換造型"
+            >
+              <svg width={44} height={42} viewBox="-90 -95 180 180">
+                <HeadphoneCube cx={0} cy={8} size={96} happy loadout={gameProgress.loadout} />
+              </svg>
+              <span className="avatar-badge">換裝</span>
+            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+              <h1 style={{ cursor: 'pointer' }} onClick={() => setTab('home')}>
+                CubeLingua
+              </h1>
+              <span className="quiz-type-tag">{pageLabel}</span>
+            </div>
+          </div>
+
+          <div className="hud-pill-row">
+            <span className="stat-badge streak" title="連續打卡天數">
+              <Flame size={14} /> {gameProgress.dailyStreak} 天
+            </span>
+            <span className="stat-badge" title="詞根關卡累積星等">
+              ⭐ {totalStars}/{maxStars}
+            </span>
+            {dueCount > 0 && (
+              <button
+                type="button"
+                className="icon-btn btn-amber-glow"
+                onClick={() => launchQuizTarget('due-review')}
+                title="立刻複習 FSRS 到期單字"
+              >
+                <Zap size={14} /> 複習 {dueCount}
+              </button>
+            )}
+            <button
+              type="button"
+              className="stat-badge coin-btn"
+              onClick={() => setShopOpen(true)}
+              title="打開方塊造型屋"
+            >
+              🪙 {gameProgress.coins} 金幣
+            </button>
+          </div>
+        </header>
 
       {tab === 'home' && (
         <HomeView
@@ -226,6 +296,7 @@ export const App: React.FC = () => {
             setTab('word-bank');
           }}
           onOpenShop={() => setShopOpen(true)}
+          onClaimDailyBonus={() => setGameProgress((prev) => claimDailyBonus(prev, 20))}
         />
       )}
 
@@ -564,6 +635,7 @@ export const App: React.FC = () => {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 };
