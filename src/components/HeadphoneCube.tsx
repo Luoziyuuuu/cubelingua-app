@@ -3,6 +3,7 @@ import {
   AccessoryId,
   CubeLoadout,
   CubeSkinId,
+  FaceGearId,
   HeadphoneColorId,
   NeckGearId,
 } from '../app/gameState';
@@ -23,14 +24,18 @@ const SKIN_PALETTE: Record<CubeSkinId, { fill: string; stroke: string }> = {
   coral: { fill: '#ff6b4a', stroke: '#fb923c' },
   sky: { fill: '#38bdf8', stroke: '#7dd3fc' },
   mint: { fill: '#34d399', stroke: '#6ee7b7' },
+  sakura: { fill: '#f472b6', stroke: '#fbcfe8' },
   grape: { fill: '#a78bfa', stroke: '#c4b5fd' },
+  midnight: { fill: '#312e81', stroke: '#818cf8' },
   gold: { fill: '#fbbf24', stroke: '#fde047' },
 };
 
 const HEADPHONE_PALETTE: Record<HeadphoneColorId, string> = {
   mint: '#2dd4bf',
   sakura: '#fb7185',
+  ocean: '#3b82f6',
   amber: '#fbbf24',
+  crimson: '#ef4444',
   cyber: '#c084fc',
 };
 
@@ -140,7 +145,115 @@ const AccessoryLayer: React.FC<{ accessory: AccessoryId; size: number }> = ({
     );
   }
 
-  if (accessory === 'shades') {
+  if (accessory === 'bunny-ears') {
+    return (
+      <g>
+        <ellipse
+          cx={-half * 0.42}
+          cy={-half - size * 0.22}
+          rx={size * 0.11}
+          ry={size * 0.27}
+          transform={`rotate(-12 ${-half * 0.42} ${-half - size * 0.22})`}
+          fill="#fdf2f8"
+          stroke="#f472b6"
+          strokeWidth={size * 0.025}
+        />
+        <ellipse
+          cx={-half * 0.42}
+          cy={-half - size * 0.21}
+          rx={size * 0.055}
+          ry={size * 0.17}
+          transform={`rotate(-12 ${-half * 0.42} ${-half - size * 0.21})`}
+          fill="#fda4af"
+        />
+        <ellipse
+          cx={half * 0.42}
+          cy={-half - size * 0.22}
+          rx={size * 0.11}
+          ry={size * 0.27}
+          transform={`rotate(12 ${half * 0.42} ${-half - size * 0.22})`}
+          fill="#fdf2f8"
+          stroke="#f472b6"
+          strokeWidth={size * 0.025}
+        />
+        <ellipse
+          cx={half * 0.42}
+          cy={-half - size * 0.21}
+          rx={size * 0.055}
+          ry={size * 0.17}
+          transform={`rotate(12 ${half * 0.42} ${-half - size * 0.21})`}
+          fill="#fda4af"
+        />
+      </g>
+    );
+  }
+
+  if (accessory === 'beret') {
+    return (
+      <g transform={`translate(${size * 0.06}, ${-half - size * 0.12}) rotate(8)`}>
+        <ellipse
+          cx={0}
+          cy={0}
+          rx={size * 0.36}
+          ry={size * 0.13}
+          fill="#be123c"
+          stroke="#881337"
+          strokeWidth={size * 0.025}
+        />
+        <path
+          d={`M 0 ${-size * 0.12} Q ${size * 0.04} ${-size * 0.2} ${size * 0.08} ${-size * 0.16}`}
+          fill="none"
+          stroke="#881337"
+          strokeWidth={size * 0.032}
+          strokeLinecap="round"
+        />
+      </g>
+    );
+  }
+
+  if (accessory === 'wizard-hat') {
+    return (
+      <g transform={`translate(0, ${-half - size * 0.06})`}>
+        <ellipse cx={0} cy={0} rx={size * 0.44} ry={size * 0.08} fill="#4338ca" stroke="#c7d2fe" strokeWidth={size * 0.02} />
+        <polygon
+          points={`${-size * 0.24},0 ${size * 0.06},${-size * 0.44} ${size * 0.24},0`}
+          fill="#4f46e5"
+          stroke="#c7d2fe"
+          strokeWidth={size * 0.02}
+          strokeLinejoin="round"
+        />
+        <circle cx={size * 0.02} cy={-size * 0.18} r={size * 0.04} fill="#fde047" />
+        <circle cx={-size * 0.08} cy={-size * 0.08} r={size * 0.028} fill="#fde047" />
+      </g>
+    );
+  }
+
+  return null;
+};
+
+const FaceGearLayer: React.FC<{ face: FaceGearId; size: number }> = ({ face, size }) => {
+  if (face === 'none') return null;
+
+  if (face === 'blush-stars') {
+    return (
+      <g>
+        <circle cx={-size * 0.27} cy={size * 0.07} r={size * 0.048} fill="#fde047" stroke="#f59e0b" strokeWidth={size * 0.014} />
+        <circle cx={size * 0.27} cy={size * 0.07} r={size * 0.048} fill="#fde047" stroke="#f59e0b" strokeWidth={size * 0.014} />
+      </g>
+    );
+  }
+
+  if (face === 'round-glasses') {
+    return (
+      <g>
+        <circle cx={-size * 0.17} cy={-size * 0.06} r={size * 0.125} fill="rgba(255,255,255,0.14)" stroke="#e2e8f0" strokeWidth={size * 0.026} />
+        <circle cx={size * 0.17} cy={-size * 0.06} r={size * 0.125} fill="rgba(255,255,255,0.14)" stroke="#e2e8f0" strokeWidth={size * 0.026} />
+        <line x1={-size * 0.045} y1={-size * 0.06} x2={size * 0.045} y2={-size * 0.06} stroke="#e2e8f0" strokeWidth={size * 0.025} />
+      </g>
+    );
+  }
+
+  if (face === 'shades') {
     return (
       <g>
         <rect
@@ -170,6 +283,39 @@ const AccessoryLayer: React.FC<{ accessory: AccessoryId; size: number }> = ({
           y2={-size * 0.08}
           stroke="#e2e8f0"
           strokeWidth={size * 0.025}
+        />
+      </g>
+    );
+  }
+
+  if (face === 'star-glasses') {
+    const drawStar = (ox: number, oy: number) => {
+      const pts = Array.from({ length: 10 }, (_, idx) => {
+        const ang = -Math.PI / 2 + (idx * Math.PI) / 5;
+        const r = idx % 2 === 0 ? size * 0.155 : size * 0.075;
+        return `${(ox + Math.cos(ang) * r).toFixed(2)},${(oy + Math.sin(ang) * r).toFixed(2)}`;
+      }).join(' ');
+      return <polygon points={pts} fill="rgba(236,72,153,0.45)" stroke="#f472b6" strokeWidth={size * 0.024} strokeLinejoin="round" />;
+    };
+    return (
+      <g>
+        {drawStar(-size * 0.17, -size * 0.06)}
+        {drawStar(size * 0.17, -size * 0.06)}
+        <line x1={-size * 0.05} y1={-size * 0.06} x2={size * 0.05} y2={-size * 0.06} stroke="#f472b6" strokeWidth={size * 0.025} />
+      </g>
+    );
+  }
+
+  if (face === 'monocle') {
+    return (
+      <g>
+        <circle cx={size * 0.17} cy={-size * 0.06} r={size * 0.135} fill="rgba(254,240,138,0.16)" stroke="#facc15" strokeWidth={size * 0.026} />
+        <path
+          d={`M ${size * 0.305} ${-size * 0.04} Q ${size * 0.35} ${size * 0.16} ${size * 0.28} ${size * 0.36}`}
+          fill="none"
+          stroke="#facc15"
+          strokeWidth={size * 0.018}
+          strokeDasharray={`${size * 0.02} ${size * 0.02}`}
         />
       </g>
     );
@@ -255,6 +401,49 @@ const NeckGearLayer: React.FC<{ neck: NeckGearId; size: number }> = ({ neck, siz
     );
   }
 
+  if (neck === 'flower-pin') {
+    return (
+      <g transform={`translate(${-size * 0.24}, ${half - size * 0.14})`}>
+        {[0, 60, 120, 180, 240, 300].map((deg) => (
+          <circle
+            key={deg}
+            cx={Math.cos((deg * Math.PI) / 180) * size * 0.065}
+            cy={Math.sin((deg * Math.PI) / 180) * size * 0.065}
+            r={size * 0.045}
+            fill="#facc15"
+          />
+        ))}
+        <circle cx={0} cy={0} r={size * 0.048} fill="#78350f" />
+      </g>
+    );
+  }
+
+  if (neck === 'medal') {
+    return (
+      <g transform={`translate(0, ${half - size * 0.04})`}>
+        <polygon points={`${-size * 0.11},${-size * 0.12} ${size * 0.11},${-size * 0.12} ${size * 0.05},0 ${-size * 0.05},0`} fill="#2563eb" />
+        <circle cx={0} cy={size * 0.07} r={size * 0.1} fill="#fbbf24" stroke="#b45309" strokeWidth={size * 0.022} />
+        <circle cx={0} cy={size * 0.07} r={size * 0.052} fill="#fef08a" />
+      </g>
+    );
+  }
+
+  if (neck === 'cape') {
+    return (
+      <g>
+        <path
+          d={`M ${-half + 4} ${half - size * 0.16} Q ${-half - size * 0.18} ${half + size * 0.16} ${-half - size * 0.02} ${half + size * 0.22} L ${half + size * 0.02} ${half + size * 0.22} Q ${half + size * 0.18} ${half + size * 0.16} ${half - 4} ${half - size * 0.16} Z`}
+          fill="#dc2626"
+          stroke="#7f1d1d"
+          strokeWidth={size * 0.022}
+          opacity={0.92}
+        />
+        <circle cx={-half * 0.48} cy={half - size * 0.14} r={size * 0.04} fill="#fde047" />
+        <circle cx={half * 0.48} cy={half - size * 0.14} r={size * 0.04} fill="#fde047" />
+      </g>
+    );
+  }
+
   return null;
 };
 
@@ -287,6 +476,8 @@ export const HeadphoneCube: React.FC<HeadphoneCubeProps> = ({
 
   const accessory: AccessoryId =
     variant === 'primary' ? loadout?.accessory ?? 'none' : 'none';
+  const face: FaceGearId =
+    variant === 'primary' ? loadout?.face ?? 'none' : 'none';
   const neck: NeckGearId =
     variant === 'primary' ? loadout?.neck ?? 'none' : 'none';
 
@@ -405,8 +596,9 @@ export const HeadphoneCube: React.FC<HeadphoneCubeProps> = ({
         </>
       )}
 
-      {/* Optional equipped accessories (head/face + neck/chest can stack) */}
+      {/* Optional equipped accessories (headwear + face/glasses + neck/chest can stack!) */}
       <NeckGearLayer neck={neck} size={size} />
+      <FaceGearLayer face={face} size={size} />
       <AccessoryLayer accessory={accessory} size={size} />
     </g>
   );

@@ -240,17 +240,34 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
             </div>
 
             {answered && (
-              <div style={{ marginTop: 18 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
-                  {isRight ? (
-                    <span style={{ color: '#4ade80', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
-                      <CheckCircle2 size={18} /> 答對了！+4 金幣
-                    </span>
-                  ) : (
-                    <span style={{ color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
-                      <XCircle size={18} /> 正確意思：{currentQ.target.meaningZh}
-                    </span>
-                  )}
+              <div style={{ marginTop: 16 }}>
+                <div className="next-q-inline-bar" style={{ marginTop: 0, marginBottom: 12 }}>
+                  <div>
+                    {isRight ? (
+                      <span style={{ color: '#4ade80', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
+                        <CheckCircle2 size={18} /> 答對了！+4 金幣
+                      </span>
+                    ) : (
+                      <span style={{ color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
+                        <XCircle size={18} /> 正確意思：{currentQ.target.meaningZh}
+                      </span>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    className="tab-btn active"
+                    onClick={() => {
+                      if (quizIndex + 1 >= quizQueue.length) {
+                        playLevelWinFanfare();
+                        setQuizFinished(true);
+                      } else {
+                        setQuizIndex((i) => i + 1);
+                        setPickedId(null);
+                      }
+                    }}
+                  >
+                    {quizIndex + 1 >= quizQueue.length ? '查看結果 🎉' : '下一題 →'}
+                  </button>
                 </div>
 
                 <div style={{ padding: 12, borderRadius: 12, background: '#0f172a', border: '1px solid #1e293b', borderLeft: '4px solid #38bdf8' }}>
@@ -259,23 +276,6 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
                     {currentQ.target.exampleZh}
                   </div>
                 </div>
-
-                <button
-                  type="button"
-                  className="tab-btn active"
-                  style={{ width: '100%', justifyContent: 'center', marginTop: 14 }}
-                  onClick={() => {
-                    if (quizIndex + 1 >= quizQueue.length) {
-                      playLevelWinFanfare();
-                      setQuizFinished(true);
-                    } else {
-                      setQuizIndex((i) => i + 1);
-                      setPickedId(null);
-                    }
-                  }}
-                >
-                  {quizIndex + 1 >= quizQueue.length ? '查看結果 🎉' : '下一題 →'}
-                </button>
               </div>
             )}
           </>

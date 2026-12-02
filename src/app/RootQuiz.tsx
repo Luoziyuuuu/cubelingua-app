@@ -861,6 +861,31 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                 })}
               </div>
             )}
+
+            {answered && (
+              <div className="next-q-inline-bar">
+                <div style={{ fontWeight: 800, fontSize: '0.96rem' }}>
+                  {isCorrect ? (
+                    <span style={{ color: '#4ade80' }}>
+                      ✅ 答對了！{target.card.word}（{target.card.meaningZh}）
+                    </span>
+                  ) : (
+                    <span style={{ color: '#f87171' }}>
+                      ❌ 正解：{target.card.word}（{target.card.meaningZh}）
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  className="tab-btn active"
+                  onClick={handleNextStep}
+                >
+                  {!rushMode && (hearts <= 0 || roundIndex + 1 >= roundTotal)
+                    ? '查看結算 🏆'
+                    : '下一題 →'}
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Right Explanation + FSRS Panel */}
@@ -883,6 +908,17 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
 
             {answered ? (
               <>
+                <button
+                  type="button"
+                  className="tab-btn active"
+                  style={{ width: '100%', justifyContent: 'center', marginBottom: 14 }}
+                  onClick={handleNextStep}
+                >
+                  {!rushMode && (hearts <= 0 || roundIndex + 1 >= roundTotal)
+                    ? '查看本關結算 🏆'
+                    : '下一題 →'}
+                </button>
+
                 <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#2dd4bf' }}>
                   {target.card.word}
                 </div>
@@ -956,17 +992,6 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                     </button>
                   </div>
                 </div>
-
-                <button
-                  type="button"
-                  className="tab-btn active"
-                  style={{ width: '100%', justifyContent: 'center', marginTop: 20 }}
-                  onClick={handleNextStep}
-                >
-                  {!rushMode && (hearts <= 0 || roundIndex + 1 >= roundTotal)
-                    ? '查看本關結算 🏆'
-                    : '下一題 →'}
-                </button>
               </>
             ) : (
               <div style={{ color: '#94a3b8', lineHeight: 1.7, fontSize: '0.92rem' }}>

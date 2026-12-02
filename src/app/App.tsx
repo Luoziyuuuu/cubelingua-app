@@ -7,6 +7,7 @@ import {
   Home,
   MapPin,
   ShieldCheck,
+  Shirt,
   Trophy,
   Volume2,
   X,
@@ -159,11 +160,12 @@ export const App: React.FC = () => {
             type="button"
             className="avatar-btn"
             onClick={() => setShopOpen(true)}
-            title="點擊幫耳機小方塊換造型"
+            title="點擊幫耳機小方塊試穿＆換造型"
           >
-            <svg width={52} height={52} viewBox="-90 -95 180 180">
+            <svg width={50} height={46} viewBox="-90 -95 180 180">
               <HeadphoneCube cx={0} cy={8} size={96} happy loadout={gameProgress.loadout} />
             </svg>
+            <span className="avatar-badge">換裝</span>
           </button>
           <div>
             <h1 style={{ cursor: 'pointer' }} onClick={() => setTab('home')}>
@@ -197,6 +199,13 @@ export const App: React.FC = () => {
             onClick={() => setTab('word-bank')}
           >
             <BookOpen size={16} /> 單字圖鑑
+          </button>
+          <button
+            type="button"
+            className="tab-btn tab-btn-shop"
+            onClick={() => setShopOpen(true)}
+          >
+            <Shirt size={16} /> 造型屋 · 🪙 {gameProgress.coins}
           </button>
         </nav>
       </header>

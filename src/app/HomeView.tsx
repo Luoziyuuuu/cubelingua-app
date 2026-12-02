@@ -3,6 +3,7 @@ import {
   BookOpen,
   Flame,
   MapPin,
+  Shirt,
   Sparkles,
   Trophy,
   Zap,
@@ -47,11 +48,28 @@ export const HomeView: React.FC<HomeViewProps> = ({
             type="button"
             className="hero-mascot-btn"
             onClick={onOpenShop}
-            title="點擊幫耳機小方塊換造型"
+            title="點擊進入造型屋試穿配件"
+            style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}
           >
-            <svg width={108} height={108} viewBox="-100 -110 200 200">
-              <HeadphoneCube cx={0} cy={10} size={112} happy loadout={gameProgress.loadout} />
+            <svg width={108} height={100} viewBox="-100 -115 200 205">
+              <HeadphoneCube cx={0} cy={10} size={108} happy loadout={gameProgress.loadout} />
             </svg>
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                fontSize: '0.78rem',
+                fontWeight: 800,
+                padding: '4px 10px',
+                borderRadius: 999,
+                background: 'rgba(251, 191, 36, 0.2)',
+                color: '#fde68a',
+                border: '1px solid rgba(251, 191, 36, 0.5)',
+              }}
+            >
+              <Shirt size={13} /> 試穿＆換造型
+            </span>
           </button>
 
           <div>
@@ -74,8 +92,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <span className="stat-badge">
                 ⭐ {totalStars} / {maxStars} 顆星
               </span>
-              <button type="button" className="stat-badge coin-btn" onClick={onOpenShop}>
-                🪙 {gameProgress.coins} 金幣 · 換造型
+              <button
+                type="button"
+                className="stat-badge"
+                style={{
+                  cursor: 'pointer',
+                  background: 'linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(244, 114, 182, 0.2))',
+                  borderColor: 'rgba(251, 191, 36, 0.6)',
+                  color: '#fde68a',
+                }}
+                onClick={onOpenShop}
+              >
+                <Shirt size={14} /> 方塊造型屋（🪙 {gameProgress.coins}）
               </button>
             </div>
           </div>

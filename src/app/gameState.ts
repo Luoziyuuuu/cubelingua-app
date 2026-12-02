@@ -1,19 +1,42 @@
-export type CubeSkinId = 'coral' | 'sky' | 'grape' | 'mint' | 'gold';
-export type HeadphoneColorId = 'mint' | 'amber' | 'sakura' | 'cyber';
-export type AccessoryId = 'none' | 'shades' | 'crown' | 'sprout' | 'cat-ears' | 'halo';
-export type NeckGearId = 'none' | 'bowtie' | 'scarf' | 'star-badge';
+export type CubeSkinId = 'coral' | 'sky' | 'grape' | 'mint' | 'gold' | 'sakura' | 'midnight';
+export type HeadphoneColorId = 'mint' | 'amber' | 'sakura' | 'cyber' | 'crimson' | 'ocean';
+export type AccessoryId =
+  | 'none'
+  | 'sprout'
+  | 'cat-ears'
+  | 'bunny-ears'
+  | 'beret'
+  | 'wizard-hat'
+  | 'halo'
+  | 'crown';
+export type FaceGearId =
+  | 'none'
+  | 'blush-stars'
+  | 'round-glasses'
+  | 'shades'
+  | 'star-glasses'
+  | 'monocle';
+export type NeckGearId =
+  | 'none'
+  | 'bowtie'
+  | 'scarf'
+  | 'flower-pin'
+  | 'star-badge'
+  | 'medal'
+  | 'cape';
 
 export interface CubeLoadout {
   skin: CubeSkinId;
   headphone: HeadphoneColorId;
   accessory: AccessoryId;
+  face?: FaceGearId;
   neck?: NeckGearId;
 }
 
 export interface ShopItem {
   id: string;
-  slot: 'skin' | 'headphone' | 'accessory' | 'neck';
-  value: CubeSkinId | HeadphoneColorId | AccessoryId | NeckGearId;
+  slot: 'skin' | 'headphone' | 'accessory' | 'face' | 'neck';
+  value: CubeSkinId | HeadphoneColorId | AccessoryId | FaceGearId | NeckGearId;
   name: string;
   price: number;
   swatch: string;
@@ -40,39 +63,57 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: 'skin:coral', slot: 'skin', value: 'coral', name: '經典珊瑚橘', price: 0, swatch: '#ff6b4a' },
   { id: 'skin:sky', slot: 'skin', value: 'sky', name: '晴空藍方塊', price: 30, swatch: '#38bdf8' },
   { id: 'skin:mint', slot: 'skin', value: 'mint', name: '蘇打薄荷方塊', price: 45, swatch: '#34d399' },
+  { id: 'skin:sakura', slot: 'skin', value: 'sakura', name: '櫻花草莓牛奶', price: 50, swatch: '#f472b6' },
   { id: 'skin:grape', slot: 'skin', value: 'grape', name: '電音葡萄紫', price: 60, swatch: '#a78bfa' },
+  { id: 'skin:midnight', slot: 'skin', value: 'midnight', name: '極夜星空藍', price: 80, swatch: '#312e81' },
   { id: 'skin:gold', slot: 'skin', value: 'gold', name: '傳說黃金方塊', price: 100, swatch: '#fbbf24' },
 
   // Headphones
   { id: 'hp:mint', slot: 'headphone', value: 'mint', name: '薄荷綠耳罩', price: 0, swatch: '#2dd4bf' },
   { id: 'hp:sakura', slot: 'headphone', value: 'sakura', name: '櫻花粉耳罩', price: 35, swatch: '#fb7185' },
+  { id: 'hp:ocean', slot: 'headphone', value: 'ocean', name: '深海寶藍耳罩', price: 45, swatch: '#3b82f6' },
   { id: 'hp:amber', slot: 'headphone', value: 'amber', name: '琥珀金耳罩', price: 50, swatch: '#fbbf24' },
+  { id: 'hp:crimson', slot: 'headphone', value: 'crimson', name: '烈焰電競紅', price: 65, swatch: '#ef4444' },
   { id: 'hp:cyber', slot: 'headphone', value: 'cyber', name: '賽博霓虹紫', price: 70, swatch: '#c084fc' },
 
-  // Head & Face Accessories
-  { id: 'acc:none', slot: 'accessory', value: 'none', name: '無頭臉配件', price: 0, swatch: '#475569' },
+  // Headwear Accessories
+  { id: 'acc:none', slot: 'accessory', value: 'none', name: '無頭飾', price: 0, swatch: '#475569' },
   { id: 'acc:sprout', slot: 'accessory', value: 'sprout', name: '頭頂小嫩芽', price: 25, swatch: '#4ade80' },
   { id: 'acc:cat-ears', slot: 'accessory', value: 'cat-ears', name: '萌萌貓耳朵', price: 40, swatch: '#f472b6' },
-  { id: 'acc:shades', slot: 'accessory', value: 'shades', name: '酷炫墨鏡', price: 55, swatch: '#0f172a' },
+  { id: 'acc:bunny-ears', slot: 'accessory', value: 'bunny-ears', name: '甜心長兔耳', price: 45, swatch: '#fda4af' },
+  { id: 'acc:beret', slot: 'accessory', value: 'beret', name: '法式文青貝雷帽', price: 55, swatch: '#be123c' },
+  { id: 'acc:wizard-hat', slot: 'accessory', value: 'wizard-hat', name: '魔法師星尖帽', price: 70, swatch: '#6366f1' },
   { id: 'acc:halo', slot: 'accessory', value: 'halo', name: '靈感小光環', price: 75, swatch: '#fde047' },
   { id: 'acc:crown', slot: 'accessory', value: 'crown', name: '學霸小皇冠', price: 90, swatch: '#facc15' },
 
-  // Neck & Chest Gear (can stack with head/face accessory!)
+  // Face & Glasses Gear
+  { id: 'face:none', slot: 'face', value: 'none', name: '無眼鏡/臉飾', price: 0, swatch: '#475569' },
+  { id: 'face:blush-stars', slot: 'face', value: 'blush-stars', name: '元氣星星貼紙', price: 30, swatch: '#fde047' },
+  { id: 'face:round-glasses', slot: 'face', value: 'round-glasses', name: '學院圓眼鏡', price: 45, swatch: '#cbd5e1' },
+  { id: 'face:shades', slot: 'face', value: 'shades', name: '酷炫黑墨鏡', price: 55, swatch: '#0f172a' },
+  { id: 'face:star-glasses', slot: 'face', value: 'star-glasses', name: '派對星星鏡', price: 70, swatch: '#ec4899' },
+  { id: 'face:monocle', slot: 'face', value: 'monocle', name: '紳士金單片鏡', price: 80, swatch: '#eab308' },
+
+  // Neck & Chest Gear
   { id: 'neck:none', slot: 'neck', value: 'none', name: '無頸胸配件', price: 0, swatch: '#475569' },
   { id: 'neck:bowtie', slot: 'neck', value: 'bowtie', name: '紳士紅領結', price: 35, swatch: '#ef4444' },
   { id: 'neck:scarf', slot: 'neck', value: 'scarf', name: '暖暖學院圍巾', price: 50, swatch: '#f97316' },
+  { id: 'neck:flower-pin', slot: 'neck', value: 'flower-pin', name: '向日葵胸針', price: 55, swatch: '#facc15' },
   { id: 'neck:star-badge', slot: 'neck', value: 'star-badge', name: '閃耀榮譽星章', price: 65, swatch: '#38bdf8' },
+  { id: 'neck:medal', slot: 'neck', value: 'medal', name: '詞根大師金牌', price: 85, swatch: '#fbbf24' },
+  { id: 'neck:cape', slot: 'neck', value: 'cape', name: '小小英雄披風', price: 95, swatch: '#dc2626' },
 ];
 
 const GAME_STORAGE_KEY = 'cubelingua_game_progress_v1';
 
 const DEFAULT_STATE: GameProgressState = {
   coins: 30, // starter coins so players can try the shop early!
-  unlockedIds: ['skin:coral', 'hp:mint', 'acc:none', 'neck:none'],
+  unlockedIds: ['skin:coral', 'hp:mint', 'acc:none', 'face:none', 'neck:none'],
   loadout: {
     skin: 'coral',
     headphone: 'mint',
     accessory: 'none',
+    face: 'none',
     neck: 'none',
   },
   stageRecords: {},
@@ -105,13 +146,22 @@ export function loadGameProgress(): GameProgressState {
     const parsed = JSON.parse(raw) as Partial<GameProgressState>;
     const today = getTodayKey();
     const sameDay = parsed.lastPlayedDate === today;
+    const migratedUnlocked = [...DEFAULT_STATE.unlockedIds, ...(parsed.unlockedIds ?? [])].map(
+      (id) => (id === 'acc:shades' ? 'face:shades' : id)
+    );
+    const mergedLoadout = {
+      ...DEFAULT_STATE.loadout,
+      ...(parsed.loadout ?? {}),
+    } as CubeLoadout;
+    if ((mergedLoadout.accessory as string) === 'shades') {
+      mergedLoadout.accessory = 'none';
+      mergedLoadout.face = 'shades';
+    }
     return {
       ...DEFAULT_STATE,
       ...parsed,
-      loadout: { ...DEFAULT_STATE.loadout, ...(parsed.loadout ?? {}) },
-      unlockedIds: Array.from(
-        new Set([...DEFAULT_STATE.unlockedIds, ...(parsed.unlockedIds ?? [])])
-      ),
+      loadout: mergedLoadout,
+      unlockedIds: Array.from(new Set(migratedUnlocked)),
       todayAnswered: sameDay ? parsed.todayAnswered ?? 0 : 0,
     };
   } catch {
