@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   BookOpen,
-  Flame,
   Gift,
   MapPin,
   Shirt,
@@ -93,28 +92,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
               <br />
               不用死背，用幾何拆字與情境聲音記進腦海！
             </p>
-
-            <div className="hud-stats" style={{ marginTop: 14 }}>
-              <span className="stat-badge streak">
-                <Flame size={15} /> 打卡 {gameProgress.dailyStreak} 天
-              </span>
-              <span className="stat-badge">
-                ⭐ {totalStars} / {maxStars} 顆星
-              </span>
-              <button
-                type="button"
-                className="stat-badge"
-                style={{
-                  cursor: 'pointer',
-                  background: 'linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(244, 114, 182, 0.2))',
-                  borderColor: 'rgba(251, 191, 36, 0.6)',
-                  color: '#fde68a',
-                }}
-                onClick={onOpenShop}
-              >
-                <Shirt size={14} /> 方塊造型屋（🪙 {gameProgress.coins}）
-              </button>
-            </div>
           </div>
         </div>
 

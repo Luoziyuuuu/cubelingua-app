@@ -12,6 +12,7 @@ import {
   Shirt,
   Trophy,
   Volume2,
+  VolumeX,
   X,
   Zap,
 } from 'lucide-react';
@@ -64,6 +65,7 @@ export const App: React.FC = () => {
     loadGameProgress()
   );
   const [shopOpen, setShopOpen] = useState(false);
+  const [sfxEnabled, setSfxEnabled] = useState(true);
   const [privacyOpen, setPrivacyOpen] = useState(false);
 
   // Scene App state
@@ -256,6 +258,9 @@ export const App: React.FC = () => {
             <span className="stat-badge streak" title="連續打卡天數">
               <Flame size={14} /> {gameProgress.dailyStreak} 天
             </span>
+            <span className="stat-badge" title="今日已答題數">
+              📝 今日 {gameProgress.todayAnswered} 題
+            </span>
             <span className="stat-badge" title="詞根關卡累積星等">
               ⭐ {totalStars}/{maxStars}
             </span>
@@ -276,6 +281,15 @@ export const App: React.FC = () => {
               title="打開方塊造型屋"
             >
               🪙 {gameProgress.coins} 金幣
+            </button>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setSfxEnabled((v) => !v)}
+              title={sfxEnabled ? '音效開（點擊靜音）' : '已靜音（點擊開啟）'}
+              aria-label="音效開關"
+            >
+              {sfxEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
             </button>
           </div>
         </header>
@@ -308,6 +322,7 @@ export const App: React.FC = () => {
           onUpdateGameProgress={setGameProgress}
           onOpenShop={() => setShopOpen(true)}
           launchRequest={quizLaunchReq}
+          sfxEnabled={sfxEnabled}
         />
       )}
 

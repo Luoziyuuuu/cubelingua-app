@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   Award,
   CheckCircle2,
-  Flame,
   Heart,
   Map,
   Puzzle,
@@ -11,9 +10,7 @@ import {
   Star,
   Timer,
   Volume2,
-  VolumeX,
   XCircle,
-  Zap,
 } from 'lucide-react';
 import { rootAffixLessons } from '../data/rootAffixLessons';
 import { RootAffixCard } from '../data/types';
@@ -65,6 +62,7 @@ interface RootQuizProps {
   onUpdateGameProgress: (next: GameProgressState) => void;
   onOpenShop: () => void;
   launchRequest?: { targetId: string; nonce: number } | null;
+  sfxEnabled?: boolean;
 }
 
 function shuffle<T>(arr: T[]): T[] {
@@ -93,6 +91,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
   onUpdateGameProgress,
   onOpenShop,
   launchRequest,
+  sfxEnabled = true,
 }) => {
   const [playMode, setPlayMode] = useState<PlayMode>('stage-map');
   const [activeStageId, setActiveStageId] = useState<string>('all');
@@ -100,7 +99,6 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
   const [activePoolOverride, setActivePoolOverride] = useState<QuizItem[] | null>(null);
   const [quizTypeFilter, setQuizTypeFilter] = useState<'mixed' | QuizQuestionType>('mixed');
   const [showRootHint, setShowRootHint] = useState<boolean>(false);
-  const [sfxEnabled, setSfxEnabled] = useState<boolean>(true);
   const [rushMode, setRushMode] = useState<boolean>(false);
   const [timeLeft, setTimeLeft] = useState<number>(60);
 
@@ -429,82 +427,45 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
 
   return (
     <div className="quiz-layout">
-      {/* Persistent Game HUD */}
-      <div className="panel game-hud">
-        <div className="hud-stats">
-          <span className="stat-badge streak">
-            <Flame size={15} /> 打卡 {gameProgress.dailyStreak} 天
-          </span>
-          <span className="stat-badge">
-            今日已答 {gameProgress.todayAnswered} 題
-          </span>
-          <button
-            type="button"
-            className="stat-badge coin-btn"
-            onClick={onOpenShop}
-          >
-            🪙 {gameProgress.coins} 金幣 · 換造型
-          </button>
-        </div>
-
-        <div className="hud-actions">
-          {dueIds.length > 0 && (
-            <button
-              type="button"
-              className="icon-btn btn-amber-glow"
-              onClick={() => startStage('due-review')}
-            >
-              <Zap size={15} /> 待複習 ({dueIds.length})
-            </button>
-          )}
+      {playMode !== 'stage-map' && (
+        <div style={{ display: 'flex', justifyContent: 'flex-start', marginBottom: 12 }}>
           <button
             type="button"
             className="icon-btn"
-            onClick={() => setSfxEnabled((v) => !v)}
-            title="音效開關"
+            onClick={() => setPlayMode('stage-map')}
           >
-            {sfxEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
-            {sfxEnabled ? '音效開' : '靜音'}
+            <Map size={15} /> 回關卡地圖
           </button>
-          {playMode !== 'stage-map' && (
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={() => setPlayMode('stage-map')}
-            >
-              <Map size={15} /> 關卡地圖
-            </button>
-          )}
         </div>
-      </div>
+      )}
 
       {/* ==================== STAGE MAP VIEW ==================== */}
       {playMode === 'stage-map' && (
         <div className="stage-map-wrap">
-          {(() => {
-            const earnedTotal = rootAffixLessons.reduce(
-              (acc, l) => acc + (gameProgress.stageRecords[l.id]?.stars ?? 0),
-              0
-            );
-            const maxPossible = rootAffixLessons.length * 3;
-            const masteryPct = Math.round((earnedTotal / maxPossible) * 100);
-            return (
-              <div className="panel" style={{ marginBottom: 14, padding: '14px 18px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, flexWrap: 'wrap', gap: 8 }}>
-                  <span style={{ fontWeight: 800, fontSize: '0.96rem' }}>
-                    🗺️ {rootAffixLessons.length} 關純詞根征服進度
-                  </span>
-                  <span style={{ color: '#fbbf24', fontWeight: 800, fontSize: '0.92rem' }}>
-                    ⭐ {earnedTotal} / {maxPossible} 顆星（{masteryPct}%）
-                  </span>
-                </div>
-                <div className="round-progress-track">
-                  <div className="round-progress-fill" style={{ width: `${masteryPct}%`, background: 'linear-gradient(90deg, #fbbf24, #2dd4bf)' }} />
-                </div>
-              </div>
-            );
-          })()}
           <div className="panel" style={{ marginBottom: 16 }}>
+            {(() => {
+              const earnedTotal = rootAffixLessons.reduce(
+                (acc, l) => acc + (gameProgress.stageRecords[l.id]?.stars ?? 0),
+                0
+              );
+              const maxPossible = rootAffixLessons.length * 3;
+              const masteryPct = Math.round((earnedTotal / maxPossible) * 100);
+              return (
+                <div style={{ marginBottom: 14, paddingBottom: 12, borderBottom: '1px solid #1e293b' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, fontSize: '0.86rem' }}>
+                    <span style={{ fontWeight: 700, color: '#cbd5e1' }}>
+                      🗺️ 關卡征服進度（{rootAffixLessons.length} 關 · {allItems.length} 字）
+                    </span>
+                    <span style={{ color: '#2dd4bf', fontWeight: 800 }}>
+                      {masteryPct}%
+                    </span>
+                  </div>
+                  <div className="round-progress-track">
+                    <div className="round-progress-fill" style={{ width: `${masteryPct}%`, background: 'linear-gradient(90deg, #fbbf24, #2dd4bf)' }} />
+                  </div>
+                </div>
+              );
+            })()}
             <div className="quiz-controls-bar">
               <div className="control-group">
                 <label htmlFor="map-stage-select" className="control-label">
