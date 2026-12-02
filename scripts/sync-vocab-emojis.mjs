@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { EXTRA_EXACT_WORD_EMOJI } from './exact-word-emoji-map.mjs';
 
 const ROOT = process.cwd();
 const TWEMOJI_DIR = path.join(ROOT, 'node_modules', '@twemoji', 'svg');
@@ -669,13 +670,15 @@ const CATEGORY_FALLBACK = {
   tech: ['1f4bb', '2699', '1f680', '1f916', '1f310'],
 };
 
+const ALL_EXACT = { ...EXACT_WORD_EMOJI, ...EXTRA_EXACT_WORD_EMOJI };
+
 function resolveHex(word, zh, category, extra = '') {
   const key = word.trim().toLowerCase();
-  if (EXACT_WORD_EMOJI[key]) return EXACT_WORD_EMOJI[key];
+  if (ALL_EXACT[key]) return ALL_EXACT[key];
 
-  // Try stripping simple plural/suffix variations
+  // Try stripping simple plural/suffix variations ONLY if exact key exists
   const singular = key.replace(/(s|es|ed|ing)$/, '');
-  if (EXACT_WORD_EMOJI[singular]) return EXACT_WORD_EMOJI[singular];
+  if (ALL_EXACT[singular]) return ALL_EXACT[singular];
 
   const hay = `${word} ${zh} ${extra}`;
   for (const rule of SEMANTIC_RULES) {
