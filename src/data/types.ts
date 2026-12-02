@@ -11,7 +11,10 @@ export type RootAnimationKind =
   | 'tract-pull'    // e.g. tract: pulling/attracting a block along track
   | 'press-squeeze' // e.g. press: pressing down onto a cushion/stamp
   | 'struct-stack'  // e.g. struct: stacking blocks into a structure
-  | 'rupt-break';   // e.g. rupt: breaking a bar apart with spark
+  | 'rupt-break'    // e.g. rupt: breaking a bar apart with spark
+  | 'mit-send'      // e.g. mit/ject: launching a parcel/beam across the stage
+  | 'dict-speak'    // e.g. dict/aud: radiating soundwaves from mascot
+  | 'pend-hang';    // e.g. pend: swinging pendulum attached from above
 
 export interface WordMorphemePart {
   text: string;

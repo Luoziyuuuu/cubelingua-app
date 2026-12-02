@@ -95,6 +95,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
 }) => {
   const [playMode, setPlayMode] = useState<PlayMode>('stage-map');
   const [activeStageId, setActiveStageId] = useState<string>('all');
+  const [stageSearch, setStageSearch] = useState<string>('');
   const [activePoolOverride, setActivePoolOverride] = useState<QuizItem[] | null>(null);
   const [quizTypeFilter, setQuizTypeFilter] = useState<'mixed' | QuizQuestionType>('mixed');
   const [showRootHint, setShowRootHint] = useState<boolean>(false);
@@ -459,18 +460,27 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                   value={activeStageId}
                   onChange={(e) => setActiveStageId(e.target.value)}
                 >
-                  <option value="all">全部詞根混合試煉（{allItems.length} 題庫）</option>
+                  <option value="all">全部 24 個詞根混合試煉（{allItems.length} 字）</option>
                   {rootAffixLessons.map((lesson, idx) => (
                     <option key={lesson.id} value={lesson.id}>
                       第 {idx + 1} 關：{lesson.title}
                     </option>
                   ))}
-                  {VOCAB_PACKS.map((pack) => (
-                    <option key={pack.id} value={`pack:${pack.id}`}>
-                      主題題庫：{pack.title}（{pack.countHint} 字隨機出題）
-                    </option>
-                  ))}
                 </select>
+              </div>
+
+              <div className="control-group">
+                <label htmlFor="stage-filter-input" className="control-label">
+                  搜尋詞根
+                </label>
+                <input
+                  id="stage-filter-input"
+                  type="search"
+                  className="quiz-select"
+                  placeholder="搜詞根或意思（如 vert、送、看）..."
+                  value={stageSearch}
+                  onChange={(e) => setStageSearch(e.target.value)}
+                />
               </div>
 
               <div className="control-group">
@@ -513,7 +523,22 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
           </div>
 
           <div className="stage-grid">
-            {rootAffixLessons.map((lesson, idx) => {
+            {rootAffixLessons
+              .map((lesson, idx) => ({ lesson, idx }))
+              .filter(({ lesson }) => {
+                const q = stageSearch.trim().toLowerCase();
+                if (!q) return true;
+                return (
+                  lesson.title.toLowerCase().includes(q) ||
+                  lesson.rootLabel.toLowerCase().includes(q) ||
+                  lesson.cards.some(
+                    (c) =>
+                      c.word.toLowerCase().includes(q) ||
+                      c.meaningZh.toLowerCase().includes(q)
+                  )
+                );
+              })
+              .map(({ lesson, idx }) => {
               const record = gameProgress.stageRecords[lesson.id];
               const stars = record?.stars ?? 0;
               return (

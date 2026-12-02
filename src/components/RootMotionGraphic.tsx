@@ -532,6 +532,85 @@ export const RootMotionGraphic: React.FC<RootMotionGraphicProps> = ({
     );
   }
 
+  if (animation === 'mit-send') {
+    const sendT = interpolate(frame, [12, Math.min(95, durationInFrames - 15)], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const pkgX = interpolate(sendT, [0, 1], [275, 610]);
+    const pkgY = 300 - Math.sin(sendT * Math.PI) * 95;
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <StudioTrack />
+        {/* Target receiver zone */}
+        <rect x={580} y={295} width={115} height={110} rx={18} fill="none" stroke="#64748b" strokeWidth={5} strokeDasharray="10 8" />
+        {/* Flight trail */}
+        <path
+          d="M 275 300 Q 442 150 610 300"
+          fill="none"
+          stroke={ACCENT_MINT}
+          strokeWidth={10}
+          strokeDasharray="14 10"
+          opacity={0.7}
+        />
+        {/* Flying parcel block */}
+        <rect
+          x={pkgX - 28}
+          y={pkgY - 28}
+          width={56}
+          height={56}
+          rx={14}
+          fill={ACCENT_AMBER}
+          stroke="#0f172a"
+          strokeWidth={4}
+          transform={`rotate(${sendT * 180} ${pkgX} ${pkgY})`}
+        />
+        <HeadphoneCube cx={195} cy={342} size={112} happy={sendT > 0.6} scale={entrance} loadout={loadout} />
+      </svg>
+    );
+  }
+
+  if (animation === 'dict-speak') {
+    const waveT = (frame % 60) / 60;
+    const w1 = interpolate(waveT, [0, 1], [0.4, 1.3]);
+    const o1 = interpolate(waveT, [0, 0.2, 1], [0, 0.9, 0]);
+    const waveT2 = ((frame + 30) % 60) / 60;
+    const w2 = interpolate(waveT2, [0, 1], [0.4, 1.3]);
+    const o2 = interpolate(waveT2, [0, 0.2, 1], [0, 0.9, 0]);
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <StudioTrack />
+        {/* Radiating speech waves */}
+        <g transform={`translate(350, 290) scale(${w1})`} opacity={o1}>
+          <path d="M 40 -70 A 90 90 0 0 1 40 70" fill="none" stroke={ACCENT_MINT} strokeWidth={14} strokeLinecap="round" />
+          <path d="M 85 -105 A 135 135 0 0 1 85 105" fill="none" stroke={ACCENT_AMBER} strokeWidth={12} strokeLinecap="round" />
+        </g>
+        <g transform={`translate(350, 290) scale(${w2})`} opacity={o2}>
+          <path d="M 40 -70 A 90 90 0 0 1 40 70" fill="none" stroke={ACCENT_MINT} strokeWidth={14} strokeLinecap="round" />
+        </g>
+        <HeadphoneCube cx={240} cy={336} size={116} happy scale={entrance} loadout={loadout} />
+      </svg>
+    );
+  }
+
+  if (animation === 'pend-hang') {
+    const swingDeg = Math.sin((frame / fps) * Math.PI * 1.4) * 26;
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        {/* Top anchor beam */}
+        <line x1={220} y1={48} x2={580} y2={48} stroke="#64748b" strokeWidth={12} strokeLinecap="round" />
+        <circle cx={400} cy={48} r={14} fill={ACCENT_AMBER} />
+        <g transform={`rotate(${swingDeg} 400 48)`}>
+          <line x1={400} y1={48} x2={400} y2={265} stroke={ACCENT_MINT} strokeWidth={8} strokeLinecap="round" />
+          <HeadphoneCube cx={400} cy={310} size={112} happy scale={entrance} loadout={loadout} />
+        </g>
+      </svg>
+    );
+  }
+
   // precede-walk: primary coral headphone cube steps ahead of secondary slate headphone cube
   const grayX = interpolate(frame, [10, 95], [140, 305], {
     extrapolateLeft: 'clamp',

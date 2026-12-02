@@ -4,6 +4,7 @@ import {
   CubeLoadout,
   CubeSkinId,
   HeadphoneColorId,
+  NeckGearId,
 } from '../app/gameState';
 
 export interface HeadphoneCubeProps {
@@ -82,6 +83,63 @@ const AccessoryLayer: React.FC<{ accessory: AccessoryId; size: number }> = ({
     );
   }
 
+  if (accessory === 'cat-ears') {
+    return (
+      <g>
+        {/* Left cat ear */}
+        <polygon
+          points={`${-half * 0.72},${-half + 4} ${-half * 0.54},${-half - size * 0.24} ${-half * 0.24},${-half + 2}`}
+          fill="#1e293b"
+          stroke="#f472b6"
+          strokeWidth={size * 0.028}
+          strokeLinejoin="round"
+        />
+        <polygon
+          points={`${-half * 0.64},${-half + 1} ${-half * 0.52},${-half - size * 0.14} ${-half * 0.34},${-half + 1}`}
+          fill="#fda4af"
+        />
+        {/* Right cat ear */}
+        <polygon
+          points={`${half * 0.24},${-half + 2} ${half * 0.54},${-half - size * 0.24} ${half * 0.72},${-half + 4}`}
+          fill="#1e293b"
+          stroke="#f472b6"
+          strokeWidth={size * 0.028}
+          strokeLinejoin="round"
+        />
+        <polygon
+          points={`${half * 0.34},${-half + 1} ${half * 0.52},${-half - size * 0.14} ${half * 0.64},${-half + 1}`}
+          fill="#fda4af"
+        />
+      </g>
+    );
+  }
+
+  if (accessory === 'halo') {
+    return (
+      <g transform={`translate(0, ${-half - size * 0.31})`}>
+        <ellipse
+          cx={0}
+          cy={0}
+          rx={size * 0.26}
+          ry={size * 0.065}
+          fill="none"
+          stroke="#fef08a"
+          strokeWidth={size * 0.065}
+          opacity={0.45}
+        />
+        <ellipse
+          cx={0}
+          cy={0}
+          rx={size * 0.26}
+          ry={size * 0.065}
+          fill="none"
+          stroke="#facc15"
+          strokeWidth={size * 0.036}
+        />
+      </g>
+    );
+  }
+
   if (accessory === 'shades') {
     return (
       <g>
@@ -120,6 +178,86 @@ const AccessoryLayer: React.FC<{ accessory: AccessoryId; size: number }> = ({
   return null;
 };
 
+const NeckGearLayer: React.FC<{ neck: NeckGearId; size: number }> = ({ neck, size }) => {
+  const half = size / 2;
+  if (neck === 'bowtie') {
+    return (
+      <g transform={`translate(0, ${half - size * 0.02})`}>
+        <polygon
+          points={`${-size * 0.16},${-size * 0.08} 0,0 ${-size * 0.16},${size * 0.08}`}
+          fill="#ef4444"
+          stroke="#7f1d1d"
+          strokeWidth={size * 0.02}
+          strokeLinejoin="round"
+        />
+        <polygon
+          points={`${size * 0.16},${-size * 0.08} 0,0 ${size * 0.16},${size * 0.08}`}
+          fill="#ef4444"
+          stroke="#7f1d1d"
+          strokeWidth={size * 0.02}
+          strokeLinejoin="round"
+        />
+        <circle cx={0} cy={0} r={size * 0.048} fill="#fca5a5" stroke="#7f1d1d" strokeWidth={size * 0.02} />
+      </g>
+    );
+  }
+
+  if (neck === 'scarf') {
+    return (
+      <g>
+        <rect
+          x={-half + size * 0.06}
+          y={half - size * 0.11}
+          width={size - size * 0.12}
+          height={size * 0.14}
+          rx={size * 0.06}
+          fill="#ea580c"
+          stroke="#7c2d12"
+          strokeWidth={size * 0.022}
+        />
+        <rect
+          x={size * 0.12}
+          y={half - size * 0.02}
+          width={size * 0.14}
+          height={size * 0.18}
+          rx={size * 0.04}
+          transform={`rotate(-10 ${size * 0.19} ${half + size * 0.07})`}
+          fill="#f97316"
+          stroke="#7c2d12"
+          strokeWidth={size * 0.02}
+        />
+        <line
+          x1={-half * 0.45}
+          y1={half - size * 0.04}
+          x2={half * 0.45}
+          y2={half - size * 0.04}
+          stroke="#fed7aa"
+          strokeWidth={size * 0.025}
+          strokeLinecap="round"
+        />
+      </g>
+    );
+  }
+
+  if (neck === 'star-badge') {
+    const rOuter = size * 0.11;
+    const rInner = size * 0.048;
+    const pts = Array.from({ length: 10 }, (_, idx) => {
+      const ang = -Math.PI / 2 + (idx * Math.PI) / 5;
+      const r = idx % 2 === 0 ? rOuter : rInner;
+      return `${(Math.cos(ang) * r).toFixed(2)},${(Math.sin(ang) * r).toFixed(2)}`;
+    }).join(' ');
+    return (
+      <g transform={`translate(${size * 0.25}, ${half - size * 0.14})`}>
+        <circle cx={0} cy={0} r={size * 0.12} fill="#0284c7" stroke="#bae6fd" strokeWidth={size * 0.02} />
+        <polygon points={pts} fill="#fde047" stroke="#a16207" strokeWidth={size * 0.015} />
+      </g>
+    );
+  }
+
+  return null;
+};
+
 /**
  * CubeLingua original mascot: a rounded-square character wearing sleek headphones.
  */
@@ -149,6 +287,8 @@ export const HeadphoneCube: React.FC<HeadphoneCubeProps> = ({
 
   const accessory: AccessoryId =
     variant === 'primary' ? loadout?.accessory ?? 'none' : 'none';
+  const neck: NeckGearId =
+    variant === 'primary' ? loadout?.neck ?? 'none' : 'none';
 
   const bandStroke = '#0f172a';
 
@@ -265,7 +405,8 @@ export const HeadphoneCube: React.FC<HeadphoneCubeProps> = ({
         </>
       )}
 
-      {/* Optional equipped accessory */}
+      {/* Optional equipped accessories (head/face + neck/chest can stack) */}
+      <NeckGearLayer neck={neck} size={size} />
       <AccessoryLayer accessory={accessory} size={size} />
     </g>
   );

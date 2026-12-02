@@ -1,17 +1,19 @@
 export type CubeSkinId = 'coral' | 'sky' | 'grape' | 'mint' | 'gold';
 export type HeadphoneColorId = 'mint' | 'amber' | 'sakura' | 'cyber';
-export type AccessoryId = 'none' | 'shades' | 'crown' | 'sprout';
+export type AccessoryId = 'none' | 'shades' | 'crown' | 'sprout' | 'cat-ears' | 'halo';
+export type NeckGearId = 'none' | 'bowtie' | 'scarf' | 'star-badge';
 
 export interface CubeLoadout {
   skin: CubeSkinId;
   headphone: HeadphoneColorId;
   accessory: AccessoryId;
+  neck?: NeckGearId;
 }
 
 export interface ShopItem {
   id: string;
-  slot: 'skin' | 'headphone' | 'accessory';
-  value: CubeSkinId | HeadphoneColorId | AccessoryId;
+  slot: 'skin' | 'headphone' | 'accessory' | 'neck';
+  value: CubeSkinId | HeadphoneColorId | AccessoryId | NeckGearId;
   name: string;
   price: number;
   swatch: string;
@@ -47,22 +49,31 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: 'hp:amber', slot: 'headphone', value: 'amber', name: '琥珀金耳罩', price: 50, swatch: '#fbbf24' },
   { id: 'hp:cyber', slot: 'headphone', value: 'cyber', name: '賽博霓虹紫', price: 70, swatch: '#c084fc' },
 
-  // Accessories
-  { id: 'acc:none', slot: 'accessory', value: 'none', name: '無配件', price: 0, swatch: '#475569' },
+  // Head & Face Accessories
+  { id: 'acc:none', slot: 'accessory', value: 'none', name: '無頭臉配件', price: 0, swatch: '#475569' },
   { id: 'acc:sprout', slot: 'accessory', value: 'sprout', name: '頭頂小嫩芽', price: 25, swatch: '#4ade80' },
+  { id: 'acc:cat-ears', slot: 'accessory', value: 'cat-ears', name: '萌萌貓耳朵', price: 40, swatch: '#f472b6' },
   { id: 'acc:shades', slot: 'accessory', value: 'shades', name: '酷炫墨鏡', price: 55, swatch: '#0f172a' },
+  { id: 'acc:halo', slot: 'accessory', value: 'halo', name: '靈感小光環', price: 75, swatch: '#fde047' },
   { id: 'acc:crown', slot: 'accessory', value: 'crown', name: '學霸小皇冠', price: 90, swatch: '#facc15' },
+
+  // Neck & Chest Gear (can stack with head/face accessory!)
+  { id: 'neck:none', slot: 'neck', value: 'none', name: '無頸胸配件', price: 0, swatch: '#475569' },
+  { id: 'neck:bowtie', slot: 'neck', value: 'bowtie', name: '紳士紅領結', price: 35, swatch: '#ef4444' },
+  { id: 'neck:scarf', slot: 'neck', value: 'scarf', name: '暖暖學院圍巾', price: 50, swatch: '#f97316' },
+  { id: 'neck:star-badge', slot: 'neck', value: 'star-badge', name: '閃耀榮譽星章', price: 65, swatch: '#38bdf8' },
 ];
 
 const GAME_STORAGE_KEY = 'cubelingua_game_progress_v1';
 
 const DEFAULT_STATE: GameProgressState = {
   coins: 30, // starter coins so players can try the shop early!
-  unlockedIds: ['skin:coral', 'hp:mint', 'acc:none'],
+  unlockedIds: ['skin:coral', 'hp:mint', 'acc:none', 'neck:none'],
   loadout: {
     skin: 'coral',
     headphone: 'mint',
     accessory: 'none',
+    neck: 'none',
   },
   stageRecords: {},
   dailyStreak: 0,

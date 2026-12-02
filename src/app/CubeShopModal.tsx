@@ -6,6 +6,7 @@ import {
   CubeSkinId,
   GameProgressState,
   HeadphoneColorId,
+  NeckGearId,
   SHOP_ITEMS,
   ShopItem,
 } from './gameState';
@@ -25,43 +26,45 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
   const isEquipped = (item: ShopItem) => {
     if (item.slot === 'skin') return progress.loadout.skin === item.value;
     if (item.slot === 'headphone') return progress.loadout.headphone === item.value;
+    if (item.slot === 'neck') return (progress.loadout.neck ?? 'none') === item.value;
     return progress.loadout.accessory === item.value;
   };
 
+  const applySlotValue = (item: ShopItem) => {
+    const nextLoadout = { ...progress.loadout };
+    if (item.slot === 'skin') nextLoadout.skin = item.value as CubeSkinId;
+    if (item.slot === 'headphone') nextLoadout.headphone = item.value as HeadphoneColorId;
+    if (item.slot === 'accessory') nextLoadout.accessory = item.value as AccessoryId;
+    if (item.slot === 'neck') nextLoadout.neck = item.value as NeckGearId;
+    return nextLoadout;
+  };
+
   const handleSelectItem = (item: ShopItem) => {
-    const unlocked = progress.unlockedIds.includes(item.id);
+    const unlocked = item.price === 0 || progress.unlockedIds.includes(item.id);
     if (!unlocked) {
       if (progress.coins < item.price) return;
       playUnlockSparkle();
-      const nextLoadout = { ...progress.loadout };
-      if (item.slot === 'skin') nextLoadout.skin = item.value as CubeSkinId;
-      if (item.slot === 'headphone') nextLoadout.headphone = item.value as HeadphoneColorId;
-      if (item.slot === 'accessory') nextLoadout.accessory = item.value as AccessoryId;
-
       onUpdateProgress({
         ...progress,
         coins: progress.coins - item.price,
         unlockedIds: [...progress.unlockedIds, item.id],
-        loadout: nextLoadout,
+        loadout: applySlotValue(item),
       });
       return;
     }
 
     playClickTick();
-    const nextLoadout = { ...progress.loadout };
-    if (item.slot === 'skin') nextLoadout.skin = item.value as CubeSkinId;
-    if (item.slot === 'headphone') nextLoadout.headphone = item.value as HeadphoneColorId;
-    if (item.slot === 'accessory') nextLoadout.accessory = item.value as AccessoryId;
     onUpdateProgress({
       ...progress,
-      loadout: nextLoadout,
+      loadout: applySlotValue(item),
     });
   };
 
   const sections: { title: string; slot: ShopItem['slot'] }[] = [
     { title: '方塊外觀顏色', slot: 'skin' },
     { title: '耳罩款式配色', slot: 'headphone' },
-    { title: '頭頂／臉部配件', slot: 'accessory' },
+    { title: '頭頂／臉部配件（可與頸胸配件疊穿）', slot: 'accessory' },
+    { title: '頸部／胸前配件（可與頭臉配件疊穿）', slot: 'neck' },
   ];
 
   return (
@@ -98,7 +101,7 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
             </div>
             <div className="shop-grid">
               {SHOP_ITEMS.filter((i) => i.slot === sec.slot).map((item) => {
-                const unlocked = progress.unlockedIds.includes(item.id);
+                const unlocked = item.price === 0 || progress.unlockedIds.includes(item.id);
                 const equipped = isEquipped(item);
                 const canAfford = progress.coins >= item.price;
 

@@ -900,5 +900,915 @@
         "durationSec": 5.5
       }
     ]
+  },
+  {
+    "id": "mit-family",
+    "title": "詞根 mit / miss 家族（送／派）",
+    "subtitle": "mit 與 miss 都代表「送出去、派遣」，放出光線是 emit，送出任務就是 mission。",
+    "rootLabel": "mit / miss = 送 (send)",
+    "cards": [
+      {
+        "id": "admit",
+        "word": "admit",
+        "partOfSpeech": "動詞",
+        "ipa": "/ədˈmɪt/",
+        "meaningZh": "承認；准許進入",
+        "otherMeanings": ["接納"],
+        "parts": [
+          { "text": "ad", "meaning": "朝向", "highlight": false },
+          { "text": "mit", "meaning": "送入", "highlight": true }
+        ],
+        "exampleEn": "He was brave enough to admit his mistake.",
+        "exampleZh": "他很勇敢地承認了自己的錯誤。",
+        "highlightToken": "admit",
+        "animation": "mit-send",
+        "durationSec": 5.5
+      },
+      {
+        "id": "emit",
+        "word": "emit",
+        "partOfSpeech": "動詞",
+        "ipa": "/iˈmɪt/",
+        "meaningZh": "發出；排放",
+        "otherMeanings": ["散發（光／熱）"],
+        "parts": [
+          { "text": "e", "meaning": "向外", "highlight": false },
+          { "text": "mit", "meaning": "送出", "highlight": true }
+        ],
+        "exampleEn": "Electric cars emit zero tailpipe exhaust.",
+        "exampleZh": "電動車不會排出廢氣。",
+        "highlightToken": "emit",
+        "animation": "ex-out",
+        "durationSec": 5.5
+      },
+      {
+        "id": "permit",
+        "word": "permit",
+        "partOfSpeech": "動詞 / 名詞",
+        "ipa": "/pərˈmɪt/",
+        "meaningZh": "允許；許可證",
+        "otherMeanings": ["准許"],
+        "parts": [
+          { "text": "per", "meaning": "徹底放行", "highlight": false },
+          { "text": "mit", "meaning": "送", "highlight": true }
+        ],
+        "exampleEn": "Parking is not permitted in front of the gate.",
+        "exampleZh": "大門口前面禁止停車。",
+        "highlightToken": "permit",
+        "animation": "mit-send",
+        "durationSec": 5.5
+      },
+      {
+        "id": "mission",
+        "word": "mission",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈmɪʃən/",
+        "meaningZh": "任務；使命",
+        "otherMeanings": ["代表團"],
+        "parts": [
+          { "text": "miss", "meaning": "派遣", "highlight": true },
+          { "text": "ion", "meaning": "名詞字尾", "highlight": false }
+        ],
+        "exampleEn": "Our mission is making vocabulary study fun.",
+        "exampleZh": "我們的使命是讓背單字變得有趣。",
+        "highlightToken": "mission",
+        "animation": "mit-send",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "dict-family",
+    "title": "詞根 dict 家族（說）",
+    "subtitle": "dict 就是「說話」，預先說出來是 predict（預測），反著說是 contradict。",
+    "rootLabel": "dict = 說 (say / speak)",
+    "cards": [
+      {
+        "id": "predict",
+        "word": "predict",
+        "partOfSpeech": "動詞",
+        "ipa": "/prɪˈdɪkt/",
+        "meaningZh": "預測；預言",
+        "otherMeanings": ["預報"],
+        "parts": [
+          { "text": "pre", "meaning": "預先", "highlight": false },
+          { "text": "dict", "meaning": "說", "highlight": true }
+        ],
+        "exampleEn": "No one can predict the weather with certainty.",
+        "exampleZh": "沒人能百分之百準確預測天氣。",
+        "highlightToken": "predict",
+        "animation": "dict-speak",
+        "durationSec": 5.5
+      },
+      {
+        "id": "dictate",
+        "word": "dictate",
+        "partOfSpeech": "動詞",
+        "ipa": "/ˈdɪkteɪt/",
+        "meaningZh": "口述；支配",
+        "otherMeanings": ["下達命令"],
+        "parts": [
+          { "text": "dict", "meaning": "說", "highlight": true },
+          { "text": "ate", "meaning": "動詞字尾", "highlight": false }
+        ],
+        "exampleEn": "Speak slowly when you dictate meeting notes.",
+        "exampleZh": "口述會議筆記時請說慢一點。",
+        "highlightToken": "dictate",
+        "animation": "dict-speak",
+        "durationSec": 5.5
+      },
+      {
+        "id": "contradict",
+        "word": "contradict",
+        "partOfSpeech": "動詞",
+        "ipa": "/ˌkɑːntrəˈdɪkt/",
+        "meaningZh": "反駁；與…矛盾",
+        "otherMeanings": ["抵觸"],
+        "parts": [
+          { "text": "contra", "meaning": "相反", "highlight": false },
+          { "text": "dict", "meaning": "說", "highlight": true }
+        ],
+        "exampleEn": "His actions contradict his earlier promise.",
+        "exampleZh": "他的行為與先前的承諾互相矛盾。",
+        "highlightToken": "contradict",
+        "animation": "invert-flip",
+        "durationSec": 5.5
+      },
+      {
+        "id": "verdict",
+        "word": "verdict",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈvɜːrdɪkt/",
+        "meaningZh": "裁決；定論",
+        "otherMeanings": ["評斷"],
+        "parts": [
+          { "text": "ver", "meaning": "真實", "highlight": false },
+          { "text": "dict", "meaning": "說出", "highlight": true }
+        ],
+        "exampleEn": "The jury reached a unanimous verdict today.",
+        "exampleZh": "陪審團今天達成了無異議裁決。",
+        "highlightToken": "verdict",
+        "animation": "dict-speak",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "aud-family",
+    "title": "詞根 aud 家族（聽）",
+    "subtitle": "aud 代表「聽見」，把耳機戴起來記住 audio、觀眾 audience 與試鏡 audition！",
+    "rootLabel": "aud = 聽 (hear)",
+    "cards": [
+      {
+        "id": "audio",
+        "word": "audio",
+        "partOfSpeech": "名詞 / 形容詞",
+        "ipa": "/ˈɔːdiəʊ/",
+        "meaningZh": "音訊；聲音的",
+        "otherMeanings": ["音效"],
+        "parts": [
+          { "text": "aud", "meaning": "聽", "highlight": true },
+          { "text": "io", "meaning": "名詞字尾", "highlight": false }
+        ],
+        "exampleEn": "Tap the speaker icon to play the audio clip.",
+        "exampleZh": "點擊喇叭圖示播放語音片段。",
+        "highlightToken": "audio",
+        "animation": "dict-speak",
+        "durationSec": 5.5
+      },
+      {
+        "id": "audience",
+        "word": "audience",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈɔːdiəns/",
+        "meaningZh": "觀眾；聽眾",
+        "otherMeanings": ["讀者群"],
+        "parts": [
+          { "text": "aud", "meaning": "聽", "highlight": true },
+          { "text": "ience", "meaning": "群體", "highlight": false }
+        ],
+        "exampleEn": "Short videos engage a global audience.",
+        "exampleZh": "短影音能吸引全世界的觀眾。",
+        "highlightToken": "audience",
+        "animation": "dict-speak",
+        "durationSec": 5.5
+      },
+      {
+        "id": "audible",
+        "word": "audible",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˈɔːdəbl/",
+        "meaningZh": "聽得見的",
+        "otherMeanings": ["清楚可聞的"],
+        "parts": [
+          { "text": "aud", "meaning": "聽", "highlight": true },
+          { "text": "ible", "meaning": "可以的", "highlight": false }
+        ],
+        "exampleEn": "Speak clearly so your voice is audible.",
+        "exampleZh": "說話清楚一點讓大家聽得見。",
+        "highlightToken": "audible",
+        "animation": "dict-speak",
+        "durationSec": 5.5
+      },
+      {
+        "id": "audition",
+        "word": "audition",
+        "partOfSpeech": "名詞 / 動詞",
+        "ipa": "/ɔːˈdɪʃən/",
+        "meaningZh": "試鏡；試音",
+        "otherMeanings": ["甄選"],
+        "parts": [
+          { "text": "aud", "meaning": "聽審", "highlight": true },
+          { "text": "ition", "meaning": "名詞字尾", "highlight": false }
+        ],
+        "exampleEn": "She nailed her voice-acting audition yesterday.",
+        "exampleZh": "她昨天在配音試鏡中表現得非常出色。",
+        "highlightToken": "audition",
+        "animation": "dict-speak",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "ject-family",
+    "title": "詞根 ject 家族（投擲）",
+    "subtitle": "ject 代表「投、丟」，往前丟出計畫是 project，丟回去拒絕是 reject。",
+    "rootLabel": "ject = 投擲 (throw)",
+    "cards": [
+      {
+        "id": "inject",
+        "word": "inject",
+        "partOfSpeech": "動詞",
+        "ipa": "/ɪnˈdʒekt/",
+        "meaningZh": "注射；注入",
+        "otherMeanings": ["投入"],
+        "parts": [
+          { "text": "in", "meaning": "向內", "highlight": false },
+          { "text": "ject", "meaning": "投射", "highlight": true }
+        ],
+        "exampleEn": "Music injects energy into the whole lesson.",
+        "exampleZh": "音樂為整堂課注入了滿滿活力。",
+        "highlightToken": "inject",
+        "animation": "mit-send",
+        "durationSec": 5.5
+      },
+      {
+        "id": "project",
+        "word": "project",
+        "partOfSpeech": "名詞 / 動詞",
+        "ipa": "/ˈprɑːdʒekt/",
+        "meaningZh": "專案；投射",
+        "otherMeanings": ["規劃"],
+        "parts": [
+          { "text": "pro", "meaning": "向前", "highlight": false },
+          { "text": "ject", "meaning": "投出", "highlight": true }
+        ],
+        "exampleEn": "We built this learning project step by step.",
+        "exampleZh": "我們一步步把這個學習專案做出來了。",
+        "highlightToken": "project",
+        "animation": "mit-send",
+        "durationSec": 5.5
+      },
+      {
+        "id": "reject",
+        "word": "reject",
+        "partOfSpeech": "動詞",
+        "ipa": "/rɪˈdʒekt/",
+        "meaningZh": "拒絕；退回",
+        "otherMeanings": ["駁回"],
+        "parts": [
+          { "text": "re", "meaning": "往回", "highlight": false },
+          { "text": "ject", "meaning": "丟回", "highlight": true }
+        ],
+        "exampleEn": "Never give up if an idea is rejected once.",
+        "exampleZh": "就算點子被退回一次也別放棄。",
+        "highlightToken": "reject",
+        "animation": "revert-back",
+        "durationSec": 5.5
+      },
+      {
+        "id": "object",
+        "word": "object",
+        "partOfSpeech": "名詞 / 動詞",
+        "ipa": "/ˈɑːbdʒekt/",
+        "meaningZh": "物體；目標；反對",
+        "otherMeanings": ["物件"],
+        "parts": [
+          { "text": "ob", "meaning": "面對", "highlight": false },
+          { "text": "ject", "meaning": "擺放", "highlight": true }
+        ],
+        "exampleEn": "Tap any object in the store scene to listen.",
+        "exampleZh": "點擊商店場景裡的任何物品就能聽發音。",
+        "highlightToken": "object",
+        "animation": "spect-look",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "scrib-family",
+    "title": "詞根 scrib / script 家族（寫）",
+    "subtitle": "scrib 和 script 都代表「寫」，寫在下面就是訂閱 subscribe，寫好台詞就是 script。",
+    "rootLabel": "scrib / script = 寫 (write)",
+    "cards": [
+      {
+        "id": "describe",
+        "word": "describe",
+        "partOfSpeech": "動詞",
+        "ipa": "/dɪˈskraɪb/",
+        "meaningZh": "描述；形容",
+        "otherMeanings": ["描繪"],
+        "parts": [
+          { "text": "de", "meaning": "寫下來", "highlight": false },
+          { "text": "scribe", "meaning": "寫", "highlight": true }
+        ],
+        "exampleEn": "Describe what you see in the cafe picture.",
+        "exampleZh": "試著用英文描述咖啡廳圖片裡的畫面。",
+        "highlightToken": "describe",
+        "animation": "struct-stack",
+        "durationSec": 5.5
+      },
+      {
+        "id": "prescribe",
+        "word": "prescribe",
+        "partOfSpeech": "動詞",
+        "ipa": "/prɪˈskraɪb/",
+        "meaningZh": "開處方；規定",
+        "otherMeanings": ["開藥"],
+        "parts": [
+          { "text": "pre", "meaning": "預先", "highlight": false },
+          { "text": "scribe", "meaning": "寫", "highlight": true }
+        ],
+        "exampleEn": "The doctor prescribed cough syrup for me.",
+        "exampleZh": "醫生開了止咳糖漿給我。",
+        "highlightToken": "prescribe",
+        "animation": "precede-walk",
+        "durationSec": 5.5
+      },
+      {
+        "id": "subscribe",
+        "word": "subscribe",
+        "partOfSpeech": "動詞",
+        "ipa": "/səbˈskraɪb/",
+        "meaningZh": "訂閱；簽署",
+        "otherMeanings": ["贊同"],
+        "parts": [
+          { "text": "sub", "meaning": "在下方簽名", "highlight": false },
+          { "text": "scribe", "meaning": "寫", "highlight": true }
+        ],
+        "exampleEn": "Subscribe to CubeLingua for new word videos!",
+        "exampleZh": "訂閱方塊英語看更多新單字動畫！",
+        "highlightToken": "subscribe",
+        "animation": "sub-under",
+        "durationSec": 5.5
+      },
+      {
+        "id": "script",
+        "word": "script",
+        "partOfSpeech": "名詞",
+        "ipa": "/skrɪpt/",
+        "meaningZh": "劇本；腳本",
+        "otherMeanings": ["手寫字體"],
+        "parts": [{ "text": "script", "meaning": "寫出來的東西", "highlight": true }],
+        "exampleEn": "Write a short script before recording audio.",
+        "exampleZh": "錄音之前先寫一份簡短腳本。",
+        "highlightToken": "script",
+        "animation": "struct-stack",
+        "durationSec": 5.0
+      }
+    ]
+  },
+  {
+    "id": "pend-family",
+    "title": "詞根 pend 家族（懸掛／依賴）",
+    "subtitle": "pend 像擺錘一樣「掛在上面」，掛在別人身上就是依賴 depend，暫時掛起來就是 suspend。",
+    "rootLabel": "pend = 掛 (hang)",
+    "cards": [
+      {
+        "id": "depend",
+        "word": "depend",
+        "partOfSpeech": "動詞",
+        "ipa": "/dɪˈpend/",
+        "meaningZh": "依賴；取決於",
+        "otherMeanings": ["看情況"],
+        "parts": [
+          { "text": "de", "meaning": "向下", "highlight": false },
+          { "text": "pend", "meaning": "垂掛", "highlight": true }
+        ],
+        "exampleEn": "Success depends on steady five-minute habits.",
+        "exampleZh": "成功取決於每天五分鐘的穩定習慣。",
+        "highlightToken": "depend",
+        "animation": "pend-hang",
+        "durationSec": 5.5
+      },
+      {
+        "id": "suspend",
+        "word": "suspend",
+        "partOfSpeech": "動詞",
+        "ipa": "/səˈspend/",
+        "meaningZh": "暫停；懸掛",
+        "otherMeanings": ["中止"],
+        "parts": [
+          { "text": "sus", "meaning": "在下方", "highlight": false },
+          { "text": "pend", "meaning": "掛起", "highlight": true }
+        ],
+        "exampleEn": "They had to suspend service during updates.",
+        "exampleZh": "他們在系統更新期間必須暫停服務。",
+        "highlightToken": "suspend",
+        "animation": "pend-hang",
+        "durationSec": 5.5
+      },
+      {
+        "id": "independent",
+        "word": "independent",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˌɪndɪˈpendənt/",
+        "meaningZh": "獨立的；自主的",
+        "otherMeanings": ["不依賴他人的"],
+        "parts": [
+          { "text": "in", "meaning": "不", "highlight": false },
+          { "text": "de", "meaning": "下", "highlight": false },
+          { "text": "pend", "meaning": "靠", "highlight": true }
+        ],
+        "exampleEn": "She became an independent creator this year.",
+        "exampleZh": "她今年成為了一位獨立創作者。",
+        "highlightToken": "independent",
+        "animation": "ex-out",
+        "durationSec": 5.5
+      },
+      {
+        "id": "pending",
+        "word": "pending",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˈpendɪŋ/",
+        "meaningZh": "待處理的；懸而未決的",
+        "otherMeanings": ["等待審核"],
+        "parts": [
+          { "text": "pend", "meaning": "懸掛未定", "highlight": true },
+          { "text": "ing", "meaning": "進行中", "highlight": false }
+        ],
+        "exampleEn": "Your deployment status is currently pending.",
+        "exampleZh": "你的部署狀態目前正在等待完成。",
+        "highlightToken": "pending",
+        "animation": "pend-hang",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "fer-family",
+    "title": "詞根 fer 家族（拿／帶來）",
+    "subtitle": "fer 表示「拿、帶來」，先拿在手上就是偏好 prefer，大家帶來意見一起談就是 conference。",
+    "rootLabel": "fer = 拿／帶 (carry / bring)",
+    "cards": [
+      {
+        "id": "prefer",
+        "word": "prefer",
+        "partOfSpeech": "動詞",
+        "ipa": "/prɪˈfɜːr/",
+        "meaningZh": "偏好；更喜歡",
+        "otherMeanings": ["寧願"],
+        "parts": [
+          { "text": "pre", "meaning": "在先", "highlight": false },
+          { "text": "fer", "meaning": "拿", "highlight": true }
+        ],
+        "exampleEn": "Do you prefer listening quizzes or puzzles?",
+        "exampleZh": "你比較喜歡聽力測驗還是拼圖題？",
+        "highlightToken": "prefer",
+        "animation": "precede-walk",
+        "durationSec": 5.5
+      },
+      {
+        "id": "refer",
+        "word": "refer",
+        "partOfSpeech": "動詞",
+        "ipa": "/rɪˈfɜːr/",
+        "meaningZh": "參考；提到",
+        "otherMeanings": ["查閱"],
+        "parts": [
+          { "text": "re", "meaning": "回頭", "highlight": false },
+          { "text": "fer", "meaning": "帶回", "highlight": true }
+        ],
+        "exampleEn": "Refer to the word bank whenever you forget.",
+        "exampleZh": "忘記時隨時可以回頭查閱單字圖鑑。",
+        "highlightToken": "refer",
+        "animation": "revert-back",
+        "durationSec": 5.5
+      },
+      {
+        "id": "offer",
+        "word": "offer",
+        "partOfSpeech": "動詞 / 名詞",
+        "ipa": "/ˈɔːfər/",
+        "meaningZh": "提供；錄取通知",
+        "otherMeanings": ["主動給予"],
+        "parts": [
+          { "text": "of", "meaning": "朝向", "highlight": false },
+          { "text": "fer", "meaning": "帶來", "highlight": true }
+        ],
+        "exampleEn": "The cafe offers free Wi-Fi to every guest.",
+        "exampleZh": "這家咖啡廳提供每位客人免費 Wi-Fi。",
+        "highlightToken": "offer",
+        "animation": "mit-send",
+        "durationSec": 5.5
+      },
+      {
+        "id": "conference",
+        "word": "conference",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈkɑːnfərəns/",
+        "meaningZh": "大型會議；研討會",
+        "otherMeanings": ["會談"],
+        "parts": [
+          { "text": "con", "meaning": "一起", "highlight": false },
+          { "text": "fer", "meaning": "帶來意見", "highlight": true }
+        ],
+        "exampleEn": "She gave a great talk at the tech conference.",
+        "exampleZh": "她在科技研討會上發表了精彩演講。",
+        "highlightToken": "conference",
+        "animation": "dict-speak",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "tain-family",
+    "title": "詞根 tain 家族（握住／維持）",
+    "subtitle": "tain 就是「緊握、留住」，全部握在裡面是 contain，用手一直握著保養是 maintain。",
+    "rootLabel": "tain = 握／持 (hold)",
+    "cards": [
+      {
+        "id": "contain",
+        "word": "contain",
+        "partOfSpeech": "動詞",
+        "ipa": "/kənˈteɪn/",
+        "meaningZh": "包含；容納",
+        "otherMeanings": ["控制"],
+        "parts": [
+          { "text": "con", "meaning": "一起", "highlight": false },
+          { "text": "tain", "meaning": "裝握", "highlight": true }
+        ],
+        "exampleEn": "This dictionary contains over twelve hundred words.",
+        "exampleZh": "這本單字圖鑑收錄了超過一千兩百個單字。",
+        "highlightToken": "contain",
+        "animation": "press-squeeze",
+        "durationSec": 5.5
+      },
+      {
+        "id": "maintain",
+        "word": "maintain",
+        "partOfSpeech": "動詞",
+        "ipa": "/meɪnˈteɪn/",
+        "meaningZh": "維持；保養",
+        "otherMeanings": ["保持"],
+        "parts": [
+          { "text": "main", "meaning": "手", "highlight": false },
+          { "text": "tain", "meaning": "握住", "highlight": true }
+        ],
+        "exampleEn": "Answer one quiz daily to maintain your streak.",
+        "exampleZh": "每天做一題測驗就能維持你的連勝紀錄。",
+        "highlightToken": "maintain",
+        "animation": "root-spin",
+        "durationSec": 5.5
+      },
+      {
+        "id": "obtain",
+        "word": "obtain",
+        "partOfSpeech": "動詞",
+        "ipa": "/əbˈteɪn/",
+        "meaningZh": "獲得；取得",
+        "otherMeanings": ["贏得"],
+        "parts": [
+          { "text": "ob", "meaning": "朝向", "highlight": false },
+          { "text": "tain", "meaning": "拿取", "highlight": true }
+        ],
+        "exampleEn": "Obtain three stars by scoring ninety percent.",
+        "exampleZh": "正確率達九成就能獲得三顆星星。",
+        "highlightToken": "obtain",
+        "animation": "tract-pull",
+        "durationSec": 5.5
+      },
+      {
+        "id": "retain",
+        "word": "retain",
+        "partOfSpeech": "動詞",
+        "ipa": "/rɪˈteɪn/",
+        "meaningZh": "保留；記住",
+        "otherMeanings": ["留存"],
+        "parts": [
+          { "text": "re", "meaning": "往後留住", "highlight": false },
+          { "text": "tain", "meaning": "握住", "highlight": true }
+        ],
+        "exampleEn": "Visual scenes help you retain words longer.",
+        "exampleZh": "情境畫面能幫你把單字記得更久。",
+        "highlightToken": "retain",
+        "animation": "revert-back",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "vent-family",
+    "title": "詞根 vent 家族（來到／發生）",
+    "subtitle": "vent 代表「來」，搶先一步阻擋來臨是 prevent，走進腦海靈光一現是 invent。",
+    "rootLabel": "vent = 來 (come)",
+    "cards": [
+      {
+        "id": "prevent",
+        "word": "prevent",
+        "partOfSpeech": "動詞",
+        "ipa": "/prɪˈvent/",
+        "meaningZh": "預防；阻止",
+        "otherMeanings": ["防止"],
+        "parts": [
+          { "text": "pre", "meaning": "提前擋住", "highlight": false },
+          { "text": "vent", "meaning": "來到", "highlight": true }
+        ],
+        "exampleEn": "Wash your hands often to prevent catching colds.",
+        "exampleZh": "勤洗手能預防感冒。",
+        "highlightToken": "prevent",
+        "animation": "precede-walk",
+        "durationSec": 5.5
+      },
+      {
+        "id": "invent",
+        "word": "invent",
+        "partOfSpeech": "動詞",
+        "ipa": "/ɪnˈvent/",
+        "meaningZh": "發明；創設",
+        "otherMeanings": ["編造"],
+        "parts": [
+          { "text": "in", "meaning": "走進心裡", "highlight": false },
+          { "text": "vent", "meaning": "來到", "highlight": true }
+        ],
+        "exampleEn": "Who invented the first electric light bulb?",
+        "exampleZh": "是誰發明了第一顆電燈泡？",
+        "highlightToken": "invent",
+        "animation": "struct-stack",
+        "durationSec": 5.5
+      },
+      {
+        "id": "event",
+        "word": "event",
+        "partOfSpeech": "名詞",
+        "ipa": "/ɪˈvent/",
+        "meaningZh": "事件；活動",
+        "otherMeanings": ["賽事"],
+        "parts": [
+          { "text": "e", "meaning": "出來", "highlight": false },
+          { "text": "vent", "meaning": "發生", "highlight": true }
+        ],
+        "exampleEn": "The live English quiz event starts at eight.",
+        "exampleZh": "英語直播搶答活動在八點開始。",
+        "highlightToken": "event",
+        "animation": "ex-out",
+        "durationSec": 5.5
+      },
+      {
+        "id": "adventure",
+        "word": "adventure",
+        "partOfSpeech": "名詞",
+        "ipa": "/ədˈventʃər/",
+        "meaningZh": "冒險；奇遇",
+        "otherMeanings": ["歷險"],
+        "parts": [
+          { "text": "ad", "meaning": "朝向", "highlight": false },
+          { "text": "vent", "meaning": "前來", "highlight": true }
+        ],
+        "exampleEn": "Start your root vocabulary adventure today!",
+        "exampleZh": "今天就展開你的詞根單字大冒險吧！",
+        "highlightToken": "adventure",
+        "animation": "trans-across",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "mot-family",
+    "title": "詞根 mot 家族（移動／推動）",
+    "subtitle": "mot 代表「動」，往前推動是 promote，內心浮出波動就是 emotion（情緒）。",
+    "rootLabel": "mot = 動 (move)",
+    "cards": [
+      {
+        "id": "promote",
+        "word": "promote",
+        "partOfSpeech": "動詞",
+        "ipa": "/prəˈməʊt/",
+        "meaningZh": "促進；推廣；升遷",
+        "otherMeanings": ["宣傳"],
+        "parts": [
+          { "text": "pro", "meaning": "向前", "highlight": false },
+          { "text": "mote", "meaning": "推動", "highlight": true }
+        ],
+        "exampleEn": "Short clips promote your app to new learners.",
+        "exampleZh": "短影音能把你的 App 推廣給新學習者。",
+        "highlightToken": "promote",
+        "animation": "trans-across",
+        "durationSec": 5.5
+      },
+      {
+        "id": "remote",
+        "word": "remote",
+        "partOfSpeech": "形容詞 / 名詞",
+        "ipa": "/rɪˈməʊt/",
+        "meaningZh": "遙遠的；遠端的；遙控器",
+        "otherMeanings": ["遠距的"],
+        "parts": [
+          { "text": "re", "meaning": "遠離向後", "highlight": false },
+          { "text": "mote", "meaning": "移動", "highlight": true }
+        ],
+        "exampleEn": "Remote work allows flexible schedules.",
+        "exampleZh": "遠距工作讓人擁有彈性的時間安排。",
+        "highlightToken": "remote",
+        "animation": "revert-back",
+        "durationSec": 5.5
+      },
+      {
+        "id": "emotion",
+        "word": "emotion",
+        "partOfSpeech": "名詞",
+        "ipa": "/ɪˈməʊʃən/",
+        "meaningZh": "情緒；情感",
+        "otherMeanings": ["心情"],
+        "parts": [
+          { "text": "e", "meaning": "往外湧出", "highlight": false },
+          { "text": "mot", "meaning": "波動", "highlight": true }
+        ],
+        "exampleEn": "Cute cube faces express clear emotion.",
+        "exampleZh": "可愛的小方塊臉蛋展現出清楚的情緒。",
+        "highlightToken": "emotion",
+        "animation": "ex-out",
+        "durationSec": 5.5
+      },
+      {
+        "id": "motivate",
+        "word": "motivate",
+        "partOfSpeech": "動詞",
+        "ipa": "/ˈməʊtɪveɪt/",
+        "meaningZh": "激勵；驅動",
+        "otherMeanings": ["給動力"],
+        "parts": [
+          { "text": "mot", "meaning": "驅動", "highlight": true },
+          { "text": "ivate", "meaning": "使…", "highlight": false }
+        ],
+        "exampleEn": "Game stars motivate learners to come back.",
+        "exampleZh": "遊戲星星能激勵學習者每天回來。",
+        "highlightToken": "motivate",
+        "animation": "mit-send",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "form-family",
+    "title": "詞根 form 家族（形狀／塑形）",
+    "subtitle": "form 就是「形狀」，重新塑形是 reform，跨越變換外型就是 transform！",
+    "rootLabel": "form = 形狀 (shape)",
+    "cards": [
+      {
+        "id": "reform",
+        "word": "reform",
+        "partOfSpeech": "動詞 / 名詞",
+        "ipa": "/rɪˈfɔːrm/",
+        "meaningZh": "改革；改善",
+        "otherMeanings": ["重塑"],
+        "parts": [
+          { "text": "re", "meaning": "重新", "highlight": false },
+          { "text": "form", "meaning": "塑形", "highlight": true }
+        ],
+        "exampleEn": "Education reform makes learning more engaging.",
+        "exampleZh": "教育改革讓學習變得更有吸引力。",
+        "highlightToken": "reform",
+        "animation": "root-spin",
+        "durationSec": 5.5
+      },
+      {
+        "id": "inform",
+        "word": "inform",
+        "partOfSpeech": "動詞",
+        "ipa": "/ɪnˈfɔːrm/",
+        "meaningZh": "通知；告知",
+        "otherMeanings": ["讓心中有概念"],
+        "parts": [
+          { "text": "in", "meaning": "向內", "highlight": false },
+          { "text": "form", "meaning": "成形", "highlight": true }
+        ],
+        "exampleEn": "Please inform me if the flight time changes.",
+        "exampleZh": "如果班機時間有變動請通知我。",
+        "highlightToken": "inform",
+        "animation": "dict-speak",
+        "durationSec": 5.5
+      },
+      {
+        "id": "perform",
+        "word": "perform",
+        "partOfSpeech": "動詞",
+        "ipa": "/pərˈfɔːrm/",
+        "meaningZh": "表演；執行；表現",
+        "otherMeanings": ["運作"],
+        "parts": [
+          { "text": "per", "meaning": "徹底", "highlight": false },
+          { "text": "form", "meaning": "完成塑形", "highlight": true }
+        ],
+        "exampleEn": "The web app performs smoothly on all phones.",
+        "exampleZh": "這個網頁 App 在所有手機上都運作順暢。",
+        "highlightToken": "perform",
+        "animation": "struct-stack",
+        "durationSec": 5.5
+      },
+      {
+        "id": "transform",
+        "word": "transform",
+        "partOfSpeech": "動詞",
+        "ipa": "/trænsˈfɔːrm/",
+        "meaningZh": "徹底改變；變形",
+        "otherMeanings": ["轉型"],
+        "parts": [
+          { "text": "trans", "meaning": "跨越改變", "highlight": false },
+          { "text": "form", "meaning": "形狀", "highlight": true }
+        ],
+        "exampleEn": "Visual animations transform boring word lists.",
+        "exampleZh": "視覺動畫徹底改造了枯燥的單字表。",
+        "highlightToken": "transform",
+        "animation": "trans-across",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "pos-family",
+    "title": "詞根 pos / pon 家族（放置）",
+    "subtitle": "pos 與 pon 都代表「放置」，放在一起創作是 compose，放到後面去就是延期 postpone。",
+    "rootLabel": "pos / pon = 放 (put / place)",
+    "cards": [
+      {
+        "id": "compose",
+        "word": "compose",
+        "partOfSpeech": "動詞",
+        "ipa": "/kəmˈpəʊz/",
+        "meaningZh": "組成；創作",
+        "otherMeanings": ["寫曲／寫作"],
+        "parts": [
+          { "text": "com", "meaning": "放在一起", "highlight": false },
+          { "text": "pose", "meaning": "放", "highlight": true }
+        ],
+        "exampleEn": "She likes to compose lo-fi beats on weekends.",
+        "exampleZh": "她喜歡在週末創作輕音樂。",
+        "highlightToken": "compose",
+        "animation": "struct-stack",
+        "durationSec": 5.5
+      },
+      {
+        "id": "propose",
+        "word": "propose",
+        "partOfSpeech": "動詞",
+        "ipa": "/prəˈpəʊz/",
+        "meaningZh": "提議；求婚",
+        "otherMeanings": ["提案"],
+        "parts": [
+          { "text": "pro", "meaning": "向前擺出", "highlight": false },
+          { "text": "pose", "meaning": "放", "highlight": true }
+        ],
+        "exampleEn": "I propose adding a new night market scene.",
+        "exampleZh": "我提議增加一個夜市新場景。",
+        "highlightToken": "propose",
+        "animation": "mit-send",
+        "durationSec": 5.5
+      },
+      {
+        "id": "deposit",
+        "word": "deposit",
+        "partOfSpeech": "名詞 / 動詞",
+        "ipa": "/dɪˈpɑːzɪt/",
+        "meaningZh": "存款；押金",
+        "otherMeanings": ["存放"],
+        "parts": [
+          { "text": "de", "meaning": "向下放下", "highlight": false },
+          { "text": "posit", "meaning": "放", "highlight": true }
+        ],
+        "exampleEn": "Hotels often require a small security deposit.",
+        "exampleZh": "飯店通常會先收取一筆小額押金。",
+        "highlightToken": "deposit",
+        "animation": "sub-under",
+        "durationSec": 5.5
+      },
+      {
+        "id": "postpone",
+        "word": "postpone",
+        "partOfSpeech": "動詞",
+        "ipa": "/pəʊstˈpəʊn/",
+        "meaningZh": "延期；推遲",
+        "otherMeanings": ["延後"],
+        "parts": [
+          { "text": "post", "meaning": "放到後面", "highlight": false },
+          { "text": "pone", "meaning": "放", "highlight": true }
+        ],
+        "exampleEn": "Do not postpone your five-minute study today!",
+        "exampleZh": "今天的五分鐘練習別再延後啦！",
+        "highlightToken": "postpone",
+        "animation": "divert-branch",
+        "durationSec": 5.5
+      }
+    ]
   }
 ]

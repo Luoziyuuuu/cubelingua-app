@@ -29,7 +29,7 @@ import {
   loadReviewMap,
   rateVocabularyItem,
 } from './fsrsHelper';
-import { GameProgressState, loadGameProgress } from './gameState';
+import { GameProgressState, loadGameProgress, recordAnsweredQuestion } from './gameState';
 
 const CubeShopModal = lazy(() =>
   import('./CubeShopModal').then((m) => ({ default: m.CubeShopModal }))
@@ -43,7 +43,8 @@ type TabMode = 'home' | 'root-quiz' | 'scene-app' | 'word-bank';
 export const App: React.FC = () => {
   const [tab, setTab] = useState<TabMode>('home');
   const [selectedSceneIdx, setSelectedSceneIdx] = useState(0);
-  const [wordBankCat, setWordBankCat] = useState<VocabCategoryId | 'all'>('roots');
+  const [wordBankCat, setWordBankCat] = useState<VocabCategoryId | 'all'>('daily');
+  const [wordBankQuizNonce, setWordBankQuizNonce] = useState<number>(0);
   const [quizLaunchReq, setQuizLaunchReq] = useState<{
     targetId: string;
     nonce: number;
@@ -102,11 +103,17 @@ export const App: React.FC = () => {
   };
 
   const launchQuizTarget = (targetId?: VocabCategoryId | 'due-review') => {
-    setTab('root-quiz');
-    if (targetId) {
-      const mapped = targetId === 'due-review' ? 'due-review' : `pack:${targetId}`;
-      setQuizLaunchReq({ targetId: mapped, nonce: Date.now() });
+    if (!targetId || targetId === 'due-review') {
+      setTab('root-quiz');
+      if (targetId === 'due-review') {
+        setQuizLaunchReq({ targetId: 'due-review', nonce: Date.now() });
+      }
+      return;
     }
+    // Theme pack quizzes run inside WordBankView so Root Quest stays 100% pure Roots
+    setWordBankCat(targetId);
+    setWordBankQuizNonce(Date.now());
+    setTab('word-bank');
   };
 
   const pickRandomQuiz = (scene = activeScene) => {
@@ -162,7 +169,7 @@ export const App: React.FC = () => {
             <h1 style={{ cursor: 'pointer' }} onClick={() => setTab('home')}>
               CubeLingua · 方塊英語研究所
             </h1>
-            <p>12 關詞根動畫闖關 × 6 大實景互動點讀 × 1,200+ 主題單字圖鑑</p>
+            <p>24 關純詞根動畫闖關 × 6 大實景互動點讀 × 1,200+ 主題單字圖鑑</p>
           </div>
         </div>
 
@@ -234,9 +241,12 @@ export const App: React.FC = () => {
         >
           <WordBankView
             initialCategory={wordBankCat}
+            autoStartQuizNonce={wordBankQuizNonce}
             reviewMap={reviewMap}
             onRate={handleRate}
-            onStartPackQuiz={(packId) => launchQuizTarget(packId)}
+            onEarnCoins={(coins) =>
+              setGameProgress((prev) => recordAnsweredQuestion(prev, coins))
+            }
           />
         </Suspense>
       )}
