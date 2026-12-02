@@ -5,9 +5,11 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Play,
   Search,
   Sparkles,
   Volume2,
+  X,
   XCircle,
 } from 'lucide-react';
 import {
@@ -18,6 +20,9 @@ import {
   loadVocabPack,
 } from '../data/vocabBank';
 import { getRootWordAudioUrl } from '../data/audioManifest';
+import { VocabVectorBadge } from '../components/VocabVectorBadge';
+import { RootMotionGraphic } from '../components/RootMotionGraphic';
+import { CubeLoadout } from './gameState';
 import { speakEnglish } from './speech';
 import { Grade, Rating, StoredReviewState, formatDueDelta } from './fsrsHelper';
 import { playCorrectDing, playLevelWinFanfare, playWrongBuzz } from './gameSfx';
@@ -28,6 +33,7 @@ interface WordBankViewProps {
   reviewMap: Record<string, StoredReviewState>;
   onRate: (id: string, rating: Grade) => void;
   onEarnCoins?: (coins: number) => void;
+  loadout?: CubeLoadout;
 }
 
 interface ThemeQuizQuestion {
@@ -53,12 +59,28 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
   reviewMap,
   onRate,
   onEarnCoins,
+  loadout,
 }) => {
   const [category, setCategory] = useState<VocabCategoryId | 'all'>(initialCategory);
   const [entries, setEntries] = useState<VocabEntry[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [page, setPage] = useState<number>(1);
+  const [animPreviewEntry, setAnimPreviewEntry] = useState<VocabEntry | null>(null);
+  const [animFrame, setAnimFrame] = useState<number>(0);
+
+  useEffect(() => {
+    if (!animPreviewEntry) return;
+    let rafId = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const elapsedSec = (now - start) / 1000;
+      setAnimFrame((elapsedSec * 30) % 150);
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [animPreviewEntry]);
 
   // Standalone Theme Quick Quiz state (completely separate from Root Quest)
   const [quizActive, setQuizActive] = useState<boolean>(false);
@@ -358,16 +380,19 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
               const review = reviewMap[fsrsKey];
               return (
                 <div key={item.id} className="wb-card">
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-                    <div>
-                      <div style={{ fontSize: '1.22rem', fontWeight: 800, color: '#f8fafc' }}>
-                        {item.word}{' '}
-                        <span style={{ fontSize: '0.82rem', color: '#94a3b8', fontWeight: 500 }}>
-                          {item.partOfSpeech}
-                        </span>
-                      </div>
-                      <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#fde047', marginTop: 2 }}>
-                        {item.meaningZh}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                      <VocabVectorBadge entry={item} />
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: '1.16rem', fontWeight: 800, color: '#f8fafc', wordBreak: 'break-word' }}>
+                          {item.word}{' '}
+                          <span style={{ fontSize: '0.8rem', color: '#94a3b8', fontWeight: 500 }}>
+                            {item.partOfSpeech}
+                          </span>
+                        </div>
+                        <div style={{ fontSize: '1rem', fontWeight: 700, color: '#fde047', marginTop: 2 }}>
+                          {item.meaningZh}
+                        </div>
                       </div>
                     </div>
                     <button
@@ -380,11 +405,26 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
                     </button>
                   </div>
 
-                  {item.rootTag && (
-                    <div style={{ marginTop: 8 }}>
-                      <span className="morpheme-pill highlight" style={{ fontSize: '0.78rem' }}>
-                        {item.rootTag}
-                      </span>
+                  {(item.rootTag || item.animation) && (
+                    <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                      {item.rootTag && (
+                        <span className="morpheme-pill highlight" style={{ fontSize: '0.78rem' }}>
+                          {item.rootTag}
+                        </span>
+                      )}
+                      {item.animation && (
+                        <button
+                          type="button"
+                          className="icon-btn btn-teal-active"
+                          style={{ fontSize: '0.74rem', padding: '4px 9px' }}
+                          onClick={() => {
+                            setAnimPreviewEntry(item);
+                            playWord(item);
+                          }}
+                        >
+                          <Play size={12} /> 看方塊動畫
+                        </button>
+                      )}
                     </div>
                   )}
 
@@ -456,6 +496,55 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
             </div>
           )}
         </>
+      )}
+
+      {animPreviewEntry && animPreviewEntry.animation && (
+        <div className="modal-backdrop" onClick={() => setAnimPreviewEntry(null)}>
+          <div className="modal-card" style={{ maxWidth: 480 }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+              <div>
+                <h3 style={{ margin: 0, fontSize: '1.3rem', color: '#2dd4bf' }}>
+                  {animPreviewEntry.word}{' '}
+                  <span style={{ fontSize: '0.9rem', color: '#fde047' }}>{animPreviewEntry.meaningZh}</span>
+                </h3>
+                {animPreviewEntry.rootTag && (
+                  <div style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: 2 }}>
+                    詞根拆解：{animPreviewEntry.rootTag}
+                  </div>
+                )}
+              </div>
+              <button type="button" className="icon-btn" onClick={() => setAnimPreviewEntry(null)} aria-label="關閉動畫">
+                <X size={16} />
+              </button>
+            </div>
+
+            <div className="quiz-stage" style={{ minHeight: 220 }}>
+              <RootMotionGraphic
+                animation={animPreviewEntry.animation}
+                frame={animFrame}
+                fps={30}
+                durationInFrames={150}
+                loadout={loadout}
+              />
+            </div>
+
+            {animPreviewEntry.parts && animPreviewEntry.parts.length > 0 && (
+              <div className="morpheme-row" style={{ marginTop: 12, justifyContent: 'center' }}>
+                {animPreviewEntry.parts.map((part, idx) => (
+                  <span key={idx} className={`morpheme-pill ${part.highlight ? 'highlight' : ''}`}>
+                    {part.text}
+                    {part.meaning ? `（${part.meaning}）` : ''}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div style={{ marginTop: 12, padding: 12, borderRadius: 12, background: '#0f172a', fontSize: '0.9rem' }}>
+              <div>{animPreviewEntry.exampleEn}</div>
+              <div style={{ color: '#94a3b8', fontSize: '0.82rem', marginTop: 4 }}>{animPreviewEntry.exampleZh}</div>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -236,13 +236,13 @@ export const App: React.FC = () => {
             <button
               type="button"
               className="avatar-btn"
+              style={{ padding: 4 }}
               onClick={() => setShopOpen(true)}
               title="點擊幫耳機小方塊試穿＆換造型"
             >
-              <svg width={44} height={42} viewBox="-90 -95 180 180">
+              <svg width={44} height={44} viewBox="-90 -95 180 180">
                 <HeadphoneCube cx={0} cy={8} size={96} happy loadout={gameProgress.loadout} />
               </svg>
-              <span className="avatar-badge">換裝</span>
             </button>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               <h1 style={{ cursor: 'pointer' }} onClick={() => setTab('home')}>
@@ -324,6 +324,7 @@ export const App: React.FC = () => {
             autoStartQuizNonce={wordBankQuizNonce}
             reviewMap={reviewMap}
             onRate={handleRate}
+            loadout={gameProgress.loadout}
             onEarnCoins={(coins) =>
               setGameProgress((prev) => recordAnsweredQuestion(prev, coins))
             }

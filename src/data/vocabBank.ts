@@ -74,6 +74,15 @@ export const VOCAB_PACKS: VocabPackMeta[] = [
 
 function inferAnimation(partsStr?: string, rootTag?: string): RootAnimationKind {
   const key = `${partsStr ?? ''} ${rootTag ?? ''}`.toLowerCase();
+  if (key.includes('mit:') || key.includes('mis:') || key.includes('miss') || key.includes('ject')) return 'mit-send';
+  if (key.includes('dict') || key.includes('aud')) return 'dict-speak';
+  if (key.includes('pend') || key.includes('pens')) return 'pend-hang';
+  if (key.includes('spec') || key.includes('vis') || key.includes('vid')) return 'spect-look';
+  if (key.includes('tract')) return 'tract-pull';
+  if (key.includes('press')) return 'press-squeeze';
+  if (key.includes('struct')) return 'struct-stack';
+  if (key.includes('rupt')) return 'rupt-break';
+  if (key.includes('port')) return 'trans-across';
   if (key.includes('ex:') || key.includes('e:')) return 'ex-out';
   if (key.includes('sub:') || key.includes('sup:') || key.includes('under:')) return 'sub-under';
   if (key.includes('trans:') || key.includes('over:')) return 'trans-across';
