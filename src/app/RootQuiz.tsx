@@ -17,6 +17,8 @@ import {
 } from 'lucide-react';
 import { rootAffixLessons } from '../data/rootAffixLessons';
 import { RootAffixCard } from '../data/types';
+import { VOCAB_PACKS, VocabCategoryId, loadVocabPack } from '../data/vocabBank';
+import { getRootExampleAudioUrl, getRootWordAudioUrl } from '../data/audioManifest';
 import { RootMotionGraphic } from '../components/RootMotionGraphic';
 import { speakEnglish } from './speech';
 import {
@@ -60,6 +62,7 @@ interface RootQuizProps {
   gameProgress: GameProgressState;
   onUpdateGameProgress: (next: GameProgressState) => void;
   onOpenShop: () => void;
+  launchRequest?: { targetId: string; nonce: number } | null;
 }
 
 function shuffle<T>(arr: T[]): T[] {
@@ -87,9 +90,11 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
   gameProgress,
   onUpdateGameProgress,
   onOpenShop,
+  launchRequest,
 }) => {
   const [playMode, setPlayMode] = useState<PlayMode>('stage-map');
   const [activeStageId, setActiveStageId] = useState<string>('all');
+  const [activePoolOverride, setActivePoolOverride] = useState<QuizItem[] | null>(null);
   const [quizTypeFilter, setQuizTypeFilter] = useState<'mixed' | QuizQuestionType>('mixed');
   const [showRootHint, setShowRootHint] = useState<boolean>(false);
   const [sfxEnabled, setSfxEnabled] = useState<boolean>(true);
@@ -137,6 +142,9 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
   );
 
   const getPoolForStage = (stageId: string): QuizItem[] => {
+    if (activePoolOverride && activeStageId === stageId) {
+      return activePoolOverride;
+    }
     if (stageId === 'due-review') {
       const dueSet = new Set(dueIds);
       const dueItems = allItems.filter((i) => dueSet.has(`root-${i.card.id}`));
@@ -157,8 +165,9 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
         : currentPool;
     const target = candidates[Math.floor(Math.random() * candidates.length)];
 
+    const distractorSource = currentPool.length >= 6 ? currentPool : allItems;
     const distractors = shuffle(
-      allItems.filter((item) => item.card.id !== target.card.id)
+      distractorSource.filter((item) => item.card.id !== target.card.id)
     ).slice(0, 3);
     const options = shuffle([target, ...distractors]);
 
@@ -223,10 +232,41 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     return () => window.clearInterval(id);
   });
 
-  const startStage = (stageId: string, isRush = false) => {
+  const startStage = async (stageId: string, isRush = false) => {
     if (sfxEnabled) playClickTick();
-    const pool = getPoolForStage(stageId);
-    const total = isRush ? 99 : Math.max(STAGE_SIZE, pool.length);
+
+    let pool: QuizItem[];
+    if (stageId.startsWith('pack:')) {
+      const cat = stageId.replace('pack:', '') as VocabCategoryId;
+      const packMeta = VOCAB_PACKS.find((p) => p.id === cat);
+      const entries = await loadVocabPack(cat);
+      pool = entries.map((e) => ({
+        lessonId: stageId,
+        lessonTitle: packMeta?.title ?? cat,
+        card: {
+          id: e.id,
+          word: e.word,
+          partOfSpeech: e.partOfSpeech,
+          ipa: e.rootTag ? e.rootTag : packMeta?.title ?? '',
+          meaningZh: e.meaningZh,
+          parts:
+            e.parts && e.parts.length > 0
+              ? e.parts
+              : [{ text: e.word, meaning: e.meaningZh, highlight: true }],
+          exampleEn: e.exampleEn,
+          exampleZh: e.exampleZh,
+          highlightToken: e.word,
+          animation: e.animation ?? 'root-spin',
+          durationSec: 5,
+        },
+      }));
+      setActivePoolOverride(pool);
+    } else {
+      setActivePoolOverride(null);
+      pool = getPoolForStage(stageId);
+    }
+
+    const total = isRush ? 99 : Math.min(8, Math.max(STAGE_SIZE, pool.length));
     const firstQ = buildQuestion(pool, quizTypeFilter);
 
     setActiveStageId(stageId);
@@ -247,9 +287,15 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     setPlayMode('playing');
 
     if (firstQ.type === 'listening') {
-      speakEnglish(firstQ.target.card.word, `/audio/root-${firstQ.target.card.id}-word.mp3`);
+      speakEnglish(firstQ.target.card.word, getRootWordAudioUrl(firstQ.target.card.id));
     }
   };
+
+  useEffect(() => {
+    if (!launchRequest) return;
+    startStage(launchRequest.targetId, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [launchRequest?.nonce]);
 
   const finishStage = (finalCorrect: number, totalAnswered: number, coinsSoFar: number) => {
     const accuracy = totalAnswered > 0 ? Math.round((finalCorrect / totalAnswered) * 100) : 0;
@@ -296,7 +342,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
 
     speakEnglish(
       question.target.card.word,
-      `/audio/root-${question.target.card.id}-word.mp3`
+      getRootWordAudioUrl(question.target.card.id)
     );
   };
 
@@ -335,7 +381,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     setQuestion(nextQ);
 
     if (nextQ.type === 'listening') {
-      speakEnglish(nextQ.target.card.word, `/audio/root-${nextQ.target.card.id}-word.mp3`);
+      speakEnglish(nextQ.target.card.word, getRootWordAudioUrl(nextQ.target.card.id));
     }
   };
 
@@ -415,6 +461,11 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                   {rootAffixLessons.map((lesson, idx) => (
                     <option key={lesson.id} value={lesson.id}>
                       第 {idx + 1} 關：{lesson.title}
+                    </option>
+                  ))}
+                  {VOCAB_PACKS.map((pack) => (
+                    <option key={pack.id} value={`pack:${pack.id}`}>
+                      主題題庫：{pack.title}（{pack.countHint} 字隨機出題）
                     </option>
                   ))}
                 </select>
@@ -605,7 +656,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                     className="icon-btn"
                     style={{ marginTop: 10 }}
                     onClick={() =>
-                      speakEnglish(target.card.word, `/audio/root-${target.card.id}-word.mp3`)
+                      speakEnglish(target.card.word, getRootWordAudioUrl(target.card.id))
                     }
                   >
                     <Volume2 size={15} /> 聽發音
@@ -641,7 +692,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                     className="tab-btn active"
                     style={{ margin: '0 auto' }}
                     onClick={() =>
-                      speakEnglish(target.card.word, `/audio/root-${target.card.id}-word.mp3`)
+                      speakEnglish(target.card.word, getRootWordAudioUrl(target.card.id))
                     }
                   >
                     <Volume2 size={18} /> 播放題目發音
@@ -802,7 +853,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                     type="button"
                     className="icon-btn"
                     onClick={() =>
-                      speakEnglish(target.card.word, `/audio/root-${target.card.id}-word.mp3`)
+                      speakEnglish(target.card.word, getRootWordAudioUrl(target.card.id))
                     }
                   >
                     <Volume2 size={15} /> 唸單字
@@ -811,7 +862,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                     type="button"
                     className="icon-btn"
                     onClick={() =>
-                      speakEnglish(target.card.exampleEn, `/audio/root-${target.card.id}-example.mp3`)
+                      speakEnglish(target.card.exampleEn, getRootExampleAudioUrl(target.card.id))
                     }
                   >
                     <Volume2 size={15} /> 唸例句

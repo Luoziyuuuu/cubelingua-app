@@ -15,6 +15,21 @@ const AirportArtwork = lazy(() =>
     default: m.AirportArtwork,
   }))
 );
+const CafeArtwork = lazy(() =>
+  import('./CafeArtwork').then((m) => ({
+    default: m.CafeArtwork,
+  }))
+);
+const OfficeArtwork = lazy(() =>
+  import('./OfficeArtwork').then((m) => ({
+    default: m.OfficeArtwork,
+  }))
+);
+const RestaurantArtwork = lazy(() =>
+  import('./RestaurantArtwork').then((m) => ({
+    default: m.RestaurantArtwork,
+  }))
+);
 
 interface SceneArtworkProps {
   sceneId: string;
@@ -26,12 +41,11 @@ export const SceneArtwork: React.FC<SceneArtworkProps> = ({
   className = 'w-full h-full',
 }) => {
   const renderScene = () => {
-    if (sceneId === 'pharmacy') {
-      return <PharmacyArtwork className={className} />;
-    }
-    if (sceneId === 'airport') {
-      return <AirportArtwork className={className} />;
-    }
+    if (sceneId === 'pharmacy') return <PharmacyArtwork className={className} />;
+    if (sceneId === 'airport') return <AirportArtwork className={className} />;
+    if (sceneId === 'cafe') return <CafeArtwork className={className} />;
+    if (sceneId === 'office') return <OfficeArtwork className={className} />;
+    if (sceneId === 'restaurant') return <RestaurantArtwork className={className} />;
     return <ConvenienceStoreArtwork className={className} />;
   };
 

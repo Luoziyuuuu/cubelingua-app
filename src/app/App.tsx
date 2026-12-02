@@ -1,18 +1,23 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { Suspense, lazy, useMemo, useState } from 'react';
 import {
   BookOpen,
   Eye,
   EyeOff,
   HelpCircle,
+  Home,
   MapPin,
   ShieldCheck,
   Trophy,
   Volume2,
   X,
 } from 'lucide-react';
+import { rootAffixLessons } from '../data/rootAffixLessons';
 import { sceneLessons } from '../data/sceneLessons';
+import { VocabCategoryId } from '../data/vocabBank';
+import { getSceneExampleAudioUrl, getSceneWordAudioUrl } from '../data/audioManifest';
 import { SceneArtwork } from '../components/SceneArtwork';
 import { HeadphoneCube } from '../components/HeadphoneCube';
+import { HomeView } from './HomeView';
 import { RootQuiz } from './RootQuiz';
 import { speakEnglish } from './speech';
 import {
@@ -20,6 +25,7 @@ import {
   Rating,
   StoredReviewState,
   formatDueDelta,
+  getDueCardIds,
   loadReviewMap,
   rateVocabularyItem,
 } from './fsrsHelper';
@@ -28,12 +34,21 @@ import { GameProgressState, loadGameProgress } from './gameState';
 const CubeShopModal = lazy(() =>
   import('./CubeShopModal').then((m) => ({ default: m.CubeShopModal }))
 );
+const WordBankView = lazy(() =>
+  import('./WordBankView').then((m) => ({ default: m.WordBankView }))
+);
 
-type TabMode = 'root-quiz' | 'scene-app';
+type TabMode = 'home' | 'root-quiz' | 'scene-app' | 'word-bank';
 
 export const App: React.FC = () => {
-  const [tab, setTab] = useState<TabMode>('root-quiz');
+  const [tab, setTab] = useState<TabMode>('home');
   const [selectedSceneIdx, setSelectedSceneIdx] = useState(0);
+  const [wordBankCat, setWordBankCat] = useState<VocabCategoryId | 'all'>('roots');
+  const [quizLaunchReq, setQuizLaunchReq] = useState<{
+    targetId: string;
+    nonce: number;
+  } | null>(null);
+
   const [gameProgress, setGameProgress] = useState<GameProgressState>(() =>
     loadGameProgress()
   );
@@ -55,6 +70,21 @@ export const App: React.FC = () => {
     () => loadReviewMap()
   );
 
+  const dueCount = useMemo(() => {
+    const keys = Object.keys(reviewMap);
+    return getDueCardIds(reviewMap, keys).length;
+  }, [reviewMap]);
+
+  const totalStars = useMemo(
+    () =>
+      Object.values(gameProgress.stageRecords).reduce(
+        (sum, rec) => sum + (rec.stars ?? 0),
+        0
+      ),
+    [gameProgress.stageRecords]
+  );
+  const maxStars = rootAffixLessons.length * 3;
+
   const activeHotspot =
     activeScene.hotspots.find((h) => h.id === selectedHotspotId) ??
     activeScene.hotspots[0];
@@ -71,12 +101,20 @@ export const App: React.FC = () => {
     setQuizFeedback(null);
   };
 
+  const launchQuizTarget = (targetId?: VocabCategoryId | 'due-review') => {
+    setTab('root-quiz');
+    if (targetId) {
+      const mapped = targetId === 'due-review' ? 'due-review' : `pack:${targetId}`;
+      setQuizLaunchReq({ targetId: mapped, nonce: Date.now() });
+    }
+  };
+
   const pickRandomQuiz = (scene = activeScene) => {
     const idx = Math.floor(Math.random() * scene.hotspots.length);
     const next = scene.hotspots[idx];
     setQuizTargetId(next.id);
     setQuizFeedback(null);
-    speakEnglish(next.word, `/audio/scene-${next.id}-word.mp3`);
+    speakEnglish(next.word, getSceneWordAudioUrl(next.id));
   };
 
   const handleHotspotClick = (id: string) => {
@@ -87,7 +125,7 @@ export const App: React.FC = () => {
     if (quizMode) {
       if (id === quizTargetId) {
         setQuizFeedback(`答對了！就是 ${item.word}（${item.meaningZh}）`);
-        speakEnglish(item.word, `/audio/scene-${item.id}-word.mp3`);
+        speakEnglish(item.word, getSceneWordAudioUrl(item.id));
       } else {
         setQuizFeedback(
           `你點到的是 ${item.word}（${item.meaningZh}），再找找看 ${quizTarget.word}！`
@@ -96,7 +134,7 @@ export const App: React.FC = () => {
       return;
     }
 
-    speakEnglish(item.word, `/audio/scene-${item.id}-word.mp3`);
+    speakEnglish(item.word, getSceneWordAudioUrl(item.id));
   };
 
   const handleRate = (id: string, rating: Grade) => {
@@ -121,26 +159,59 @@ export const App: React.FC = () => {
             </svg>
           </button>
           <div>
-            <h1>CubeLingua · 方塊英語研究所</h1>
-            <p>詞根闖關遊戲測驗 × 生活實景互動點讀</p>
+            <h1 style={{ cursor: 'pointer' }} onClick={() => setTab('home')}>
+              CubeLingua · 方塊英語研究所
+            </h1>
+            <p>詞根闖關遊戲 × 6 大實景互動點讀 × 1,000+ 主題單字圖鑑</p>
           </div>
         </div>
 
         <nav className="tabs">
           <button
+            className={`tab-btn ${tab === 'home' ? 'active' : ''}`}
+            onClick={() => setTab('home')}
+          >
+            <Home size={16} /> 主畫面
+          </button>
+          <button
             className={`tab-btn ${tab === 'root-quiz' ? 'active' : ''}`}
             onClick={() => setTab('root-quiz')}
           >
-            <Trophy size={16} /> 詞根闖關測驗
+            <Trophy size={16} /> 詞根闖關
           </button>
           <button
             className={`tab-btn ${tab === 'scene-app' ? 'active' : ''}`}
             onClick={() => setTab('scene-app')}
           >
-            <MapPin size={16} /> 情境互動點讀
+            <MapPin size={16} /> 情境點讀
+          </button>
+          <button
+            className={`tab-btn ${tab === 'word-bank' ? 'active' : ''}`}
+            onClick={() => setTab('word-bank')}
+          >
+            <BookOpen size={16} /> 單字圖鑑
           </button>
         </nav>
       </header>
+
+      {tab === 'home' && (
+        <HomeView
+          gameProgress={gameProgress}
+          dueCount={dueCount}
+          totalStars={totalStars}
+          maxStars={maxStars}
+          onGoQuiz={launchQuizTarget}
+          onGoScenes={(idx = 0) => {
+            switchScene(idx);
+            setTab('scene-app');
+          }}
+          onGoWordBank={(cat = 'roots') => {
+            setWordBankCat(cat);
+            setTab('word-bank');
+          }}
+          onOpenShop={() => setShopOpen(true)}
+        />
+      )}
 
       {tab === 'root-quiz' && (
         <RootQuiz
@@ -149,7 +220,25 @@ export const App: React.FC = () => {
           gameProgress={gameProgress}
           onUpdateGameProgress={setGameProgress}
           onOpenShop={() => setShopOpen(true)}
+          launchRequest={quizLaunchReq}
         />
+      )}
+
+      {tab === 'word-bank' && (
+        <Suspense
+          fallback={
+            <div className="panel" style={{ textAlign: 'center', padding: 40, color: '#94a3b8' }}>
+              載入主題單字圖鑑中...
+            </div>
+          }
+        >
+          <WordBankView
+            initialCategory={wordBankCat}
+            reviewMap={reviewMap}
+            onRate={handleRate}
+            onStartPackQuiz={(packId) => launchQuizTarget(packId)}
+          />
+        </Suspense>
       )}
 
       {tab === 'scene-app' && (
@@ -254,7 +343,7 @@ export const App: React.FC = () => {
                   <button
                     className="icon-btn"
                     onClick={() =>
-                      speakEnglish(quizTarget.word, `/audio/scene-${quizTarget.id}-word.mp3`)
+                      speakEnglish(quizTarget.word, getSceneWordAudioUrl(quizTarget.id))
                     }
                   >
                     <Volume2 size={15} /> 再聽一次
@@ -318,7 +407,7 @@ export const App: React.FC = () => {
               <button
                 className="icon-btn"
                 onClick={() =>
-                  speakEnglish(activeHotspot.word, `/audio/scene-${activeHotspot.id}-word.mp3`)
+                  speakEnglish(activeHotspot.word, getSceneWordAudioUrl(activeHotspot.id))
                 }
               >
                 <Volume2 size={15} /> 唸單字
@@ -328,7 +417,7 @@ export const App: React.FC = () => {
                 onClick={() =>
                   speakEnglish(
                     activeHotspot.exampleEn,
-                    `/audio/scene-${activeHotspot.id}-example.mp3`
+                    getSceneExampleAudioUrl(activeHotspot.id)
                   )
                 }
               >
@@ -414,7 +503,7 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      {/* Footer with Privacy & About modal (required for future ads/commercial compliance) */}
+      {/* Footer with Privacy & About modal */}
       <footer className="app-footer">
         <span>© {new Date().getFullYear()} CubeLingua 方塊英語研究所</span>
         <button
@@ -447,10 +536,10 @@ export const App: React.FC = () => {
             </div>
             <div style={{ color: '#cbd5e1', fontSize: '0.9rem', lineHeight: 1.7, marginTop: 14 }}>
               <p>
-                <strong>CubeLingua 方塊英語研究所</strong> 透過詞根幾何動畫測驗與生活情境互動點讀，協助學習者以視覺化方式建立英文單字記憶。
+                <strong>CubeLingua 方塊英語研究所</strong> 透過詞根幾何動畫測驗、6 大生活情境互動點讀與 1,000+ 主題單字圖鑑，協助學習者輕鬆累積實用英語。
               </p>
               <p>
-                <strong>資料儲存說明：</strong>您在本網站的闖關星等、方塊金幣、造型解鎖紀錄與 FSRS 複習進度，皆僅儲存於您個人瀏覽器的本機儲存空間（<code>localStorage</code>），目前不會上傳至第三方伺服器。
+                <strong>資料儲存說明：</strong>您在本網站的闖關星等、方塊金幣、造型解鎖紀錄與 FSRS 複習進度，皆僅儲存於您個人瀏覽器的本機儲存空間（<code>localStorage</code>），不會上傳至第三方伺服器。
               </p>
             </div>
           </div>

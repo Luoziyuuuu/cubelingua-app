@@ -341,5 +341,337 @@
         "labelSide": "top"
       }
     ]
+  },
+  {
+    "id": "cafe",
+    "title": "Cafe & Brunch",
+    "titleZh": "咖啡廳情境英語",
+    "description": "學習在咖啡廳點拿鐵、可頌、使用外帶杯與小費箱必備的 10 個實用單字。",
+    "hotspots": [
+      {
+        "id": "cafe-menu",
+        "word": "menu board",
+        "ipa": "/ˈmenjuː bɔːrd/",
+        "meaningZh": "價目表／菜單板",
+        "category": "daily",
+        "exampleEn": "Look at the menu board above the counter to choose a drink.",
+        "exampleZh": "看看櫃檯上方的菜單板來選一杯飲料吧。",
+        "box": { "x": 5, "y": 7, "w": 28, "h": 27 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "espresso-machine",
+        "word": "espresso machine",
+        "ipa": "/eˈspresəʊ məˈʃiːn/",
+        "meaningZh": "義式咖啡機",
+        "category": "daily",
+        "exampleEn": "The barista makes fresh coffee with the espresso machine.",
+        "exampleZh": "咖啡師用義式咖啡機煮出新鮮咖啡。",
+        "box": { "x": 37, "y": 8, "w": 29, "h": 26 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "cake-display",
+        "word": "cake display",
+        "ipa": "/keɪk dɪˈspleɪ/",
+        "meaningZh": "甜點櫃",
+        "category": "daily",
+        "exampleEn": "Pick a slice of cake from the cake display.",
+        "exampleZh": "從甜點櫃裡挑一塊蛋糕吧。",
+        "box": { "x": 69, "y": 8, "w": 26, "h": 26 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "barista",
+        "word": "barista",
+        "ipa": "/bəˈriːstə/",
+        "meaningZh": "咖啡師",
+        "category": "daily",
+        "exampleEn": "The barista drew a cute heart on my coffee.",
+        "exampleZh": "咖啡師在我的咖啡上拉了一顆可愛的愛心。",
+        "box": { "x": 8, "y": 38, "w": 26, "h": 25 },
+        "labelSide": "top"
+      },
+      {
+        "id": "latte",
+        "word": "latte",
+        "ipa": "/ˈlɑːteɪ/",
+        "meaningZh": "拿鐵咖啡",
+        "category": "daily",
+        "exampleEn": "Could I have an iced oat milk latte, please?",
+        "exampleZh": "請給我一杯冰燕麥奶拿鐵好嗎？",
+        "box": { "x": 41, "y": 42, "w": 24, "h": 21 },
+        "labelSide": "top"
+      },
+      {
+        "id": "croissant",
+        "word": "croissant",
+        "ipa": "/krəˈsɒnt/",
+        "meaningZh": "可頌麵包",
+        "category": "daily",
+        "exampleEn": "A warm croissant pairs perfectly with black coffee.",
+        "exampleZh": "熱騰騰的可頌配黑咖啡最搭了。",
+        "box": { "x": 70, "y": 43, "w": 24, "h": 20 },
+        "labelSide": "top"
+      },
+      {
+        "id": "takeaway-cup",
+        "word": "takeaway cup",
+        "ipa": "/ˈteɪkəweɪ kʌp/",
+        "meaningZh": "外帶杯",
+        "category": "daily",
+        "exampleEn": "May I get my coffee in a takeaway cup?",
+        "exampleZh": "可以幫我用外帶杯裝咖啡嗎？",
+        "box": { "x": 7, "y": 70, "w": 21, "h": 25 },
+        "labelSide": "top"
+      },
+      {
+        "id": "straw",
+        "word": "straw",
+        "ipa": "/strɔː/",
+        "meaningZh": "吸管",
+        "category": "daily",
+        "exampleEn": "Do you need a paper straw for your iced drink?",
+        "exampleZh": "您的冰飲需要紙吸管嗎？",
+        "box": { "x": 32, "y": 70, "w": 18, "h": 25 },
+        "labelSide": "top"
+      },
+      {
+        "id": "napkin",
+        "word": "napkin",
+        "ipa": "/ˈnæpkɪn/",
+        "meaningZh": "餐巾紙",
+        "category": "daily",
+        "exampleEn": "Grab a napkin from the counter if you spill.",
+        "exampleZh": "如果不小心灑出來，可以去櫃檯拿餐巾紙。",
+        "box": { "x": 54, "y": 72, "w": 19, "h": 22 },
+        "labelSide": "top"
+      },
+      {
+        "id": "tip-jar",
+        "word": "tip jar",
+        "ipa": "/tɪp dʒɑːr/",
+        "meaningZh": "小費箱",
+        "category": "daily",
+        "exampleEn": "She dropped some coins into the tip jar.",
+        "exampleZh": "她把一些零錢投進小費箱裡。",
+        "box": { "x": 77, "y": 72, "w": 17, "h": 22 },
+        "labelSide": "top"
+      }
+    ]
+  },
+  {
+    "id": "office",
+    "title": "Modern Office",
+    "titleZh": "職場辦公室情境英語",
+    "description": "掌握外商辦公室與開會簡報常見的 9 個高頻職場設備單字。",
+    "hotspots": [
+      {
+        "id": "whiteboard",
+        "word": "whiteboard",
+        "ipa": "/ˈwaɪtbɔːrd/",
+        "meaningZh": "白板",
+        "category": "business",
+        "exampleEn": "Let us sketch the project timeline on the whiteboard.",
+        "exampleZh": "我們把專案時程畫在白板上吧。",
+        "box": { "x": 5, "y": 7, "w": 33, "h": 26 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "calendar",
+        "word": "calendar",
+        "ipa": "/ˈkælɪndər/",
+        "meaningZh": "行事曆／日曆",
+        "category": "business",
+        "exampleEn": "Check my calendar before booking the client call.",
+        "exampleZh": "預約客戶通話前先看一下我的行事曆。",
+        "box": { "x": 42, "y": 8, "w": 24, "h": 25 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "meeting-room",
+        "word": "meeting room",
+        "ipa": "/ˈmiːtɪŋ ruːm/",
+        "meaningZh": "會議室",
+        "category": "business",
+        "exampleEn": "Our weekly sync is in meeting room B.",
+        "exampleZh": "我們的每週同步會議在 B 會議室。",
+        "box": { "x": 69, "y": 7, "w": 26, "h": 27 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "monitor",
+        "word": "monitor",
+        "ipa": "/ˈmɑːnɪtər/",
+        "meaningZh": "電腦螢幕",
+        "category": "business",
+        "exampleEn": "Having a second monitor boosts productivity.",
+        "exampleZh": "多接一個電腦螢幕能提升工作效率。",
+        "box": { "x": 6, "y": 38, "w": 29, "h": 25 },
+        "labelSide": "top"
+      },
+      {
+        "id": "laptop",
+        "word": "laptop",
+        "ipa": "/ˈlæptɑːp/",
+        "meaningZh": "筆記型電腦",
+        "category": "business",
+        "exampleEn": "Bring your laptop to the presentation.",
+        "exampleZh": "簡報時請帶著你的筆電。",
+        "box": { "x": 39, "y": 39, "w": 27, "h": 24 },
+        "labelSide": "top"
+      },
+      {
+        "id": "keyboard",
+        "word": "keyboard",
+        "ipa": "/ˈkiːbɔːrd/",
+        "meaningZh": "鍵盤",
+        "category": "business",
+        "exampleEn": "She prefers a quiet wireless keyboard at work.",
+        "exampleZh": "她上班時比較喜歡安靜的無線鍵盤。",
+        "box": { "x": 69, "y": 46, "w": 26, "h": 17 },
+        "labelSide": "top"
+      },
+      {
+        "id": "printer",
+        "word": "printer",
+        "ipa": "/ˈprɪntər/",
+        "meaningZh": "印表機",
+        "category": "business",
+        "exampleEn": "The printer is out of paper again.",
+        "exampleZh": "印表機又沒紙了。",
+        "box": { "x": 6, "y": 70, "w": 30, "h": 25 },
+        "labelSide": "top"
+      },
+      {
+        "id": "folder",
+        "word": "folder",
+        "ipa": "/ˈfəʊldər/",
+        "meaningZh": "資料夾",
+        "category": "business",
+        "exampleEn": "Put all signed contracts in the yellow folder.",
+        "exampleZh": "把所有簽好的合約放進黃色資料夾。",
+        "box": { "x": 41, "y": 72, "w": 24, "h": 23 },
+        "labelSide": "top"
+      },
+      {
+        "id": "coffee-mug",
+        "word": "coffee mug",
+        "ipa": "/ˈkɒfi mʌɡ/",
+        "meaningZh": "馬克杯",
+        "category": "business",
+        "exampleEn": "Every developer has a favorite coffee mug on their desk.",
+        "exampleZh": "每位工程師桌上都有一個最愛的馬克杯。",
+        "box": { "x": 70, "y": 70, "w": 24, "h": 25 },
+        "labelSide": "top"
+      }
+    ]
+  },
+  {
+    "id": "restaurant",
+    "title": "Restaurant Dining",
+    "titleZh": "餐廳點餐情境英語",
+    "description": "出國在餐廳點餐、請服務生推薦菜色與結帳買單必學的 9 個實用單字。",
+    "hotspots": [
+      {
+        "id": "waiter",
+        "word": "waiter",
+        "ipa": "/ˈweɪtər/",
+        "meaningZh": "服務生",
+        "category": "travel",
+        "exampleEn": "Excuse me, waiter, could we order now?",
+        "exampleZh": "不好意思服務生，我們現在可以點餐了嗎？",
+        "box": { "x": 6, "y": 7, "w": 26, "h": 26 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "restaurant-menu",
+        "word": "menu",
+        "ipa": "/ˈmenjuː/",
+        "meaningZh": "菜單",
+        "category": "travel",
+        "exampleEn": "Do you have an English menu available?",
+        "exampleZh": "請問這裡有英文菜單嗎？",
+        "box": { "x": 37, "y": 8, "w": 26, "h": 25 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "salad",
+        "word": "salad",
+        "ipa": "/ˈsæləd/",
+        "meaningZh": "沙拉",
+        "category": "travel",
+        "exampleEn": "I would like a fresh green salad with olive oil.",
+        "exampleZh": "我想要一份淋橄欖油的新鮮蔬菜沙拉。",
+        "box": { "x": 68, "y": 9, "w": 27, "h": 24 },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "steak",
+        "word": "steak",
+        "ipa": "/steɪk/",
+        "meaningZh": "牛排",
+        "category": "travel",
+        "exampleEn": "How would you like your steak cooked? Medium rare, please.",
+        "exampleZh": "請問牛排要幾分熟？三分熟，謝謝。",
+        "box": { "x": 6, "y": 38, "w": 32, "h": 25 },
+        "labelSide": "top"
+      },
+      {
+        "id": "appetizer",
+        "word": "appetizer",
+        "ipa": "/ˈæpɪtaɪzər/",
+        "meaningZh": "開胃菜／前菜",
+        "category": "travel",
+        "exampleEn": "We ordered pumpkin soup as an appetizer.",
+        "exampleZh": "我們點了南瓜濃湯當作開胃前菜。",
+        "box": { "x": 42, "y": 39, "w": 26, "h": 24 },
+        "labelSide": "top"
+      },
+      {
+        "id": "wine-glass",
+        "word": "wine glass",
+        "ipa": "/waɪn ɡlɑːs/",
+        "meaningZh": "紅酒杯",
+        "category": "travel",
+        "exampleEn": "The waiter poured red wine into the wine glass.",
+        "exampleZh": "服務生將紅酒倒入紅酒杯中。",
+        "box": { "x": 72, "y": 38, "w": 22, "h": 25 },
+        "labelSide": "top"
+      },
+      {
+        "id": "fork-and-knife",
+        "word": "fork and knife",
+        "ipa": "/fɔːrk ænd naɪf/",
+        "meaningZh": "刀叉餐具",
+        "category": "travel",
+        "exampleEn": "Could I have a clean fork and knife, please?",
+        "exampleZh": "可以麻煩給我一副乾淨的刀叉嗎？",
+        "box": { "x": 6, "y": 70, "w": 28, "h": 25 },
+        "labelSide": "top"
+      },
+      {
+        "id": "dessert",
+        "word": "dessert",
+        "ipa": "/dɪˈzɜːrt/",
+        "meaningZh": "甜點",
+        "category": "travel",
+        "exampleEn": "Save some room for ice cream dessert!",
+        "exampleZh": "留一點胃吃冰淇淋甜點吧！",
+        "box": { "x": 38, "y": 70, "w": 27, "h": 25 },
+        "labelSide": "top"
+      },
+      {
+        "id": "bill",
+        "word": "bill",
+        "ipa": "/bɪl/",
+        "meaningZh": "帳單",
+        "category": "travel",
+        "exampleEn": "Could we have the bill when you have a moment?",
+        "exampleZh": "方便的時候可以幫我們結帳拿帳單嗎？",
+        "box": { "x": 69, "y": 70, "w": 25, "h": 25 },
+        "labelSide": "top"
+      }
+    ]
   }
 ]

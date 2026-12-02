@@ -1,0 +1,214 @@
+import React from 'react';
+import {
+  BookOpen,
+  Flame,
+  MapPin,
+  Sparkles,
+  Trophy,
+  Zap,
+} from 'lucide-react';
+import { HeadphoneCube } from '../components/HeadphoneCube';
+import { VOCAB_PACKS, VocabCategoryId } from '../data/vocabBank';
+import { sceneLessons } from '../data/sceneLessons';
+import { GameProgressState } from './gameState';
+
+interface HomeViewProps {
+  gameProgress: GameProgressState;
+  dueCount: number;
+  totalStars: number;
+  maxStars: number;
+  onGoQuiz: (packId?: VocabCategoryId | 'due-review') => void;
+  onGoScenes: (sceneIdx?: number) => void;
+  onGoWordBank: (packId?: VocabCategoryId) => void;
+  onOpenShop: () => void;
+}
+
+const DAILY_GOAL = 10;
+
+export const HomeView: React.FC<HomeViewProps> = ({
+  gameProgress,
+  dueCount,
+  totalStars,
+  maxStars,
+  onGoQuiz,
+  onGoScenes,
+  onGoWordBank,
+  onOpenShop,
+}) => {
+  const totalWords = VOCAB_PACKS.reduce((acc, p) => acc + p.countHint, 0);
+  const goalPct = Math.min(100, Math.round((gameProgress.todayAnswered / DAILY_GOAL) * 100));
+
+  return (
+    <div className="home-wrap">
+      {/* Hero Greeting Card */}
+      <section className="panel home-hero">
+        <div className="home-hero-left">
+          <button
+            type="button"
+            className="hero-mascot-btn"
+            onClick={onOpenShop}
+            title="點擊幫耳機小方塊換造型"
+          >
+            <svg width={108} height={108} viewBox="-100 -110 200 200">
+              <HeadphoneCube cx={0} cy={10} size={112} happy loadout={gameProgress.loadout} />
+            </svg>
+          </button>
+
+          <div>
+            <div className="quiz-type-tag" style={{ marginBottom: 8, display: 'inline-block' }}>
+              CubeLingua · 你的隨身英語遊樂場
+            </div>
+            <h2 style={{ margin: '0 0 6px', fontSize: '1.55rem' }}>
+              今天想怎麼玩英文？
+            </h2>
+            <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.55 }}>
+              內建 <strong style={{ color: '#f8fafc' }}>{totalWords} 個精選單字</strong>、
+              <strong style={{ color: '#f8fafc' }}>{sceneLessons.length} 大生活情境</strong>與詞根闖關遊戲，
+              不用死背也能記進腦海。
+            </p>
+
+            <div className="hud-stats" style={{ marginTop: 14 }}>
+              <span className="stat-badge streak">
+                <Flame size={15} /> 打卡 {gameProgress.dailyStreak} 天
+              </span>
+              <span className="stat-badge">
+                ⭐ {totalStars} / {maxStars} 顆星
+              </span>
+              <button type="button" className="stat-badge coin-btn" onClick={onOpenShop}>
+                🪙 {gameProgress.coins} 金幣 · 換造型
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Daily Goal Card */}
+        <div className="daily-goal-box">
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.88rem', fontWeight: 700 }}>
+            <span>今日學習目標</span>
+            <span style={{ color: '#2dd4bf' }}>
+              {gameProgress.todayAnswered} / {DAILY_GOAL} 題
+            </span>
+          </div>
+          <div className="round-progress-track" style={{ margin: '10px 0' }}>
+            <div className="round-progress-fill" style={{ width: `${goalPct}%` }} />
+          </div>
+          <div style={{ fontSize: '0.82rem', color: '#94a3b8', marginBottom: 12 }}>
+            {gameProgress.todayAnswered >= DAILY_GOAL
+              ? '太棒了！今日學習目標已完成 🎉'
+              : `再答 ${DAILY_GOAL - gameProgress.todayAnswered} 題就能完成今日目標！`}
+          </div>
+          <button
+            type="button"
+            className="tab-btn active"
+            style={{ width: '100%', justifyContent: 'center' }}
+            onClick={() => onGoQuiz()}
+          >
+            <Sparkles size={16} /> 立刻開始闖關
+          </button>
+        </div>
+      </section>
+
+      {/* 4 Core Modes Grid */}
+      <section className="home-modes-grid">
+        <button type="button" className="home-mode-card" onClick={() => onGoQuiz()}>
+          <div className="mode-icon teal">
+            <Trophy size={24} />
+          </div>
+          <h3>詞根闖關冒險</h3>
+          <p>動畫拆解詞根、拼圖組字、60 秒衝刺與星等收集，邊玩邊記住單字邏輯。</p>
+          <span className="mode-cta">進入關卡地圖 →</span>
+        </button>
+
+        <button type="button" className="home-mode-card" onClick={() => onGoScenes(0)}>
+          <div className="mode-icon blue">
+            <MapPin size={24} />
+          </div>
+          <h3>生活情境點讀（{sceneLessons.length} 場景）</h3>
+          <p>超商、藥店、機場、咖啡廳、辦公室、餐廳實景，點哪裡唸哪裡＋點圖測驗。</p>
+          <span className="mode-cta">探索生活場景 →</span>
+        </button>
+
+        <button type="button" className="home-mode-card" onClick={() => onGoWordBank('business')}>
+          <div className="mode-icon purple">
+            <BookOpen size={24} />
+          </div>
+          <h3>主題單字圖鑑（{totalWords} 字）</h3>
+          <p>收錄生活、商務多益、旅遊、科技、詞根 5 大主題，支援關鍵字搜尋與發音。</p>
+          <span className="mode-cta">打開單字圖鑑 →</span>
+        </button>
+
+        <button
+          type="button"
+          className="home-mode-card"
+          onClick={() => onGoQuiz(dueCount > 0 ? 'due-review' : 'roots')}
+        >
+          <div className="mode-icon amber">
+            <Zap size={24} />
+          </div>
+          <h3>FSRS 記憶複習雷達</h3>
+          <p>
+            {dueCount > 0
+              ? `你有 ${dueCount} 個單字快到遺忘曲線臨界點了，花一分鐘快速複習！`
+              : '目前沒有急著複習的單字，去多挑戰幾題累積記憶排程吧！'}
+          </p>
+          <span className="mode-cta">
+            {dueCount > 0 ? `複習到期單字 (${dueCount}) →` : '前往詞根挑戰 →'}
+          </span>
+        </button>
+      </section>
+
+      {/* 5 Themed Packs Quick Launch */}
+      <section className="panel" style={{ marginTop: 18 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+          <div>
+            <h3 style={{ margin: 0, fontSize: '1.08rem' }}>精選五大主題單字包（共 {totalWords} 字）</h3>
+            <p style={{ margin: '2px 0 0', color: '#94a3b8', fontSize: '0.84rem' }}>
+              點擊任一主題直接瀏覽單字圖鑑或啟動該主題測驗
+            </p>
+          </div>
+        </div>
+
+        <div className="pack-grid">
+          {VOCAB_PACKS.map((pack) => (
+            <div key={pack.id} className="pack-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span
+                  className="pack-badge"
+                  style={{
+                    color: pack.badgeColor,
+                    borderColor: `${pack.badgeColor}55`,
+                    background: `${pack.badgeColor}18`,
+                  }}
+                >
+                  {pack.countHint} 字
+                </span>
+              </div>
+              <h4 style={{ margin: '10px 0 4px', fontSize: '1.02rem' }}>{pack.title}</h4>
+              <p style={{ margin: '0 0 12px', color: '#94a3b8', fontSize: '0.82rem', lineHeight: 1.45 }}>
+                {pack.subtitle}
+              </p>
+              <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  style={{ flex: 1, justifyContent: 'center' }}
+                  onClick={() => onGoWordBank(pack.id)}
+                >
+                  看圖鑑
+                </button>
+                <button
+                  type="button"
+                  className="icon-btn btn-teal-active"
+                  style={{ flex: 1, justifyContent: 'center' }}
+                  onClick={() => onGoQuiz(pack.id)}
+                >
+                  測驗此主題
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+};

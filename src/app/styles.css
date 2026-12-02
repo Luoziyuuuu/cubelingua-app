@@ -802,3 +802,157 @@ body {
 .footer-link-btn:hover {
   color: #2dd4bf;
 }
+
+/* ==================== HOME DASHBOARD & WORD BANK ==================== */
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 20px;
+  align-items: center;
+  background: radial-gradient(circle at 15% 20%, rgba(23, 37, 84, 0.85), #111827 70%);
+}
+
+@media (max-width: 840px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+.home-hero-left {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .home-hero-left {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.hero-mascot-btn {
+  flex-shrink: 0;
+  background: rgba(15, 23, 42, 0.75);
+  border: 2px solid #334155;
+  border-radius: 22px;
+  padding: 6px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.hero-mascot-btn:hover {
+  border-color: #2dd4bf;
+  transform: scale(1.04);
+}
+
+.daily-goal-box {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.home-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.home-mode-card {
+  text-align: left;
+  background: #111827;
+  border: 1.5px solid #1e293b;
+  border-radius: 18px;
+  padding: 18px;
+  color: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.home-mode-card:hover {
+  border-color: #2dd4bf;
+  transform: translateY(-2px);
+}
+
+.home-mode-card h3 {
+  margin: 12px 0 6px;
+  font-size: 1.08rem;
+}
+
+.home-mode-card p {
+  margin: 0 0 14px;
+  color: #94a3b8;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.mode-cta {
+  color: #2dd4bf;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.mode-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mode-icon.teal { background: rgba(45, 212, 191, 0.16); color: #2dd4bf; }
+.mode-icon.blue { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+.mode-icon.purple { background: rgba(167, 139, 250, 0.16); color: #a78bfa; }
+.mode-icon.amber { background: rgba(251, 191, 36, 0.16); color: #fbbf24; }
+
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.pack-card {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pack-badge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.wb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 14px;
+}
+
+.wb-card {
+  background: #111827;
+  border: 1px solid #1e293b;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pagination-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
