@@ -1,6 +1,7 @@
 import React from 'react';
 import { interpolate, spring } from 'remotion';
 import { RootAnimationKind } from '../data/types';
+import { CubeLoadout } from '../app/gameState';
 import { HeadphoneCube } from './HeadphoneCube';
 
 interface RootMotionGraphicProps {
@@ -8,6 +9,7 @@ interface RootMotionGraphicProps {
   frame: number;
   fps: number;
   durationInFrames: number;
+  loadout?: CubeLoadout;
 }
 
 const ACCENT_MINT = '#2dd4bf';
@@ -64,6 +66,7 @@ export const RootMotionGraphic: React.FC<RootMotionGraphicProps> = ({
   frame,
   fps,
   durationInFrames,
+  loadout,
 }) => {
   const entrance = spring({
     frame,
@@ -90,7 +93,7 @@ export const RootMotionGraphic: React.FC<RootMotionGraphicProps> = ({
           />
           <polygon points="-150,-122 -90,-130 -116,-68" fill={ACCENT_MINT} />
         </g>
-        <HeadphoneCube cx={400} cy={225} size={118} happy scale={entrance * pulse} />
+        <HeadphoneCube cx={400} cy={225} size={118} happy scale={entrance * pulse} loadout={loadout} />
       </svg>
     );
   }
@@ -127,6 +130,7 @@ export const RootMotionGraphic: React.FC<RootMotionGraphicProps> = ({
           rotationDeg={flipAngle}
           surprised={flipAngle > 90}
           scale={entrance}
+          loadout={loadout}
         />
       </svg>
     );
@@ -169,6 +173,7 @@ export const RootMotionGraphic: React.FC<RootMotionGraphicProps> = ({
           size={114}
           rotationDeg={buddyRot}
           scale={entrance}
+          loadout={loadout}
         />
       </svg>
     );
@@ -218,6 +223,7 @@ export const RootMotionGraphic: React.FC<RootMotionGraphicProps> = ({
           rotationDeg={-returnPhase * 360}
           happy={returnPhase > 0.85}
           scale={entrance}
+          loadout={loadout}
         />
       </svg>
     );
@@ -264,6 +270,7 @@ export const RootMotionGraphic: React.FC<RootMotionGraphicProps> = ({
           size={112}
           happy={exitProgress > 0.75}
           scale={entrance}
+          loadout={loadout}
         />
       </svg>
     );
@@ -300,6 +307,7 @@ export const RootMotionGraphic: React.FC<RootMotionGraphicProps> = ({
           surprised={diveProgress > 0.2 && diveProgress < 0.7}
           happy={diveProgress >= 0.7}
           scale={entrance}
+          loadout={loadout}
         />
       </svg>
     );
@@ -336,6 +344,7 @@ export const RootMotionGraphic: React.FC<RootMotionGraphicProps> = ({
           rotationDeg={crossProgress * 360}
           happy={crossProgress > 0.85}
           scale={entrance}
+          loadout={loadout}
         />
       </svg>
     );
@@ -375,7 +384,7 @@ export const RootMotionGraphic: React.FC<RootMotionGraphicProps> = ({
         );
       })}
       <HeadphoneCube cx={grayX} cy={340 - bounceGray} size={106} variant="secondary" />
-      <HeadphoneCube cx={primaryX} cy={344 - bouncePrimary} size={110} happy={primaryX > 410} />
+      <HeadphoneCube cx={primaryX} cy={344 - bouncePrimary} size={110} happy={primaryX > 410} loadout={loadout} />
     </svg>
   );
 };

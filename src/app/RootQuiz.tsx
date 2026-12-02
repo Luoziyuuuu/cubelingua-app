@@ -1,12 +1,45 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Flame, RotateCcw, Sparkles, Volume2, XCircle } from 'lucide-react';
+import {
+  Award,
+  CheckCircle2,
+  Flame,
+  Heart,
+  Map,
+  Puzzle,
+  RotateCcw,
+  Sparkles,
+  Star,
+  Timer,
+  Volume2,
+  VolumeX,
+  XCircle,
+  Zap,
+} from 'lucide-react';
 import { rootAffixLessons } from '../data/rootAffixLessons';
 import { RootAffixCard } from '../data/types';
 import { RootMotionGraphic } from '../components/RootMotionGraphic';
 import { speakEnglish } from './speech';
-import { Grade, Rating, StoredReviewState, formatDueDelta } from './fsrsHelper';
+import {
+  Grade,
+  Rating,
+  StoredReviewState,
+  formatDueDelta,
+  getDueCardIds,
+} from './fsrsHelper';
+import {
+  GameProgressState,
+  recordAnsweredQuestion,
+  recordStageClear,
+} from './gameState';
+import {
+  playClickTick,
+  playCorrectDing,
+  playLevelWinFanfare,
+  playWrongBuzz,
+} from './gameSfx';
 
-type QuizQuestionType = 'meaning' | 'fill-blank' | 'listening';
+type QuizQuestionType = 'meaning' | 'fill-blank' | 'listening' | 'assemble';
+type PlayMode = 'stage-map' | 'playing' | 'stage-result';
 
 interface QuizItem {
   card: RootAffixCard;
@@ -18,11 +51,15 @@ interface QuizQuestion {
   target: QuizItem;
   type: QuizQuestionType;
   options: QuizItem[];
+  assembleTiles: string[];
 }
 
 interface RootQuizProps {
   reviewMap: Record<string, StoredReviewState>;
   onRate: (id: string, rating: Grade) => void;
+  gameProgress: GameProgressState;
+  onUpdateGameProgress: (next: GameProgressState) => void;
+  onOpenShop: () => void;
 }
 
 function shuffle<T>(arr: T[]): T[] {
@@ -41,10 +78,36 @@ function maskWordInSentence(sentence: string, token?: string, word?: string): st
   return sentence.replace(regex, '______');
 }
 
-export const RootQuiz: React.FC<RootQuizProps> = ({ reviewMap, onRate }) => {
-  const [selectedFamilyId, setSelectedFamilyId] = useState<string>('all');
+const STAGE_SIZE = 5;
+const MAX_HEARTS = 3;
+
+export const RootQuiz: React.FC<RootQuizProps> = ({
+  reviewMap,
+  onRate,
+  gameProgress,
+  onUpdateGameProgress,
+  onOpenShop,
+}) => {
+  const [playMode, setPlayMode] = useState<PlayMode>('stage-map');
+  const [activeStageId, setActiveStageId] = useState<string>('all');
   const [quizTypeFilter, setQuizTypeFilter] = useState<'mixed' | QuizQuestionType>('mixed');
-  const [showRootHint, setShowRootHint] = useState<boolean>(true);
+  const [showRootHint, setShowRootHint] = useState<boolean>(false);
+  const [sfxEnabled, setSfxEnabled] = useState<boolean>(true);
+  const [rushMode, setRushMode] = useState<boolean>(false);
+  const [timeLeft, setTimeLeft] = useState<number>(60);
+
+  // Round session state
+  const [roundTotal, setRoundTotal] = useState<number>(STAGE_SIZE);
+  const [roundIndex, setRoundIndex] = useState<number>(0);
+  const [hearts, setHearts] = useState<number>(MAX_HEARTS);
+  const [combo, setCombo] = useState<number>(0);
+  const [maxCombo, setMaxCombo] = useState<number>(0);
+  const [roundCorrect, setRoundCorrect] = useState<number>(0);
+  const [roundCoins, setRoundCoins] = useState<number>(0);
+  const [earnedStars, setEarnedStars] = useState<number>(0);
+
+  // Puzzle assembly state
+  const [pickedTiles, setPickedTiles] = useState<number[]>([]);
 
   const allItems = useMemo<QuizItem[]>(
     () =>
@@ -58,13 +121,30 @@ export const RootQuiz: React.FC<RootQuizProps> = ({ reviewMap, onRate }) => {
     []
   );
 
-  const pool = useMemo<QuizItem[]>(
+  const allMorphemeTexts = useMemo<string[]>(() => {
+    const set = new Set<string>();
+    allItems.forEach((item) => item.card.parts.forEach((p) => set.add(p.text)));
+    return Array.from(set);
+  }, [allItems]);
+
+  const dueIds = useMemo(
     () =>
-      selectedFamilyId === 'all'
-        ? allItems
-        : allItems.filter((item) => item.lessonId === selectedFamilyId),
-    [allItems, selectedFamilyId]
+      getDueCardIds(
+        reviewMap,
+        allItems.map((i) => `root-${i.card.id}`)
+      ),
+    [reviewMap, allItems]
   );
+
+  const getPoolForStage = (stageId: string): QuizItem[] => {
+    if (stageId === 'due-review') {
+      const dueSet = new Set(dueIds);
+      const dueItems = allItems.filter((i) => dueSet.has(`root-${i.card.id}`));
+      return dueItems.length > 0 ? dueItems : allItems;
+    }
+    if (stageId === 'all' || stageId === 'rush-60s') return allItems;
+    return allItems.filter((item) => item.lessonId === stageId);
+  };
 
   const buildQuestion = (
     currentPool: QuizItem[],
@@ -77,28 +157,43 @@ export const RootQuiz: React.FC<RootQuizProps> = ({ reviewMap, onRate }) => {
         : currentPool;
     const target = candidates[Math.floor(Math.random() * candidates.length)];
 
-    // Prefer distractors from the whole bank so we always have 4 unique options
     const distractors = shuffle(
       allItems.filter((item) => item.card.id !== target.card.id)
     ).slice(0, 3);
     const options = shuffle([target, ...distractors]);
 
-    const types: QuizQuestionType[] = ['meaning', 'fill-blank', 'listening'];
-    const type =
-      typeMode === 'mixed' ? types[Math.floor(Math.random() * types.length)] : typeMode;
+    const canAssemble = target.card.parts.length >= 2;
+    const availableTypes: QuizQuestionType[] = canAssemble
+      ? ['meaning', 'fill-blank', 'listening', 'assemble']
+      : ['meaning', 'fill-blank', 'listening'];
 
-    return { target, type, options };
+    let type: QuizQuestionType =
+      typeMode === 'mixed'
+        ? availableTypes[Math.floor(Math.random() * availableTypes.length)]
+        : typeMode;
+    if (type === 'assemble' && !canAssemble) {
+      type = 'meaning';
+    }
+
+    const targetParts = target.card.parts.map((p) => p.text);
+    const extraTiles = shuffle(
+      allMorphemeTexts.filter((t) => !targetParts.includes(t))
+    ).slice(0, Math.max(3, 6 - targetParts.length));
+    const assembleTiles = shuffle([...targetParts, ...extraTiles]);
+
+    return { target, type, options, assembleTiles };
   };
 
   const [question, setQuestion] = useState<QuizQuestion>(() =>
-    buildQuestion(pool, quizTypeFilter)
+    buildQuestion(allItems, 'mixed')
   );
+  const [selectedOutcome, setSelectedOutcome] = useState<'correct' | 'wrong' | null>(null);
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
-  const [score, setScore] = useState({ correct: 0, total: 0, streak: 0 });
   const [animFrame, setAnimFrame] = useState(0);
 
-  // Live 30fps loop for the HeadphoneCube geometric stage
+  // Live 30fps loop for HeadphoneCube stage
   useEffect(() => {
+    if (playMode !== 'playing') return;
     let rafId = 0;
     let lastTime = performance.now();
     const totalFrames = 150;
@@ -113,47 +208,91 @@ export const RootQuiz: React.FC<RootQuizProps> = ({ reviewMap, onRate }) => {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [question.target.card.id]);
+  }, [playMode, question.target.card.id]);
 
-  // Reset question when filters change
-  const handleFamilyChange = (familyId: string) => {
-    setSelectedFamilyId(familyId);
-    const nextPool =
-      familyId === 'all'
-        ? allItems
-        : allItems.filter((item) => item.lessonId === familyId);
-    setSelectedOptionId(null);
-    setQuestion(buildQuestion(nextPool, quizTypeFilter));
-  };
+  // 60-second Rush Timer
+  useEffect(() => {
+    if (playMode !== 'playing' || !rushMode) return;
+    if (timeLeft <= 0) {
+      finishStage(roundCorrect, roundIndex || 1, roundCoins);
+      return;
+    }
+    const id = window.setInterval(() => {
+      setTimeLeft((prev) => prev - 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  });
 
-  const handleTypeChange = (mode: 'mixed' | QuizQuestionType) => {
-    setQuizTypeFilter(mode);
-    setSelectedOptionId(null);
-    setQuestion(buildQuestion(pool, mode));
-  };
+  const startStage = (stageId: string, isRush = false) => {
+    if (sfxEnabled) playClickTick();
+    const pool = getPoolForStage(stageId);
+    const total = isRush ? 99 : Math.max(STAGE_SIZE, pool.length);
+    const firstQ = buildQuestion(pool, quizTypeFilter);
 
-  const nextQuestion = () => {
+    setActiveStageId(stageId);
+    setRushMode(isRush);
+    setTimeLeft(60);
+    setRoundTotal(total);
+    setRoundIndex(0);
+    setHearts(MAX_HEARTS);
+    setCombo(0);
+    setMaxCombo(0);
+    setRoundCorrect(0);
+    setRoundCoins(0);
+    setEarnedStars(0);
     setSelectedOptionId(null);
-    const nextQ = buildQuestion(pool, quizTypeFilter, question.target.card.id);
-    setQuestion(nextQ);
-    if (nextQ.type === 'listening') {
-      speakEnglish(
-        nextQ.target.card.word,
-        `/audio/root-${nextQ.target.card.id}-word.mp3`
-      );
+    setSelectedOutcome(null);
+    setPickedTiles([]);
+    setQuestion(firstQ);
+    setPlayMode('playing');
+
+    if (firstQ.type === 'listening') {
+      speakEnglish(firstQ.target.card.word, `/audio/root-${firstQ.target.card.id}-word.mp3`);
     }
   };
 
-  const handleAnswer = (optionId: string) => {
-    if (selectedOptionId !== null) return;
-    setSelectedOptionId(optionId);
-    const isRight = optionId === question.target.card.id;
+  const finishStage = (finalCorrect: number, totalAnswered: number, coinsSoFar: number) => {
+    const accuracy = totalAnswered > 0 ? Math.round((finalCorrect / totalAnswered) * 100) : 0;
+    const bonus = accuracy >= 80 ? 15 : accuracy >= 50 ? 8 : 3;
+    const { nextState, stars } = recordStageClear(
+      gameProgress,
+      activeStageId,
+      accuracy,
+      bonus
+    );
+    onUpdateGameProgress(nextState);
+    setRoundCoins(coinsSoFar + bonus);
+    setEarnedStars(stars);
+    setPlayMode('stage-result');
+    if (sfxEnabled && stars > 0) playLevelWinFanfare();
+  };
 
-    setScore((prev) => ({
-      correct: prev.correct + (isRight ? 1 : 0),
-      total: prev.total + 1,
-      streak: isRight ? prev.streak + 1 : 0,
-    }));
+  const submitResult = (isRight: boolean, chosenId: string) => {
+    if (selectedOutcome !== null) return;
+    setSelectedOptionId(chosenId);
+    setSelectedOutcome(isRight ? 'correct' : 'wrong');
+
+    const nextCombo = isRight ? combo + 1 : 0;
+    const coinReward = isRight ? 5 + Math.min(nextCombo - 1, 4) * 2 : 1;
+    const nextCoinsTotal = roundCoins + coinReward;
+    const nextCorrectTotal = roundCorrect + (isRight ? 1 : 0);
+
+    setCombo(nextCombo);
+    setMaxCombo((prev) => Math.max(prev, nextCombo));
+    setRoundCorrect(nextCorrectTotal);
+    setRoundCoins(nextCoinsTotal);
+
+    const updatedProgress = recordAnsweredQuestion(gameProgress, coinReward);
+    onUpdateGameProgress(updatedProgress);
+
+    if (sfxEnabled) {
+      if (isRight) playCorrectDing(nextCombo);
+      else playWrongBuzz();
+    }
+
+    if (!isRight && !rushMode) {
+      setHearts((prev) => Math.max(0, prev - 1));
+    }
 
     speakEnglish(
       question.target.card.word,
@@ -161,391 +300,651 @@ export const RootQuiz: React.FC<RootQuizProps> = ({ reviewMap, onRate }) => {
     );
   };
 
-  const { target, type, options } = question;
-  const answered = selectedOptionId !== null;
-  const isCorrect = selectedOptionId === target.card.id;
+  const handleChoiceAnswer = (optionId: string) => {
+    submitResult(optionId === question.target.card.id, optionId);
+  };
+
+  const handleTilePick = (tileIdx: number) => {
+    if (selectedOutcome !== null || pickedTiles.includes(tileIdx)) return;
+    if (sfxEnabled) playClickTick();
+
+    const nextPicked = [...pickedTiles, tileIdx];
+    setPickedTiles(nextPicked);
+
+    const requiredCount = question.target.card.parts.length;
+    if (nextPicked.length === requiredCount) {
+      const assembled = nextPicked.map((i) => question.assembleTiles[i]).join('');
+      const expected = question.target.card.parts.map((p) => p.text).join('');
+      submitResult(assembled === expected, question.target.card.id);
+    }
+  };
+
+  const handleNextStep = () => {
+    const answeredCount = roundIndex + 1;
+    if (!rushMode && (hearts <= 0 || answeredCount >= roundTotal)) {
+      finishStage(roundCorrect, answeredCount, roundCoins);
+      return;
+    }
+
+    const pool = getPoolForStage(activeStageId);
+    const nextQ = buildQuestion(pool, quizTypeFilter, question.target.card.id);
+    setRoundIndex(answeredCount);
+    setSelectedOutcome(null);
+    setSelectedOptionId(null);
+    setPickedTiles([]);
+    setQuestion(nextQ);
+
+    if (nextQ.type === 'listening') {
+      speakEnglish(nextQ.target.card.word, `/audio/root-${nextQ.target.card.id}-word.mp3`);
+    }
+  };
+
+  const { target, type, options, assembleTiles } = question;
+  const answered = selectedOutcome !== null;
+  const isCorrect = selectedOutcome === 'correct';
   const fsrsKey = `root-${target.card.id}`;
   const currentReview = reviewMap[fsrsKey];
 
   return (
     <div className="quiz-layout">
-      {/* Top Filter & Score Bar */}
-      <div className="panel" style={{ marginBottom: 18 }}>
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            gap: 12,
-            marginBottom: 14,
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Sparkles size={18} color="#2dd4bf" />
-            <strong style={{ fontSize: '1.05rem' }}>詞根互動考題挑戰</strong>
-            <span style={{ color: '#94a3b8', fontSize: '0.86rem' }}>
-              （題庫共 {allItems.length} 題，新增 JSON 單字會自動加入考題）
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
-            <span className="stat-badge">
-              答對率：{score.total === 0 ? '0%' : `${Math.round((score.correct / score.total) * 100)}%`}（{score.correct}/{score.total}）
-            </span>
-            <span className="stat-badge streak">
-              <Flame size={14} /> 連對 {score.streak}
-            </span>
-            <button
-              className="icon-btn"
-              onClick={() => setScore({ correct: 0, total: 0, streak: 0 })}
-              title="歸零重算"
-            >
-              <RotateCcw size={14} /> 重置成績
-            </button>
-          </div>
+      {/* Persistent Game HUD */}
+      <div className="panel game-hud">
+        <div className="hud-stats">
+          <span className="stat-badge streak">
+            <Flame size={15} /> 打卡 {gameProgress.dailyStreak} 天
+          </span>
+          <span className="stat-badge">
+            今日已答 {gameProgress.todayAnswered} 題
+          </span>
+          <button
+            type="button"
+            className="stat-badge coin-btn"
+            onClick={onOpenShop}
+          >
+            🪙 {gameProgress.coins} 金幣 · 換造型
+          </button>
         </div>
 
-        {/* Compact Dropdown Controls (scales cleanly to 100+ root families) */}
-        <div className="quiz-controls-bar">
-          <div className="control-group">
-            <label htmlFor="family-select" className="control-label">
-              詞根家族
-            </label>
-            <select
-              id="family-select"
-              className="quiz-select"
-              value={selectedFamilyId}
-              onChange={(e) => handleFamilyChange(e.target.value)}
+        <div className="hud-actions">
+          {dueIds.length > 0 && (
+            <button
+              type="button"
+              className="icon-btn btn-amber-glow"
+              onClick={() => startStage('due-review')}
             >
-              <option value="all">全部詞根混合（{allItems.length} 題）</option>
-              {rootAffixLessons.map((lesson) => (
-                <option key={lesson.id} value={lesson.id}>
-                  {lesson.title}（{lesson.cards.length} 題）
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="control-group">
-            <label htmlFor="type-select" className="control-label">
-              題型
-            </label>
-            <select
-              id="type-select"
-              className="quiz-select"
-              value={quizTypeFilter}
-              onChange={(e) =>
-                handleTypeChange(e.target.value as 'mixed' | QuizQuestionType)
-              }
+              <Zap size={15} /> 待複習 ({dueIds.length})
+            </button>
+          )}
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setSfxEnabled((v) => !v)}
+            title="音效開關"
+          >
+            {sfxEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
+            {sfxEnabled ? '音效開' : '靜音'}
+          </button>
+          {playMode !== 'stage-map' && (
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setPlayMode('stage-map')}
             >
-              <option value="mixed">混合題型</option>
-              <option value="meaning">看詞選義</option>
-              <option value="fill-blank">例句填空</option>
-              <option value="listening">聽音辨字</option>
-            </select>
-          </div>
-
-          <label className="hint-toggle">
-            <input
-              type="checkbox"
-              checked={showRootHint}
-              onChange={(e) => setShowRootHint(e.target.checked)}
-            />
-            作答前顯示詞根拆解提示
-          </label>
+              <Map size={15} /> 關卡地圖
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Main Quiz Stage + Options */}
-      <div className="grid-2">
-        {/* Left / Main Question Card */}
-        <div className="panel">
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-            <span className="quiz-type-tag">
-              {type === 'meaning' && '題型 1｜看幾何動畫與字根選中文'}
-              {type === 'fill-blank' && '題型 2｜情境例句挖空選詞'}
-              {type === 'listening' && '題型 3｜聽發音辨識單字'}
-            </span>
-            <span style={{ fontSize: '0.84rem', color: '#94a3b8' }}>
-              {target.lessonTitle}
-            </span>
-          </div>
-
-          {/* Animated BeatCube Stage */}
-          <div className="quiz-stage">
-            <RootMotionGraphic
-              animation={target.card.animation}
-              frame={animFrame}
-              fps={30}
-              durationInFrames={150}
-            />
-          </div>
-
-          {/* Question Prompt */}
-          <div style={{ textAlign: 'center', margin: '18px 0' }}>
-            {type === 'meaning' && (
-              <>
-                <div style={{ fontSize: '2.4rem', fontWeight: 800, letterSpacing: -0.5 }}>
-                  {target.card.parts.map((p, idx) => (
-                    <span
-                      key={idx}
-                      style={{ color: p.highlight ? '#2dd4bf' : '#f8fafc' }}
-                    >
-                      {p.text}
-                    </span>
+      {/* ==================== STAGE MAP VIEW ==================== */}
+      {playMode === 'stage-map' && (
+        <div className="stage-map-wrap">
+          <div className="panel" style={{ marginBottom: 16 }}>
+            <div className="quiz-controls-bar">
+              <div className="control-group">
+                <label htmlFor="map-stage-select" className="control-label">
+                  快速跳關
+                </label>
+                <select
+                  id="map-stage-select"
+                  className="quiz-select"
+                  value={activeStageId}
+                  onChange={(e) => setActiveStageId(e.target.value)}
+                >
+                  <option value="all">全部詞根混合試煉（{allItems.length} 題庫）</option>
+                  {rootAffixLessons.map((lesson, idx) => (
+                    <option key={lesson.id} value={lesson.id}>
+                      第 {idx + 1} 關：{lesson.title}
+                    </option>
                   ))}
+                </select>
+              </div>
+
+              <div className="control-group">
+                <label htmlFor="type-select" className="control-label">
+                  題型
+                </label>
+                <select
+                  id="type-select"
+                  className="quiz-select"
+                  value={quizTypeFilter}
+                  onChange={(e) =>
+                    setQuizTypeFilter(e.target.value as 'mixed' | QuizQuestionType)
+                  }
+                >
+                  <option value="mixed">全部混合（含詞根拼圖）</option>
+                  <option value="assemble">詞根拼圖組字</option>
+                  <option value="meaning">看動畫選字義</option>
+                  <option value="fill-blank">情境例句填空</option>
+                  <option value="listening">聽音辨字</option>
+                </select>
+              </div>
+
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="tab-btn active"
+                  onClick={() => startStage(activeStageId, false)}
+                >
+                  <Sparkles size={16} /> 開始闖關
+                </button>
+                <button
+                  type="button"
+                  className="icon-btn btn-amber-glow"
+                  onClick={() => startStage('rush-60s', true)}
+                >
+                  <Timer size={16} /> 60秒限時衝刺
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="stage-grid">
+            {rootAffixLessons.map((lesson, idx) => {
+              const record = gameProgress.stageRecords[lesson.id];
+              const stars = record?.stars ?? 0;
+              return (
+                <div key={lesson.id} className="stage-card">
+                  <div className="stage-card-top">
+                    <span className="quiz-type-tag">STAGE {idx + 1}</span>
+                    <div className="stars-row" aria-label={`${stars} 顆星`}>
+                      {[1, 2, 3].map((s) => (
+                        <Star
+                          key={s}
+                          size={18}
+                          fill={s <= stars ? '#fbbf24' : 'transparent'}
+                          color={s <= stars ? '#fbbf24' : '#475569'}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <h3 style={{ margin: '10px 0 4px', fontSize: '1.12rem' }}>{lesson.title}</h3>
+                  <div style={{ color: '#2dd4bf', fontSize: '0.86rem', fontWeight: 700 }}>
+                    {lesson.rootLabel} · {lesson.cards.length} 個核心字
+                  </div>
+                  <p style={{ color: '#94a3b8', fontSize: '0.85rem', lineHeight: 1.45, margin: '8px 0 14px' }}>
+                    {lesson.subtitle}
+                  </p>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
+                    <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
+                      {record ? `最高正確率 ${record.bestAccuracy}%` : '尚未通關'}
+                    </span>
+                    <button
+                      type="button"
+                      className="tab-btn active"
+                      style={{ padding: '8px 14px', fontSize: '0.86rem' }}
+                      onClick={() => startStage(lesson.id, false)}
+                    >
+                      挑戰此關 →
+                    </button>
+                  </div>
                 </div>
-                <div style={{ color: '#94a3b8', marginTop: 4 }}>
-                  {target.card.partOfSpeech} · {target.card.ipa}
-                </div>
-                <div style={{ marginTop: 10 }}>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* ==================== PLAYING VIEW ==================== */}
+      {playMode === 'playing' && (
+        <div className="grid-2">
+          <div className="panel">
+            {/* Round Header: Progress, Hearts / Timer, Combo */}
+            <div className="round-topbar">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                {rushMode ? (
+                  <span className={`stat-badge ${timeLeft <= 10 ? 'danger' : 'streak'}`}>
+                    <Timer size={15} /> {timeLeft}s
+                  </span>
+                ) : (
+                  <div className="hearts-row" aria-label={`剩餘 ${hearts} 顆愛心`}>
+                    {Array.from({ length: MAX_HEARTS }).map((_, i) => (
+                      <Heart
+                        key={i}
+                        size={18}
+                        fill={i < hearts ? '#ef4444' : 'transparent'}
+                        color={i < hearts ? '#ef4444' : '#475569'}
+                      />
+                    ))}
+                  </div>
+                )}
+
+                {combo >= 2 && (
+                  <span className="combo-pill">
+                    🔥 {combo} 連擊！
+                  </span>
+                )}
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span style={{ fontSize: '0.85rem', color: '#fbbf24', fontWeight: 700 }}>
+                  本局 +{roundCoins} 🪙
+                </span>
+                {!rushMode && (
+                  <span style={{ fontSize: '0.85rem', color: '#94a3b8', fontWeight: 700 }}>
+                    {roundIndex + 1} / {roundTotal}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            {!rushMode && (
+              <div className="round-progress-track">
+                <div
+                  className="round-progress-fill"
+                  style={{ width: `${((roundIndex + (answered ? 1 : 0)) / roundTotal) * 100}%` }}
+                />
+              </div>
+            )}
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', margin: '12px 0' }}>
+              <span className="quiz-type-tag">
+                {type === 'assemble' && '拼圖題｜點擊積木拼出單字'}
+                {type === 'meaning' && '題型｜看動畫與字根選中文'}
+                {type === 'fill-blank' && '題型｜情境例句挖空選詞'}
+                {type === 'listening' && '題型｜聽發音辨識單字'}
+              </span>
+
+              <label className="hint-toggle" style={{ fontSize: '0.82rem' }}>
+                <input
+                  type="checkbox"
+                  checked={showRootHint}
+                  onChange={(e) => setShowRootHint(e.target.checked)}
+                />
+                提示詞根
+              </label>
+            </div>
+
+            {/* Animated BeatCube Stage wearing user's equipped gear! */}
+            <div className="quiz-stage">
+              <RootMotionGraphic
+                animation={target.card.animation}
+                frame={animFrame}
+                fps={30}
+                durationInFrames={150}
+                loadout={gameProgress.loadout}
+              />
+            </div>
+
+            {/* Prompt Area */}
+            <div style={{ textAlign: 'center', margin: '16px 0' }}>
+              {type === 'meaning' && (
+                <>
+                  <div style={{ fontSize: '2.3rem', fontWeight: 800 }}>
+                    {target.card.parts.map((p, idx) => (
+                      <span key={idx} style={{ color: p.highlight ? '#2dd4bf' : '#f8fafc' }}>
+                        {p.text}
+                      </span>
+                    ))}
+                  </div>
+                  <div style={{ color: '#94a3b8', marginTop: 4 }}>
+                    {target.card.partOfSpeech} · {target.card.ipa}
+                  </div>
                   <button
+                    type="button"
                     className="icon-btn"
+                    style={{ marginTop: 10 }}
                     onClick={() =>
                       speakEnglish(target.card.word, `/audio/root-${target.card.id}-word.mp3`)
                     }
                   >
                     <Volume2 size={15} /> 聽發音
                   </button>
-                </div>
-              </>
-            )}
+                </>
+              )}
 
-            {type === 'fill-blank' && (
-              <>
-                <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fde047', marginBottom: 10 }}>
-                  中文提示：{target.card.meaningZh}
-                </div>
-                <div
-                  style={{
-                    fontSize: '1.15rem',
-                    lineHeight: 1.55,
-                    background: '#0f172a',
-                    padding: '14px 18px',
-                    borderRadius: 12,
-                    border: '1px solid #1e293b',
-                  }}
-                >
-                  {maskWordInSentence(
-                    target.card.exampleEn,
-                    target.card.highlightToken,
-                    target.card.word
-                  )}
-                </div>
-                <div style={{ color: '#94a3b8', fontSize: '0.9rem', marginTop: 8 }}>
-                  {target.card.exampleZh}
-                </div>
-              </>
-            )}
-
-            {type === 'listening' && (
-              <>
-                <div style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: 12 }}>
-                  點擊下方按鈕聽英文發音，選出正確單字：
-                </div>
-                <button
-                  className="tab-btn active"
-                  style={{ margin: '0 auto' }}
-                  onClick={() =>
-                    speakEnglish(target.card.word, `/audio/root-${target.card.id}-word.mp3`)
-                  }
-                >
-                  <Volume2 size={18} /> 播放題目發音
-                </button>
-              </>
-            )}
-
-            {/* Optional Morpheme Hint before answering */}
-            {(showRootHint || answered) && (
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'center',
-                  flexWrap: 'wrap',
-                  gap: 8,
-                  marginTop: 14,
-                }}
-              >
-                {target.card.parts.map((p, idx) => (
-                  <React.Fragment key={idx}>
-                    {idx > 0 && <span style={{ color: '#64748b', alignSelf: 'center' }}>+</span>}
-                    <span className={`morpheme-pill ${p.highlight ? 'highlight' : ''}`}>
-                      <strong>{p.text}</strong> {p.meaning}
-                    </span>
-                  </React.Fragment>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* 4 Options */}
-          <div className="quiz-options">
-            {options.map((opt, idx) => {
-              const isThisSelected = selectedOptionId === opt.card.id;
-              const isThisTarget = opt.card.id === target.card.id;
-              let stateClass = '';
-              if (answered) {
-                if (isThisTarget) stateClass = 'correct';
-                else if (isThisSelected) stateClass = 'wrong';
-              }
-
-              return (
-                <button
-                  key={opt.card.id}
-                  type="button"
-                  disabled={answered}
-                  className={`quiz-option-btn ${stateClass}`}
-                  onClick={() => handleAnswer(opt.card.id)}
-                >
-                  <span className="option-index">{String.fromCharCode(65 + idx)}</span>
-                  <div style={{ textAlign: 'left' }}>
-                    {type === 'meaning' ? (
-                      <>
-                        <div style={{ fontWeight: 800, fontSize: '1.05rem' }}>
-                          {opt.card.meaningZh}
-                        </div>
-                        {opt.card.otherMeanings && (
-                          <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
-                            {opt.card.otherMeanings.join(' · ')}
-                          </div>
-                        )}
-                      </>
-                    ) : (
-                      <>
-                        <div style={{ fontWeight: 800, fontSize: '1.08rem' }}>
-                          {opt.card.word}
-                        </div>
-                        <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
-                          {opt.card.ipa}
-                        </div>
-                      </>
+              {type === 'fill-blank' && (
+                <>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 700, color: '#fde047', marginBottom: 10 }}>
+                    中文提示：{target.card.meaningZh}
+                  </div>
+                  <div className="sentence-prompt-box">
+                    {maskWordInSentence(
+                      target.card.exampleEn,
+                      target.card.highlightToken,
+                      target.card.word
                     )}
                   </div>
+                  <div style={{ color: '#94a3b8', fontSize: '0.9rem', marginTop: 8 }}>
+                    {target.card.exampleZh}
+                  </div>
+                </>
+              )}
+
+              {type === 'listening' && (
+                <>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: 12 }}>
+                    聽英文發音，選出正確單字：
+                  </div>
+                  <button
+                    type="button"
+                    className="tab-btn active"
+                    style={{ margin: '0 auto' }}
+                    onClick={() =>
+                      speakEnglish(target.card.word, `/audio/root-${target.card.id}-word.mp3`)
+                    }
+                  >
+                    <Volume2 size={18} /> 播放題目發音
+                  </button>
+                </>
+              )}
+
+              {type === 'assemble' && (
+                <>
+                  <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#fde047' }}>
+                    請拼出：「{target.card.meaningZh}」
+                  </div>
+                  <div style={{ color: '#94a3b8', fontSize: '0.88rem', marginTop: 4 }}>
+                    提示：{target.card.parts.map((p) => p.meaning).join(' + ')}
+                  </div>
+                  {/* Assembly Slots */}
+                  <div className="assemble-slots">
+                    {target.card.parts.map((part, idx) => {
+                      const pickedIdx = pickedTiles[idx];
+                      const text = pickedIdx !== undefined ? assembleTiles[pickedIdx] : '?';
+                      return (
+                        <React.Fragment key={idx}>
+                          {idx > 0 && <span style={{ color: '#64748b', fontWeight: 800 }}>+</span>}
+                          <button
+                            type="button"
+                            className={`assemble-slot ${pickedIdx !== undefined ? 'filled' : ''} ${
+                              answered ? (isCorrect ? 'correct' : 'wrong') : ''
+                            }`}
+                            onClick={() => {
+                              if (!answered && pickedIdx !== undefined) {
+                                setPickedTiles((prev) => prev.filter((_, pIdx) => pIdx !== idx));
+                              }
+                            }}
+                          >
+                            {text}
+                          </button>
+                        </React.Fragment>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+
+              {(showRootHint || answered) && type !== 'assemble' && (
+                <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
+                  {target.card.parts.map((p, idx) => (
+                    <React.Fragment key={idx}>
+                      {idx > 0 && <span style={{ color: '#64748b', alignSelf: 'center' }}>+</span>}
+                      <span className={`morpheme-pill ${p.highlight ? 'highlight' : ''}`}>
+                        <strong>{p.text}</strong> {p.meaning}
+                      </span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Answer Controls: Puzzle Tiles OR 4 Multiple-Choice Options */}
+            {type === 'assemble' ? (
+              <div className="puzzle-bank">
+                {assembleTiles.map((tileText, idx) => {
+                  const used = pickedTiles.includes(idx);
+                  return (
+                    <button
+                      key={`${tileText}-${idx}`}
+                      type="button"
+                      disabled={used || answered}
+                      className={`puzzle-tile-btn ${used ? 'used' : ''}`}
+                      onClick={() => handleTilePick(idx)}
+                    >
+                      <Puzzle size={14} /> {tileText}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="quiz-options">
+                {options.map((opt, idx) => {
+                  const isThisSelected = selectedOptionId === opt.card.id;
+                  const isThisTarget = opt.card.id === target.card.id;
+                  let stateClass = '';
+                  if (answered) {
+                    if (isThisTarget) stateClass = 'correct';
+                    else if (isThisSelected) stateClass = 'wrong';
+                  }
+
+                  return (
+                    <button
+                      key={opt.card.id}
+                      type="button"
+                      disabled={answered}
+                      className={`quiz-option-btn ${stateClass}`}
+                      onClick={() => handleChoiceAnswer(opt.card.id)}
+                    >
+                      <span className="option-index">{String.fromCharCode(65 + idx)}</span>
+                      <div style={{ textAlign: 'left' }}>
+                        {type === 'meaning' ? (
+                          <>
+                            <div style={{ fontWeight: 800, fontSize: '1.05rem' }}>
+                              {opt.card.meaningZh}
+                            </div>
+                            {opt.card.otherMeanings && (
+                              <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
+                                {opt.card.otherMeanings.join(' · ')}
+                              </div>
+                            )}
+                          </>
+                        ) : (
+                          <>
+                            <div style={{ fontWeight: 800, fontSize: '1.08rem' }}>
+                              {opt.card.word}
+                            </div>
+                            <div style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
+                              {opt.card.ipa}
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Right Explanation + FSRS Panel */}
+          <aside className="panel">
+            <h3 style={{ marginTop: 0, marginBottom: 10 }}>
+              {answered ? (
+                isCorrect ? (
+                  <span style={{ color: '#4ade80', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                    <CheckCircle2 size={20} /> 答對了！+{5 + Math.min(Math.max(0, combo - 1), 4) * 2} 金幣
+                  </span>
+                ) : (
+                  <span style={{ color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                    <XCircle size={20} /> 差一點！已記下這個詞根
+                  </span>
+                )
+              ) : (
+                '作答後立即解鎖解析與金幣'
+              )}
+            </h3>
+
+            {answered ? (
+              <>
+                <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#2dd4bf' }}>
+                  {target.card.word}
+                </div>
+                <div style={{ color: '#94a3b8', marginTop: 4 }}>
+                  {target.card.partOfSpeech} · {target.card.ipa}
+                </div>
+                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fde047', marginTop: 8 }}>
+                  {target.card.meaningZh}
+                </div>
+
+                <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    onClick={() =>
+                      speakEnglish(target.card.word, `/audio/root-${target.card.id}-word.mp3`)
+                    }
+                  >
+                    <Volume2 size={15} /> 唸單字
+                  </button>
+                  <button
+                    type="button"
+                    className="icon-btn"
+                    onClick={() =>
+                      speakEnglish(target.card.exampleEn, `/audio/root-${target.card.id}-example.mp3`)
+                    }
+                  >
+                    <Volume2 size={15} /> 唸例句
+                  </button>
+                </div>
+
+                <div
+                  style={{
+                    marginTop: 14,
+                    padding: 14,
+                    borderRadius: 12,
+                    background: '#0f172a',
+                    border: '1px solid #1e293b',
+                    borderLeft: '4px solid #2dd4bf',
+                  }}
+                >
+                  <div style={{ fontSize: '0.96rem', lineHeight: 1.5 }}>
+                    {target.card.exampleEn}
+                  </div>
+                  <div style={{ fontSize: '0.86rem', color: '#94a3b8', marginTop: 6 }}>
+                    {target.card.exampleZh}
+                  </div>
+                </div>
+
+                <div style={{ marginTop: 18 }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
+                    記憶熟悉度（FSRS 排程）
+                  </div>
+                  <div style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: 4 }}>
+                    {currentReview
+                      ? `下次複習：${formatDueDelta(currentReview.card.due)}（已複習 ${currentReview.card.reps} 次）`
+                      : '標記熟悉程度，系統會在遺忘前提醒你複習：'}
+                  </div>
+                  <div className="fsrs-row">
+                    <button type="button" className="fsrs-btn again" onClick={() => onRate(fsrsKey, Rating.Again)}>
+                      忘記
+                    </button>
+                    <button type="button" className="fsrs-btn hard" onClick={() => onRate(fsrsKey, Rating.Hard)}>
+                      困難
+                    </button>
+                    <button type="button" className="fsrs-btn good" onClick={() => onRate(fsrsKey, Rating.Good)}>
+                      記得
+                    </button>
+                    <button type="button" className="fsrs-btn easy" onClick={() => onRate(fsrsKey, Rating.Easy)}>
+                      簡單
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  className="tab-btn active"
+                  style={{ width: '100%', justifyContent: 'center', marginTop: 20 }}
+                  onClick={handleNextStep}
+                >
+                  {!rushMode && (hearts <= 0 || roundIndex + 1 >= roundTotal)
+                    ? '查看本關結算 🏆'
+                    : '下一題 →'}
                 </button>
-              );
-            })}
+              </>
+            ) : (
+              <div style={{ color: '#94a3b8', lineHeight: 1.7, fontSize: '0.92rem' }}>
+                <p style={{ marginTop: 0 }}>
+                  觀察左方的 **耳機小方塊動畫**，答對可累積 Combo 連擊與方塊金幣！
+                </p>
+                <p style={{ marginBottom: 0 }}>
+                  金幣可以在上方「**換造型**」替小方塊解鎖黃金皮膚、櫻花耳罩與小皇冠。
+                </p>
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
+
+      {/* ==================== STAGE RESULT SUMMARY ==================== */}
+      {playMode === 'stage-result' && (
+        <div className="panel result-card">
+          <Award size={44} color="#fbbf24" />
+          <h2 style={{ margin: '10px 0 6px' }}>
+            {earnedStars > 0 ? '關卡挑戰完成！' : '差一點點，再試一次！'}
+          </h2>
+
+          <div className="stars-row" style={{ justifyContent: 'center', margin: '12px 0' }}>
+            {[1, 2, 3].map((s) => (
+              <Star
+                key={s}
+                size={36}
+                fill={s <= earnedStars ? '#fbbf24' : 'transparent'}
+                color={s <= earnedStars ? '#fbbf24' : '#475569'}
+              />
+            ))}
+          </div>
+
+          <div className="result-stats">
+            <div className="result-stat-box">
+              <div className="result-num">{roundCorrect} 題</div>
+              <div className="result-label">本局答對</div>
+            </div>
+            <div className="result-stat-box">
+              <div className="result-num">🔥 {maxCombo}</div>
+              <div className="result-label">最高連擊</div>
+            </div>
+            <div className="result-stat-box">
+              <div className="result-num" style={{ color: '#fbbf24' }}>+{roundCoins} 🪙</div>
+              <div className="result-label">獲得方塊金幣</div>
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginTop: 22 }}>
+            <button
+              type="button"
+              className="tab-btn active"
+              onClick={() => startStage(activeStageId, rushMode)}
+            >
+              <RotateCcw size={16} /> 再挑戰一次
+            </button>
+            <button
+              type="button"
+              className="tab-btn"
+              onClick={onOpenShop}
+            >
+              🪙 去方塊造型屋
+            </button>
+            <button
+              type="button"
+              className="tab-btn"
+              onClick={() => setPlayMode('stage-map')}
+            >
+              <Map size={16} /> 回關卡地圖
+            </button>
           </div>
         </div>
-
-        {/* Right Side: Explanation + FSRS Memory Scheduling */}
-        <aside className="panel">
-          <h3 style={{ marginTop: 0, marginBottom: 10 }}>
-            {answered ? (
-              isCorrect ? (
-                <span style={{ color: '#4ade80', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                  <CheckCircle2 size={20} /> 答對了！
-                </span>
-              ) : (
-                <span style={{ color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                  <XCircle size={20} /> 再記一次就熟了！
-                </span>
-              )
-            ) : (
-              '作答後這裡會顯示完整解析'
-            )}
-          </h3>
-
-          {answered ? (
-            <>
-              <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#2dd4bf' }}>
-                {target.card.word}
-              </div>
-              <div style={{ color: '#94a3b8', marginTop: 4 }}>
-                {target.card.partOfSpeech} · {target.card.ipa}
-              </div>
-              <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fde047', marginTop: 8 }}>
-                {target.card.meaningZh}
-              </div>
-
-              <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
-                <button
-                  className="icon-btn"
-                  onClick={() =>
-                    speakEnglish(target.card.word, `/audio/root-${target.card.id}-word.mp3`)
-                  }
-                >
-                  <Volume2 size={15} /> 唸單字
-                </button>
-                <button
-                  className="icon-btn"
-                  onClick={() =>
-                    speakEnglish(target.card.exampleEn, `/audio/root-${target.card.id}-example.mp3`)
-                  }
-                >
-                  <Volume2 size={15} /> 唸例句
-                </button>
-              </div>
-
-              <div
-                style={{
-                  marginTop: 14,
-                  padding: 14,
-                  borderRadius: 12,
-                  background: '#0f172a',
-                  border: '1px solid #1e293b',
-                  borderLeft: '4px solid #2dd4bf',
-                }}
-              >
-                <div style={{ fontSize: '0.96rem', lineHeight: 1.5 }}>
-                  {target.card.exampleEn}
-                </div>
-                <div style={{ fontSize: '0.86rem', color: '#94a3b8', marginTop: 6 }}>
-                  {target.card.exampleZh}
-                </div>
-              </div>
-
-              {/* FSRS Memory Rating */}
-              <div style={{ marginTop: 18 }}>
-                <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
-                  記錄這個單字的記憶排程（FSRS）
-                </div>
-                <div style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: 4 }}>
-                  {currentReview
-                    ? `已排程：${formatDueDelta(currentReview.card.due)}（已複習 ${currentReview.card.reps} 次）`
-                    : '選一個熟悉度，幫你安排下次複習時間：'}
-                </div>
-                <div className="fsrs-row">
-                  <button className="fsrs-btn again" onClick={() => onRate(fsrsKey, Rating.Again)}>
-                    忘記
-                  </button>
-                  <button className="fsrs-btn hard" onClick={() => onRate(fsrsKey, Rating.Hard)}>
-                    困難
-                  </button>
-                  <button className="fsrs-btn good" onClick={() => onRate(fsrsKey, Rating.Good)}>
-                    記得
-                  </button>
-                  <button className="fsrs-btn easy" onClick={() => onRate(fsrsKey, Rating.Easy)}>
-                    簡單
-                  </button>
-                </div>
-              </div>
-
-              <button
-                className="tab-btn active"
-                style={{ width: '100%', justifyContent: 'center', marginTop: 20 }}
-                onClick={nextQuestion}
-              >
-                下一題 →
-              </button>
-            </>
-          ) : (
-            <div style={{ color: '#94a3b8', lineHeight: 1.7, fontSize: '0.92rem' }}>
-              <p style={{ marginTop: 0 }}>
-                先觀察左邊的 **耳機小方塊動畫** 和詞根方向，再從 4 個選項中挑出正確答案。
-              </p>
-              <p>
-                作答後會立即顯示：
-              </p>
-              <ul style={{ paddingLeft: 18, margin: 0 }}>
-                <li>完整字根字首拆解</li>
-                <li>真人感英文單字＋例句語音</li>
-                <li>FSRS 科學記憶曲線排程按鈕</li>
-              </ul>
-            </div>
-          )}
-        </aside>
-      </div>
+      )}
     </div>
   );
 };

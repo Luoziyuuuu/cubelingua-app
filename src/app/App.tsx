@@ -1,12 +1,14 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import {
   BookOpen,
   Eye,
   EyeOff,
   HelpCircle,
   MapPin,
+  ShieldCheck,
   Trophy,
   Volume2,
+  X,
 } from 'lucide-react';
 import { sceneLessons } from '../data/sceneLessons';
 import { SceneArtwork } from '../components/SceneArtwork';
@@ -21,12 +23,22 @@ import {
   loadReviewMap,
   rateVocabularyItem,
 } from './fsrsHelper';
+import { GameProgressState, loadGameProgress } from './gameState';
+
+const CubeShopModal = lazy(() =>
+  import('./CubeShopModal').then((m) => ({ default: m.CubeShopModal }))
+);
 
 type TabMode = 'root-quiz' | 'scene-app';
 
 export const App: React.FC = () => {
   const [tab, setTab] = useState<TabMode>('root-quiz');
   const [selectedSceneIdx, setSelectedSceneIdx] = useState(0);
+  const [gameProgress, setGameProgress] = useState<GameProgressState>(() =>
+    loadGameProgress()
+  );
+  const [shopOpen, setShopOpen] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
 
   // Scene App state
   const activeScene = sceneLessons[selectedSceneIdx];
@@ -87,8 +99,8 @@ export const App: React.FC = () => {
     speakEnglish(item.word, `/audio/scene-${item.id}-word.mp3`);
   };
 
-  const handleRate = (rating: Grade) => {
-    const { nextMap } = rateVocabularyItem(reviewMap, activeHotspot.id, rating);
+  const handleRate = (id: string, rating: Grade) => {
+    const { nextMap } = rateVocabularyItem(reviewMap, id, rating);
     setReviewMap(nextMap);
   };
 
@@ -98,12 +110,19 @@ export const App: React.FC = () => {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <svg width={48} height={48} viewBox="-80 -80 160 160">
-            <HeadphoneCube cx={0} cy={6} size={96} happy />
-          </svg>
+          <button
+            type="button"
+            className="avatar-btn"
+            onClick={() => setShopOpen(true)}
+            title="點擊幫耳機小方塊換造型"
+          >
+            <svg width={52} height={52} viewBox="-90 -95 180 180">
+              <HeadphoneCube cx={0} cy={8} size={96} happy loadout={gameProgress.loadout} />
+            </svg>
+          </button>
           <div>
             <h1>CubeLingua · 方塊英語研究所</h1>
-            <p>詞根動畫考題測驗 × 生活實景互動點讀</p>
+            <p>詞根闖關遊戲測驗 × 生活實景互動點讀</p>
           </div>
         </div>
 
@@ -112,7 +131,7 @@ export const App: React.FC = () => {
             className={`tab-btn ${tab === 'root-quiz' ? 'active' : ''}`}
             onClick={() => setTab('root-quiz')}
           >
-            <Trophy size={16} /> 詞根考題測驗
+            <Trophy size={16} /> 詞根闖關測驗
           </button>
           <button
             className={`tab-btn ${tab === 'scene-app' ? 'active' : ''}`}
@@ -126,10 +145,10 @@ export const App: React.FC = () => {
       {tab === 'root-quiz' && (
         <RootQuiz
           reviewMap={reviewMap}
-          onRate={(id, rating) => {
-            const { nextMap } = rateVocabularyItem(reviewMap, id, rating);
-            setReviewMap(nextMap);
-          }}
+          onRate={handleRate}
+          gameProgress={gameProgress}
+          onUpdateGameProgress={setGameProgress}
+          onOpenShop={() => setShopOpen(true)}
         />
       )}
 
@@ -346,25 +365,25 @@ export const App: React.FC = () => {
               <div className="fsrs-row">
                 <button
                   className="fsrs-btn again"
-                  onClick={() => handleRate(Rating.Again)}
+                  onClick={() => handleRate(activeHotspot.id, Rating.Again)}
                 >
                   忘記
                 </button>
                 <button
                   className="fsrs-btn hard"
-                  onClick={() => handleRate(Rating.Hard)}
+                  onClick={() => handleRate(activeHotspot.id, Rating.Hard)}
                 >
                   困難
                 </button>
                 <button
                   className="fsrs-btn good"
-                  onClick={() => handleRate(Rating.Good)}
+                  onClick={() => handleRate(activeHotspot.id, Rating.Good)}
                 >
                   記得
                 </button>
                 <button
                   className="fsrs-btn easy"
-                  onClick={() => handleRate(Rating.Easy)}
+                  onClick={() => handleRate(activeHotspot.id, Rating.Easy)}
                 >
                   簡單
                 </button>
@@ -392,6 +411,49 @@ export const App: React.FC = () => {
               </select>
             </div>
           </aside>
+        </div>
+      )}
+
+      {/* Footer with Privacy & About modal (required for future ads/commercial compliance) */}
+      <footer className="app-footer">
+        <span>© {new Date().getFullYear()} CubeLingua 方塊英語研究所</span>
+        <button
+          type="button"
+          className="footer-link-btn"
+          onClick={() => setPrivacyOpen(true)}
+        >
+          <ShieldCheck size={14} /> 關於與隱私權說明
+        </button>
+      </footer>
+
+      {shopOpen && (
+        <Suspense fallback={null}>
+          <CubeShopModal
+            progress={gameProgress}
+            onUpdateProgress={setGameProgress}
+            onClose={() => setShopOpen(false)}
+          />
+        </Suspense>
+      )}
+
+      {privacyOpen && (
+        <div className="modal-backdrop" onClick={() => setPrivacyOpen(false)}>
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h2 style={{ margin: 0, fontSize: '1.15rem' }}>關於 CubeLingua 與隱私權說明</h2>
+              <button className="icon-btn" onClick={() => setPrivacyOpen(false)} aria-label="關閉">
+                <X size={16} />
+              </button>
+            </div>
+            <div style={{ color: '#cbd5e1', fontSize: '0.9rem', lineHeight: 1.7, marginTop: 14 }}>
+              <p>
+                <strong>CubeLingua 方塊英語研究所</strong> 透過詞根幾何動畫測驗與生活情境互動點讀，協助學習者以視覺化方式建立英文單字記憶。
+              </p>
+              <p>
+                <strong>資料儲存說明：</strong>您在本網站的闖關星等、方塊金幣、造型解鎖紀錄與 FSRS 複習進度，皆僅儲存於您個人瀏覽器的本機儲存空間（<code>localStorage</code>），目前不會上傳至第三方伺服器。
+              </p>
+            </div>
+          </div>
         </div>
       )}
     </div>

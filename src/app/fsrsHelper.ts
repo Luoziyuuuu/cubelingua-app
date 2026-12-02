@@ -65,5 +65,16 @@ export function formatDueDelta(due: Date): string {
   return `${diffDays} 天後複習`;
 }
 
+export function getDueCardIds(
+  reviewMap: Record<string, StoredReviewState>,
+  candidateKeys: string[]
+): string[] {
+  const now = Date.now();
+  return candidateKeys.filter((key) => {
+    const entry = reviewMap[key];
+    return entry && entry.card.due.getTime() <= now;
+  });
+}
+
 export { Rating };
 export type { Grade };

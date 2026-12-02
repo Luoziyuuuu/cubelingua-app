@@ -1,3 +1,5 @@
+import { getAudioUrl } from '../config/media';
+
 let activeAudio: HTMLAudioElement | null = null;
 
 export function speakEnglish(text: string, audioUrl?: string, rate = 0.92): void {
@@ -13,7 +15,7 @@ export function speakEnglish(text: string, audioUrl?: string, rate = 0.92): void
   }
 
   if (audioUrl) {
-    const audio = new Audio(audioUrl);
+    const audio = new Audio(getAudioUrl(audioUrl));
     activeAudio = audio;
     audio.play().catch(() => {
       speakViaBrowserTts(text, rate);
