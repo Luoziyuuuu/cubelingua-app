@@ -7,5 +7,8 @@
 /audio/*
   Cache-Control: public, max-age=604800
 
+/emoji/*
+  Cache-Control: public, max-age=604800
+
 /assets/*
   Cache-Control: public, max-age=3600, must-revalidate

@@ -12,6 +12,7 @@ import {
 import { HeadphoneCube } from '../components/HeadphoneCube';
 import { VOCAB_PACKS, VocabCategoryId } from '../data/vocabBank';
 import { sceneLessons } from '../data/sceneLessons';
+import { rootAffixLessons } from '../data/rootAffixLessons';
 import { GameProgressState, getTodayKey } from './gameState';
 import { playUnlockSparkle } from './gameSfx';
 
@@ -86,7 +87,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               今天想怎麼玩英文？
             </h2>
             <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.92rem', lineHeight: 1.6 }}>
-              <strong style={{ color: '#2dd4bf' }}>24 關純詞根動畫闖關</strong> ×{' '}
+              <strong style={{ color: '#2dd4bf' }}>{rootAffixLessons.length} 關純詞根動畫闖關</strong> ×{' '}
               <strong style={{ color: '#38bdf8' }}>{sceneLessons.length} 大實景互動點讀</strong> ×{' '}
               <strong style={{ color: '#f8fafc' }}>{totalWords}+ 主題單字圖鑑</strong>
               <br />

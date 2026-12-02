@@ -21,6 +21,7 @@ import { VOCAB_PACKS, VocabCategoryId, loadVocabPack } from '../data/vocabBank';
 import { getRootExampleAudioUrl, getRootWordAudioUrl } from '../data/audioManifest';
 import { RootMotionGraphic } from '../components/RootMotionGraphic';
 import { HeadphoneCube } from '../components/HeadphoneCube';
+import { VocabVectorBadge } from '../components/VocabVectorBadge';
 import { speakEnglish } from './speech';
 import {
   Grade,
@@ -491,7 +492,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
               <div className="panel" style={{ marginBottom: 14, padding: '14px 18px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, flexWrap: 'wrap', gap: 8 }}>
                   <span style={{ fontWeight: 800, fontSize: '0.96rem' }}>
-                    🗺️ 24 關純詞根征服進度
+                    🗺️ {rootAffixLessons.length} 關純詞根征服進度
                   </span>
                   <span style={{ color: '#fbbf24', fontWeight: 800, fontSize: '0.92rem' }}>
                     ⭐ {earnedTotal} / {maxPossible} 顆星（{masteryPct}%）
@@ -515,7 +516,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                   value={activeStageId}
                   onChange={(e) => setActiveStageId(e.target.value)}
                 >
-                  <option value="all">全部 24 個詞根混合試煉（{allItems.length} 字）</option>
+                  <option value="all">全部 {rootAffixLessons.length} 個詞根混合試煉（{allItems.length} 字）</option>
                   {rootAffixLessons.map((lesson, idx) => (
                     <option key={lesson.id} value={lesson.id}>
                       第 {idx + 1} 關：{lesson.title}
@@ -974,11 +975,19 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                     : '下一題 →'}
                 </button>
 
-                <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#2dd4bf' }}>
-                  {target.card.word}
-                </div>
-                <div style={{ color: '#94a3b8', marginTop: 4 }}>
-                  {target.card.partOfSpeech} · {target.card.ipa}
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <VocabVectorBadge
+                    entry={{ word: target.card.word, category: 'roots' }}
+                    size={54}
+                  />
+                  <div>
+                    <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#2dd4bf' }}>
+                      {target.card.word}
+                    </div>
+                    <div style={{ color: '#94a3b8', marginTop: 2 }}>
+                      {target.card.partOfSpeech} · {target.card.ipa}
+                    </div>
+                  </div>
                 </div>
                 <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fde047', marginTop: 8 }}>
                   {target.card.meaningZh}

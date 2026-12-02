@@ -165,7 +165,7 @@ export const App: React.FC = () => {
     tab === 'home'
       ? '主畫面大廳'
       : tab === 'root-quiz'
-      ? '24 關詞根闖關'
+      ? `${rootAffixLessons.length} 關詞根闖關`
       : tab === 'scene-app'
       ? `實景互動 · ${activeScene.title}`
       : '主題單字圖鑑';
