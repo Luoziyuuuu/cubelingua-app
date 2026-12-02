@@ -45,16 +45,16 @@ export const VOCAB_PACKS: VocabPackMeta[] = [
   {
     id: 'daily',
     title: '日常生活英語',
-    subtitle: '居家、飲食、情緒、天氣與購物常用字',
+    subtitle: '居家、飲食、情緒、動作與日常溝通高頻字',
     badgeColor: '#fbbf24',
-    countHint: 198,
+    countHint: 298,
   },
   {
     id: 'business',
     title: '商務職場多益',
-    subtitle: '會議簡報、合約財務、行銷與團隊溝通',
+    subtitle: '會議簡報、合約財務、行銷與職場核心詞',
     badgeColor: '#38bdf8',
-    countHint: 203,
+    countHint: 281,
   },
   {
     id: 'travel',

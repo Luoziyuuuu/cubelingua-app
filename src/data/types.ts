@@ -1,12 +1,17 @@
 export type RootAnimationKind =
-  | 'root-spin'     // e.g. vert: circle spins inside circular arrow
-  | 'invert-flip'   // e.g. invert: circle flips upside down
-  | 'divert-branch' // e.g. divert: circle branches off the straight track
-  | 'revert-back'   // e.g. revert: circle returns backward along path
-  | 'precede-walk'  // e.g. precede: orange circle walks ahead of gray circle with footprints
-  | 'ex-out'        // e.g. ex-: circle exits outward from an enclosure
-  | 'sub-under'     // e.g. sub-: circle dives underneath a surface line
-  | 'trans-across'; // e.g. trans-: circle arcs across from one side to another
+  | 'root-spin'     // e.g. vert: cube spins inside circular arrow
+  | 'invert-flip'   // e.g. invert: cube flips upside down
+  | 'divert-branch' // e.g. divert: cube branches off the straight track
+  | 'revert-back'   // e.g. revert: cube returns backward along path
+  | 'precede-walk'  // e.g. precede: primary cube walks ahead of secondary cube
+  | 'ex-out'        // e.g. ex-: cube exits outward from an enclosure
+  | 'sub-under'     // e.g. sub-: cube dives underneath a surface line
+  | 'trans-across'  // e.g. trans-: cube arcs across from one side to another
+  | 'spect-look'    // e.g. spect/vis: magnifying lens scans target
+  | 'tract-pull'    // e.g. tract: pulling/attracting a block along track
+  | 'press-squeeze' // e.g. press: pressing down onto a cushion/stamp
+  | 'struct-stack'  // e.g. struct: stacking blocks into a structure
+  | 'rupt-break';   // e.g. rupt: breaking a bar apart with spark
 
 export interface WordMorphemePart {
   text: string;

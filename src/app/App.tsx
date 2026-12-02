@@ -162,7 +162,7 @@ export const App: React.FC = () => {
             <h1 style={{ cursor: 'pointer' }} onClick={() => setTab('home')}>
               CubeLingua · 方塊英語研究所
             </h1>
-            <p>詞根闖關遊戲 × 6 大實景互動點讀 × 1,000+ 主題單字圖鑑</p>
+            <p>12 關詞根動畫闖關 × 6 大實景互動點讀 × 1,200+ 主題單字圖鑑</p>
           </div>
         </div>
 

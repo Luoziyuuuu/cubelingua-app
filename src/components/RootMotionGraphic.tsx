@@ -350,6 +350,188 @@ export const RootMotionGraphic: React.FC<RootMotionGraphicProps> = ({
     );
   }
 
+  if (animation === 'spect-look') {
+    const scanT = interpolate(frame, [10, Math.min(110, durationInFrames - 15)], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const lensX = 360 + Math.sin(scanT * Math.PI * 1.5) * 150;
+    const lensY = 230 + Math.cos(scanT * Math.PI * 2) * 35;
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <StudioTrack />
+        {/* Target object being inspected */}
+        <rect x={470} y={280} width={140} height={110} rx={20} fill="#334155" stroke="#64748b" strokeWidth={4} />
+        <circle cx={540} cy={335} r={22} fill={ACCENT_AMBER} opacity={0.85} />
+        {/* Looking beam */}
+        <polygon
+          points={`260,315 ${lensX - 20},${lensY - 50} ${lensX + 30},${lensY + 50}`}
+          fill={ACCENT_MINT}
+          opacity={0.14}
+        />
+        {/* Magnifying glass */}
+        <g transform={`translate(${lensX}, ${lensY})`}>
+          <circle cx={0} cy={0} r={66} fill="#0ea5e9" fillOpacity={0.16} stroke={ACCENT_MINT} strokeWidth={12} />
+          <line x1={46} y1={46} x2={92} y2={92} stroke={ACCENT_MINT} strokeWidth={16} strokeLinecap="round" />
+        </g>
+        <HeadphoneCube cx={215} cy={340} size={114} happy={scanT > 0.7} scale={entrance} loadout={loadout} />
+      </svg>
+    );
+  }
+
+  if (animation === 'tract-pull') {
+    const pullT = interpolate(frame, [15, Math.min(100, durationInFrames - 15)], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const boxX = interpolate(pullT, [0, 1], [590, 365]);
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <StudioTrack />
+        {/* Pulling beam / rope */}
+        <line x1={270} y1={345} x2={boxX} y2={345} stroke={ACCENT_AMBER} strokeWidth={10} strokeDasharray="14 10" />
+        <polygon
+          points={`${boxX - 28},345 ${boxX + 12},320 ${boxX + 12},370`}
+          fill={ACCENT_AMBER}
+        />
+        {/* Pulled block */}
+        <rect x={boxX} y={295} width={115} height={110} rx={18} fill="#334155" stroke={ACCENT_MINT} strokeWidth={6} />
+        <HeadphoneCube cx={210} cy={342} size={112} happy={pullT > 0.8} scale={entrance} loadout={loadout} />
+      </svg>
+    );
+  }
+
+  if (animation === 'press-squeeze') {
+    const t = interpolate(frame, [10, Math.min(95, durationInFrames - 15)], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const pressDepth = Math.sin(t * Math.PI);
+    const buddyY = 215 + pressDepth * 105;
+    const padHeight = 68 - pressDepth * 30;
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <StudioTrack />
+        {/* Downward press arrow */}
+        <line x1={400} y1={65} x2={400} y2={135 + pressDepth * 40} stroke={ACCENT_AMBER} strokeWidth={16} strokeLinecap="round" />
+        <polygon points={`400,${162 + pressDepth * 40} 372,${124 + pressDepth * 40} 428,${124 + pressDepth * 40}`} fill={ACCENT_AMBER} />
+        {/* Springy cushion pad */}
+        <rect
+          x={280}
+          y={412 - padHeight}
+          width={240}
+          height={padHeight}
+          rx={18}
+          fill={ACCENT_MINT}
+          fillOpacity={0.35}
+          stroke={ACCENT_MINT}
+          strokeWidth={6}
+        />
+        <HeadphoneCube
+          cx={400}
+          cy={buddyY}
+          size={114}
+          surprised={pressDepth > 0.65}
+          happy={t > 0.88}
+          scale={entrance}
+          loadout={loadout}
+        />
+      </svg>
+    );
+  }
+
+  if (animation === 'struct-stack') {
+    const b1 = spring({ frame: frame - 8, fps, config: { damping: 14, stiffness: 120 } });
+    const b2 = spring({ frame: frame - 26, fps, config: { damping: 14, stiffness: 120 } });
+    const b3 = spring({ frame: frame - 44, fps, config: { damping: 14, stiffness: 120 } });
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <StudioTrack />
+        {/* Stacked building blocks */}
+        <rect
+          x={435}
+          y={interpolate(b1, [0, 1], [100, 342])}
+          width={190}
+          height={68}
+          rx={14}
+          fill="#334155"
+          stroke={ACCENT_MINT}
+          strokeWidth={5}
+          opacity={b1}
+        />
+        <rect
+          x={455}
+          y={interpolate(b2, [0, 1], [60, 266])}
+          width={150}
+          height={68}
+          rx={14}
+          fill="#1e293b"
+          stroke={ACCENT_AMBER}
+          strokeWidth={5}
+          opacity={b2}
+        />
+        <rect
+          x={480}
+          y={interpolate(b3, [0, 1], [20, 190])}
+          width={100}
+          height={68}
+          rx={14}
+          fill={ACCENT_MINT}
+          fillOpacity={0.35}
+          stroke={ACCENT_MINT}
+          strokeWidth={5}
+          opacity={b3}
+        />
+        <HeadphoneCube cx={230} cy={342} size={114} happy={b3 > 0.8} scale={entrance} loadout={loadout} />
+      </svg>
+    );
+  }
+
+  if (animation === 'rupt-break') {
+    const breakT = interpolate(frame, [20, Math.min(85, durationInFrames - 15)], [0, 1], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    const gap = breakT * 65;
+
+    return (
+      <svg viewBox="0 0 800 460" className="w-full h-full">
+        <StudioTrack />
+        {/* Left & Right broken bar pieces */}
+        <g transform={`translate(${-gap}, 0) rotate(${-breakT * 14}, 320, 360)`}>
+          <rect x={165} y={330} width={225} height={52} rx={12} fill="#334155" stroke="#94a3b8" strokeWidth={5} />
+        </g>
+        <g transform={`translate(${gap}, 0) rotate(${breakT * 14}, 480, 360)`}>
+          <rect x={410} y={330} width={225} height={52} rx={12} fill="#334155" stroke="#94a3b8" strokeWidth={5} />
+        </g>
+        {/* Lightning crack */}
+        {breakT > 0.1 && (
+          <polyline
+            points="400,200 375,260 420,268 388,335"
+            fill="none"
+            stroke={ACCENT_AMBER}
+            strokeWidth={12}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity={breakT}
+          />
+        )}
+        <HeadphoneCube
+          cx={400}
+          cy={190 - breakT * 45}
+          size={112}
+          surprised={breakT > 0.2}
+          scale={entrance}
+          loadout={loadout}
+        />
+      </svg>
+    );
+  }
+
   // precede-walk: primary coral headphone cube steps ahead of secondary slate headphone cube
   const grayX = interpolate(frame, [10, 95], [140, 305], {
     extrapolateLeft: 'clamp',

@@ -371,5 +371,534 @@
         "durationSec": 5.5
       }
     ]
+  },
+  {
+    "id": "port-family",
+    "title": "詞根 port 家族（搬運）",
+    "subtitle": "port 就是「搬運、拿」，搭配不同方向前綴輕鬆看懂進出口與回報。",
+    "rootLabel": "port = 搬運 (carry)",
+    "cards": [
+      {
+        "id": "import",
+        "word": "import",
+        "partOfSpeech": "動詞 / 名詞",
+        "ipa": "/ɪmˈpɔːrt/",
+        "meaningZh": "進口；匯入",
+        "otherMeanings": ["輸入"],
+        "parts": [
+          { "text": "im", "meaning": "向內", "highlight": false },
+          { "text": "port", "meaning": "搬運", "highlight": true }
+        ],
+        "exampleEn": "We import fresh fruit from local farms.",
+        "exampleZh": "我們從各地農場進口新鮮水果。",
+        "highlightToken": "import",
+        "animation": "tract-pull",
+        "durationSec": 5.5
+      },
+      {
+        "id": "portable",
+        "word": "portable",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˈpɔːrtəbl/",
+        "meaningZh": "可攜帶的；輕便的",
+        "otherMeanings": ["手提式的"],
+        "parts": [
+          { "text": "port", "meaning": "拿／搬", "highlight": true },
+          { "text": "able", "meaning": "可以的", "highlight": false }
+        ],
+        "exampleEn": "A portable charger is essential for travel.",
+        "exampleZh": "行動電源是旅行必備品。",
+        "highlightToken": "portable",
+        "animation": "trans-across",
+        "durationSec": 5.5
+      },
+      {
+        "id": "support",
+        "word": "support",
+        "partOfSpeech": "動詞 / 名詞",
+        "ipa": "/səˈpɔːrt/",
+        "meaningZh": "支持；支撐",
+        "otherMeanings": ["扶養", "客服支援"],
+        "parts": [
+          { "text": "sup", "meaning": "在下方", "highlight": false },
+          { "text": "port", "meaning": "搬撐", "highlight": true }
+        ],
+        "exampleEn": "Thank you for your support on this project.",
+        "exampleZh": "感謝你對這個專案的支持。",
+        "highlightToken": "support",
+        "animation": "struct-stack",
+        "durationSec": 5.5
+      },
+      {
+        "id": "report",
+        "word": "report",
+        "partOfSpeech": "名詞 / 動詞",
+        "ipa": "/rɪˈpɔːrt/",
+        "meaningZh": "報告；報導",
+        "otherMeanings": ["匯報"],
+        "parts": [
+          { "text": "re", "meaning": "帶回", "highlight": false },
+          { "text": "port", "meaning": "帶", "highlight": true }
+        ],
+        "exampleEn": "Please submit the weekly report by Friday.",
+        "exampleZh": "請在週五前提交週報。",
+        "highlightToken": "report",
+        "animation": "revert-back",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "spect-family",
+    "title": "詞根 spect 家族（看）",
+    "subtitle": "spect 代表「看」，往裡看是檢查、回頭看是尊重、往前看是前景！",
+    "rootLabel": "spect = 看 (look)",
+    "cards": [
+      {
+        "id": "inspect",
+        "word": "inspect",
+        "partOfSpeech": "動詞",
+        "ipa": "/ɪnˈspekt/",
+        "meaningZh": "檢查；視察",
+        "otherMeanings": ["檢驗"],
+        "parts": [
+          { "text": "in", "meaning": "向內", "highlight": false },
+          { "text": "spect", "meaning": "看", "highlight": true }
+        ],
+        "exampleEn": "Engineers inspect the bridge every year.",
+        "exampleZh": "工程師每年都會檢查這座橋。",
+        "highlightToken": "inspect",
+        "animation": "spect-look",
+        "durationSec": 5.5
+      },
+      {
+        "id": "respect",
+        "word": "respect",
+        "partOfSpeech": "名詞 / 動詞",
+        "ipa": "/rɪˈspekt/",
+        "meaningZh": "尊重；尊敬",
+        "otherMeanings": ["敬重"],
+        "parts": [
+          { "text": "re", "meaning": "再次／回頭", "highlight": false },
+          { "text": "spect", "meaning": "看", "highlight": true }
+        ],
+        "exampleEn": "Respect each other's opinions during debate.",
+        "exampleZh": "討論時請尊重彼此的意見。",
+        "highlightToken": "respect",
+        "animation": "spect-look",
+        "durationSec": 5.5
+      },
+      {
+        "id": "expect",
+        "word": "expect",
+        "partOfSpeech": "動詞",
+        "ipa": "/ɪkˈspekt/",
+        "meaningZh": "預期；期待",
+        "otherMeanings": ["預料"],
+        "parts": [
+          { "text": "ex", "meaning": "向外", "highlight": false },
+          { "text": "pect", "meaning": "看", "highlight": true }
+        ],
+        "exampleEn": "We expect sunny weather this weekend.",
+        "exampleZh": "我們預期這週末會放晴。",
+        "highlightToken": "expect",
+        "animation": "spect-look",
+        "durationSec": 5.5
+      },
+      {
+        "id": "prospect",
+        "word": "prospect",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈprɑːspekt/",
+        "meaningZh": "前景；可能性",
+        "otherMeanings": ["展望"],
+        "parts": [
+          { "text": "pro", "meaning": "向前", "highlight": false },
+          { "text": "spect", "meaning": "看", "highlight": true }
+        ],
+        "exampleEn": "The startup has bright career prospects.",
+        "exampleZh": "這家新創前景看俏。",
+        "highlightToken": "prospect",
+        "animation": "spect-look",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "tract-family",
+    "title": "詞根 tract 家族（拉／引）",
+    "subtitle": "tract 代表「拉」，拉過來是吸引、拉出來是提取、拉開注意力就是分心。",
+    "rootLabel": "tract = 拉 (pull / draw)",
+    "cards": [
+      {
+        "id": "attract",
+        "word": "attract",
+        "partOfSpeech": "動詞",
+        "ipa": "/əˈtrækt/",
+        "meaningZh": "吸引",
+        "otherMeanings": ["引起注意"],
+        "parts": [
+          { "text": "at", "meaning": "朝向", "highlight": false },
+          { "text": "tract", "meaning": "拉", "highlight": true }
+        ],
+        "exampleEn": "Bright animations attract young learners.",
+        "exampleZh": "明亮的動畫能吸引年輕學習者。",
+        "highlightToken": "attract",
+        "animation": "tract-pull",
+        "durationSec": 5.5
+      },
+      {
+        "id": "extract",
+        "word": "extract",
+        "partOfSpeech": "動詞 / 名詞",
+        "ipa": "/ɪkˈstrækt/",
+        "meaningZh": "提取；摘錄",
+        "otherMeanings": ["解壓縮"],
+        "parts": [
+          { "text": "ex", "meaning": "向外", "highlight": false },
+          { "text": "tract", "meaning": "拉", "highlight": true }
+        ],
+        "exampleEn": "Extract the zip folder before running it.",
+        "exampleZh": "執行前請先解壓縮資料夾。",
+        "highlightToken": "extract",
+        "animation": "ex-out",
+        "durationSec": 5.5
+      },
+      {
+        "id": "distract",
+        "word": "distract",
+        "partOfSpeech": "動詞",
+        "ipa": "/dɪˈstrækt/",
+        "meaningZh": "使分心",
+        "otherMeanings": ["轉移注意力"],
+        "parts": [
+          { "text": "dis", "meaning": "分開", "highlight": false },
+          { "text": "tract", "meaning": "拉", "highlight": true }
+        ],
+        "exampleEn": "Loud notifications distract you from study.",
+        "exampleZh": "吵鬧的通知會讓你讀書分心。",
+        "highlightToken": "distract",
+        "animation": "divert-branch",
+        "durationSec": 5.5
+      },
+      {
+        "id": "contract",
+        "word": "contract",
+        "partOfSpeech": "名詞 / 動詞",
+        "ipa": "/ˈkɑːntrækt/",
+        "meaningZh": "合約；收縮",
+        "otherMeanings": ["訂約"],
+        "parts": [
+          { "text": "con", "meaning": "拉在一起", "highlight": false },
+          { "text": "tract", "meaning": "拉", "highlight": true }
+        ],
+        "exampleEn": "Read the rental contract carefully before signing.",
+        "exampleZh": "簽約前請仔細閱讀租賃合約。",
+        "highlightToken": "contract",
+        "animation": "tract-pull",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "press-family",
+    "title": "詞根 press 家族（壓／印）",
+    "subtitle": "press 就是「壓、擠」，往外擠出來是表達，壓進心裡是印象深刻。",
+    "rootLabel": "press = 壓 (press)",
+    "cards": [
+      {
+        "id": "press",
+        "word": "press",
+        "partOfSpeech": "動詞 / 名詞",
+        "ipa": "/pres/",
+        "meaningZh": "按壓；媒體界",
+        "otherMeanings": ["緊迫"],
+        "parts": [{ "text": "press", "meaning": "壓 (press)", "highlight": true }],
+        "exampleEn": "Press the green button to start the quiz.",
+        "exampleZh": "按下綠色按鈕開始測驗。",
+        "highlightToken": "press",
+        "animation": "press-squeeze",
+        "durationSec": 5.0
+      },
+      {
+        "id": "compress",
+        "word": "compress",
+        "partOfSpeech": "動詞",
+        "ipa": "/kəmˈpres/",
+        "meaningZh": "壓縮",
+        "otherMeanings": ["擠壓"],
+        "parts": [
+          { "text": "com", "meaning": "一起", "highlight": false },
+          { "text": "press", "meaning": "壓", "highlight": true }
+        ],
+        "exampleEn": "Compress large images to speed up loading.",
+        "exampleZh": "壓縮大圖片可以加快網頁載入。",
+        "highlightToken": "compress",
+        "animation": "press-squeeze",
+        "durationSec": 5.5
+      },
+      {
+        "id": "express",
+        "word": "express",
+        "partOfSpeech": "動詞 / 形容詞",
+        "ipa": "/ɪkˈspres/",
+        "meaningZh": "表達；特快的",
+        "otherMeanings": ["快遞"],
+        "parts": [
+          { "text": "ex", "meaning": "向外", "highlight": false },
+          { "text": "press", "meaning": "擠出", "highlight": true }
+        ],
+        "exampleEn": "Words cannot express how grateful I am.",
+        "exampleZh": "言語無法表達我的感激之情。",
+        "highlightToken": "express",
+        "animation": "ex-out",
+        "durationSec": 5.5
+      },
+      {
+        "id": "impress",
+        "word": "impress",
+        "partOfSpeech": "動詞",
+        "ipa": "/ɪmˈpres/",
+        "meaningZh": "留下深刻印象",
+        "otherMeanings": ["打動"],
+        "parts": [
+          { "text": "im", "meaning": "向內", "highlight": false },
+          { "text": "press", "meaning": "壓印", "highlight": true }
+        ],
+        "exampleEn": "Her fluent English impressed the interviewer.",
+        "exampleZh": "她流利的英文讓面試官印象深刻。",
+        "highlightToken": "impress",
+        "animation": "press-squeeze",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "struct-family",
+    "title": "詞根 struct 家族（建造）",
+    "subtitle": "struct 代表「堆疊建造」，把知識堆進心裡就是指導，拆毀就是破壞。",
+    "rootLabel": "struct = 建造 (build)",
+    "cards": [
+      {
+        "id": "construct",
+        "word": "construct",
+        "partOfSpeech": "動詞",
+        "ipa": "/kənˈstrʌkt/",
+        "meaningZh": "建造；建構",
+        "otherMeanings": ["築起"],
+        "parts": [
+          { "text": "con", "meaning": "一起", "highlight": false },
+          { "text": "struct", "meaning": "建造", "highlight": true }
+        ],
+        "exampleEn": "Workers will construct a new park here.",
+        "exampleZh": "工人將在這裡建造一座新公園。",
+        "highlightToken": "construct",
+        "animation": "struct-stack",
+        "durationSec": 5.5
+      },
+      {
+        "id": "instruct",
+        "word": "instruct",
+        "partOfSpeech": "動詞",
+        "ipa": "/ɪnˈstrʌkt/",
+        "meaningZh": "指導；指示",
+        "otherMeanings": ["教導"],
+        "parts": [
+          { "text": "in", "meaning": "向內", "highlight": false },
+          { "text": "struct", "meaning": "建立", "highlight": true }
+        ],
+        "exampleEn": "The app instructs you step by step.",
+        "exampleZh": "這個 App 會一步步指導你。",
+        "highlightToken": "instruct",
+        "animation": "struct-stack",
+        "durationSec": 5.5
+      },
+      {
+        "id": "structure",
+        "word": "structure",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈstrʌktʃər/",
+        "meaningZh": "結構；建築物",
+        "otherMeanings": ["構造"],
+        "parts": [
+          { "text": "struct", "meaning": "建造", "highlight": true },
+          { "text": "ure", "meaning": "名詞字尾", "highlight": false }
+        ],
+        "exampleEn": "Understanding word structure makes reading easier.",
+        "exampleZh": "懂字根結構會讓閱讀變輕鬆。",
+        "highlightToken": "structure",
+        "animation": "struct-stack",
+        "durationSec": 5.5
+      },
+      {
+        "id": "destruct",
+        "word": "destruct",
+        "partOfSpeech": "動詞",
+        "ipa": "/dɪˈstrʌkt/",
+        "meaningZh": "破壞；毀壞",
+        "otherMeanings": ["自毀"],
+        "parts": [
+          { "text": "de", "meaning": "向下／反轉", "highlight": false },
+          { "text": "struct", "meaning": "建", "highlight": true }
+        ],
+        "exampleEn": "Do not let fear destruct your confidence.",
+        "exampleZh": "別讓恐懼摧毀你的自信。",
+        "highlightToken": "destruct",
+        "animation": "rupt-break",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "rupt-family",
+    "title": "詞根 rupt 家族（破／斷）",
+    "subtitle": "rupt 象徵「破裂、斷開」，在中間斷開就是打斷，火山爆破就是噴發。",
+    "rootLabel": "rupt = 破／斷 (break)",
+    "cards": [
+      {
+        "id": "interrupt",
+        "word": "interrupt",
+        "partOfSpeech": "動詞",
+        "ipa": "/ˌɪntəˈrʌpt/",
+        "meaningZh": "打斷；中斷",
+        "otherMeanings": ["插嘴"],
+        "parts": [
+          { "text": "inter", "meaning": "在中間", "highlight": false },
+          { "text": "rupt", "meaning": "打斷", "highlight": true }
+        ],
+        "exampleEn": "Please do not interrupt while others speak.",
+        "exampleZh": "別人說話時請勿插嘴打斷。",
+        "highlightToken": "interrupt",
+        "animation": "rupt-break",
+        "durationSec": 5.5
+      },
+      {
+        "id": "erupt",
+        "word": "erupt",
+        "partOfSpeech": "動詞",
+        "ipa": "/ɪˈrʌpt/",
+        "meaningZh": "爆發；噴發",
+        "otherMeanings": ["突發"],
+        "parts": [
+          { "text": "e", "meaning": "向外", "highlight": false },
+          { "text": "rupt", "meaning": "爆破", "highlight": true }
+        ],
+        "exampleEn": "A volcano can erupt with little warning.",
+        "exampleZh": "火山可能在幾乎無預警下噴發。",
+        "highlightToken": "erupt",
+        "animation": "rupt-break",
+        "durationSec": 5.5
+      },
+      {
+        "id": "bankrupt",
+        "word": "bankrupt",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˈbæŋkrʌpt/",
+        "meaningZh": "破產的",
+        "otherMeanings": ["倒閉"],
+        "parts": [
+          { "text": "bank", "meaning": "銀行／錢櫃", "highlight": false },
+          { "text": "rupt", "meaning": "破", "highlight": true }
+        ],
+        "exampleEn": "Poor planning made the shop go bankrupt.",
+        "exampleZh": "規劃不良讓那家店倒閉破產。",
+        "highlightToken": "bankrupt",
+        "animation": "rupt-break",
+        "durationSec": 5.5
+      },
+      {
+        "id": "corrupt",
+        "word": "corrupt",
+        "partOfSpeech": "形容詞 / 動詞",
+        "ipa": "/kəˈrʌpt/",
+        "meaningZh": "損壞的；貪腐的",
+        "otherMeanings": ["腐敗"],
+        "parts": [
+          { "text": "cor", "meaning": "完全", "highlight": false },
+          { "text": "rupt", "meaning": "壞掉", "highlight": true }
+        ],
+        "exampleEn": "Corrupt files cannot be opened properly.",
+        "exampleZh": "損壞的檔案無法正常開啟。",
+        "highlightToken": "corrupt",
+        "animation": "rupt-break",
+        "durationSec": 5.5
+      }
+    ]
+  },
+  {
+    "id": "vis-family",
+    "title": "詞根 vis / vid 家族（看見）",
+    "subtitle": "vis 和 vid 都表示「看見」，能看見是 visible，再看一遍就是複習 revise。",
+    "rootLabel": "vis / vid = 看見 (see)",
+    "cards": [
+      {
+        "id": "visible",
+        "word": "visible",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˈvɪzəbl/",
+        "meaningZh": "看得見的",
+        "otherMeanings": ["明顯的"],
+        "parts": [
+          { "text": "vis", "meaning": "看", "highlight": true },
+          { "text": "ible", "meaning": "可以的", "highlight": false }
+        ],
+        "exampleEn": "The mountain peak is visible on clear days.",
+        "exampleZh": "晴天時看得到山頂。",
+        "highlightToken": "visible",
+        "animation": "spect-look",
+        "durationSec": 5.5
+      },
+      {
+        "id": "vision",
+        "word": "vision",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈvɪʒən/",
+        "meaningZh": "視力；遠見",
+        "otherMeanings": ["願景"],
+        "parts": [
+          { "text": "vis", "meaning": "看", "highlight": true },
+          { "text": "ion", "meaning": "名詞字尾", "highlight": false }
+        ],
+        "exampleEn": "Good leaders share a clear vision.",
+        "exampleZh": "好領導者擁有清晰的願景。",
+        "highlightToken": "vision",
+        "animation": "spect-look",
+        "durationSec": 5.5
+      },
+      {
+        "id": "revise",
+        "word": "revise",
+        "partOfSpeech": "動詞",
+        "ipa": "/rɪˈvaɪz/",
+        "meaningZh": "修訂；複習",
+        "otherMeanings": ["修改"],
+        "parts": [
+          { "text": "re", "meaning": "再次", "highlight": false },
+          { "text": "vise", "meaning": "看", "highlight": true }
+        ],
+        "exampleEn": "Always revise your essay before submitting.",
+        "exampleZh": "交作業前要再修訂一次文章。",
+        "highlightToken": "revise",
+        "animation": "revert-back",
+        "durationSec": 5.5
+      },
+      {
+        "id": "evidence",
+        "word": "evidence",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈevɪdəns/",
+        "meaningZh": "證據；跡象",
+        "otherMeanings": ["證明"],
+        "parts": [
+          { "text": "e", "meaning": "出來", "highlight": false },
+          { "text": "vid", "meaning": "看見", "highlight": true }
+        ],
+        "exampleEn": "There is clear evidence of steady progress.",
+        "exampleZh": "有明顯證據顯示穩定進步。",
+        "highlightToken": "evidence",
+        "animation": "ex-out",
+        "durationSec": 5.5
+      }
+    ]
   }
 ]

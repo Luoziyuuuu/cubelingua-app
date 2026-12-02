@@ -95,7 +95,7 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
                   {p.title}（{p.countHint} 字）
                 </option>
               ))}
-              <option value="all">全部主題合輯（1,027 字）</option>
+              <option value="all">全部主題合輯（{VOCAB_PACKS.reduce((s, p) => s + p.countHint, 0)} 字）</option>
             </select>
           </div>
 

@@ -20,6 +20,7 @@ import { RootAffixCard } from '../data/types';
 import { VOCAB_PACKS, VocabCategoryId, loadVocabPack } from '../data/vocabBank';
 import { getRootExampleAudioUrl, getRootWordAudioUrl } from '../data/audioManifest';
 import { RootMotionGraphic } from '../components/RootMotionGraphic';
+import { HeadphoneCube } from '../components/HeadphoneCube';
 import { speakEnglish } from './speech';
 import {
   Grade,
@@ -388,6 +389,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
   const { target, type, options, assembleTiles } = question;
   const answered = selectedOutcome !== null;
   const isCorrect = selectedOutcome === 'correct';
+  const hasRootAnimation = !activeStageId.startsWith('pack:') || activeStageId === 'pack:roots';
   const fsrsKey = `root-${target.card.id}`;
   const currentReview = reviewMap[fsrsKey];
 
@@ -616,25 +618,43 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                 {type === 'listening' && '題型｜聽發音辨識單字'}
               </span>
 
-              <label className="hint-toggle" style={{ fontSize: '0.82rem' }}>
-                <input
-                  type="checkbox"
-                  checked={showRootHint}
-                  onChange={(e) => setShowRootHint(e.target.checked)}
-                />
-                提示詞根
-              </label>
+              {hasRootAnimation && (
+                <label className="hint-toggle" style={{ fontSize: '0.82rem' }}>
+                  <input
+                    type="checkbox"
+                    checked={showRootHint}
+                    onChange={(e) => setShowRootHint(e.target.checked)}
+                  />
+                  提示詞根
+                </label>
+              )}
             </div>
 
             {/* Animated BeatCube Stage wearing user's equipped gear! */}
             <div className="quiz-stage">
-              <RootMotionGraphic
-                animation={target.card.animation}
-                frame={animFrame}
-                fps={30}
-                durationInFrames={150}
-                loadout={gameProgress.loadout}
-              />
+              {hasRootAnimation ? (
+                <RootMotionGraphic
+                  animation={target.card.animation}
+                  frame={animFrame}
+                  fps={30}
+                  durationInFrames={150}
+                  loadout={gameProgress.loadout}
+                />
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+                  <svg width={130} height={130} viewBox="-90 -100 180 180">
+                    <HeadphoneCube
+                      cx={0}
+                      cy={10 + Math.sin((animFrame / 30) * Math.PI * 2) * 6}
+                      size={104}
+                      happy={!answered || isCorrect}
+                      surprised={answered && !isCorrect}
+                      loadout={gameProgress.loadout}
+                    />
+                  </svg>
+                  <span className="quiz-type-tag">主題挑戰 · {target.lessonTitle}</span>
+                </div>
+              )}
             </div>
 
             {/* Prompt Area */}
@@ -736,7 +756,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                 </>
               )}
 
-              {(showRootHint || answered) && type !== 'assemble' && (
+              {hasRootAnimation && (showRootHint || answered) && type !== 'assemble' && (
                 <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
                   {target.card.parts.map((p, idx) => (
                     <React.Fragment key={idx}>
