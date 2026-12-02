@@ -21,7 +21,6 @@ import {
 } from '../data/vocabBank';
 import { getRootWordAudioUrl } from '../data/audioManifest';
 import { VocabVectorBadge } from '../components/VocabVectorBadge';
-import { HeadphoneCube } from '../components/HeadphoneCube';
 import { RootMotionGraphic } from '../components/RootMotionGraphic';
 import { CubeLoadout } from './gameState';
 import { speakEnglish } from './speech';
@@ -210,30 +209,19 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
           </div>
         ) : (
           <>
-            {/* Illustrated Visual Stage for every word in Theme Quick Quiz */}
+            {/* Clean centered word illustration stage for Theme Quick Quiz */}
             <div
               className="quiz-stage"
               style={{
-                minHeight: 150,
-                padding: '18px 20px',
+                minHeight: 128,
+                padding: '14px 16px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: 24,
-                marginBottom: 14,
+                marginBottom: 12,
               }}
             >
-              <svg width={96} height={96} viewBox="-95 -105 190 190">
-                <HeadphoneCube
-                  cx={0}
-                  cy={10}
-                  size={104}
-                  happy={!answered || isRight}
-                  surprised={answered && !isRight}
-                  loadout={loadout}
-                />
-              </svg>
-              <VocabVectorBadge entry={currentQ.target} size={96} />
+              <VocabVectorBadge entry={currentQ.target} size={108} />
             </div>
 
             <div style={{ textAlign: 'center', padding: '4px 0 18px' }}>
