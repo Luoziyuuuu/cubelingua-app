@@ -5115,5 +5115,673 @@
         "durationSec": 5
       }
     ]
+  },
+  {
+    "id": "flu-flux-family",
+    "title": "詞根 flu / flux（流 · 多益雅思高頻）",
+    "subtitle": "像水流一樣移動與變化！掌握雅思「波動」與多益「流暢／影響力」核心字。",
+    "rootLabel": "flu / flux = 流 (flow)",
+    "cards": [
+      {
+        "id": "fluctuate",
+        "word": "fluctuate",
+        "partOfSpeech": "動詞",
+        "ipa": "/ˈflʌktʃueɪt/",
+        "meaningZh": "波動；起伏（雅思圖表高頻）",
+        "parts": [
+          {
+            "text": "fluct",
+            "meaning": "流動起伏",
+            "highlight": true
+          },
+          {
+            "text": "uate",
+            "meaning": "動詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Exchange rates fluctuate daily with market news.",
+        "exampleZh": "匯率會隨著市場消息每天波動。",
+        "highlightToken": "fluctuate",
+        "animation": "pend-hang",
+        "durationSec": 5
+      },
+      {
+        "id": "fluent",
+        "word": "fluent",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˈfluːənt/",
+        "meaningZh": "流利的；流暢的",
+        "parts": [
+          {
+            "text": "flu",
+            "meaning": "流",
+            "highlight": true
+          },
+          {
+            "text": "ent",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Daily listening makes your speaking more fluent.",
+        "exampleZh": "每天聽說練習能讓口說更流暢。",
+        "highlightToken": "fluent",
+        "animation": "dict-speak",
+        "durationSec": 5
+      },
+      {
+        "id": "influence",
+        "word": "influence",
+        "partOfSpeech": "名詞/動詞",
+        "ipa": "/ˈɪnfluəns/",
+        "meaningZh": "影響；影響力",
+        "parts": [
+          {
+            "text": "in",
+            "meaning": "進入",
+            "highlight": false
+          },
+          {
+            "text": "flu",
+            "meaning": "流入",
+            "highlight": true
+          },
+          {
+            "text": "ence",
+            "meaning": "名詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Color and motion strongly influence memory.",
+        "exampleZh": "色彩與動態強烈影響大腦記憶力。",
+        "highlightToken": "influence",
+        "animation": "trans-across",
+        "durationSec": 5
+      },
+      {
+        "id": "affluent",
+        "word": "affluent",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˈæfluənt/",
+        "meaningZh": "富裕的；豐富的",
+        "parts": [
+          {
+            "text": "af(ad)",
+            "meaning": "朝向",
+            "highlight": false
+          },
+          {
+            "text": "flu",
+            "meaning": "資源湧流",
+            "highlight": true
+          },
+          {
+            "text": "ent",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Public transit connects both affluent and rural areas.",
+        "exampleZh": "大眾運輸連結了富裕都會與鄉村地區。",
+        "highlightToken": "affluent",
+        "animation": "ex-out",
+        "durationSec": 5
+      },
+      {
+        "id": "superfluous",
+        "word": "superfluous",
+        "partOfSpeech": "形容詞",
+        "ipa": "/suːˈpɜːrfluəs/",
+        "meaningZh": "過剩的；多餘的",
+        "parts": [
+          {
+            "text": "super",
+            "meaning": "超出",
+            "highlight": false
+          },
+          {
+            "text": "flu",
+            "meaning": "滿溢流出",
+            "highlight": true
+          },
+          {
+            "text": "ous",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Remove superfluous words to write crisp IELTS essays.",
+        "exampleZh": "刪掉多餘贅字讓雅思作文更俐落。",
+        "highlightToken": "superfluous",
+        "animation": "ex-out",
+        "durationSec": 5
+      },
+      {
+        "id": "influx",
+        "word": "influx",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈɪnflʌks/",
+        "meaningZh": "湧入（人潮／資金）",
+        "parts": [
+          {
+            "text": "in",
+            "meaning": "向內",
+            "highlight": false
+          },
+          {
+            "text": "flux",
+            "meaning": "流",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Spring brings a large influx of tourists.",
+        "exampleZh": "春天會迎來大量湧入的觀光客。",
+        "highlightToken": "influx",
+        "animation": "mit-send",
+        "durationSec": 5
+      }
+    ]
+  },
+  {
+    "id": "log-loqu-family",
+    "title": "詞根 log / loqu（說・理性）",
+    "subtitle": "雅思口說寫作與學術對話核心字根：從邏輯、雄辯到類比。",
+    "rootLabel": "log / loqu = 說・思考理則 (word / reason)",
+    "cards": [
+      {
+        "id": "logic",
+        "word": "logic",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈlɑːdʒɪk/",
+        "meaningZh": "邏輯；條理",
+        "parts": [
+          {
+            "text": "log",
+            "meaning": "理則/話語",
+            "highlight": true
+          },
+          {
+            "text": "ic",
+            "meaning": "名詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "A clear paragraph follows step-by-step logic.",
+        "exampleZh": "清楚的段落會遵循一步一步的邏輯。",
+        "highlightToken": "logic",
+        "animation": "struct-stack",
+        "durationSec": 5
+      },
+      {
+        "id": "eloquent",
+        "word": "eloquent",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˈeləkwənt/",
+        "meaningZh": "雄辯的；口才流暢的",
+        "parts": [
+          {
+            "text": "e(ex)",
+            "meaning": "向外說出",
+            "highlight": false
+          },
+          {
+            "text": "loqu",
+            "meaning": "說",
+            "highlight": true
+          },
+          {
+            "text": "ent",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "The speaker gave an eloquent talk on green cities.",
+        "exampleZh": "講者針對綠色城市發表了一場極具感染力的演說。",
+        "highlightToken": "eloquent",
+        "animation": "dict-speak",
+        "durationSec": 5
+      },
+      {
+        "id": "dialogue",
+        "word": "dialogue",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈdaɪəlɔːɡ/",
+        "meaningZh": "對話；交談",
+        "parts": [
+          {
+            "text": "dia",
+            "meaning": "跨兩方",
+            "highlight": false
+          },
+          {
+            "text": "logue",
+            "meaning": "說話",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Practice real-life dialogue in the cafe scene.",
+        "exampleZh": "在咖啡廳場景練習真實生活對話。",
+        "highlightToken": "dialogue",
+        "animation": "dict-speak",
+        "durationSec": 5
+      },
+      {
+        "id": "monologue",
+        "word": "monologue",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈmɑːnəlɔːɡ/",
+        "meaningZh": "獨白",
+        "parts": [
+          {
+            "text": "mono",
+            "meaning": "單獨一人",
+            "highlight": false
+          },
+          {
+            "text": "logue",
+            "meaning": "說",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "The actor delivered a moving two-minute monologue.",
+        "exampleZh": "演員演出了一段兩分鐘動人的獨白。",
+        "highlightToken": "monologue",
+        "animation": "dict-speak",
+        "durationSec": 5
+      },
+      {
+        "id": "analogous",
+        "word": "analogous",
+        "partOfSpeech": "形容詞",
+        "ipa": "/əˈnæləɡəs/",
+        "meaningZh": "類似的；可類比的",
+        "parts": [
+          {
+            "text": "ana",
+            "meaning": "依照",
+            "highlight": false
+          },
+          {
+            "text": "log",
+            "meaning": "比例/理則",
+            "highlight": true
+          },
+          {
+            "text": "ous",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Root memory is analogous to building Lego blocks.",
+        "exampleZh": "詞根記憶就跟拼樂高積木很類似。",
+        "highlightToken": "analogous",
+        "animation": "struct-stack",
+        "durationSec": 5
+      },
+      {
+        "id": "apology",
+        "word": "apology",
+        "partOfSpeech": "名詞",
+        "ipa": "/əˈpɑːlədʒi/",
+        "meaningZh": "道歉",
+        "parts": [
+          {
+            "text": "apo",
+            "meaning": "遠離（過錯）",
+            "highlight": false
+          },
+          {
+            "text": "log",
+            "meaning": "說明",
+            "highlight": true
+          },
+          {
+            "text": "y",
+            "meaning": "名詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "The airline sent a sincere apology for the delay.",
+        "exampleZh": "航空公司對班機延誤致上誠摯道歉。",
+        "highlightToken": "apology",
+        "animation": "revert-back",
+        "durationSec": 5
+      }
+    ]
+  },
+  {
+    "id": "equ-par-family",
+    "title": "詞根 equ / par（平等・對等）",
+    "subtitle": "多益財務公平與雅思社會議題高頻詞：均等、充足、差距。",
+    "rootLabel": "equ / par = 平等・對等 (equal)",
+    "cards": [
+      {
+        "id": "equal",
+        "word": "equal",
+        "partOfSpeech": "形容詞/動詞",
+        "ipa": "/ˈiːkwəl/",
+        "meaningZh": "平等的；等於",
+        "parts": [
+          {
+            "text": "equ",
+            "meaning": "平等",
+            "highlight": true
+          },
+          {
+            "text": "al",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Every learner deserves equal access to education.",
+        "exampleZh": "每位學習者都應擁有平等受教育的機會。",
+        "highlightToken": "equal",
+        "animation": "root-spin",
+        "durationSec": 5
+      },
+      {
+        "id": "adequate",
+        "word": "adequate",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˈædɪkwət/",
+        "meaningZh": "充足的；適當的",
+        "parts": [
+          {
+            "text": "ad",
+            "meaning": "達到",
+            "highlight": false
+          },
+          {
+            "text": "equ",
+            "meaning": "對等/夠",
+            "highlight": true
+          },
+          {
+            "text": "ate",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Ensure adequate time to review before the exam.",
+        "exampleZh": "考前務必確保有充足的時間複習。",
+        "highlightToken": "adequate",
+        "animation": "press-squeeze",
+        "durationSec": 5
+      },
+      {
+        "id": "equivalent",
+        "word": "equivalent",
+        "partOfSpeech": "形容詞/名詞",
+        "ipa": "/ɪˈkwɪvələnt/",
+        "meaningZh": "等價的；相當於",
+        "parts": [
+          {
+            "text": "equi",
+            "meaning": "相同",
+            "highlight": true
+          },
+          {
+            "text": "val",
+            "meaning": "價值",
+            "highlight": false
+          },
+          {
+            "text": "ent",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Ten stars are equivalent to Level 3 evolution.",
+        "exampleZh": "十顆星相當於方塊進化到第三階。",
+        "highlightToken": "equivalent",
+        "animation": "trans-across",
+        "durationSec": 5
+      },
+      {
+        "id": "equity",
+        "word": "equity",
+        "partOfSpeech": "名詞",
+        "ipa": "/ˈekwəti/",
+        "meaningZh": "公平；股權淨值（多益高頻）",
+        "parts": [
+          {
+            "text": "equ",
+            "meaning": "平正",
+            "highlight": true
+          },
+          {
+            "text": "ity",
+            "meaning": "名詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "The fund supports social equity and green tech.",
+        "exampleZh": "該基金支持社會公平與綠色科技。",
+        "highlightToken": "equity",
+        "animation": "root-spin",
+        "durationSec": 5
+      },
+      {
+        "id": "disparity",
+        "word": "disparity",
+        "partOfSpeech": "名詞",
+        "ipa": "/dɪˈspærəti/",
+        "meaningZh": "差距；落差（雅思高頻）",
+        "parts": [
+          {
+            "text": "dis",
+            "meaning": "不",
+            "highlight": false
+          },
+          {
+            "text": "par",
+            "meaning": "對等",
+            "highlight": true
+          },
+          {
+            "text": "ity",
+            "meaning": "名詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Free online tools narrow the learning disparity.",
+        "exampleZh": "免費線上工具能縮小學習落差。",
+        "highlightToken": "disparity",
+        "animation": "divert-branch",
+        "durationSec": 5
+      },
+      {
+        "id": "compare",
+        "word": "compare",
+        "partOfSpeech": "動詞",
+        "ipa": "/kəmˈper/",
+        "meaningZh": "比較；對比",
+        "parts": [
+          {
+            "text": "com",
+            "meaning": "共同",
+            "highlight": false
+          },
+          {
+            "text": "par(pare)",
+            "meaning": "放在一起比對",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Compare your monthly progress to stay motivated.",
+        "exampleZh": "比較自己每月的進步更能保持動力。",
+        "highlightToken": "compare",
+        "animation": "spect-look",
+        "durationSec": 5
+      }
+    ]
+  },
+  {
+    "id": "cred-fid-family",
+    "title": "詞根 cred / fid（信任・託付）",
+    "subtitle": "多益合約保密與雅思學術可信度核心字根！",
+    "rootLabel": "cred / fid = 相信・信任 (trust)",
+    "cards": [
+      {
+        "id": "credit",
+        "word": "credit",
+        "partOfSpeech": "名詞/動詞",
+        "ipa": "/ˈkredɪt/",
+        "meaningZh": "信用；學分；歸功",
+        "parts": [
+          {
+            "text": "cred",
+            "meaning": "信任",
+            "highlight": true
+          },
+          {
+            "text": "it",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Pay with a credit card at the hotel reception.",
+        "exampleZh": "在飯店櫃台用信用卡結帳。",
+        "highlightToken": "credit",
+        "animation": "mit-send",
+        "durationSec": 5
+      },
+      {
+        "id": "credible",
+        "word": "credible",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˈkredəbəl/",
+        "meaningZh": "可信的；可靠的",
+        "parts": [
+          {
+            "text": "cred",
+            "meaning": "相信",
+            "highlight": true
+          },
+          {
+            "text": "ible",
+            "meaning": "可…的",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Good essays rely on credible data sources.",
+        "exampleZh": "優秀的文章依賴可信的資料來源。",
+        "highlightToken": "credible",
+        "animation": "spect-look",
+        "durationSec": 5
+      },
+      {
+        "id": "incredible",
+        "word": "incredible",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ɪnˈkredəbəl/",
+        "meaningZh": "難以置信的；極好的",
+        "parts": [
+          {
+            "text": "in",
+            "meaning": "不",
+            "highlight": false
+          },
+          {
+            "text": "cred",
+            "meaning": "相信",
+            "highlight": true
+          },
+          {
+            "text": "ible",
+            "meaning": "可…的",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "The mountain viewpoint offered an incredible sunrise.",
+        "exampleZh": "山頂觀景台能看到令人驚嘆的日出。",
+        "highlightToken": "incredible",
+        "animation": "ex-out",
+        "durationSec": 5
+      },
+      {
+        "id": "confident",
+        "word": "confident",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˈkɑːnfɪdənt/",
+        "meaningZh": "有自信的；確信的",
+        "parts": [
+          {
+            "text": "con",
+            "meaning": "完全",
+            "highlight": false
+          },
+          {
+            "text": "fid",
+            "meaning": "信任",
+            "highlight": true
+          },
+          {
+            "text": "ent",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Practicing aloud helps you feel confident.",
+        "exampleZh": "大聲練習朗讀會讓你更有自信。",
+        "highlightToken": "confident",
+        "animation": "dict-speak",
+        "durationSec": 5
+      },
+      {
+        "id": "confidential",
+        "word": "confidential",
+        "partOfSpeech": "形容詞",
+        "ipa": "/ˌkɑːnfɪˈdenʃəl/",
+        "meaningZh": "機密的；保密的（多益高頻）",
+        "parts": [
+          {
+            "text": "con",
+            "meaning": "共同",
+            "highlight": false
+          },
+          {
+            "text": "fid",
+            "meaning": "託付信任",
+            "highlight": true
+          },
+          {
+            "text": "ential",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Keep customer bank details strictly confidential.",
+        "exampleZh": "客戶銀行資料務必嚴格保密。",
+        "highlightToken": "confidential",
+        "animation": "sub-under",
+        "durationSec": 5
+      },
+      {
+        "id": "fidelity",
+        "word": "fidelity",
+        "partOfSpeech": "名詞",
+        "ipa": "/fɪˈdeləti/",
+        "meaningZh": "忠實度；高傳真",
+        "parts": [
+          {
+            "text": "fid",
+            "meaning": "信任/忠實",
+            "highlight": true
+          },
+          {
+            "text": "elity",
+            "meaning": "名詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Studio headphones deliver high-fidelity audio.",
+        "exampleZh": "專業耳罩耳機能呈現高傳真音質。",
+        "highlightToken": "fidelity",
+        "animation": "dict-speak",
+        "durationSec": 5
+      }
+    ]
   }
 ]

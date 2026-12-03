@@ -1,6 +1,35 @@
 import { RootAnimationKind, WordMorphemePart } from './types';
 
-export type VocabCategoryId = 'roots' | 'daily' | 'business' | 'travel' | 'tech';
+export type VocabCategoryId = 'roots' | 'daily' | 'business' | 'travel' | 'tech' | 'ielts';
+
+export type VocabLevel = 'basic' | 'toeic' | 'ielts';
+
+export const VOCAB_LEVEL_META: Record<
+  VocabLevel,
+  { label: string; emoji: string; color: string; bg: string; border: string }
+> = {
+  basic: {
+    label: '基礎日常',
+    emoji: '🌱',
+    color: '#4ade80',
+    bg: 'rgba(74, 222, 128, 0.14)',
+    border: 'rgba(74, 222, 128, 0.38)',
+  },
+  toeic: {
+    label: '多益職場',
+    emoji: '💼',
+    color: '#38bdf8',
+    bg: 'rgba(56, 189, 248, 0.14)',
+    border: 'rgba(56, 189, 248, 0.38)',
+  },
+  ielts: {
+    label: '雅思高階',
+    emoji: '🎓',
+    color: '#c084fc',
+    bg: 'rgba(192, 132, 252, 0.16)',
+    border: 'rgba(192, 132, 252, 0.42)',
+  },
+};
 
 export interface VocabPackMeta {
   id: VocabCategoryId;
@@ -13,6 +42,7 @@ export interface VocabPackMeta {
 export interface VocabEntry {
   id: string;
   category: VocabCategoryId;
+  level: VocabLevel;
   word: string;
   partOfSpeech: string;
   meaningZh: string;
@@ -52,9 +82,9 @@ export const VOCAB_PACKS: VocabPackMeta[] = [
   {
     id: 'business',
     title: '商務職場多益',
-    subtitle: '會議簡報、合約財務、行銷與職場核心詞',
+    subtitle: 'TOEIC 會議簡報、合約財務、物流與職場實戰',
     badgeColor: '#38bdf8',
-    countHint: 281,
+    countHint: 311,
   },
   {
     id: 'travel',
@@ -70,14 +100,63 @@ export const VOCAB_PACKS: VocabPackMeta[] = [
     badgeColor: '#a78bfa',
     countHint: 209,
   },
+  {
+    id: 'ielts',
+    title: '雅思學術高頻',
+    subtitle: 'IELTS 環境永續、醫療政策、邏輯推演與學術寫作',
+    badgeColor: '#34d399',
+    countHint: 114,
+  },
 ];
+
+function inferLevel(category: VocabCategoryId, word: string, rootTag?: string): VocabLevel {
+  if (category === 'ielts') return 'ielts';
+  if (category === 'business') return 'toeic';
+
+  const w = word.toLowerCase();
+  const r = (rootTag ?? '').toLowerCase();
+
+  if (
+    r.includes('bio') ||
+    r.includes('chron') ||
+    r.includes('astr') ||
+    r.includes('meter') ||
+    r.includes('log') ||
+    r.includes('loqu') ||
+    r.includes('equ') ||
+    r.includes('par') ||
+    r.includes('flu') ||
+    r.includes('cred') ||
+    r.includes('fid') ||
+    /^(algorithm|authentication|autonomous|biodiversity|carbon|cryptography|ecosystem|emissions|encryption|ethical|infrastructure|latency|quantum|renewable|scalability|semantic|sustainability|telemetry|vulnerability|anomaly|deduce|contradict|hypothesis|synthesis)/.test(
+      w
+    )
+  ) {
+    return 'ielts';
+  }
+
+  if (
+    category === 'tech' ||
+    /^(itinerary|reservation|boarding|customs|currency|insurance|accommodation|conference|exhibition|brochure|receipt|exchange|schedule|facility|baggage|transfer|shuttle|commute|voucher)/.test(
+      w
+    ) ||
+    r.includes('contract') ||
+    r.includes('sect') ||
+    r.includes('struct') ||
+    r.includes('trans')
+  ) {
+    return 'toeic';
+  }
+
+  return 'basic';
+}
 
 function inferAnimation(partsStr?: string, rootTag?: string): RootAnimationKind {
   const key = `${partsStr ?? ''} ${rootTag ?? ''}`.toLowerCase();
   if (key.includes('mit:') || key.includes('mis:') || key.includes('miss') || key.includes('ject')) return 'mit-send';
-  if (key.includes('dict') || key.includes('aud')) return 'dict-speak';
-  if (key.includes('pend') || key.includes('pens')) return 'pend-hang';
-  if (key.includes('spec') || key.includes('vis') || key.includes('vid')) return 'spect-look';
+  if (key.includes('dict') || key.includes('aud') || key.includes('log') || key.includes('loqu')) return 'dict-speak';
+  if (key.includes('pend') || key.includes('pens') || key.includes('flu') || key.includes('flux')) return 'pend-hang';
+  if (key.includes('spec') || key.includes('vis') || key.includes('vid') || key.includes('cred') || key.includes('fid')) return 'spect-look';
   if (key.includes('tract')) return 'tract-pull';
   if (key.includes('press')) return 'press-squeeze';
   if (key.includes('struct')) return 'struct-stack';
@@ -90,6 +169,7 @@ function inferAnimation(partsStr?: string, rootTag?: string): RootAnimationKind 
   if (key.includes('re:')) return 'revert-back';
   if (key.includes('di:') || key.includes('dis:') || key.includes('se:')) return 'divert-branch';
   if (key.includes('pre:') || key.includes('pro:') || key.includes('cede')) return 'precede-walk';
+  if (key.includes('equ') || key.includes('par')) return 'root-spin';
   return 'root-spin';
 }
 
@@ -112,6 +192,7 @@ function hydratePack(category: VocabCategoryId, rows: RawVocabTuple[]): VocabEnt
     return {
       id: `${category}-${slug}-${idx}`,
       category,
+      level: inferLevel(category, word, rootTag),
       word,
       partOfSpeech: pos,
       meaningZh: zh,
@@ -138,6 +219,8 @@ export async function loadVocabPack(category: VocabCategoryId): Promise<VocabEnt
     rows = (await import('./packs/pack-business.json')).default as RawVocabTuple[];
   } else if (category === 'travel') {
     rows = (await import('./packs/pack-travel.json')).default as RawVocabTuple[];
+  } else if (category === 'ielts') {
+    rows = (await import('./packs/pack-ielts.json')).default as RawVocabTuple[];
   } else {
     rows = (await import('./packs/pack-tech.json')).default as RawVocabTuple[];
   }

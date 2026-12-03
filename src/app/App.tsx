@@ -9,6 +9,7 @@ import {
   MapPin,
   Menu,
   Moon,
+  Music,
   ShieldCheck,
   Shirt,
   Star,
@@ -48,6 +49,7 @@ import {
   recordAnsweredQuestion,
 } from './gameState';
 import { playCorrectDing, playLevelWinFanfare } from './gameSfx';
+import { isBgmRunning, startBgm, stopBgm } from './gameBgm';
 import { UnlockCelebrationPayload } from './UnlockCelebrationModal';
 
 const CubeShopModal = lazy(() =>
@@ -85,6 +87,13 @@ export const App: React.FC = () => {
   const [fsrsModalOpen, setFsrsModalOpen] = useState(false);
   const [unlockModal, setUnlockModal] = useState<UnlockCelebrationPayload | null>(null);
   const [sfxEnabled, setSfxEnabled] = useState(true);
+  const [bgmEnabled, setBgmEnabled] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('cubelingua_bgm') !== 'off';
+    } catch {
+      return true;
+    }
+  });
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
@@ -102,6 +111,29 @@ export const App: React.FC = () => {
       // ignore
     }
   }, [theme]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('cubelingua_bgm', bgmEnabled ? 'on' : 'off');
+    } catch {
+      // ignore
+    }
+    if (!bgmEnabled) {
+      stopBgm();
+      return;
+    }
+    startBgm();
+    // Browsers require a user gesture before AudioContext can run; resume on first tap/key if needed
+    const unlock = () => {
+      if (!isBgmRunning()) startBgm();
+    };
+    window.addEventListener('pointerdown', unlock, { once: true });
+    window.addEventListener('keydown', unlock, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, [bgmEnabled]);
 
   // Scene App state
   const activeScene = sceneLessons[selectedSceneIdx];
@@ -344,6 +376,24 @@ export const App: React.FC = () => {
             <button
               type="button"
               className="icon-btn"
+              style={
+                bgmEnabled
+                  ? {
+                      borderColor: 'rgba(45, 212, 191, 0.5)',
+                      color: 'var(--text-teal)',
+                      background: 'rgba(45, 212, 191, 0.12)',
+                    }
+                  : undefined
+              }
+              onClick={() => setBgmEnabled((v) => !v)}
+              title={bgmEnabled ? '關閉輕音樂 BGM' : '開啟輕音樂 BGM'}
+              aria-label="開啟或關閉背景音樂"
+            >
+              <Music size={14} />
+            </button>
+            <button
+              type="button"
+              className="icon-btn"
               onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
               title={theme === 'dark' ? '切換日間模式' : '切換夜間模式'}
               aria-label="切換日間或夜間模式"
@@ -353,16 +403,6 @@ export const App: React.FC = () => {
               ) : (
                 <Moon size={14} color="#4f46e5" />
               )}
-            </button>
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={() => setMenuDrawerOpen(true)}
-              title="打開完整目錄"
-              aria-label="打開功能目錄"
-            >
-              <Menu size={15} />
-              {dueCount > 0 && <span style={{ color: '#fbbf24', fontWeight: 800 }}>{dueCount}</span>}
             </button>
           </div>
         </header>
@@ -788,6 +828,19 @@ export const App: React.FC = () => {
                 <Star size={18} color="#fbbf24" fill="#fbbf24" /> 星等養成＆區域解鎖
               </span>
               <span style={{ fontSize: '0.8rem', color: 'var(--text-teal)' }}>Lv.{cubeRank.level}</span>
+            </button>
+
+            <button
+              type="button"
+              className="drawer-item-btn"
+              onClick={() => setBgmEnabled((v) => !v)}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                <Music size={18} color={bgmEnabled ? '#2dd4bf' : '#64748b'} /> 輕柔背景音樂 BGM
+              </span>
+              <span style={{ fontSize: '0.8rem', color: bgmEnabled ? 'var(--text-teal)' : 'var(--text-muted)' }}>
+                {bgmEnabled ? '播放中' : '已關閉'}
+              </span>
             </button>
 
             <button

@@ -34,6 +34,11 @@ const CATEGORY_STYLE: Record<VocabCategoryId, BadgeStyle> = {
     border: 'rgba(167, 139, 250, 0.45)',
     accent: '#a78bfa',
   },
+  ielts: {
+    bg: 'radial-gradient(circle at 30% 25%, rgba(52, 211, 153, 0.24), rgba(15, 23, 42, 0.9))',
+    border: 'rgba(52, 211, 153, 0.45)',
+    accent: '#34d399',
+  },
 };
 
 const PICTURE_MAP = vocabPictures as Record<string, string>;

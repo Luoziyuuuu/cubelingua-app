@@ -98,11 +98,11 @@ export const ROOT_CHAPTERS: RootChapter[] = [
   },
   {
     id: 'ch4',
-    title: '第 4 區 · 大師科學殿堂',
-    subtitle: '生命、天文、時間與數字詞根（第 25–32 關）',
+    title: '第 4 區 · 大師科學與學術殿堂',
+    subtitle: '生命、天文、邏輯流動與多益雅思核心（第 25–36 關）',
     minStars: 24,
     startIdx: 24,
-    endIdx: 31,
+    endIdx: 35,
   },
 ];
 

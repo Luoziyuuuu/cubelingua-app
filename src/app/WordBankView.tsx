@@ -13,9 +13,11 @@ import {
   XCircle,
 } from 'lucide-react';
 import {
+  VOCAB_LEVEL_META,
   VOCAB_PACKS,
   VocabCategoryId,
   VocabEntry,
+  VocabLevel,
   loadAllVocabPacks,
   loadVocabPack,
 } from '../data/vocabBank';
@@ -62,6 +64,7 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
   loadout,
 }) => {
   const [category, setCategory] = useState<VocabCategoryId | 'all'>(initialCategory);
+  const [levelFilter, setLevelFilter] = useState<VocabLevel | 'all'>('all');
   const [entries, setEntries] = useState<VocabEntry[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -139,16 +142,26 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoStartQuizNonce, loading, category]);
 
+  const levelCounts = useMemo(() => {
+    const counts: Record<VocabLevel, number> = { basic: 0, toeic: 0, ielts: 0 };
+    for (const item of entries) {
+      counts[item.level] += 1;
+    }
+    return counts;
+  }, [entries]);
+
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return entries;
-    return entries.filter(
-      (item) =>
+    return entries.filter((item) => {
+      if (levelFilter !== 'all' && item.level !== levelFilter) return false;
+      if (!q) return true;
+      return (
         item.word.toLowerCase().includes(q) ||
         item.meaningZh.toLowerCase().includes(q) ||
         (item.rootTag?.toLowerCase().includes(q) ?? false)
-    );
-  }, [entries, searchQuery]);
+      );
+    });
+  }, [entries, levelFilter, searchQuery]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
@@ -198,7 +211,7 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
               <button
                 type="button"
                 className="tab-btn active"
-                onClick={() => startThemeQuiz(entries)}
+                onClick={() => startThemeQuiz(filtered.length >= 4 ? filtered : entries)}
               >
                 再測一組新題目
               </button>
@@ -232,8 +245,24 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
               <div style={{ fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                 {currentQ.target.word}
               </div>
-              <div style={{ color: 'var(--text-muted)', fontSize: '0.92rem', marginTop: 4 }}>
-                {currentQ.target.partOfSpeech}
+              <div style={{ color: 'var(--text-muted)', fontSize: '0.92rem', marginTop: 4, display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
+                <span>{currentQ.target.partOfSpeech}</span>
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    fontSize: '0.74rem',
+                    fontWeight: 700,
+                    padding: '2px 8px',
+                    borderRadius: 999,
+                    color: VOCAB_LEVEL_META[currentQ.target.level].color,
+                    background: VOCAB_LEVEL_META[currentQ.target.level].bg,
+                    border: `1px solid ${VOCAB_LEVEL_META[currentQ.target.level].border}`,
+                  }}
+                >
+                  {VOCAB_LEVEL_META[currentQ.target.level].emoji} {VOCAB_LEVEL_META[currentQ.target.level].label}
+                </span>
               </div>
               <button
                 type="button"
@@ -368,11 +397,51 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
           <button
             type="button"
             className="tab-btn active"
-            disabled={loading || entries.length < 4}
-            onClick={() => startThemeQuiz(entries)}
+            disabled={loading || filtered.length < 4}
+            onClick={() => startThemeQuiz(filtered)}
           >
-            <Sparkles size={16} /> 測驗此主題
+            <Sparkles size={16} /> 測驗目前篩選（{filtered.length >= THEME_QUIZ_LEN ? THEME_QUIZ_LEN : filtered.length} 題）
           </button>
+        </div>
+
+        <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 700 }}>難度分級：</span>
+          <button
+            type="button"
+            className={`icon-btn ${levelFilter === 'all' ? 'btn-teal-active' : ''}`}
+            style={{ fontSize: '0.78rem', padding: '5px 10px' }}
+            onClick={() => {
+              setLevelFilter('all');
+              setPage(1);
+            }}
+          >
+            全部程度 ({entries.length})
+          </button>
+          {(['basic', 'toeic', 'ielts'] as VocabLevel[]).map((lvl) => {
+            const meta = VOCAB_LEVEL_META[lvl];
+            const active = levelFilter === lvl;
+            return (
+              <button
+                key={lvl}
+                type="button"
+                className="icon-btn"
+                style={{
+                  fontSize: '0.78rem',
+                  padding: '5px 10px',
+                  color: active ? meta.color : 'var(--text-secondary)',
+                  background: active ? meta.bg : undefined,
+                  borderColor: active ? meta.border : undefined,
+                  fontWeight: active ? 800 : 600,
+                }}
+                onClick={() => {
+                  setLevelFilter(lvl);
+                  setPage(1);
+                }}
+              >
+                {meta.emoji} {meta.label} ({levelCounts[lvl]})
+              </button>
+            );
+          })}
         </div>
 
         <div style={{ marginTop: 10, fontSize: '0.84rem', color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
@@ -424,28 +493,42 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
                     </button>
                   </div>
 
-                  {(item.rootTag || item.animation) && (
-                    <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                      {item.rootTag && (
-                        <span className="morpheme-pill highlight" style={{ fontSize: '0.78rem' }}>
-                          {item.rootTag}
-                        </span>
-                      )}
-                      {item.animation && (
-                        <button
-                          type="button"
-                          className="icon-btn btn-teal-active"
-                          style={{ fontSize: '0.74rem', padding: '4px 9px' }}
-                          onClick={() => {
-                            setAnimPreviewEntry(item);
-                            playWord(item);
-                          }}
-                        >
-                          <Play size={12} /> 看方塊動畫
-                        </button>
-                      )}
-                    </div>
-                  )}
+                  <div style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 4,
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        padding: '2px 8px',
+                        borderRadius: 999,
+                        color: VOCAB_LEVEL_META[item.level].color,
+                        background: VOCAB_LEVEL_META[item.level].bg,
+                        border: `1px solid ${VOCAB_LEVEL_META[item.level].border}`,
+                      }}
+                    >
+                      {VOCAB_LEVEL_META[item.level].emoji} {VOCAB_LEVEL_META[item.level].label}
+                    </span>
+                    {item.rootTag && (
+                      <span className="morpheme-pill highlight" style={{ fontSize: '0.78rem' }}>
+                        {item.rootTag}
+                      </span>
+                    )}
+                    {item.animation && (
+                      <button
+                        type="button"
+                        className="icon-btn btn-teal-active"
+                        style={{ fontSize: '0.74rem', padding: '4px 9px' }}
+                        onClick={() => {
+                          setAnimPreviewEntry(item);
+                          playWord(item);
+                        }}
+                      >
+                        <Play size={12} /> 看方塊動畫
+                      </button>
+                    )}
+                  </div>
 
                   <div style={{ marginTop: 10, padding: '8px 10px', borderRadius: 10, background: 'var(--bg-inset)', fontSize: '0.86rem', lineHeight: 1.45 }}>
                     <div style={{ color: 'var(--text-primary)' }}>{item.exampleEn}</div>
