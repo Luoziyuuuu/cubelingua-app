@@ -1,27 +1,43 @@
-// Gentle cozy pentatonic lo-fi study BGM synthesizer using Web Audio API.
-// Zero external audio files, instant toggle, soft volume so word pronunciation stays clear.
+// Bright, cheerful marimba & kalimba study BGM using Web Audio API.
+// Light plucked rhythms in C major — airy, uplifting, and gentle on the ears.
 
 let bgmCtx: AudioContext | null = null;
 let masterGain: GainNode | null = null;
-let warmFilter: BiquadFilterNode | null = null;
+let brightFilter: BiquadFilterNode | null = null;
 let stepTimer: number | null = null;
 let stepIndex = 0;
 let isPlaying = false;
 
-// Cozy C major pentatonic chill progression (Cmaj9 -> Am9 -> Fmaj7 -> G6)
-const CHORDS: number[][] = [
-  [261.63, 329.63, 392.0, 493.88], // Cmaj7 (C4 E4 G4 B4)
-  [220.0, 261.63, 329.63, 392.0], // Am7 (A3 C4 E4 G4)
-  [174.61, 220.0, 261.63, 329.63], // Fmaj7 (F3 A3 C4 E4)
-  [196.0, 246.94, 293.66, 329.63], // G6 (G3 B3 D4 E4)
+// 4-bar upbeat pop progression: C -> F -> C -> G (voiced light & bouncy)
+const HARMONY_CHORDS: number[][] = [
+  [329.63, 392.0, 523.25], // C (E4 G4 C5)
+  [349.23, 440.0, 523.25], // F (F4 A4 C5)
+  [329.63, 392.0, 523.25], // C (E4 G4 C5)
+  [293.66, 392.0, 493.88], // G (D4 G4 B4)
 ];
 
-// Gentle pentatonic bell arpeggio notes across 16 steps
-const MELODY_PATTERN: (number | null)[] = [
-  523.25, null, 659.25, 587.33,
-  523.25, null, 440.0, null,
-  392.0, null, 523.25, 659.25,
-  587.33, null, 493.88, null,
+// Soft bouncy root notes (short pluck, zero muddy drone)
+const BASS_NOTES: number[] = [
+  261.63, // C4
+  349.23, // F4
+  261.63, // C4
+  392.0,  // G4
+];
+
+// 32-step cheerful C-major melody (bright, playful, non-repetitive feel)
+const MELODY_STEPS: (number | null)[] = [
+  // Bar 1 (C)
+  523.25, 659.25, 783.99, null,
+  880.0,  783.99, 659.25, null,
+  // Bar 2 (F)
+  698.46, 880.0,  783.99, 659.25,
+  587.33, 659.25, 698.46, null,
+  // Bar 3 (C)
+  659.25, 783.99, 1046.5, null,
+  880.0,  783.99, 659.25, 587.33,
+  // Bar 4 (G -> resolve)
+  587.33, 659.25, 783.99, 659.25,
+  587.33, 523.25, 392.0,  null,
 ];
 
 function ensureAudioGraph(): AudioContext | null {
@@ -33,75 +49,84 @@ function ensureAudioGraph(): AudioContext | null {
     if (!AudioCtx) return null;
     bgmCtx = new AudioCtx();
 
-    warmFilter = bgmCtx.createBiquadFilter();
-    warmFilter.type = 'lowpass';
-    warmFilter.frequency.value = 1350;
-    warmFilter.Q.value = 0.7;
+    brightFilter = bgmCtx.createBiquadFilter();
+    brightFilter.type = 'lowpass';
+    brightFilter.frequency.value = 3600;
+    brightFilter.Q.value = 0.5;
 
     masterGain = bgmCtx.createGain();
     masterGain.gain.value = 0.0001;
 
-    warmFilter.connect(masterGain);
+    brightFilter.connect(masterGain);
     masterGain.connect(bgmCtx.destination);
   }
   return bgmCtx;
 }
 
-function playSoftPadChord(ctx: AudioContext, freqs: number[], durationSec: number): void {
-  if (!warmFilter) return;
-  const now = ctx.currentTime;
-  for (const freq of freqs) {
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(freq, now);
-
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.linearRampToValueAtTime(0.11, now + 0.55);
-    g.gain.setValueAtTime(0.095, now + durationSec - 0.65);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
-
-    osc.connect(g);
-    g.connect(warmFilter);
-    osc.start(now);
-    osc.stop(now + durationSec + 0.05);
-  }
-}
-
-function playBellPluck(ctx: AudioContext, freq: number): void {
-  if (!warmFilter) return;
+function playKalimbaPluck(ctx: AudioContext, freq: number, peak = 0.085, decaySec = 0.28): void {
+  if (!brightFilter) return;
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
   const g = ctx.createGain();
+
   osc.type = 'sine';
   osc.frequency.setValueAtTime(freq, now);
 
   g.gain.setValueAtTime(0.0001, now);
-  g.gain.linearRampToValueAtTime(0.13, now + 0.025);
-  g.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+  g.gain.linearRampToValueAtTime(peak, now + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + decaySec);
 
   osc.connect(g);
-  g.connect(warmFilter);
+  g.connect(brightFilter);
   osc.start(now);
-  osc.stop(now + 0.8);
+  osc.stop(now + decaySec + 0.03);
+}
+
+function playLightUkuleleChord(ctx: AudioContext, freqs: number[]): void {
+  if (!brightFilter) return;
+  const now = ctx.currentTime;
+  // Gentle upward strum offset (18ms between strings) for sunny feel
+  freqs.forEach((freq, idx) => {
+    const t = now + idx * 0.018;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(freq, t);
+
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(0.026, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+
+    osc.connect(g);
+    g.connect(brightFilter!);
+    osc.start(t);
+    osc.stop(t + 0.42);
+  });
 }
 
 function tickStep(): void {
   if (!isPlaying || !bgmCtx || bgmCtx.state !== 'running') return;
 
-  // Trigger a new warm chord pad every 4 steps
-  if (stepIndex % 4 === 0) {
-    const chordIdx = Math.floor(stepIndex / 4) % CHORDS.length;
-    playSoftPadChord(bgmCtx, CHORDS[chordIdx], 3.3);
+  const barIdx = Math.floor(stepIndex / 8) % HARMONY_CHORDS.length;
+  const posInBar = stepIndex % 8;
+
+  // Light bouncy root note on beats 1 and 3
+  if (posInBar === 0 || posInBar === 4) {
+    playKalimbaPluck(bgmCtx, BASS_NOTES[barIdx], 0.055, 0.24);
   }
 
-  // Trigger soft pentatonic bell note on patterned steps
-  const note = MELODY_PATTERN[stepIndex % MELODY_PATTERN.length];
-  if (note) {
-    playBellPluck(bgmCtx, note);
+  // Cheerful light off-beat ukulele strum on beats 2 and 4
+  if (posInBar === 2 || posInBar === 6) {
+    playLightUkuleleChord(bgmCtx, HARMONY_CHORDS[barIdx]);
   }
 
-  stepIndex = (stepIndex + 1) % (CHORDS.length * 4);
+  // Playful bright marimba melody
+  const melodyFreq = MELODY_STEPS[stepIndex % MELODY_STEPS.length];
+  if (melodyFreq) {
+    playKalimbaPluck(bgmCtx, melodyFreq, 0.072, 0.3);
+  }
+
+  stepIndex = (stepIndex + 1) % MELODY_STEPS.length;
 }
 
 export function startBgm(): void {
@@ -121,14 +146,14 @@ export function startBgm(): void {
   const now = ctx.currentTime;
   masterGain.gain.cancelScheduledValues(now);
   masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-  masterGain.gain.linearRampToValueAtTime(0.28, now + 0.5);
+  masterGain.gain.linearRampToValueAtTime(0.24, now + 0.35);
 
   if (!isPlaying) {
     isPlaying = true;
     if (!wasSuspended) {
       tickStep();
     }
-    stepTimer = window.setInterval(tickStep, 820);
+    stepTimer = window.setInterval(tickStep, 265);
   }
 }
 
@@ -142,7 +167,7 @@ export function stopBgm(): void {
     const now = bgmCtx.currentTime;
     masterGain.gain.cancelScheduledValues(now);
     masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
-    masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+    masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
   }
 }
 
