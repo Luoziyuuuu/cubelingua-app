@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen,
   Eye,
@@ -11,6 +11,7 @@ import {
   Moon,
   ShieldCheck,
   Shirt,
+  Star,
   Sun,
   Trophy,
   Volume2,
@@ -38,18 +39,25 @@ import {
 } from './fsrsHelper';
 import {
   GameProgressState,
+  ROOT_CHAPTERS,
+  STAR_RANKS,
   claimDailyBonus,
   getCubeRank,
   getTotalStars,
   loadGameProgress,
   recordAnsweredQuestion,
 } from './gameState';
+import { playCorrectDing, playLevelWinFanfare } from './gameSfx';
+import { UnlockCelebrationPayload } from './UnlockCelebrationModal';
 
 const CubeShopModal = lazy(() =>
   import('./CubeShopModal').then((m) => ({ default: m.CubeShopModal }))
 );
 const StarProgressModal = lazy(() =>
   import('./StarProgressModal').then((m) => ({ default: m.StarProgressModal }))
+);
+const UnlockCelebrationModal = lazy(() =>
+  import('./UnlockCelebrationModal').then((m) => ({ default: m.UnlockCelebrationModal }))
 );
 const WordBankView = lazy(() =>
   import('./WordBankView').then((m) => ({ default: m.WordBankView }))
@@ -72,8 +80,10 @@ export const App: React.FC = () => {
     loadGameProgress()
   );
   const [shopOpen, setShopOpen] = useState(false);
+  const [menuDrawerOpen, setMenuDrawerOpen] = useState(false);
   const [starModalOpen, setStarModalOpen] = useState(false);
   const [fsrsModalOpen, setFsrsModalOpen] = useState(false);
+  const [unlockModal, setUnlockModal] = useState<UnlockCelebrationPayload | null>(null);
   const [sfxEnabled, setSfxEnabled] = useState(true);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -116,6 +126,30 @@ export const App: React.FC = () => {
   const totalStars = useMemo(() => getTotalStars(gameProgress), [gameProgress]);
   const maxStars = rootAffixLessons.length * 3;
   const { current: cubeRank } = useMemo(() => getCubeRank(totalStars), [totalStars]);
+  const prevStarsRef = useRef<number>(totalStars);
+
+  useEffect(() => {
+    const prev = prevStarsRef.current;
+    if (totalStars > prev) {
+      const newlyUnlockedRank = [...STAR_RANKS]
+        .reverse()
+        .find((r) => r.minStars > prev && totalStars >= r.minStars);
+      const newlyUnlockedChapter = [...ROOT_CHAPTERS]
+        .reverse()
+        .find((ch) => ch.minStars > prev && totalStars >= ch.minStars);
+
+      if (newlyUnlockedRank || newlyUnlockedChapter) {
+        if (sfxEnabled) playLevelWinFanfare();
+        setUnlockModal({
+          newTotalStars: totalStars,
+          unlockedRank: newlyUnlockedRank,
+          unlockedChapter: newlyUnlockedChapter,
+          loadout: gameProgress.loadout,
+        });
+      }
+    }
+    prevStarsRef.current = totalStars;
+  }, [totalStars, sfxEnabled, gameProgress.loadout]);
 
   const handleOpenFsrsRadar = () => {
     if (dueCount > 0) {
@@ -170,7 +204,9 @@ export const App: React.FC = () => {
 
     if (quizMode) {
       if (id === quizTargetId) {
-        setQuizFeedback(`答對了！就是 ${item.word}（${item.meaningZh}）`);
+        if (sfxEnabled) playCorrectDing(1);
+        setGameProgress((prev) => recordAnsweredQuestion(prev, 1, 1));
+        setQuizFeedback(`答對了！就是 ${item.word}（${item.meaningZh}） +1 🪙 · +1 ⭐`);
         speakEnglish(item.word, getSceneWordAudioUrl(item.id));
       } else {
         setQuizFeedback(
@@ -252,20 +288,13 @@ export const App: React.FC = () => {
         <button
           type="button"
           className={`rail-nav-btn ${dueCount > 0 ? 'fsrs-due' : ''}`}
-          onClick={handleOpenFsrsRadar}
-          title="FSRS 記憶複習雷達快捷鍵"
+          style={{ marginTop: 'auto' }}
+          onClick={() => setMenuDrawerOpen(true)}
+          title="打開功能目錄（FSRS複習、造型屋、星等養成、日夜模式）"
         >
-          <Zap size={22} />
-          <span>複習{dueCount > 0 ? `(${dueCount})` : ''}</span>
-        </button>
-
-        <button
-          type="button"
-          className="rail-nav-btn shop-highlight"
-          onClick={() => setShopOpen(true)}
-        >
-          <Shirt size={22} />
-          <span>造型屋</span>
+          <Menu size={22} />
+          <span>目錄</span>
+          {dueCount > 0 && <span className="rail-badge-dot">{dueCount}</span>}
         </button>
       </aside>
 
@@ -295,9 +324,6 @@ export const App: React.FC = () => {
             <span className="stat-badge streak" title="連續打卡天數">
               <Flame size={14} /> {gameProgress.dailyStreak} 天
             </span>
-            <span className="stat-badge" title="今日已答題數">
-              📝 今日 {gameProgress.todayAnswered} 題
-            </span>
             <button
               type="button"
               className="stat-badge"
@@ -305,34 +331,15 @@ export const App: React.FC = () => {
               onClick={() => setStarModalOpen(true)}
               title="點擊查看 ⭐ 星等養成進度與區域解鎖"
             >
-              {cubeRank.badge} Lv.{cubeRank.level} · ⭐ {totalStars}/{maxStars}
+              {cubeRank.badge} Lv.{cubeRank.level} · ⭐ {totalStars}
             </button>
-            {dueCount > 0 && (
-              <button
-                type="button"
-                className="icon-btn btn-amber-glow"
-                onClick={handleOpenFsrsRadar}
-                title="立刻複習 FSRS 到期單字"
-              >
-                <Zap size={14} /> 複習 {dueCount}
-              </button>
-            )}
             <button
               type="button"
               className="stat-badge coin-btn"
               onClick={() => setShopOpen(true)}
               title="打開方塊造型屋"
             >
-              🪙 {gameProgress.coins} 金幣
-            </button>
-            <button
-              type="button"
-              className="icon-btn"
-              onClick={() => setSfxEnabled((v) => !v)}
-              title={sfxEnabled ? '音效開（點擊靜音）' : '已靜音（點擊開啟）'}
-              aria-label="音效開關"
-            >
-              {sfxEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
+              🪙 {gameProgress.coins}
             </button>
             <button
               type="button"
@@ -346,6 +353,16 @@ export const App: React.FC = () => {
               ) : (
                 <Moon size={14} color="#4f46e5" />
               )}
+            </button>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setMenuDrawerOpen(true)}
+              title="打開完整目錄"
+              aria-label="打開功能目錄"
+            >
+              <Menu size={15} />
+              {dueCount > 0 && <span style={{ color: '#fbbf24', fontWeight: 800 }}>{dueCount}</span>}
             </button>
           </div>
         </header>
@@ -399,7 +416,7 @@ export const App: React.FC = () => {
             onRate={handleRate}
             loadout={gameProgress.loadout}
             onEarnCoins={(coins) =>
-              setGameProgress((prev) => recordAnsweredQuestion(prev, coins))
+              setGameProgress((prev) => recordAnsweredQuestion(prev, coins, 1))
             }
           />
         </Suspense>
@@ -693,11 +710,126 @@ export const App: React.FC = () => {
         <Suspense fallback={null}>
           <StarProgressModal
             progress={gameProgress}
-            maxStars={maxStars}
             onClose={() => setStarModalOpen(false)}
             onGoRoots={() => setTab('root-quiz')}
           />
         </Suspense>
+      )}
+
+      {unlockModal && (
+        <Suspense fallback={null}>
+          <UnlockCelebrationModal
+            payload={unlockModal}
+            onClose={() => setUnlockModal(null)}
+            onOpenShop={() => setShopOpen(true)}
+          />
+        </Suspense>
+      )}
+
+      {menuDrawerOpen && (
+        <div className="drawer-backdrop" onClick={() => setMenuDrawerOpen(false)}>
+          <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
+              <h2 style={{ margin: 0, fontSize: '1.15rem' }}>功能目錄</h2>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setMenuDrawerOpen(false)}
+                aria-label="關閉目錄"
+              >
+                <X size={16} />
+              </button>
+            </div>
+
+            <div style={{ padding: 12, borderRadius: 12, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)', fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+              <div>{cubeRank.badge} 目前階級：<strong>Lv.{cubeRank.level} {cubeRank.title}</strong></div>
+              <div style={{ marginTop: 4 }}>📝 今日進度：<strong>{gameProgress.todayAnswered} 題</strong> · ⭐ <strong>{totalStars} 顆星</strong> · 🪙 <strong>{gameProgress.coins}</strong></div>
+            </div>
+
+            <button
+              type="button"
+              className="drawer-item-btn"
+              onClick={() => {
+                setMenuDrawerOpen(false);
+                handleOpenFsrsRadar();
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                <Zap size={18} color="#fbbf24" /> FSRS 記憶複習雷達
+              </span>
+              <span style={{ fontSize: '0.8rem', color: dueCount > 0 ? '#fbbf24' : 'var(--text-teal)' }}>
+                {dueCount > 0 ? `${dueCount} 待複習` : '安全期'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="drawer-item-btn"
+              onClick={() => {
+                setMenuDrawerOpen(false);
+                setShopOpen(true);
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                <Shirt size={18} color="#f472b6" /> 方塊造型屋（試穿）
+              </span>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-gold)' }}>🪙 {gameProgress.coins}</span>
+            </button>
+
+            <button
+              type="button"
+              className="drawer-item-btn"
+              onClick={() => {
+                setMenuDrawerOpen(false);
+                setStarModalOpen(true);
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                <Star size={18} color="#fbbf24" fill="#fbbf24" /> 星等養成＆區域解鎖
+              </span>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-teal)' }}>Lv.{cubeRank.level}</span>
+            </button>
+
+            <button
+              type="button"
+              className="drawer-item-btn"
+              onClick={() => setSfxEnabled((v) => !v)}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                {sfxEnabled ? <Volume2 size={18} color="#38bdf8" /> : <VolumeX size={18} />} 遊戲音效
+              </span>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                {sfxEnabled ? '已開啟' : '已靜音'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="drawer-item-btn"
+              onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                {theme === 'dark' ? <Sun size={18} color="#fbbf24" /> : <Moon size={18} color="#4f46e5" />} 顯示外觀模式
+              </span>
+              <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                {theme === 'dark' ? '夜間模式' : '日間模式'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              className="drawer-item-btn"
+              onClick={() => {
+                setMenuDrawerOpen(false);
+                setPrivacyOpen(true);
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+                <ShieldCheck size={18} color="#94a3b8" /> 關於與隱私權說明
+              </span>
+            </button>
+          </div>
+        </div>
       )}
 
       {fsrsModalOpen && (

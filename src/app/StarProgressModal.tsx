@@ -11,14 +11,12 @@ import {
 
 interface StarProgressModalProps {
   progress: GameProgressState;
-  maxStars: number;
   onClose: () => void;
   onGoRoots: () => void;
 }
 
 export const StarProgressModal: React.FC<StarProgressModalProps> = ({
   progress,
-  maxStars,
   onClose,
   onGoRoots,
 }) => {
@@ -45,7 +43,7 @@ export const StarProgressModal: React.FC<StarProgressModalProps> = ({
         </div>
 
         <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.55, marginTop: 10 }}>
-          ⭐ 星等代表你在「<strong>詞根闖關</strong>」累積的精通度：每關依答對率獲得 <strong>1～3 顆星</strong>（50%→1⭐、70%→2⭐、90%+→3⭐，目前共 {maxStars} 顆）。累積星等能讓方塊進化、開啟後續新區地圖並獲得限定非賣品造型！
+          ⭐ 星等代表你累積的所有單字學習能量！無論是<strong>詞根闖關</strong>（每答對 +1 ⭐、過關加贈 1～3 ⭐）、<strong>情境點圖測驗</strong>（+1 ⭐）或<strong>主題單字快測</strong>（+1 ⭐）都能持續向上無限累積，推動方塊進化、解鎖新區域地圖與限定造型！
         </p>
 
         {/* Current Evolution Banner */}
@@ -61,7 +59,7 @@ export const StarProgressModal: React.FC<StarProgressModalProps> = ({
               </div>
             </div>
             <span className="stat-badge streak">
-              ⭐ {totalStars} / {maxStars}
+              ⭐ 累積 {totalStars} 顆星
             </span>
           </div>
 

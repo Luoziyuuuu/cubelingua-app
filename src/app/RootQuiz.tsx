@@ -325,6 +325,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
 
     const nextCombo = isRight ? combo + 1 : 0;
     const coinReward = isRight ? (nextCombo >= 3 ? 3 : 2) : 0;
+    const starsEarned = isRight ? 1 : 0;
     const nextCoinsTotal = roundCoins + coinReward;
     const nextCorrectTotal = roundCorrect + (isRight ? 1 : 0);
 
@@ -333,7 +334,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     setRoundCorrect(nextCorrectTotal);
     setRoundCoins(nextCoinsTotal);
 
-    const updatedProgress = recordAnsweredQuestion(gameProgress, coinReward);
+    const updatedProgress = recordAnsweredQuestion(gameProgress, coinReward, starsEarned);
     onUpdateGameProgress(updatedProgress);
 
     if (sfxEnabled) {
@@ -983,7 +984,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
               {answered ? (
                 isCorrect ? (
                   <span style={{ color: '#4ade80', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                    <CheckCircle2 size={20} /> 答對了！+{combo >= 3 ? 3 : 2} 金幣
+                    <CheckCircle2 size={20} /> 答對了！+{combo >= 3 ? 3 : 2} 金幣 · +1 ⭐
                   </span>
                 ) : (
                   <span style={{ color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: 8 }}>

@@ -148,10 +148,11 @@ export const STAR_RANKS: StarRankInfo[] = [
 ];
 
 export function getTotalStars(state: GameProgressState): number {
-  return Object.values(state.stageRecords).reduce(
+  const legacyStageStars = Object.values(state.stageRecords).reduce(
     (sum, rec) => sum + (rec.stars ?? 0),
     0
   );
+  return Math.max(state.cumulativeStars ?? 0, legacyStageStars);
 }
 
 export function getCubeRank(totalStars: number): {
@@ -177,6 +178,7 @@ export interface StageRecord {
 
 export interface GameProgressState {
   coins: number;
+  cumulativeStars?: number;
   unlockedIds: string[];
   loadout: CubeLoadout;
   stageRecords: Record<string, StageRecord>;
@@ -239,6 +241,7 @@ const GAME_STORAGE_KEY = 'cubelingua_game_progress_v1';
 
 const DEFAULT_STATE: GameProgressState = {
   coins: 30, // starter coins so players can try the shop early!
+  cumulativeStars: 0,
   unlockedIds: ['skin:coral', 'hp:mint', 'acc:none', 'face:none', 'neck:none'],
   loadout: {
     skin: 'coral',
@@ -323,7 +326,8 @@ export function saveGameProgress(state: GameProgressState): void {
 
 export function recordAnsweredQuestion(
   state: GameProgressState,
-  coinsEarned: number
+  coinsEarned: number,
+  starsEarned = 0
 ): GameProgressState {
   const today = getTodayKey();
   const yesterday = getYesterdayKey();
@@ -333,13 +337,14 @@ export function recordAnsweredQuestion(
     nextStreak = state.lastPlayedDate === yesterday ? state.dailyStreak + 1 : 1;
   }
 
-  const next: GameProgressState = {
+  const next = syncStarUnlocks({
     ...state,
     coins: state.coins + coinsEarned,
+    cumulativeStars: getTotalStars(state) + starsEarned,
     dailyStreak: Math.max(1, nextStreak),
     lastPlayedDate: today,
     todayAnswered: (state.lastPlayedDate === today ? state.todayAnswered : 0) + 1,
-  };
+  });
   saveGameProgress(next);
   return next;
 }
@@ -361,6 +366,7 @@ export function recordStageClear(
   const nextState = syncStarUnlocks({
     ...state,
     coins: state.coins + bonusCoins,
+    cumulativeStars: getTotalStars(state) + stars,
     stageRecords: {
       ...state.stageRecords,
       [stageId]: nextRecord,

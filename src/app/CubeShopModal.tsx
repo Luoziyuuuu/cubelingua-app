@@ -11,6 +11,7 @@ import {
   NeckGearId,
   SHOP_ITEMS,
   ShopItem,
+  getTotalStars,
 } from './gameState';
 import { playClickTick, playUnlockSparkle } from './gameSfx';
 
@@ -53,10 +54,7 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
     neck: progress.loadout.neck ?? 'none',
   }));
 
-  const totalStars = Object.values(progress.stageRecords).reduce(
-    (s, r) => s + (r.stars ?? 0),
-    0
-  );
+  const totalStars = getTotalStars(progress);
 
   const isUnlocked = (item: ShopItem) =>
     item.starMilestone

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   AccessoryId,
   CubeLoadout,
@@ -517,6 +517,17 @@ export const HeadphoneCube: React.FC<HeadphoneCubeProps> = ({
     variant === 'primary' ? loadout?.neck ?? 'none' : 'none';
 
   const bandStroke = '#0f172a';
+  const [moodIdx, setMoodIdx] = useState(0);
+
+  useEffect(() => {
+    if (!idleAnimate) return;
+    const id = window.setInterval(() => {
+      setMoodIdx((m) => (m + 1) % 4);
+    }, 2400);
+    return () => window.clearInterval(id);
+  }, [idleAnimate]);
+
+  const activeMood = idleAnimate ? moodIdx : 0;
 
   return (
     <g transform={`translate(${cx}, ${cy}) rotate(${rotationDeg}) scale(${scale})`}>
@@ -587,7 +598,69 @@ export const HeadphoneCube: React.FC<HeadphoneCubeProps> = ({
       <ellipse cx={size * 0.24} cy={size * 0.1} rx={size * 0.075} ry={size * 0.045} fill="#fda4af" opacity={0.55} />
 
       {/* Facial expression */}
-      {happy ? (
+      {surprised ? (
+        <>
+          <circle cx={-size * 0.16} cy={-size * 0.06} r={size * 0.095} fill="#ffffff" />
+          <circle cx={-size * 0.16} cy={-size * 0.06} r={size * 0.045} fill="#0f172a" />
+          <circle cx={size * 0.16} cy={-size * 0.06} r={size * 0.095} fill="#ffffff" />
+          <circle cx={size * 0.16} cy={-size * 0.06} r={size * 0.045} fill="#0f172a" />
+          <ellipse cx={0} cy={size * 0.16} rx={size * 0.06} ry={size * 0.085} fill="#0f172a" />
+        </>
+      ) : idleAnimate && activeMood === 1 ? (
+        <>
+          {/* Blink / bright curious eyes */}
+          <circle cx={-size * 0.16} cy={-size * 0.06} r={size * 0.092} fill="#ffffff" />
+          <circle cx={-size * 0.135} cy={-size * 0.06} r={size * 0.046} fill="#0f172a" />
+          <circle cx={-size * 0.12} cy={-size * 0.08} r={size * 0.018} fill="#ffffff" />
+          <circle cx={size * 0.16} cy={-size * 0.06} r={size * 0.092} fill="#ffffff" />
+          <circle cx={size * 0.185} cy={-size * 0.06} r={size * 0.046} fill="#0f172a" />
+          <circle cx={size * 0.2} cy={-size * 0.08} r={size * 0.018} fill="#ffffff" />
+          <path
+            d={`M ${-size * 0.09} ${size * 0.12} Q 0 ${size * 0.22} ${size * 0.09} ${size * 0.12}`}
+            fill="none"
+            stroke="#0f172a"
+            strokeWidth={size * 0.048}
+            strokeLinecap="round"
+          />
+        </>
+      ) : idleAnimate && activeMood === 2 ? (
+        <>
+          {/* Playful wink */}
+          <path
+            d={`M ${-size * 0.23} ${-size * 0.06} Q ${-size * 0.15} ${-size * 0.18} ${-size * 0.07} ${-size * 0.06}`}
+            fill="none"
+            stroke="#0f172a"
+            strokeWidth={size * 0.052}
+            strokeLinecap="round"
+          />
+          <circle cx={size * 0.16} cy={-size * 0.06} r={size * 0.092} fill="#ffffff" />
+          <circle cx={size * 0.16} cy={-size * 0.06} r={size * 0.045} fill="#0f172a" />
+          <path
+            d={`M ${-size * 0.1} ${size * 0.1} Q 0 ${size * 0.24} ${size * 0.1} ${size * 0.1} Z`}
+            fill="#0f172a"
+          />
+        </>
+      ) : idleAnimate && activeMood === 3 ? (
+        <>
+          {/* Starry excited eyes */}
+          <polygon
+            points={`${-size * 0.15},${-size * 0.15} ${-size * 0.12},${-size * 0.08} ${-size * 0.05},${-size * 0.06} ${-size * 0.12},${-size * 0.04} ${-size * 0.15},${size * 0.03} ${-size * 0.18},${-size * 0.04} ${-size * 0.25},${-size * 0.06} ${-size * 0.18},${-size * 0.08}`}
+            fill="#fde047"
+            stroke="#0f172a"
+            strokeWidth={size * 0.018}
+          />
+          <polygon
+            points={`${size * 0.15},${-size * 0.15} ${size * 0.18},${-size * 0.08} ${size * 0.25},${-size * 0.06} ${size * 0.18},${-size * 0.04} ${size * 0.15},${size * 0.03} ${size * 0.12},${-size * 0.04} ${size * 0.05},${-size * 0.06} ${size * 0.12},${-size * 0.08}`}
+            fill="#fde047"
+            stroke="#0f172a"
+            strokeWidth={size * 0.018}
+          />
+          <path
+            d={`M ${-size * 0.11} ${size * 0.1} Q 0 ${size * 0.26} ${size * 0.11} ${size * 0.1} Z`}
+            fill="#0f172a"
+          />
+        </>
+      ) : happy ? (
         <>
           <path
             d={`M ${-size * 0.23} ${-size * 0.06} Q ${-size * 0.15} ${-size * 0.18} ${-size * 0.07} ${-size * 0.06}`}
@@ -607,14 +680,6 @@ export const HeadphoneCube: React.FC<HeadphoneCubeProps> = ({
             d={`M ${-size * 0.1} ${size * 0.1} Q 0 ${size * 0.24} ${size * 0.1} ${size * 0.1} Z`}
             fill="#0f172a"
           />
-        </>
-      ) : surprised ? (
-        <>
-          <circle cx={-size * 0.16} cy={-size * 0.06} r={size * 0.095} fill="#ffffff" />
-          <circle cx={-size * 0.16} cy={-size * 0.06} r={size * 0.045} fill="#0f172a" />
-          <circle cx={size * 0.16} cy={-size * 0.06} r={size * 0.095} fill="#ffffff" />
-          <circle cx={size * 0.16} cy={-size * 0.06} r={size * 0.045} fill="#0f172a" />
-          <ellipse cx={0} cy={size * 0.16} rx={size * 0.06} ry={size * 0.085} fill="#0f172a" />
         </>
       ) : (
         <>
