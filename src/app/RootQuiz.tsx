@@ -3,6 +3,7 @@ import {
   Award,
   CheckCircle2,
   Heart,
+  Lock,
   Map,
   Puzzle,
   RotateCcw,
@@ -29,6 +30,8 @@ import {
 } from './fsrsHelper';
 import {
   GameProgressState,
+  ROOT_CHAPTERS,
+  getTotalStars,
   recordAnsweredQuestion,
   recordStageClear,
 } from './gameState';
@@ -99,6 +102,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
   const [activePoolOverride, setActivePoolOverride] = useState<QuizItem[] | null>(null);
   const [quizTypeFilter, setQuizTypeFilter] = useState<'mixed' | QuizQuestionType>('mixed');
   const [showRootHint, setShowRootHint] = useState<boolean>(false);
+  const [freeBrowseChapters, setFreeBrowseChapters] = useState<boolean>(false);
   const [rushMode, setRushMode] = useState<boolean>(false);
   const [timeLeft, setTimeLeft] = useState<number>(60);
 
@@ -300,7 +304,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
 
   const finishStage = (finalCorrect: number, totalAnswered: number, coinsSoFar: number) => {
     const accuracy = totalAnswered > 0 ? Math.round((finalCorrect / totalAnswered) * 100) : 0;
-    const bonus = accuracy >= 80 ? 15 : accuracy >= 50 ? 8 : 3;
+    const bonus = accuracy >= 80 ? 6 : accuracy >= 50 ? 3 : 1;
     const { nextState, stars } = recordStageClear(
       gameProgress,
       activeStageId,
@@ -320,7 +324,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     setSelectedOutcome(isRight ? 'correct' : 'wrong');
 
     const nextCombo = isRight ? combo + 1 : 0;
-    const coinReward = isRight ? 5 + Math.min(nextCombo - 1, 4) * 2 : 1;
+    const coinReward = isRight ? (nextCombo >= 3 ? 3 : 2) : 0;
     const nextCoinsTotal = roundCoins + coinReward;
     const nextCorrectTotal = roundCorrect + (isRight ? 1 : 0);
 
@@ -452,16 +456,21 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
               const masteryPct = Math.round((earnedTotal / maxPossible) * 100);
               return (
                 <div style={{ marginBottom: 14, paddingBottom: 12, borderBottom: '1px solid var(--border-subtle)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, fontSize: '0.86rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, fontSize: '0.86rem', flexWrap: 'wrap', gap: 8 }}>
                     <span style={{ fontWeight: 700, color: 'var(--text-secondary)' }}>
-                      🗺️ 關卡征服進度（{rootAffixLessons.length} 關 · {allItems.length} 字）
+                      🗺️ 冒險地圖征服度（{rootAffixLessons.length} 關 · {allItems.length} 字 · {masteryPct}%）
                     </span>
-                    <span style={{ color: 'var(--text-teal)', fontWeight: 800 }}>
-                      {masteryPct}%
-                    </span>
+                    <button
+                      type="button"
+                      className={`icon-btn ${freeBrowseChapters ? 'btn-teal-active' : ''}`}
+                      style={{ fontSize: '0.78rem', padding: '4px 10px' }}
+                      onClick={() => setFreeBrowseChapters((v) => !v)}
+                    >
+                      {freeBrowseChapters ? '🔓 已暫時開放全區試玩' : '🔒 依星等解鎖（點擊可全區預覽）'}
+                    </button>
                   </div>
                   <div className="round-progress-track">
-                    <div className="round-progress-fill" style={{ width: `${masteryPct}%`, background: 'linear-gradient(90deg, #fbbf24, #2dd4bf)' }} />
+                    <div className="round-progress-fill" style={{ width: `${masteryPct}%`, background: 'linear-gradient(90deg, #fbbf24, var(--text-teal))' }} />
                   </div>
                 </div>
               );
@@ -539,11 +548,14 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
             </div>
           </div>
 
-          <div className="stage-grid">
-            {rootAffixLessons
+          {ROOT_CHAPTERS.map((chapter) => {
+            const totalStars = getTotalStars(gameProgress);
+            const chapterUnlocked = freeBrowseChapters || totalStars >= chapter.minStars;
+            const q = stageSearch.trim().toLowerCase();
+            const chapterStages = rootAffixLessons
               .map((lesson, idx) => ({ lesson, idx }))
-              .filter(({ lesson }) => {
-                const q = stageSearch.trim().toLowerCase();
+              .filter(({ lesson, idx }) => {
+                if (idx < chapter.startIdx || idx > chapter.endIdx) return false;
                 if (!q) return true;
                 return (
                   lesson.title.toLowerCase().includes(q) ||
@@ -554,49 +566,109 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                       c.meaningZh.toLowerCase().includes(q)
                   )
                 );
-              })
-              .map(({ lesson, idx }) => {
-              const record = gameProgress.stageRecords[lesson.id];
-              const stars = record?.stars ?? 0;
-              return (
-                <div key={lesson.id} className="stage-card">
-                  <div className="stage-card-top">
-                    <span className="quiz-type-tag">STAGE {idx + 1}</span>
-                    <div className="stars-row" aria-label={`${stars} 顆星`}>
-                      {[1, 2, 3].map((s) => (
-                        <Star
-                          key={s}
-                          size={18}
-                          fill={s <= stars ? '#fbbf24' : 'transparent'}
-                          color={s <= stars ? '#fbbf24' : '#475569'}
-                        />
-                      ))}
+              });
+
+            if (chapterStages.length === 0) return null;
+
+            return (
+              <section key={chapter.id} style={{ marginTop: 18 }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    flexWrap: 'wrap',
+                    gap: 8,
+                    marginBottom: 10,
+                    padding: '8px 12px',
+                    borderRadius: 12,
+                    background: 'var(--bg-inset)',
+                    border: `1px solid ${chapterUnlocked ? 'var(--border-strong)' : 'var(--border-subtle)'}`,
+                  }}
+                >
+                  <div>
+                    <div style={{ fontWeight: 800, fontSize: '1rem' }}>
+                      {chapterUnlocked ? '🗺️' : '🔒'} {chapter.title}
+                    </div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                      {chapter.subtitle}
                     </div>
                   </div>
-                  <h3 style={{ margin: '10px 0 4px', fontSize: '1.12rem' }}>{lesson.title}</h3>
-                  <div style={{ color: 'var(--text-teal)', fontSize: '0.86rem', fontWeight: 700 }}>
-                    {lesson.rootLabel} · {lesson.cards.length} 個核心字
-                  </div>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.45, margin: '8px 0 14px' }}>
-                    {lesson.subtitle}
-                  </p>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
-                    <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
-                      {record ? `最高正確率 ${record.bestAccuracy}%` : '尚未通關'}
-                    </span>
-                    <button
-                      type="button"
-                      className="tab-btn active"
-                      style={{ padding: '8px 14px', fontSize: '0.86rem' }}
-                      onClick={() => startStage(lesson.id, false)}
-                    >
-                      挑戰此關 →
-                    </button>
-                  </div>
+                  <span
+                    className="quiz-type-tag"
+                    style={
+                      chapterUnlocked
+                        ? undefined
+                        : {
+                            background: 'rgba(148, 163, 184, 0.14)',
+                            borderColor: 'rgba(148, 163, 184, 0.4)',
+                            color: 'var(--text-muted)',
+                          }
+                    }
+                  >
+                    {chapterUnlocked
+                      ? '✅ 已開放探索'
+                      : `需累積 ${chapter.minStars} ⭐ 解鎖（差 ${chapter.minStars - totalStars} ⭐）`}
+                  </span>
                 </div>
-              );
-            })}
-          </div>
+
+                <div className="stage-grid">
+                  {chapterStages.map(({ lesson, idx }) => {
+                    const record = gameProgress.stageRecords[lesson.id];
+                    const stars = record?.stars ?? 0;
+                    return (
+                      <div
+                        key={lesson.id}
+                        className="stage-card"
+                        style={{ opacity: chapterUnlocked ? 1 : 0.62 }}
+                      >
+                        <div className="stage-card-top">
+                          <span className="quiz-type-tag">STAGE {idx + 1}</span>
+                          <div className="stars-row" aria-label={`${stars} 顆星`}>
+                            {[1, 2, 3].map((s) => (
+                              <Star
+                                key={s}
+                                size={18}
+                                fill={s <= stars ? '#fbbf24' : 'transparent'}
+                                color={s <= stars ? '#fbbf24' : '#475569'}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                        <h3 style={{ margin: '10px 0 4px', fontSize: '1.12rem' }}>{lesson.title}</h3>
+                        <div style={{ color: 'var(--text-teal)', fontSize: '0.86rem', fontWeight: 700 }}>
+                          {lesson.rootLabel} · {lesson.cards.length} 個核心字
+                        </div>
+                        <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.45, margin: '8px 0 14px' }}>
+                          {lesson.subtitle}
+                        </p>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 'auto' }}>
+                          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                            {record ? `最高正確率 ${record.bestAccuracy}%` : '尚未通關'}
+                          </span>
+                          <button
+                            type="button"
+                            className={`tab-btn ${chapterUnlocked ? 'active' : ''}`}
+                            disabled={!chapterUnlocked}
+                            style={{ padding: '8px 14px', fontSize: '0.86rem' }}
+                            onClick={() => startStage(lesson.id, false)}
+                          >
+                            {chapterUnlocked ? (
+                              '挑戰此關 →'
+                            ) : (
+                              <>
+                                <Lock size={13} /> 需 {chapter.minStars} ⭐
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
         </div>
       )}
 
@@ -911,7 +983,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
               {answered ? (
                 isCorrect ? (
                   <span style={{ color: '#4ade80', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                    <CheckCircle2 size={20} /> 答對了！+{5 + Math.min(Math.max(0, combo - 1), 4) * 2} 金幣
+                    <CheckCircle2 size={20} /> 答對了！+{combo >= 3 ? 3 : 2} 金幣
                   </span>
                 ) : (
                   <span style={{ color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: 8 }}>

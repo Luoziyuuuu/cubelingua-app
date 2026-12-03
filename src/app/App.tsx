@@ -39,12 +39,17 @@ import {
 import {
   GameProgressState,
   claimDailyBonus,
+  getCubeRank,
+  getTotalStars,
   loadGameProgress,
   recordAnsweredQuestion,
 } from './gameState';
 
 const CubeShopModal = lazy(() =>
   import('./CubeShopModal').then((m) => ({ default: m.CubeShopModal }))
+);
+const StarProgressModal = lazy(() =>
+  import('./StarProgressModal').then((m) => ({ default: m.StarProgressModal }))
 );
 const WordBankView = lazy(() =>
   import('./WordBankView').then((m) => ({ default: m.WordBankView }))
@@ -67,6 +72,8 @@ export const App: React.FC = () => {
     loadGameProgress()
   );
   const [shopOpen, setShopOpen] = useState(false);
+  const [starModalOpen, setStarModalOpen] = useState(false);
+  const [fsrsModalOpen, setFsrsModalOpen] = useState(false);
   const [sfxEnabled, setSfxEnabled] = useState(true);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -106,15 +113,17 @@ export const App: React.FC = () => {
     return getDueCardIds(reviewMap, keys).length;
   }, [reviewMap]);
 
-  const totalStars = useMemo(
-    () =>
-      Object.values(gameProgress.stageRecords).reduce(
-        (sum, rec) => sum + (rec.stars ?? 0),
-        0
-      ),
-    [gameProgress.stageRecords]
-  );
+  const totalStars = useMemo(() => getTotalStars(gameProgress), [gameProgress]);
   const maxStars = rootAffixLessons.length * 3;
+  const { current: cubeRank } = useMemo(() => getCubeRank(totalStars), [totalStars]);
+
+  const handleOpenFsrsRadar = () => {
+    if (dueCount > 0) {
+      launchQuizTarget('due-review');
+    } else {
+      setFsrsModalOpen(true);
+    }
+  };
 
   const activeHotspot =
     activeScene.hotspots.find((h) => h.id === selectedHotspotId) ??
@@ -242,6 +251,16 @@ export const App: React.FC = () => {
 
         <button
           type="button"
+          className={`rail-nav-btn ${dueCount > 0 ? 'fsrs-due' : ''}`}
+          onClick={handleOpenFsrsRadar}
+          title="FSRS 記憶複習雷達快捷鍵"
+        >
+          <Zap size={22} />
+          <span>複習{dueCount > 0 ? `(${dueCount})` : ''}</span>
+        </button>
+
+        <button
+          type="button"
           className="rail-nav-btn shop-highlight"
           onClick={() => setShopOpen(true)}
         >
@@ -261,7 +280,7 @@ export const App: React.FC = () => {
               title="點擊幫耳機小方塊試穿＆換造型"
             >
               <svg width={44} height={44} viewBox="-90 -95 180 180">
-                <HeadphoneCube cx={0} cy={8} size={96} happy loadout={gameProgress.loadout} />
+                <HeadphoneCube cx={0} cy={8} size={96} happy loadout={gameProgress.loadout} idleAnimate />
               </svg>
             </button>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
@@ -279,14 +298,20 @@ export const App: React.FC = () => {
             <span className="stat-badge" title="今日已答題數">
               📝 今日 {gameProgress.todayAnswered} 題
             </span>
-            <span className="stat-badge" title="詞根關卡累積星等">
-              ⭐ {totalStars}/{maxStars}
-            </span>
+            <button
+              type="button"
+              className="stat-badge"
+              style={{ cursor: 'pointer' }}
+              onClick={() => setStarModalOpen(true)}
+              title="點擊查看 ⭐ 星等養成進度與區域解鎖"
+            >
+              {cubeRank.badge} Lv.{cubeRank.level} · ⭐ {totalStars}/{maxStars}
+            </button>
             {dueCount > 0 && (
               <button
                 type="button"
                 className="icon-btn btn-amber-glow"
-                onClick={() => launchQuizTarget('due-review')}
+                onClick={handleOpenFsrsRadar}
                 title="立刻複習 FSRS 到期單字"
               >
                 <Zap size={14} /> 複習 {dueCount}
@@ -341,7 +366,9 @@ export const App: React.FC = () => {
             setTab('word-bank');
           }}
           onOpenShop={() => setShopOpen(true)}
-          onClaimDailyBonus={() => setGameProgress((prev) => claimDailyBonus(prev, 20))}
+          onOpenStarProgress={() => setStarModalOpen(true)}
+          onOpenFsrs={handleOpenFsrsRadar}
+          onClaimDailyBonus={() => setGameProgress((prev) => claimDailyBonus(prev, 10))}
         />
       )}
 
@@ -660,6 +687,56 @@ export const App: React.FC = () => {
             onClose={() => setShopOpen(false)}
           />
         </Suspense>
+      )}
+
+      {starModalOpen && (
+        <Suspense fallback={null}>
+          <StarProgressModal
+            progress={gameProgress}
+            maxStars={maxStars}
+            onClose={() => setStarModalOpen(false)}
+            onGoRoots={() => setTab('root-quiz')}
+          />
+        </Suspense>
+      )}
+
+      {fsrsModalOpen && (
+        <div className="modal-backdrop" onClick={() => setFsrsModalOpen(false)}>
+          <div className="modal-card" style={{ maxWidth: 500 }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Zap size={20} color="#fbbf24" />
+                <h2 style={{ margin: 0, fontSize: '1.18rem' }}>FSRS 記憶複習雷達</h2>
+              </div>
+              <button className="icon-btn" onClick={() => setFsrsModalOpen(false)} aria-label="關閉">
+                <X size={16} />
+              </button>
+            </div>
+            <div style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: 1.65, marginTop: 12 }}>
+              <p style={{ marginTop: 0 }}>
+                <strong>FSRS 是什麼？</strong> 它是科學化的「自由間隔重複演算法」。當你在詞根闖關、情境或圖鑑按下 <strong>「忘記 / 困難 / 記得 / 簡單」</strong>，雷達就會幫每個單字計算下一次快忘記的時間。
+              </p>
+              <div style={{ padding: 12, borderRadius: 12, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)' }}>
+                <div>目前已追蹤記憶單字：<strong>{Object.keys(reviewMap).length} 個</strong></div>
+                <div style={{ color: 'var(--text-teal)', fontWeight: 700, marginTop: 4 }}>
+                  ✅ 目前所有單字都還在記憶安全期內，暫時沒有到期單字！
+                </div>
+              </div>
+            </div>
+            <div style={{ marginTop: 16, display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+              <button
+                type="button"
+                className="tab-btn active"
+                onClick={() => {
+                  setFsrsModalOpen(false);
+                  setTab('root-quiz');
+                }}
+              >
+                前往詞根闖關累積單字 →
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {privacyOpen && (

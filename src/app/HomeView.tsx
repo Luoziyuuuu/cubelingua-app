@@ -1,18 +1,25 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   BookOpen,
   Gift,
+  HelpCircle,
   MapPin,
   Shirt,
   Sparkles,
+  Star,
   Trophy,
+  X,
   Zap,
 } from 'lucide-react';
 import { HeadphoneCube } from '../components/HeadphoneCube';
 import { VOCAB_PACKS, VocabCategoryId } from '../data/vocabBank';
 import { sceneLessons } from '../data/sceneLessons';
 import { rootAffixLessons } from '../data/rootAffixLessons';
-import { GameProgressState, getTodayKey } from './gameState';
+import {
+  GameProgressState,
+  getCubeRank,
+  getTodayKey,
+} from './gameState';
 import { playUnlockSparkle } from './gameSfx';
 
 interface HomeViewProps {
@@ -24,6 +31,8 @@ interface HomeViewProps {
   onGoScenes: (sceneIdx?: number) => void;
   onGoWordBank: (packId?: VocabCategoryId) => void;
   onOpenShop: () => void;
+  onOpenStarProgress: () => void;
+  onOpenFsrs: () => void;
   onClaimDailyBonus: () => void;
 }
 
@@ -38,12 +47,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onGoScenes,
   onGoWordBank,
   onOpenShop,
+  onOpenStarProgress,
+  onOpenFsrs,
   onClaimDailyBonus,
 }) => {
+  const [guideOpen, setGuideOpen] = useState(false);
+
   const totalWords = VOCAB_PACKS.reduce((acc, p) => acc + p.countHint, 0);
   const goalPct = Math.min(100, Math.round((gameProgress.todayAnswered / DAILY_GOAL) * 100));
   const goalDone = gameProgress.todayAnswered >= DAILY_GOAL;
   const bonusClaimedToday = gameProgress.dailyBonusClaimedDate === getTodayKey();
+  const { current: cubeRank, next: nextRank } = getCubeRank(totalStars);
 
   return (
     <div className="home-wrap">
@@ -58,7 +72,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
             style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}
           >
             <svg width={108} height={100} viewBox="-100 -115 200 205">
-              <HeadphoneCube cx={0} cy={10} size={108} happy loadout={gameProgress.loadout} />
+              <HeadphoneCube
+                cx={0}
+                cy={10}
+                size={108}
+                happy
+                loadout={gameProgress.loadout}
+                idleAnimate
+              />
             </svg>
             <span
               style={{
@@ -70,28 +91,49 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 padding: '4px 10px',
                 borderRadius: 999,
                 background: 'rgba(251, 191, 36, 0.2)',
-                color: '#fde68a',
+                color: 'var(--text-gold)',
                 border: '1px solid rgba(251, 191, 36, 0.5)',
               }}
             >
-              <Shirt size={13} /> 試穿＆換造型
+              <Shirt size={13} /> 造型屋
             </span>
           </button>
 
           <div>
-            <div className="quiz-type-tag" style={{ marginBottom: 8, display: 'inline-block' }}>
-              CubeLingua · 方塊英語研究所
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 8 }}>
+              <span className="quiz-type-tag">
+                {cubeRank.badge} Lv.{cubeRank.level} · {cubeRank.title}
+              </span>
+              <button
+                type="button"
+                className="icon-btn"
+                style={{ fontSize: '0.78rem', padding: '4px 10px' }}
+                onClick={onOpenStarProgress}
+              >
+                <Star size={13} fill="#fbbf24" color="#fbbf24" />{' '}
+                {nextRank
+                  ? `再 ${nextRank.minStars - totalStars} ⭐ 進化`
+                  : '已滿級'}
+              </button>
             </div>
-            <h2 style={{ margin: '0 0 6px', fontSize: '1.55rem' }}>
+
+            <h2 style={{ margin: '0 0 8px', fontSize: '1.5rem' }}>
               今天想怎麼玩英文？
             </h2>
-            <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.6 }}>
-              <strong style={{ color: 'var(--text-teal)' }}>{rootAffixLessons.length} 關純詞根動畫闖關</strong> ×{' '}
-              <strong style={{ color: '#38bdf8' }}>{sceneLessons.length} 大實景互動點讀</strong> ×{' '}
-              <strong style={{ color: 'var(--text-primary)' }}>{totalWords}+ 主題單字圖鑑</strong>
-              <br />
-              不用死背，用幾何拆字與情境聲音記進腦海！
-            </p>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+              <button
+                type="button"
+                className="icon-btn btn-teal-active"
+                style={{ fontSize: '0.88rem', padding: '8px 14px' }}
+                onClick={() => setGuideOpen(true)}
+              >
+                <HelpCircle size={16} /> App 使用說明書（怎麼玩？）
+              </button>
+              <span style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                {rootAffixLessons.length} 關詞根 · {sceneLessons.length} 實景 · {totalWords}+ 單字
+              </span>
+            </div>
           </div>
         </div>
 
@@ -109,9 +151,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginBottom: 12 }}>
             {goalDone
               ? bonusClaimedToday
-                ? '太棒了！今日目標與 +20 金幣寶箱已完成 🎉'
-                : '目標達成！快領取今日 +20 金幣獎勵寶箱 🎁'
-              : `再答 ${DAILY_GOAL - gameProgress.todayAnswered} 題就能領今日寶箱！`}
+                ? '今日目標與 +10 🪙 寶箱已完成 🎉'
+                : '目標達成！領取今日 +10 金幣寶箱 🎁'
+              : `再答 ${DAILY_GOAL - gameProgress.todayAnswered} 題即可領寶箱！`}
           </div>
           {goalDone && !bonusClaimedToday ? (
             <button
@@ -130,7 +172,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 onClaimDailyBonus();
               }}
             >
-              <Gift size={16} /> 領取今日目標寶箱 (+20 🪙)
+              <Gift size={16} /> 領取今日寶箱 (+10 🪙)
             </button>
           ) : (
             <button
@@ -145,14 +187,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 4 Core Modes Grid */}
+      {/* 4 Core Modes Grid (Concise & Game-like) */}
       <section className="home-modes-grid">
         <button type="button" className="home-mode-card" onClick={() => onGoQuiz()}>
           <div className="mode-icon teal">
             <Trophy size={24} />
           </div>
-          <h3>詞根闖關冒險</h3>
-          <p>動畫拆解詞根、拼圖組字、60 秒衝刺與星等收集，邊玩邊記住單字邏輯。</p>
+          <h3>詞根闖關（{rootAffixLessons.length} 關）</h3>
+          <p>看動畫拆字根，過關集 ⭐ 進化並解鎖新區域！</p>
           <span className="mode-cta">進入關卡地圖 →</span>
         </button>
 
@@ -161,7 +203,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <MapPin size={24} />
           </div>
           <h3>生活情境點讀（{sceneLessons.length} 場景）</h3>
-          <p>超商、藥店、機場、咖啡廳、辦公室、餐廳實景，點哪裡唸哪裡＋點圖測驗。</p>
+          <p>生活實景互動點哪裡唸哪裡＋即時看圖小測驗。</p>
           <span className="mode-cta">探索生活場景 →</span>
         </button>
 
@@ -169,27 +211,23 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="mode-icon purple">
             <BookOpen size={24} />
           </div>
-          <h3>主題單字圖鑑（{totalWords} 字）</h3>
-          <p>收錄生活、商務多益、旅遊、科技、詞根 5 大主題，支援關鍵字搜尋與發音。</p>
+          <h3>主題圖鑑＆快測（{totalWords} 字）</h3>
+          <p>5 大主題配插畫與例句，隨時搜尋與測驗。</p>
           <span className="mode-cta">打開單字圖鑑 →</span>
         </button>
 
-        <button
-          type="button"
-          className="home-mode-card"
-          onClick={() => onGoQuiz(dueCount > 0 ? 'due-review' : 'roots')}
-        >
+        <button type="button" className="home-mode-card" onClick={onOpenFsrs}>
           <div className="mode-icon amber">
             <Zap size={24} />
           </div>
           <h3>FSRS 記憶複習雷達</h3>
           <p>
             {dueCount > 0
-              ? `你有 ${dueCount} 個單字快到遺忘曲線臨界點了，花一分鐘快速複習！`
-              : '目前沒有急著複習的單字，去多挑戰幾題累積記憶排程吧！'}
+              ? `目前有 ${dueCount} 個單字到期該複習囉！`
+              : '依遺忘曲線自動排程，時間到提醒你複習。'}
           </p>
           <span className="mode-cta">
-            {dueCount > 0 ? `複習到期單字 (${dueCount}) →` : '前往詞根挑戰 →'}
+            {dueCount > 0 ? `立刻複習 (${dueCount}) →` : '查看排程狀態 →'}
           </span>
         </button>
       </section>
@@ -197,12 +235,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 5 Themed Packs Quick Launch */}
       <section className="panel" style={{ marginTop: 18 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
-          <div>
-            <h3 style={{ margin: 0, fontSize: '1.08rem' }}>精選五大主題單字包（共 {totalWords} 字）</h3>
-            <p style={{ margin: '2px 0 0', color: 'var(--text-muted)', fontSize: '0.84rem' }}>
-              點擊任一主題直接瀏覽單字圖鑑或啟動該主題測驗
-            </p>
-          </div>
+          <h3 style={{ margin: 0, fontSize: '1.08rem' }}>五大主題單字包（共 {totalWords} 字）</h3>
+          <span style={{ color: 'var(--text-muted)', fontSize: '0.82rem' }}>
+            點卡片看圖鑑或啟動該主題快測
+          </span>
         </div>
 
         <div className="pack-grid">
@@ -221,7 +257,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </span>
               </div>
               <h4 style={{ margin: '10px 0 4px', fontSize: '1.02rem' }}>{pack.title}</h4>
-              <p style={{ margin: '0 0 12px', color: 'var(--text-muted)', fontSize: '0.82rem', lineHeight: 1.45 }}>
+              <p style={{ margin: '0 0 12px', color: 'var(--text-muted)', fontSize: '0.82rem', lineHeight: 1.4 }}>
                 {pack.subtitle}
               </p>
               <div style={{ display: 'flex', gap: 8, marginTop: 'auto' }}>
@@ -246,6 +282,66 @@ export const HomeView: React.FC<HomeViewProps> = ({
           ))}
         </div>
       </section>
+
+      {/* ==================== APP USER GUIDE MODAL ==================== */}
+      {guideOpen && (
+        <div className="modal-backdrop" onClick={() => setGuideOpen(false)}>
+          <div className="modal-card" style={{ maxWidth: 640 }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <HelpCircle size={20} color="#2dd4bf" />
+                <h2 style={{ margin: 0, fontSize: '1.22rem' }}>CubeLingua 使用說明書</h2>
+              </div>
+              <button type="button" className="icon-btn" onClick={() => setGuideOpen(false)} aria-label="關閉說明書">
+                <X size={16} />
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 14, fontSize: '0.9rem', lineHeight: 1.55 }}>
+              <div style={{ padding: 12, borderRadius: 12, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)' }}>
+                <strong>1. 🏆 詞根闖關（{rootAffixLessons.length} 關 · 動畫＋集 ⭐ 解鎖地圖）</strong>
+                <div style={{ color: 'var(--text-muted)', marginTop: 4 }}>
+                  看小方塊演出字首與詞根動作，答對每題賺 <strong>+2～3 🪙</strong>，通關拿 <strong>1～3 ⭐</strong>，集滿星等就能自動解鎖新冒險區域與限定外觀，並讓方塊升級（Lv.1～Lv.5）！
+                </div>
+              </div>
+
+              <div style={{ padding: 12, borderRadius: 12, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)' }}>
+                <strong>2. 📍 情境點讀（{sceneLessons.length} 大生活實景）</strong>
+                <div style={{ color: 'var(--text-muted)', marginTop: 4 }}>
+                  收錄超商、藥局、機場、咖啡廳、辦公室、餐廳、飯店、捷運站、超市、健身房。點擊圖片物品馬上唸英文，還可切換「點圖找字」挑戰。
+                </div>
+              </div>
+
+              <div style={{ padding: 12, borderRadius: 12, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)' }}>
+                <strong>3. 📖 單字圖鑑 ＆ 主題快測（{totalWords} 字配圖）</strong>
+                <div style={{ color: 'var(--text-muted)', marginTop: 4 }}>
+                  每個單字都配有彩色語意插畫與例句；按「測驗此主題」可做 8 題快測（每題 +1 🪙），有詞根的單字還可直接重播小方塊動畫！
+                </div>
+              </div>
+
+              <div style={{ padding: 12, borderRadius: 12, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)' }}>
+                <strong>4. ⚡ FSRS 記憶複習雷達是什麼？</strong>
+                <div style={{ color: 'var(--text-muted)', marginTop: 4 }}>
+                  源自「自由間隔重複演算法（FSRS）」。作答或瀏覽時只要點「忘記 / 困難 / 記得 / 簡單」，系統就會計算你快忘記的時間點，時間一到自動透過左側「<strong>⚡ 複習</strong>」捷徑提醒你回來複習！
+                </div>
+              </div>
+
+              <div style={{ padding: 12, borderRadius: 12, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)' }}>
+                <strong>5. 👕 造型屋 ＆ ⌨️ 電腦快捷鍵</strong>
+                <div style={{ color: 'var(--text-muted)', marginTop: 4 }}>
+                  造型屋支援 <strong>頭飾 × 眼鏡 × 頸胸</strong> 三部位混搭免費試穿，按確認購買才會扣金幣。詞根作答支援鍵盤 <code>1~4</code> 選答案、<code>Enter</code> 下一題、<code>R</code> 重聽發音。
+                </div>
+              </div>
+            </div>
+
+            <div style={{ marginTop: 16, display: 'flex', justifyContent: 'flex-end' }}>
+              <button type="button" className="tab-btn active" onClick={() => setGuideOpen(false)}>
+                我懂了，開始探險！
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

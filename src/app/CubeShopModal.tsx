@@ -53,8 +53,15 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
     neck: progress.loadout.neck ?? 'none',
   }));
 
+  const totalStars = Object.values(progress.stageRecords).reduce(
+    (s, r) => s + (r.stars ?? 0),
+    0
+  );
+
   const isUnlocked = (item: ShopItem) =>
-    item.price === 0 || progress.unlockedIds.includes(item.id);
+    item.starMilestone
+      ? totalStars >= item.starMilestone || progress.unlockedIds.includes(item.id)
+      : item.price === 0 || progress.unlockedIds.includes(item.id);
 
   // Any locked items currently worn in the try-on preview
   const pendingItems = useMemo(() => {
@@ -67,9 +74,11 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
       }
     }
     return items;
-  }, [draft, progress.unlockedIds]);
+  }, [draft, progress.unlockedIds, totalStars]);
 
-  const pendingTotalCost = pendingItems.reduce((sum, i) => sum + i.price, 0);
+  const coinPendingItems = pendingItems.filter((i) => !i.starMilestone);
+  const starPendingItems = pendingItems.filter((i) => Boolean(i.starMilestone));
+  const pendingTotalCost = coinPendingItems.reduce((sum, i) => sum + i.price, 0);
   const canAffordAll = progress.coins >= pendingTotalCost;
 
   const handleSelectItem = (item: ShopItem) => {
@@ -97,19 +106,27 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
   };
 
   const handleConfirmPurchase = () => {
-    if (pendingItems.length === 0 || !canAffordAll) return;
+    if (coinPendingItems.length === 0 || !canAffordAll) return;
     playUnlockSparkle();
 
     const newUnlocked = Array.from(
-      new Set([...progress.unlockedIds, ...pendingItems.map((i) => i.id)])
+      new Set([...progress.unlockedIds, ...coinPendingItems.map((i) => i.id)])
     );
+
+    const nextLoadout = { ...draft };
+    // Keep equipped value for any star-locked item that can't be bought with coins
+    for (const st of starPendingItems) {
+      const equippedVal = getSlotValue(progress.loadout, st.slot) as ShopItem['value'];
+      Object.assign(nextLoadout, setSlotValue(nextLoadout, st.slot, equippedVal));
+    }
 
     onUpdateProgress({
       ...progress,
       coins: progress.coins - pendingTotalCost,
       unlockedIds: newUnlocked,
-      loadout: { ...draft },
+      loadout: nextLoadout,
     });
+    setDraft(nextLoadout);
   };
 
   const handleResetTryOn = () => {
@@ -150,7 +167,7 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
         {/* Live Avatar Preview (shows draft outfit safely before buying) */}
         <div className="shop-preview-box">
           <svg width={166} height={166} viewBox="-115 -135 230 235">
-            <HeadphoneCube cx={0} cy={12} size={112} happy loadout={draft} />
+            <HeadphoneCube cx={0} cy={12} size={112} happy loadout={draft} idleAnimate />
           </svg>
           <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
             點選任何未解鎖配件都能<strong style={{ color: 'var(--text-gold)' }}>免費預覽試穿</strong>，滿意後再按下方確認購買！
@@ -160,35 +177,47 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
         {/* Sticky Checkout / Try-On Confirmation Bar */}
         {pendingItems.length > 0 && (
           <div className="shop-tryon-bar">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-              <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-gold)' }}>
-                ✨ 試穿中（尚未付款）：{pendingItems.map((i) => `${i.name} (${i.price}🪙)`).join(' ＋ ')}
+            {coinPendingItems.length > 0 && (
+              <>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+                    ✨ 試穿中（尚未付款）：{coinPendingItems.map((i) => `${i.name} (${i.price}🪙)`).join(' ＋ ')}
+                  </div>
+                  <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                    合計：{pendingTotalCost} 🪙
+                  </div>
+                </div>
+              </>
+            )}
+
+            {starPendingItems.length > 0 && (
+              <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#38bdf8' }}>
+                ⭐ 養成限定試穿：{starPendingItems.map((i) => `${i.name}（需集滿 ${i.starMilestone} ⭐，目前 ${totalStars} ⭐）`).join('、')}
               </div>
-              <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                合計：{pendingTotalCost} 🪙
-              </div>
-            </div>
+            )}
 
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="tab-btn active"
-                style={{
-                  flex: 1,
-                  justifyContent: 'center',
-                  background: canAffordAll ? '#eab308' : '#334155',
-                  borderColor: canAffordAll ? '#facc15' : '#475569',
-                  color: canAffordAll ? '#0f172a' : '#94a3b8',
-                  fontWeight: 800,
-                }}
-                disabled={!canAffordAll}
-                onClick={handleConfirmPurchase}
-              >
-                <ShoppingBag size={16} />{' '}
-                {canAffordAll
-                  ? `確認購買並穿戴（-${pendingTotalCost} 🪙）`
-                  : `金幣不足（還差 ${pendingTotalCost - progress.coins} 🪙）`}
-              </button>
+              {coinPendingItems.length > 0 && (
+                <button
+                  type="button"
+                  className="tab-btn active"
+                  style={{
+                    flex: 1,
+                    justifyContent: 'center',
+                    background: canAffordAll ? '#eab308' : '#334155',
+                    borderColor: canAffordAll ? '#facc15' : '#475569',
+                    color: canAffordAll ? '#0f172a' : '#94a3b8',
+                    fontWeight: 800,
+                  }}
+                  disabled={!canAffordAll}
+                  onClick={handleConfirmPurchase}
+                >
+                  <ShoppingBag size={16} />{' '}
+                  {canAffordAll
+                    ? `確認購買並穿戴（-${pendingTotalCost} 🪙）`
+                    : `金幣不足（還差 ${pendingTotalCost - progress.coins} 🪙）`}
+                </button>
+              )}
               <button
                 type="button"
                 className="icon-btn"
@@ -230,7 +259,7 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
                       <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
                         {previewing ? (
                           <span style={{ color: '#fbbf24', display: 'inline-flex', alignItems: 'center', gap: 4, fontWeight: 700 }}>
-                            <Sparkles size={12} /> 試穿中（未買 · {item.price} 🪙）
+                            <Sparkles size={12} /> {item.starMilestone ? `試穿中（需 ${item.starMilestone} ⭐）` : `試穿中（未買 · ${item.price} 🪙）`}
                           </span>
                         ) : equipped ? (
                           <span style={{ color: 'var(--text-teal)', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
@@ -238,6 +267,10 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
                           </span>
                         ) : unlocked ? (
                           '已擁有（點擊穿戴）'
+                        ) : item.starMilestone ? (
+                          <span style={{ color: '#38bdf8', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                            <Lock size={11} /> 需 {item.starMilestone} ⭐ 解鎖 · 點擊試穿
+                          </span>
                         ) : (
                           <span style={{ color: canAfford ? '#fde047' : '#94a3b8', display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                             <Lock size={11} /> {item.price} 金幣 · 點擊試穿

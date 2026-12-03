@@ -18,6 +18,7 @@ export interface HeadphoneCubeProps {
   scale?: number;
   variant?: 'primary' | 'secondary';
   loadout?: CubeLoadout;
+  idleAnimate?: boolean;
 }
 
 const SKIN_PALETTE: Record<CubeSkinId, { fill: string; stroke: string }> = {
@@ -28,6 +29,7 @@ const SKIN_PALETTE: Record<CubeSkinId, { fill: string; stroke: string }> = {
   grape: { fill: '#a78bfa', stroke: '#c4b5fd' },
   midnight: { fill: '#312e81', stroke: '#818cf8' },
   gold: { fill: '#fbbf24', stroke: '#fde047' },
+  galaxy: { fill: '#4f46e5', stroke: '#38bdf8' },
 };
 
 const HEADPHONE_PALETTE: Record<HeadphoneColorId, string> = {
@@ -224,6 +226,17 @@ const AccessoryLayer: React.FC<{ accessory: AccessoryId; size: number }> = ({
         />
         <circle cx={size * 0.02} cy={-size * 0.18} r={size * 0.04} fill="#fde047" />
         <circle cx={-size * 0.08} cy={-size * 0.08} r={size * 0.028} fill="#fde047" />
+      </g>
+    );
+  }
+
+  if (accessory === 'grad-cap') {
+    return (
+      <g transform={`translate(0, ${-half - size * 0.08})`}>
+        <rect x={-size * 0.22} y={-size * 0.08} width={size * 0.44} height={size * 0.12} rx={size * 0.03} fill="#1e293b" stroke="#fde047" strokeWidth={size * 0.018} />
+        <polygon points={`${-size * 0.44},${-size * 0.08} 0,${-size * 0.22} ${size * 0.44},${-size * 0.08} 0,${size * 0.05}`} fill="#0f172a" stroke="#facc15" strokeWidth={size * 0.02} strokeLinejoin="round" />
+        <line x1={size * 0.34} y1={-size * 0.08} x2={size * 0.38} y2={size * 0.12} stroke="#facc15" strokeWidth={size * 0.025} strokeLinecap="round" />
+        <circle cx={size * 0.38} cy={size * 0.14} r={size * 0.032} fill="#fde047" />
       </g>
     );
   }
@@ -444,6 +457,27 @@ const NeckGearLayer: React.FC<{ neck: NeckGearId; size: number }> = ({ neck, siz
     );
   }
 
+  if (neck === 'star-wings') {
+    return (
+      <g>
+        <path
+          d={`M ${-half + 2} ${-size * 0.06} Q ${-half - size * 0.36} ${-size * 0.26} ${-half - size * 0.28} ${size * 0.14} Q ${-half - size * 0.16} ${size * 0.26} ${-half + 2} ${size * 0.12} Z`}
+          fill="#bae6fd"
+          stroke="#38bdf8"
+          strokeWidth={size * 0.022}
+          opacity={0.9}
+        />
+        <path
+          d={`M ${half - 2} ${-size * 0.06} Q ${half + size * 0.36} ${-size * 0.26} ${half + size * 0.28} ${size * 0.14} Q ${half + size * 0.16} ${size * 0.26} ${half - 2} ${size * 0.12} Z`}
+          fill="#bae6fd"
+          stroke="#38bdf8"
+          strokeWidth={size * 0.022}
+          opacity={0.9}
+        />
+      </g>
+    );
+  }
+
   return null;
 };
 
@@ -460,6 +494,7 @@ export const HeadphoneCube: React.FC<HeadphoneCubeProps> = ({
   scale = 1,
   variant = 'primary',
   loadout,
+  idleAnimate = false,
 }) => {
   const half = size / 2;
   const radius = size * 0.24;
@@ -485,6 +520,7 @@ export const HeadphoneCube: React.FC<HeadphoneCubeProps> = ({
 
   return (
     <g transform={`translate(${cx}, ${cy}) rotate(${rotationDeg}) scale(${scale})`}>
+      <g className={idleAnimate ? 'cube-idle-bob' : undefined}>
       {/* Headphone headband arching cleanly above the cube */}
       <path
         d={`M ${-half - 4} ${-2} C ${-half - 10} ${-half - 48}, ${half + 10} ${-half - 48}, ${half + 4} ${-2}`}
@@ -600,6 +636,7 @@ export const HeadphoneCube: React.FC<HeadphoneCubeProps> = ({
       <NeckGearLayer neck={neck} size={size} />
       <FaceGearLayer face={face} size={size} />
       <AccessoryLayer accessory={accessory} size={size} />
+      </g>
     </g>
   );
 };

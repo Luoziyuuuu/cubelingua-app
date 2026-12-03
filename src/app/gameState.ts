@@ -1,4 +1,12 @@
-export type CubeSkinId = 'coral' | 'sky' | 'grape' | 'mint' | 'gold' | 'sakura' | 'midnight';
+export type CubeSkinId =
+  | 'coral'
+  | 'sky'
+  | 'grape'
+  | 'mint'
+  | 'gold'
+  | 'sakura'
+  | 'midnight'
+  | 'galaxy';
 export type HeadphoneColorId = 'mint' | 'amber' | 'sakura' | 'cyber' | 'crimson' | 'ocean';
 export type AccessoryId =
   | 'none'
@@ -7,6 +15,7 @@ export type AccessoryId =
   | 'bunny-ears'
   | 'beret'
   | 'wizard-hat'
+  | 'grad-cap'
   | 'halo'
   | 'crown';
 export type FaceGearId =
@@ -23,7 +32,8 @@ export type NeckGearId =
   | 'flower-pin'
   | 'star-badge'
   | 'medal'
-  | 'cape';
+  | 'cape'
+  | 'star-wings';
 
 export interface CubeLoadout {
   skin: CubeSkinId;
@@ -40,6 +50,123 @@ export interface ShopItem {
   name: string;
   price: number;
   swatch: string;
+  starMilestone?: number;
+}
+
+export interface StarRankInfo {
+  level: number;
+  title: string;
+  badge: string;
+  minStars: number;
+  rewardSummary: string;
+  rewardItemId?: string;
+}
+
+export interface RootChapter {
+  id: string;
+  title: string;
+  subtitle: string;
+  minStars: number;
+  startIdx: number; // inclusive 0-based
+  endIdx: number; // inclusive 0-based
+}
+
+export const ROOT_CHAPTERS: RootChapter[] = [
+  {
+    id: 'ch1',
+    title: '第 1 區 · 新手啟程谷',
+    subtitle: '位移、方向與基礎前綴（第 1–8 關）',
+    minStars: 0,
+    startIdx: 0,
+    endIdx: 7,
+  },
+  {
+    id: 'ch2',
+    title: '第 2 區 · 構造與力量工坊',
+    subtitle: '擠壓、建造、視覺與語音（第 9–16 關）',
+    minStars: 2,
+    startIdx: 8,
+    endIdx: 15,
+  },
+  {
+    id: 'ch3',
+    title: '第 3 區 · 思維與傳遞迷宮',
+    subtitle: '書寫、承載、移動與變化（第 17–24 關）',
+    minStars: 10,
+    startIdx: 16,
+    endIdx: 23,
+  },
+  {
+    id: 'ch4',
+    title: '第 4 區 · 大師科學殿堂',
+    subtitle: '生命、天文、時間與數字詞根（第 25–32 關）',
+    minStars: 24,
+    startIdx: 24,
+    endIdx: 31,
+  },
+];
+
+export const STAR_RANKS: StarRankInfo[] = [
+  {
+    level: 1,
+    title: '萌芽小方塊',
+    badge: '🌱',
+    minStars: 0,
+    rewardSummary: '開啟「第 1 區 · 新手啟程谷」（第 1–8 關）',
+  },
+  {
+    level: 2,
+    title: '詞根探索者',
+    badge: '🧭',
+    minStars: 2,
+    rewardSummary: '解鎖「第 2 區 · 構造與力量工坊」（第 9–16 關）',
+  },
+  {
+    level: 3,
+    title: '語意學士',
+    badge: '🎓',
+    minStars: 10,
+    rewardSummary: '解鎖第 3 區地圖 ＋ 免費領取限定「學士榮譽方帽 🎓」',
+    rewardItemId: 'acc:grad-cap',
+  },
+  {
+    level: 4,
+    title: '銀河造字師',
+    badge: '🌌',
+    minStars: 24,
+    rewardSummary: '解鎖第 4 區大師殿堂 ＋ 免費領取限定「星耀銀河皮膚 🌌」',
+    rewardItemId: 'skin:galaxy',
+  },
+  {
+    level: 5,
+    title: '詞根大宗師',
+    badge: '👑',
+    minStars: 50,
+    rewardSummary: '解鎖傳說榮耀 ＋ 免費領取限定「極光星耀羽翼 ✨」',
+    rewardItemId: 'neck:star-wings',
+  },
+];
+
+export function getTotalStars(state: GameProgressState): number {
+  return Object.values(state.stageRecords).reduce(
+    (sum, rec) => sum + (rec.stars ?? 0),
+    0
+  );
+}
+
+export function getCubeRank(totalStars: number): {
+  current: StarRankInfo;
+  next: StarRankInfo | null;
+} {
+  let current = STAR_RANKS[0];
+  for (const rank of STAR_RANKS) {
+    if (totalStars >= rank.minStars) current = rank;
+  }
+  const idx = STAR_RANKS.indexOf(current);
+  return {
+    current,
+    next: idx + 1 < STAR_RANKS.length ? STAR_RANKS[idx + 1] : null,
+  };
 }
 
 export interface StageRecord {
@@ -68,6 +195,7 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: 'skin:grape', slot: 'skin', value: 'grape', name: '電音葡萄紫', price: 60, swatch: '#a78bfa' },
   { id: 'skin:midnight', slot: 'skin', value: 'midnight', name: '極夜星空藍', price: 80, swatch: '#312e81' },
   { id: 'skin:gold', slot: 'skin', value: 'gold', name: '傳說黃金方塊', price: 100, swatch: '#fbbf24' },
+  { id: 'skin:galaxy', slot: 'skin', value: 'galaxy', name: '星耀銀河限定', price: 0, swatch: '#6366f1', starMilestone: 24 },
 
   // Headphones
   { id: 'hp:mint', slot: 'headphone', value: 'mint', name: '薄荷綠耳罩', price: 0, swatch: '#2dd4bf' },
@@ -86,6 +214,7 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: 'acc:wizard-hat', slot: 'accessory', value: 'wizard-hat', name: '魔法師星尖帽', price: 70, swatch: '#6366f1' },
   { id: 'acc:halo', slot: 'accessory', value: 'halo', name: '靈感小光環', price: 75, swatch: '#fde047' },
   { id: 'acc:crown', slot: 'accessory', value: 'crown', name: '學霸小皇冠', price: 90, swatch: '#facc15' },
+  { id: 'acc:grad-cap', slot: 'accessory', value: 'grad-cap', name: '學士榮譽方帽', price: 0, swatch: '#1e293b', starMilestone: 10 },
 
   // Face & Glasses Gear
   { id: 'face:none', slot: 'face', value: 'none', name: '無眼鏡/臉飾', price: 0, swatch: '#475569' },
@@ -103,6 +232,7 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: 'neck:star-badge', slot: 'neck', value: 'star-badge', name: '閃耀榮譽星章', price: 65, swatch: '#38bdf8' },
   { id: 'neck:medal', slot: 'neck', value: 'medal', name: '詞根大師金牌', price: 85, swatch: '#fbbf24' },
   { id: 'neck:cape', slot: 'neck', value: 'cape', name: '小小英雄披風', price: 95, swatch: '#dc2626' },
+  { id: 'neck:star-wings', slot: 'neck', value: 'star-wings', name: '極光星耀羽翼', price: 0, swatch: '#38bdf8', starMilestone: 50 },
 ];
 
 const GAME_STORAGE_KEY = 'cubelingua_game_progress_v1';
@@ -141,6 +271,18 @@ function getYesterdayKey(): string {
   return `${y}-${m}-${d}`;
 }
 
+function syncStarUnlocks(state: GameProgressState): GameProgressState {
+  const totalStars = getTotalStars(state);
+  const earnedIds = STAR_RANKS.filter(
+    (r) => r.rewardItemId && totalStars >= r.minStars
+  ).map((r) => r.rewardItemId!);
+  if (earnedIds.length === 0) return state;
+  return {
+    ...state,
+    unlockedIds: Array.from(new Set([...state.unlockedIds, ...earnedIds])),
+  };
+}
+
 export function loadGameProgress(): GameProgressState {
   try {
     const raw = localStorage.getItem(GAME_STORAGE_KEY);
@@ -159,13 +301,13 @@ export function loadGameProgress(): GameProgressState {
       mergedLoadout.accessory = 'none';
       mergedLoadout.face = 'shades';
     }
-    return {
+    return syncStarUnlocks({
       ...DEFAULT_STATE,
       ...parsed,
       loadout: mergedLoadout,
       unlockedIds: Array.from(new Set(migratedUnlocked)),
       todayAnswered: sameDay ? parsed.todayAnswered ?? 0 : 0,
-    };
+    });
   } catch {
     return DEFAULT_STATE;
   }
@@ -216,21 +358,21 @@ export function recordStageClear(
     clears: (prev?.clears ?? 0) + (stars > 0 ? 1 : 0),
   };
 
-  const nextState: GameProgressState = {
+  const nextState = syncStarUnlocks({
     ...state,
     coins: state.coins + bonusCoins,
     stageRecords: {
       ...state.stageRecords,
       [stageId]: nextRecord,
     },
-  };
+  });
   saveGameProgress(nextState);
   return { nextState, stars };
 }
 
 export function claimDailyBonus(
   state: GameProgressState,
-  bonusCoins = 20
+  bonusCoins = 10
 ): GameProgressState {
   const today = getTodayKey();
   if (state.dailyBonusClaimedDate === today) return state;

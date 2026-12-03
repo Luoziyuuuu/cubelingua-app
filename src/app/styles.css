@@ -1405,3 +1405,37 @@ html[data-theme="light"] .fsrs-btn {
 html[data-theme="light"] .app-footer {
   border-top-color: #e2e8f0;
 }
+
+/* ==================== CUBE IDLE ANIMATION & FSRS RAIL ==================== */
+@keyframes cubeIdleBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-2.2deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-3px) rotate(2.2deg);
+  }
+}
+
+.cube-idle-bob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cubeIdleBob 2.4s ease-in-out infinite;
+}
+
+.rail-nav-btn.fsrs-due {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.12);
+}
+
+html[data-theme="light"] .rail-nav-btn.fsrs-due {
+  color: #b45309;
+  border-color: rgba(217, 119, 6, 0.45);
+  background: #fef3c7;
+}

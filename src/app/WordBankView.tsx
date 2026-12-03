@@ -192,7 +192,7 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
             <h2 style={{ margin: '0 0 8px' }}>主題快測完成！</h2>
             <p style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>
               答對 <strong style={{ color: 'var(--text-teal)' }}>{quizScore} / {quizQueue.length}</strong> 題
-              （獲得 <strong style={{ color: '#fbbf24' }}>+{quizScore * 4} 🪙</strong>）
+              （獲得 <strong style={{ color: '#fbbf24' }}>+{quizScore} 🪙</strong>）
             </p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 18 }}>
               <button
@@ -264,7 +264,7 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
                       if (ok) {
                         playCorrectDing(1);
                         setQuizScore((s) => s + 1);
-                        onEarnCoins?.(4);
+                        onEarnCoins?.(1);
                       } else {
                         playWrongBuzz();
                       }
@@ -286,7 +286,7 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
                   <div>
                     {isRight ? (
                       <span style={{ color: '#4ade80', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
-                        <CheckCircle2 size={18} /> 答對了！+4 金幣
+                        <CheckCircle2 size={18} /> 答對了！+1 金幣
                       </span>
                     ) : (
                       <span style={{ color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
