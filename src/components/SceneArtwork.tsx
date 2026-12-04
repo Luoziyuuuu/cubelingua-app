@@ -50,6 +50,26 @@ const GymArtwork = lazy(() =>
     default: m.GymArtwork,
   }))
 );
+const HospitalArtwork = lazy(() =>
+  import('./HospitalArtwork').then((m) => ({
+    default: m.HospitalArtwork,
+  }))
+);
+const BankArtwork = lazy(() =>
+  import('./BankArtwork').then((m) => ({
+    default: m.BankArtwork,
+  }))
+);
+const UniversityArtwork = lazy(() =>
+  import('./UniversityArtwork').then((m) => ({
+    default: m.UniversityArtwork,
+  }))
+);
+const ConferenceArtwork = lazy(() =>
+  import('./ConferenceArtwork').then((m) => ({
+    default: m.ConferenceArtwork,
+  }))
+);
 
 interface SceneArtworkProps {
   sceneId: string;
@@ -70,6 +90,10 @@ export const SceneArtwork: React.FC<SceneArtworkProps> = ({
     if (sceneId === 'subway') return <SubwayArtwork className={className} />;
     if (sceneId === 'supermarket') return <SupermarketArtwork className={className} />;
     if (sceneId === 'gym') return <GymArtwork className={className} />;
+    if (sceneId === 'hospital') return <HospitalArtwork className={className} />;
+    if (sceneId === 'bank') return <BankArtwork className={className} />;
+    if (sceneId === 'university') return <UniversityArtwork className={className} />;
+    if (sceneId === 'conference') return <ConferenceArtwork className={className} />;
     return <ConvenienceStoreArtwork className={className} />;
   };
 

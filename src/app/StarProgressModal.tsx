@@ -100,7 +100,7 @@ export const StarProgressModal: React.FC<StarProgressModalProps> = ({
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', marginBottom: 6 }}>
               <span style={{ fontWeight: 700, color: '#7dd3fc' }}>
-                📚 單字累積集星進度（每答對 {WORDS_PER_STAR} 字 +1 ⭐）
+                📚 單字能量（每 {WORDS_PER_STAR} 字 +1 ⭐）
               </span>
               <span style={{ fontWeight: 800, color: '#fbbf24' }}>
                 {wordCarry} / {WORDS_PER_STAR} 字
@@ -112,9 +112,6 @@ export const StarProgressModal: React.FC<StarProgressModalProps> = ({
                 style={{ width: `${wordPct}%`, background: 'linear-gradient(90deg, #38bdf8, #818cf8)' }}
               />
             </div>
-            <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 5 }}>
-              詞根通關可直拿 1～3 ⭐；所有測驗答對都會累積單字能量！
-            </div>
           </div>
         </div>
 
@@ -122,7 +119,7 @@ export const StarProgressModal: React.FC<StarProgressModalProps> = ({
         <div style={{ marginTop: 18 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
             <span style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-secondary)', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <MapPin size={15} color="#2dd4bf" /> 4 大冒險島嶼航線地圖（點擊島嶼查看）
+              <MapPin size={15} color="#2dd4bf" /> 4 大冒險島嶼航線
             </span>
             <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
               目前抵達：{ISLAND_COORDS[highestUnlockedIdx]?.shortName}
@@ -146,17 +143,17 @@ export const StarProgressModal: React.FC<StarProgressModalProps> = ({
               </defs>
               <rect x="0" y="0" width="600" height="255" fill="url(#mapGlow)" />
 
-              {/* Decorative Ocean Ripples & Stars */}
-              <circle cx="52" cy="40" r="2" fill="#fde047" opacity="0.65" />
-              <circle cx="155" cy="34" r="1.5" fill="#93c5fd" opacity="0.55" />
-              <circle cx="330" cy="42" r="2" fill="#fde047" opacity="0.6" />
-              <circle cx="445" cy="30" r="1.8" fill="#5eead4" opacity="0.7" />
-              <circle cx="565" cy="185" r="2" fill="#93c5fd" opacity="0.5" />
+              {/* Twinkling Stars & Ocean Ripples */}
+              <circle cx="52" cy="40" r="2.2" fill="#fde047" className="map-star-twinkle" />
+              <circle cx="155" cy="34" r="1.8" fill="#93c5fd" className="map-star-twinkle" style={{ animationDelay: '0.6s' }} />
+              <circle cx="330" cy="42" r="2.2" fill="#fde047" className="map-star-twinkle" style={{ animationDelay: '1.2s' }} />
+              <circle cx="445" cy="30" r="2" fill="#5eead4" className="map-star-twinkle" style={{ animationDelay: '1.8s' }} />
+              <circle cx="565" cy="185" r="2.2" fill="#93c5fd" className="map-star-twinkle" style={{ animationDelay: '2.1s' }} />
               <path d="M 35 225 Q 70 218 105 225" stroke="#1e4976" strokeWidth="2" fill="none" strokeLinecap="round" />
               <path d="M 275 232 Q 320 224 365 232" stroke="#1e4976" strokeWidth="2" fill="none" strokeLinecap="round" />
               <path d="M 465 215 Q 505 208 545 215" stroke="#1e4976" strokeWidth="2" fill="none" strokeLinecap="round" />
 
-              {/* Sea Routes between Islands */}
+              {/* Animated Sea Routes between Islands */}
               {ISLAND_COORDS.slice(0, -1).map((from, idx) => {
                 const to = ISLAND_COORDS[idx + 1];
                 const routeUnlocked = totalStars >= ROOT_CHAPTERS[idx + 1].minStars;
@@ -167,15 +164,16 @@ export const StarProgressModal: React.FC<StarProgressModalProps> = ({
                     key={idx}
                     d={d}
                     fill="none"
+                    className={routeUnlocked ? 'island-route-active' : undefined}
                     stroke={routeUnlocked ? '#2dd4bf' : '#475569'}
                     strokeWidth={routeUnlocked ? 4 : 3}
                     strokeDasharray={routeUnlocked ? '8 5' : '6 6'}
-                    opacity={routeUnlocked ? 0.9 : 0.45}
+                    opacity={routeUnlocked ? 0.92 : 0.45}
                   />
                 );
               })}
 
-              {/* 4 Illustrated Islands */}
+              {/* 4 Animated Illustrated Islands */}
               {ROOT_CHAPTERS.map((ch, idx) => {
                 const pos = ISLAND_COORDS[idx];
                 const unlocked = totalStars >= ch.minStars;
@@ -189,19 +187,34 @@ export const StarProgressModal: React.FC<StarProgressModalProps> = ({
                     style={{ cursor: 'pointer' }}
                     onClick={() => setSelectedIslandIdx(idx)}
                   >
-                    {/* Selection Highlight Ring */}
-                    {selected && (
-                      <ellipse
-                        cx={0}
-                        cy={6}
-                        rx={56}
-                        ry={30}
-                        fill="none"
-                        stroke="#fbbf24"
-                        strokeWidth={2.5}
-                        strokeDasharray="6 4"
-                      />
-                    )}
+                    <g className={`island-bob-${idx}`}>
+                      {/* Active Island Sonar Beacon Pulse */}
+                      {isHeroHere && (
+                        <ellipse
+                          cx={0}
+                          cy={6}
+                          rx={58}
+                          ry={31}
+                          fill="none"
+                          stroke="#2dd4bf"
+                          strokeWidth={2}
+                          className="island-beacon"
+                        />
+                      )}
+
+                      {/* Selection Highlight Ring */}
+                      {selected && (
+                        <ellipse
+                          cx={0}
+                          cy={6}
+                          rx={54}
+                          ry={29}
+                          fill="none"
+                          stroke="#fbbf24"
+                          strokeWidth={2.5}
+                          strokeDasharray="6 4"
+                        />
+                      )}
 
                     {/* Island Base & Landmass */}
                     <ellipse
@@ -287,6 +300,7 @@ export const StarProgressModal: React.FC<StarProgressModalProps> = ({
                       >
                         {unlocked ? pos.shortName : `${pos.shortName} · ${ch.minStars}⭐`}
                       </text>
+                    </g>
                     </g>
                   </g>
                 );

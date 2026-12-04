@@ -486,7 +486,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                       style={{ fontSize: '0.78rem', padding: '4px 10px' }}
                       onClick={() => setFreeBrowseChapters((v) => !v)}
                     >
-                      {freeBrowseChapters ? '🔓 已暫時開放全區試玩' : '🔒 依星等解鎖（點擊可全區預覽）'}
+                      {freeBrowseChapters ? '🔓 已開放全區預覽' : '🔒 依星等解鎖'}
                     </button>
                   </div>
                   <div className="round-progress-track">
@@ -559,7 +559,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                     setPlayMode('stage-prep');
                   }}
                 >
-                  <Sparkles size={16} /> 開始闖關（可選題型）
+                  <Sparkles size={16} /> 開始闖關
                 </button>
                 <button
                   type="button"

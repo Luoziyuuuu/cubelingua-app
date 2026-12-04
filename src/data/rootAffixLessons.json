@@ -5783,5 +5783,683 @@
         "durationSec": 5
       }
     ]
+  },
+  {
+    "id": "val-vail-family",
+    "title": "詞根 val / vail（價值・強大・有效）",
+    "rootLabel": "val / vail = worth / strong (價值・有效)",
+    "subtitle": "多益與雅思必考！evaluate 評估、valid 有效、prevail 盛行一次串起。",
+    "cards": [
+      {
+        "id": "value",
+        "word": "value",
+        "partOfSpeech": "n. / v.",
+        "ipa": "/ˈvæljuː/",
+        "meaningZh": "價值；重視",
+        "parts": [
+          {
+            "text": "val",
+            "meaning": "價值・值得 (worth)",
+            "highlight": true
+          },
+          {
+            "text": "ue",
+            "meaning": "名詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Employers value candidates who communicate concisely.",
+        "exampleZh": "雇主重視能夠精簡溝通的應徵者。",
+        "highlightToken": "value",
+        "animation": "root-spin",
+        "durationSec": 5
+      },
+      {
+        "id": "evaluate",
+        "word": "evaluate",
+        "partOfSpeech": "v.",
+        "ipa": "/ɪˈvæljueɪt/",
+        "meaningZh": "評估；評價",
+        "parts": [
+          {
+            "text": "e",
+            "meaning": "向外拿出 (out)",
+            "highlight": false
+          },
+          {
+            "text": "val",
+            "meaning": "價值 (worth)",
+            "highlight": true
+          },
+          {
+            "text": "uate",
+            "meaning": "動詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Managers evaluate vendor reliability before signing annual contracts.",
+        "exampleZh": "主管在簽署年度合約前會評估供應商的可靠度。",
+        "highlightToken": "evaluate",
+        "animation": "ex-out",
+        "durationSec": 5
+      },
+      {
+        "id": "valid",
+        "word": "valid",
+        "partOfSpeech": "adj.",
+        "ipa": "/ˈvælɪd/",
+        "meaningZh": "有效的；站得住腳的",
+        "parts": [
+          {
+            "text": "val",
+            "meaning": "強壯有效 (strong)",
+            "highlight": true
+          },
+          {
+            "text": "id",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Your boarding pass must remain valid until arrival.",
+        "exampleZh": "您的登機證必須在抵達前維持有效。",
+        "highlightToken": "valid",
+        "animation": "root-spin",
+        "durationSec": 5
+      },
+      {
+        "id": "available",
+        "word": "available",
+        "partOfSpeech": "adj.",
+        "ipa": "/əˈveɪləbəl/",
+        "meaningZh": "可取得的；有空的",
+        "parts": [
+          {
+            "text": "a",
+            "meaning": "朝向 (to)",
+            "highlight": false
+          },
+          {
+            "text": "vail",
+            "meaning": "有用・價值 (worth)",
+            "highlight": true
+          },
+          {
+            "text": "able",
+            "meaning": "能夠…的",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Digital textbooks are now available in the university portal.",
+        "exampleZh": "數位教科書現已可於大學網站系統取得。",
+        "highlightToken": "available",
+        "animation": "root-spin",
+        "durationSec": 5
+      },
+      {
+        "id": "prevail",
+        "word": "prevail",
+        "partOfSpeech": "v.",
+        "ipa": "/prɪˈveɪl/",
+        "meaningZh": "盛行；戰勝占上風",
+        "parts": [
+          {
+            "text": "pre",
+            "meaning": "在前面勝出 (before)",
+            "highlight": false
+          },
+          {
+            "text": "vail",
+            "meaning": "強大 (strong)",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Long-term ecological wisdom must prevail over short-term profit.",
+        "exampleZh": "長遠的生態智慧必須戰勝短視近利的眼前利潤。",
+        "highlightToken": "prevail",
+        "animation": "precede-walk",
+        "durationSec": 5
+      },
+      {
+        "id": "invaluable",
+        "word": "invaluable",
+        "partOfSpeech": "adj.",
+        "ipa": "/ɪnˈvæljuəbəl/",
+        "meaningZh": "無價的；極其寶貴的",
+        "parts": [
+          {
+            "text": "in",
+            "meaning": "無法 (not)",
+            "highlight": false
+          },
+          {
+            "text": "val",
+            "meaning": "估價 (worth)",
+            "highlight": true
+          },
+          {
+            "text": "uable",
+            "meaning": "可以…的",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Field internships give students invaluable hands-on experience.",
+        "exampleZh": "實地實習帶給學生極其寶貴的實作經驗。",
+        "highlightToken": "invaluable",
+        "animation": "invert-flip",
+        "durationSec": 5
+      }
+    ]
+  },
+  {
+    "id": "sta-stitut-family",
+    "title": "詞根 sta / sist / stitut（建立・站立）",
+    "rootLabel": "sta / stitut = stand / set up (站立・建立)",
+    "subtitle": "雅思與學術核心：establish 建立、constitute 構成、consistent 一致。",
+    "cards": [
+      {
+        "id": "establish",
+        "word": "establish",
+        "partOfSpeech": "v.",
+        "ipa": "/ɪˈstæblɪʃ/",
+        "meaningZh": "建立；確立",
+        "parts": [
+          {
+            "text": "e",
+            "meaning": "向外穩固",
+            "highlight": false
+          },
+          {
+            "text": "sta",
+            "meaning": "站立 (stand)",
+            "highlight": true
+          },
+          {
+            "text": "blish",
+            "meaning": "使成立",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Studies establish a clear link between sleep and memory.",
+        "exampleZh": "研究確立了睡眠與記憶之間的明確關聯。",
+        "highlightToken": "establish",
+        "animation": "struct-stack",
+        "durationSec": 5
+      },
+      {
+        "id": "institute",
+        "word": "institute",
+        "partOfSpeech": "n. / v.",
+        "ipa": "/ˈɪnstɪtuːt/",
+        "meaningZh": "學院；研究所；制定制度",
+        "parts": [
+          {
+            "text": "in",
+            "meaning": "在內 (in)",
+            "highlight": false
+          },
+          {
+            "text": "stitut",
+            "meaning": "設立站立 (set up)",
+            "highlight": true
+          },
+          {
+            "text": "e",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "The research institute published new clean-water guidelines.",
+        "exampleZh": "該研究所發表了最新的潔淨水資源準則。",
+        "highlightToken": "institute",
+        "animation": "struct-stack",
+        "durationSec": 5
+      },
+      {
+        "id": "constitute",
+        "word": "constitute",
+        "partOfSpeech": "v.",
+        "ipa": "/ˈkɒnstɪtuːt/",
+        "meaningZh": "構成；組成",
+        "parts": [
+          {
+            "text": "con",
+            "meaning": "共同 (together)",
+            "highlight": false
+          },
+          {
+            "text": "stitut",
+            "meaning": "站立設置 (set up)",
+            "highlight": true
+          },
+          {
+            "text": "e",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Service industries constitute the largest share of urban jobs.",
+        "exampleZh": "服務業構成了都市就業機會的最大比例。",
+        "highlightToken": "constitute",
+        "animation": "struct-stack",
+        "durationSec": 5
+      },
+      {
+        "id": "obstacle",
+        "word": "obstacle",
+        "partOfSpeech": "n.",
+        "ipa": "/ˈɒbstəkəl/",
+        "meaningZh": "障礙；阻礙",
+        "parts": [
+          {
+            "text": "ob",
+            "meaning": "迎面擋住 (against)",
+            "highlight": false
+          },
+          {
+            "text": "sta",
+            "meaning": "站立 (stand)",
+            "highlight": true
+          },
+          {
+            "text": "cle",
+            "meaning": "名詞物",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "High upfront cost remains an obstacle to solar adoption.",
+        "exampleZh": "高昂前期成本仍是推廣太陽能的一大障礙。",
+        "highlightToken": "obstacle",
+        "animation": "press-squeeze",
+        "durationSec": 5
+      },
+      {
+        "id": "consistent",
+        "word": "consistent",
+        "partOfSpeech": "adj.",
+        "ipa": "/kənˈsɪstənt/",
+        "meaningZh": "一貫的；一致吻合的",
+        "parts": [
+          {
+            "text": "con",
+            "meaning": "共同站穩 (together)",
+            "highlight": false
+          },
+          {
+            "text": "sist",
+            "meaning": "站立 (stand)",
+            "highlight": true
+          },
+          {
+            "text": "ent",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Consistent daily review prevents sudden exam cramming.",
+        "exampleZh": "持之以恆的每日複習能避免考前臨時抱佛腳。",
+        "highlightToken": "consistent",
+        "animation": "struct-stack",
+        "durationSec": 5
+      },
+      {
+        "id": "stability",
+        "word": "stability",
+        "partOfSpeech": "n.",
+        "ipa": "/stəˈbɪləti/",
+        "meaningZh": "穩定性；穩固",
+        "parts": [
+          {
+            "text": "sta",
+            "meaning": "穩站 (stand)",
+            "highlight": true
+          },
+          {
+            "text": "bility",
+            "meaning": "性質名詞",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Grid batteries improve power stability during windy nights.",
+        "exampleZh": "電網儲能電池提升了大風夜晚的供電穩定性。",
+        "highlightToken": "stability",
+        "animation": "struct-stack",
+        "durationSec": 5
+      }
+    ]
+  },
+  {
+    "id": "leg-lect-family",
+    "title": "詞根 leg / lect（選擇・法律・閱讀）",
+    "rootLabel": "leg / lect = choose / law / read (挑選・法律)",
+    "subtitle": "多益合約與雅思制度高頻：eligible 資格、legislation 立法、intellect 智力。",
+    "cards": [
+      {
+        "id": "select",
+        "word": "select",
+        "partOfSpeech": "v. / adj.",
+        "ipa": "/sɪˈlekt/",
+        "meaningZh": "精選；挑選",
+        "parts": [
+          {
+            "text": "se",
+            "meaning": "分開挑出 (apart)",
+            "highlight": false
+          },
+          {
+            "text": "lect",
+            "meaning": "選擇 (choose)",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "HR will select top portfolios before Friday interviews.",
+        "exampleZh": "人資將於週五面試前挑選出最優秀的作品集。",
+        "highlightToken": "select",
+        "animation": "divert-branch",
+        "durationSec": 5
+      },
+      {
+        "id": "elect",
+        "word": "elect",
+        "partOfSpeech": "v.",
+        "ipa": "/ɪˈlekt/",
+        "meaningZh": "選舉；推選",
+        "parts": [
+          {
+            "text": "e",
+            "meaning": "向外推舉 (out)",
+            "highlight": false
+          },
+          {
+            "text": "lect",
+            "meaning": "選擇 (choose)",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Shareholders elect new board directors every spring.",
+        "exampleZh": "股東每年春天選舉新的董事會成員。",
+        "highlightToken": "elect",
+        "animation": "ex-out",
+        "durationSec": 5
+      },
+      {
+        "id": "neglect",
+        "word": "neglect",
+        "partOfSpeech": "v. / n.",
+        "ipa": "/nɪˈɡlekt/",
+        "meaningZh": "忽視；疏漏",
+        "parts": [
+          {
+            "text": "neg",
+            "meaning": "不 (not)",
+            "highlight": false
+          },
+          {
+            "text": "lect",
+            "meaning": "挑選關心 (pick)",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Policies must never neglect rural clinics or schools.",
+        "exampleZh": "公共政策絕不該忽視偏鄉診所與學校。",
+        "highlightToken": "neglect",
+        "animation": "divert-branch",
+        "durationSec": 5
+      },
+      {
+        "id": "eligible",
+        "word": "eligible",
+        "partOfSpeech": "adj.",
+        "ipa": "/ˈelɪdʒəbəl/",
+        "meaningZh": "符合資格的；合格的",
+        "parts": [
+          {
+            "text": "e",
+            "meaning": "挑出 (out)",
+            "highlight": false
+          },
+          {
+            "text": "lig",
+            "meaning": "選擇 (choose)",
+            "highlight": true
+          },
+          {
+            "text": "ible",
+            "meaning": "可…的",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Full-time staff are eligible for paid training leave.",
+        "exampleZh": "正職員工符合有薪培訓假的申請資格。",
+        "highlightToken": "eligible",
+        "animation": "ex-out",
+        "durationSec": 5
+      },
+      {
+        "id": "legislation",
+        "word": "legislation",
+        "partOfSpeech": "n.",
+        "ipa": "/ˌledʒɪsˈleɪʃən/",
+        "meaningZh": "法規；立法條例",
+        "parts": [
+          {
+            "text": "leg",
+            "meaning": "法律 (law)",
+            "highlight": true
+          },
+          {
+            "text": "is+lation",
+            "meaning": "制定提出",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Clean-air legislation sharply reduced city smog.",
+        "exampleZh": "潔淨空氣立法大幅降低了城市霧霾。",
+        "highlightToken": "legislation",
+        "animation": "struct-stack",
+        "durationSec": 5
+      },
+      {
+        "id": "intellect",
+        "word": "intellect",
+        "partOfSpeech": "n.",
+        "ipa": "/ˈɪntəlekt/",
+        "meaningZh": "智力；理解思考力",
+        "parts": [
+          {
+            "text": "intel",
+            "meaning": "在其中領悟 (between)",
+            "highlight": false
+          },
+          {
+            "text": "lect",
+            "meaning": "挑選理解 (choose)",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Debate clubs sharpen both writing clarity and intellect.",
+        "exampleZh": "辯論社團能磨練寫作清晰度與思辨智力。",
+        "highlightToken": "intellect",
+        "animation": "spect-look",
+        "durationSec": 5
+      }
+    ]
+  },
+  {
+    "id": "plet-pli-family",
+    "title": "詞根 plet / pli（填滿・執行・配合）",
+    "rootLabel": "plet / ply = fill / fold (填滿・配合)",
+    "subtitle": "多益與雅思寫作萬用字：implement 落實、comply 遵守、explicit 明確。",
+    "cards": [
+      {
+        "id": "implement",
+        "word": "implement",
+        "partOfSpeech": "v. / n.",
+        "ipa": "/ˈɪmplɪment/",
+        "meaningZh": "實施；落實執行",
+        "parts": [
+          {
+            "text": "im",
+            "meaning": "放入其中 (in)",
+            "highlight": false
+          },
+          {
+            "text": "ple",
+            "meaning": "填滿完成 (fill)",
+            "highlight": true
+          },
+          {
+            "text": "ment",
+            "meaning": "工具動作",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "We will implement the paperless workflow next quarter.",
+        "exampleZh": "我們將於下季落實無紙化工作流程。",
+        "highlightToken": "implement",
+        "animation": "struct-stack",
+        "durationSec": 5
+      },
+      {
+        "id": "complement",
+        "word": "complement",
+        "partOfSpeech": "v. / n.",
+        "ipa": "/ˈkɒmplɪment/",
+        "meaningZh": "互補；相輔相成",
+        "parts": [
+          {
+            "text": "com",
+            "meaning": "共同 (together)",
+            "highlight": false
+          },
+          {
+            "text": "ple",
+            "meaning": "補滿 (fill)",
+            "highlight": true
+          },
+          {
+            "text": "ment",
+            "meaning": "事物",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Animated roots neatly complement daily scene practice.",
+        "exampleZh": "動態詞根動畫能巧妙互補日常生活情境練習。",
+        "highlightToken": "complement",
+        "animation": "struct-stack",
+        "durationSec": 5
+      },
+      {
+        "id": "supplement",
+        "word": "supplement",
+        "partOfSpeech": "n. / v.",
+        "ipa": "/ˈsʌplɪmənt/",
+        "meaningZh": "補充；額外增補",
+        "parts": [
+          {
+            "text": "sup",
+            "meaning": "從下補上 (up)",
+            "highlight": false
+          },
+          {
+            "text": "ple",
+            "meaning": "填滿 (fill)",
+            "highlight": true
+          },
+          {
+            "text": "ment",
+            "meaning": "補充物",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Flashcard decks supplement weekly speaking classes.",
+        "exampleZh": "單字卡組可補充每週的口說課堂練習。",
+        "highlightToken": "supplement",
+        "animation": "sub-under",
+        "durationSec": 5
+      },
+      {
+        "id": "comply",
+        "word": "comply",
+        "partOfSpeech": "v.",
+        "ipa": "/kəmˈplaɪ/",
+        "meaningZh": "遵守；符合規範",
+        "parts": [
+          {
+            "text": "com",
+            "meaning": "共同配合 (together)",
+            "highlight": false
+          },
+          {
+            "text": "ply",
+            "meaning": "折滿・順從 (fill/fold)",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Suppliers must comply with safety and packaging rules.",
+        "exampleZh": "供應商必須遵守安全與包裝規範。",
+        "highlightToken": "comply",
+        "animation": "press-squeeze",
+        "durationSec": 5
+      },
+      {
+        "id": "explicit",
+        "word": "explicit",
+        "partOfSpeech": "adj.",
+        "ipa": "/ɪkˈsplɪsɪt/",
+        "meaningZh": "明確清楚的；毫不含糊的",
+        "parts": [
+          {
+            "text": "ex",
+            "meaning": "完全展開 (out)",
+            "highlight": false
+          },
+          {
+            "text": "plic",
+            "meaning": "折疊攤平 (fold)",
+            "highlight": true
+          },
+          {
+            "text": "it",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Every privacy policy needs explicit user consent.",
+        "exampleZh": "每份隱私權政策都需要明確的使用者同意。",
+        "highlightToken": "explicit",
+        "animation": "ex-out",
+        "durationSec": 5
+      },
+      {
+        "id": "replicate",
+        "word": "replicate",
+        "partOfSpeech": "v.",
+        "ipa": "/ˈreplɪkeɪt/",
+        "meaningZh": "複製重現（研究或成功經驗）",
+        "parts": [
+          {
+            "text": "re",
+            "meaning": "再次 (again)",
+            "highlight": false
+          },
+          {
+            "text": "plic",
+            "meaning": "折疊疊印 (fold)",
+            "highlight": true
+          },
+          {
+            "text": "ate",
+            "meaning": "動詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Other cities hope to replicate our transit bike program.",
+        "exampleZh": "其他城市希望能複製我們的公共單車計畫。",
+        "highlightToken": "replicate",
+        "animation": "revert-back",
+        "durationSec": 5
+      }
+    ]
   }
 ]

@@ -212,7 +212,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <BookOpen size={24} />
           </div>
           <h3>主題圖鑑＆快測（{totalWords} 字）</h3>
-          <p>5 大主題配插畫與例句，隨時搜尋與測驗。</p>
+          <p>{VOCAB_PACKS.length} 大主題配插畫與例句，含多益／雅思分級。</p>
           <span className="mode-cta">打開單字圖鑑 →</span>
         </button>
 
@@ -232,13 +232,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </button>
       </section>
 
-      {/* 5 Themed Packs Quick Launch */}
+      {/* Themed Packs Quick Launch */}
       <section className="panel" style={{ marginTop: 18 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
-          <h3 style={{ margin: 0, fontSize: '1.08rem' }}>五大主題單字包（共 {totalWords} 字）</h3>
-          <span style={{ color: 'var(--text-muted)', fontSize: '0.82rem' }}>
-            點卡片看圖鑑或啟動該主題快測
-          </span>
+          <h3 style={{ margin: 0, fontSize: '1.08rem' }}>{VOCAB_PACKS.length} 大主題單字包（{totalWords} 字）</h3>
         </div>
 
         <div className="pack-grid">

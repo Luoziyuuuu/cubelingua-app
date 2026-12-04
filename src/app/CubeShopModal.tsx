@@ -144,23 +144,22 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
   };
 
   const sections: { title: string; slot: ShopItem['slot'] }[] = [
-    { title: '🍰 方塊零食區（陪讀點心 · 可與全套造型疊搭）', slot: 'snack' },
-    { title: '方塊外觀顏色', slot: 'skin' },
-    { title: '耳罩款式配色', slot: 'headphone' },
-    { title: '頭頂配件（可與眼鏡、頸飾疊穿）', slot: 'accessory' },
-    { title: '眼鏡與臉部飾品（可與頭飾、頸飾疊穿）', slot: 'face' },
-    { title: '頸部／胸前配件（可與頭飾、眼鏡疊穿）', slot: 'neck' },
+    { title: '🍰 方塊零食區', slot: 'snack' },
+    { title: '🎨 外觀配色', slot: 'skin' },
+    { title: '🎧 耳罩款式', slot: 'headphone' },
+    { title: '👑 頭頂配件', slot: 'accessory' },
+    { title: '👓 眼鏡臉飾', slot: 'face' },
+    { title: '🎀 頸胸飾品', slot: 'neck' },
   ];
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal-card shop-modal-card" onClick={(e) => e.stopPropagation()}>
-        {/* Pinned Top Stage: Title + Live Cube Preview + Try-On Checkout stays fixed while scrolling below */}
         <div className="shop-sticky-header">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
               <Shirt size={20} color="#fbbf24" />
-              <h2 style={{ margin: 0, fontSize: '1.14rem' }}>方塊造型屋 · 自由試穿</h2>
+              <h2 style={{ margin: 0, fontSize: '1.14rem' }}>方塊造型屋</h2>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
               <span className="stat-badge streak">🪙 {progress.coins}</span>
@@ -185,11 +184,8 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
             <svg width={138} height={116} viewBox="-115 -118 245 205" style={{ flexShrink: 0 }}>
               <HeadphoneCube cx={-4} cy={12} size={94} happy loadout={draft} idleAnimate />
             </svg>
-            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', maxWidth: 280, lineHeight: 1.5 }}>
-              <div style={{ fontWeight: 800, color: 'var(--text-primary)', marginBottom: 2 }}>
-                即時試穿預覽（已固定於頂部）
-              </div>
-              往下滑動可自由試穿任何造型與零食，確認滿意再一次結帳！
+            <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', maxWidth: 250, lineHeight: 1.5 }}>
+              點擊下方飾品或點心即可即時試穿，挑好後再結帳帶走！
             </div>
           </div>
 

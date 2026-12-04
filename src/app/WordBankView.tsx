@@ -56,7 +56,7 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 export const WordBankView: React.FC<WordBankViewProps> = ({
-  initialCategory = 'daily',
+  initialCategory = 'all',
   autoStartQuizNonce,
   reviewMap,
   onRate,
@@ -368,15 +368,16 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
               value={category}
               onChange={(e) => {
                 setCategory(e.target.value as VocabCategoryId | 'all');
+                setLevelFilter('all');
                 setPage(1);
               }}
             >
+              <option value="all">全部主題合輯（{VOCAB_PACKS.reduce((s, p) => s + p.countHint, 0)} 字）</option>
               {VOCAB_PACKS.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.title}（{p.countHint} 字）
                 </option>
               ))}
-              <option value="all">全部主題合輯（{VOCAB_PACKS.reduce((s, p) => s + p.countHint, 0)} 字）</option>
             </select>
           </div>
 
@@ -400,12 +401,12 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
             disabled={loading || filtered.length < 4}
             onClick={() => startThemeQuiz(filtered)}
           >
-            <Sparkles size={16} /> 測驗目前篩選（{filtered.length >= THEME_QUIZ_LEN ? THEME_QUIZ_LEN : filtered.length} 題）
+            <Sparkles size={16} /> 立即測驗
           </button>
         </div>
 
         <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 700 }}>難度分級：</span>
+          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 700 }}>難度：</span>
           <button
             type="button"
             className={`icon-btn ${levelFilter === 'all' ? 'btn-teal-active' : ''}`}
@@ -415,11 +416,12 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
               setPage(1);
             }}
           >
-            全部程度 ({entries.length})
+            全部 ({entries.length})
           </button>
           {(['basic', 'toeic', 'ielts'] as VocabLevel[]).map((lvl) => {
             const meta = VOCAB_LEVEL_META[lvl];
             const active = levelFilter === lvl;
+            const countInCat = levelCounts[lvl];
             return (
               <button
                 key={lvl}
@@ -434,21 +436,23 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
                   fontWeight: active ? 800 : 600,
                 }}
                 onClick={() => {
+                  if (countInCat === 0 && category !== 'all') {
+                    setCategory('all');
+                  }
                   setLevelFilter(lvl);
                   setPage(1);
                 }}
               >
-                {meta.emoji} {meta.label} ({levelCounts[lvl]})
+                {meta.emoji} {meta.label} {countInCat > 0 ? `(${countInCat})` : '· 切換全部'}
               </button>
             );
           })}
         </div>
 
-        <div style={{ marginTop: 10, fontSize: '0.84rem', color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+        <div style={{ marginTop: 8, fontSize: '0.82rem', color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
           <span>
-            目前顯示：{filtered.length} 個單字（第 {safePage} / {totalPages} 頁）
+            {filtered.length} 個單字 · 第 {safePage} / {totalPages} 頁
           </span>
-          <span>支援點擊發音、一鍵加入 FSRS 複習與主題快測</span>
         </div>
       </div>
 

@@ -44,7 +44,7 @@ export type SnackGearId =
   | 'cake'
   | 'icecream';
 
-export const WORDS_PER_STAR = 20;
+export const WORDS_PER_STAR = 25;
 
 export interface CubeLoadout {
   skin: CubeSkinId;
@@ -96,7 +96,7 @@ export const ROOT_CHAPTERS: RootChapter[] = [
     id: 'ch2',
     title: '第 2 區 · 構造與力量工坊',
     subtitle: '擠壓、建造、視覺與語音（第 9–16 關）',
-    minStars: 2,
+    minStars: 8,
     startIdx: 8,
     endIdx: 15,
   },
@@ -104,17 +104,17 @@ export const ROOT_CHAPTERS: RootChapter[] = [
     id: 'ch3',
     title: '第 3 區 · 思維與傳遞迷宮',
     subtitle: '書寫、承載、移動與變化（第 17–24 關）',
-    minStars: 10,
+    minStars: 22,
     startIdx: 16,
     endIdx: 23,
   },
   {
     id: 'ch4',
     title: '第 4 區 · 大師科學與學術殿堂',
-    subtitle: '生命、天文、邏輯流動與多益雅思核心（第 25–36 關）',
-    minStars: 24,
+    subtitle: '生命、天文、邏輯與多益雅思核心（第 25–40 關）',
+    minStars: 45,
     startIdx: 24,
-    endIdx: 35,
+    endIdx: 39,
   },
 ];
 
@@ -130,31 +130,31 @@ export const STAR_RANKS: StarRankInfo[] = [
     level: 2,
     title: '詞根探索者',
     badge: '🧭',
-    minStars: 2,
+    minStars: 8,
     rewardSummary: '解鎖「第 2 區 · 構造與力量工坊」（第 9–16 關）',
   },
   {
     level: 3,
     title: '語意學士',
     badge: '🎓',
-    minStars: 10,
-    rewardSummary: '解鎖第 3 區地圖 ＋ 免費領取限定「學士榮譽方帽 🎓」',
+    minStars: 22,
+    rewardSummary: '解鎖第 3 區 ＋ 免費領取「學士榮譽方帽 🎓」',
     rewardItemId: 'acc:grad-cap',
   },
   {
     level: 4,
     title: '銀河造字師',
     badge: '🌌',
-    minStars: 24,
-    rewardSummary: '解鎖第 4 區大師殿堂 ＋ 免費領取限定「星耀銀河皮膚 🌌」',
+    minStars: 45,
+    rewardSummary: '解鎖第 4 區 ＋ 免費領取「星耀銀河皮膚 🌌」',
     rewardItemId: 'skin:galaxy',
   },
   {
     level: 5,
     title: '詞根大宗師',
     badge: '👑',
-    minStars: 50,
-    rewardSummary: '解鎖傳說榮耀 ＋ 免費領取限定「極光星耀羽翼 ✨」',
+    minStars: 80,
+    rewardSummary: '傳說階級 ＋ 免費領取「極光星耀羽翼 ✨」',
     rewardItemId: 'neck:star-wings',
   },
 ];
@@ -210,7 +210,7 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: 'skin:grape', slot: 'skin', value: 'grape', name: '電音葡萄紫', price: 60, swatch: '#a78bfa' },
   { id: 'skin:midnight', slot: 'skin', value: 'midnight', name: '極夜星空藍', price: 80, swatch: '#312e81' },
   { id: 'skin:gold', slot: 'skin', value: 'gold', name: '傳說黃金方塊', price: 100, swatch: '#fbbf24' },
-  { id: 'skin:galaxy', slot: 'skin', value: 'galaxy', name: '星耀銀河限定', price: 0, swatch: '#6366f1', starMilestone: 24 },
+  { id: 'skin:galaxy', slot: 'skin', value: 'galaxy', name: '星耀銀河限定', price: 0, swatch: '#6366f1', starMilestone: 45 },
 
   // Headphones
   { id: 'hp:mint', slot: 'headphone', value: 'mint', name: '薄荷綠耳罩', price: 0, swatch: '#2dd4bf' },
@@ -229,7 +229,7 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: 'acc:wizard-hat', slot: 'accessory', value: 'wizard-hat', name: '魔法師星尖帽', price: 70, swatch: '#6366f1' },
   { id: 'acc:halo', slot: 'accessory', value: 'halo', name: '靈感小光環', price: 75, swatch: '#fde047' },
   { id: 'acc:crown', slot: 'accessory', value: 'crown', name: '學霸小皇冠', price: 90, swatch: '#facc15' },
-  { id: 'acc:grad-cap', slot: 'accessory', value: 'grad-cap', name: '學士榮譽方帽', price: 0, swatch: '#1e293b', starMilestone: 10 },
+  { id: 'acc:grad-cap', slot: 'accessory', value: 'grad-cap', name: '學士榮譽方帽', price: 0, swatch: '#1e293b', starMilestone: 22 },
 
   // Face & Glasses Gear
   { id: 'face:none', slot: 'face', value: 'none', name: '無眼鏡/臉飾', price: 0, swatch: '#475569' },
@@ -247,7 +247,7 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: 'neck:star-badge', slot: 'neck', value: 'star-badge', name: '閃耀榮譽星章', price: 65, swatch: '#38bdf8' },
   { id: 'neck:medal', slot: 'neck', value: 'medal', name: '詞根大師金牌', price: 85, swatch: '#fbbf24' },
   { id: 'neck:cape', slot: 'neck', value: 'cape', name: '小小英雄披風', price: 95, swatch: '#dc2626' },
-  { id: 'neck:star-wings', slot: 'neck', value: 'star-wings', name: '極光星耀羽翼', price: 0, swatch: '#38bdf8', starMilestone: 50 },
+  { id: 'neck:star-wings', slot: 'neck', value: 'star-wings', name: '極光星耀羽翼', price: 0, swatch: '#38bdf8', starMilestone: 80 },
 
   // Study Snacks (Sidekick treats!)
   { id: 'snack:none', slot: 'snack', value: 'none', name: '無點心', price: 0, swatch: '#475569' },

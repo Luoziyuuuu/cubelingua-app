@@ -1534,5 +1534,677 @@
         "labelSide": "top"
       }
     ]
+  },
+  {
+    "id": "hospital",
+    "title": "Hospital & Clinic",
+    "titleZh": "醫院與診所英語",
+    "description": "點擊看診與急救常見物品，學習醫療英文字彙與發音。",
+    "hotspots": [
+      {
+        "id": "clinic-reception",
+        "word": "reception desk",
+        "ipa": "/rɪˈsepʃən desk/",
+        "meaningZh": "掛號櫃檯",
+        "category": "medical",
+        "exampleEn": "Check in at the reception desk with your health card.",
+        "exampleZh": "請攜帶健保卡到掛號櫃檯報到。",
+        "box": {
+          "x": 6,
+          "y": 8,
+          "w": 27,
+          "h": 22
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "x-ray",
+        "word": "X-ray",
+        "ipa": "/ˈeks reɪ/",
+        "meaningZh": "X 光片",
+        "category": "medical",
+        "exampleEn": "The doctor reviewed the chest X-ray carefully.",
+        "exampleZh": "醫師仔細檢視了胸部 X 光片。",
+        "box": {
+          "x": 39,
+          "y": 8,
+          "w": 26,
+          "h": 23
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "medicine-cabinet",
+        "word": "medicine cabinet",
+        "ipa": "/ˈmedɪsən ˈkæbɪnət/",
+        "meaningZh": "藥品櫃",
+        "category": "medical",
+        "exampleEn": "Nurses store sterilized supplies inside the medicine cabinet.",
+        "exampleZh": "護理師將消毒用品存放在藥品櫃裡。",
+        "box": {
+          "x": 71,
+          "y": 8,
+          "w": 23,
+          "h": 23
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "stethoscope",
+        "word": "stethoscope",
+        "ipa": "/ˈsteθəskəʊp/",
+        "meaningZh": "聽診器",
+        "category": "medical",
+        "exampleEn": "She listened to the heartbeat with a stethoscope.",
+        "exampleZh": "她用聽診器聽心跳聲。",
+        "box": {
+          "x": 9,
+          "y": 40,
+          "w": 17,
+          "h": 22
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "blood-pressure",
+        "word": "blood pressure monitor",
+        "ipa": "/blʌd ˈpreʃər ˈmɒnɪtər/",
+        "meaningZh": "血壓計",
+        "category": "medical",
+        "exampleEn": "Please relax your arm for the blood pressure monitor.",
+        "exampleZh": "測血壓時請放輕鬆手臂。",
+        "box": {
+          "x": 33,
+          "y": 40,
+          "w": 17,
+          "h": 22
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "syringe",
+        "word": "syringe",
+        "ipa": "/sɪˈrɪndʒ/",
+        "meaningZh": "針筒／注射器",
+        "category": "medical",
+        "exampleEn": "Every vaccine dose uses a brand-new sterile syringe.",
+        "exampleZh": "每一劑疫苗都使用全新無菌針筒。",
+        "box": {
+          "x": 60,
+          "y": 39,
+          "w": 11,
+          "h": 22
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "bandage",
+        "word": "bandage",
+        "ipa": "/ˈbændɪdʒ/",
+        "meaningZh": "繃帶",
+        "category": "medical",
+        "exampleEn": "Wrap a clean elastic bandage gently around the ankle.",
+        "exampleZh": "請用乾淨的彈性繃帶輕輕包紮腳踝。",
+        "box": {
+          "x": 78,
+          "y": 43,
+          "w": 16,
+          "h": 17
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "wheelchair",
+        "word": "wheelchair",
+        "ipa": "/ˈwiːltʃeər/",
+        "meaningZh": "輪椅",
+        "category": "medical",
+        "exampleEn": "An orderly pushed the wheelchair to the elevator.",
+        "exampleZh": "勤務人員推著輪椅前往電梯。",
+        "box": {
+          "x": 11,
+          "y": 71,
+          "w": 22,
+          "h": 25
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "iv-drip",
+        "word": "IV drip",
+        "ipa": "/ˌaɪˈviː drɪp/",
+        "meaningZh": "點滴架",
+        "category": "medical",
+        "exampleEn": "The nurse adjusted the flow rate on the IV drip.",
+        "exampleZh": "護理師調整了點滴流速。",
+        "box": {
+          "x": 42,
+          "y": 69,
+          "w": 14,
+          "h": 26
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "hospital-bed",
+        "word": "hospital bed",
+        "ipa": "/ˈhɒspɪtəl bed/",
+        "meaningZh": "病床",
+        "category": "medical",
+        "exampleEn": "Adjust the backrest of the hospital bed for comfort.",
+        "exampleZh": "可調整病床靠背高度讓休養更舒適。",
+        "box": {
+          "x": 64,
+          "y": 74,
+          "w": 30,
+          "h": 20
+        },
+        "labelSide": "top"
+      }
+    ]
+  },
+  {
+    "id": "bank",
+    "title": "Bank & Finance",
+    "titleZh": "銀行與金融櫃檯英語",
+    "description": "熟練匯率、提款機、貸款與銀行實務的多益高頻詞彙。",
+    "hotspots": [
+      {
+        "id": "currency-board",
+        "word": "exchange rate board",
+        "ipa": "/ɪksˈtʃeɪndʒ reɪt bɔːrd/",
+        "meaningZh": "匯率看板",
+        "category": "finance",
+        "exampleEn": "Check the live dollar quote on the exchange rate board.",
+        "exampleZh": "在匯率看板上查看即時美元報價。",
+        "box": {
+          "x": 5,
+          "y": 7,
+          "w": 29,
+          "h": 22
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "bank-teller",
+        "word": "bank teller",
+        "ipa": "/bæŋk ˈtelər/",
+        "meaningZh": "銀行行員／櫃員",
+        "category": "finance",
+        "exampleEn": "The bank teller verified my signature before wiring funds.",
+        "exampleZh": "銀行櫃員在電匯前核對了我的簽名。",
+        "box": {
+          "x": 38,
+          "y": 9,
+          "w": 27,
+          "h": 22
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "vault-door",
+        "word": "bank vault",
+        "ipa": "/bæŋk vɔːlt/",
+        "meaningZh": "銀行金庫",
+        "category": "finance",
+        "exampleEn": "Safe-deposit boxes sit inside the steel bank vault.",
+        "exampleZh": "保管箱置於鋼製銀行金庫之內。",
+        "box": {
+          "x": 69,
+          "y": 7,
+          "w": 25,
+          "h": 24
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "atm-machine",
+        "word": "ATM",
+        "ipa": "/ˌeɪ tiː ˈem/",
+        "meaningZh": "自動提款機",
+        "category": "finance",
+        "exampleEn": "You can withdraw local cash at the 24-hour ATM.",
+        "exampleZh": "您可以在 24 小時自動提款機領取當地現金。",
+        "box": {
+          "x": 7,
+          "y": 39,
+          "w": 20,
+          "h": 23
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "credit-card",
+        "word": "credit card",
+        "ipa": "/ˈkredɪt kɑːrd/",
+        "meaningZh": "信用卡",
+        "category": "finance",
+        "exampleEn": "Activate travel notifications on your credit card before flying.",
+        "exampleZh": "搭機前請先開啟信用卡海外刷卡通知。",
+        "box": {
+          "x": 31,
+          "y": 42,
+          "w": 22,
+          "h": 14
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "passbook",
+        "word": "bankbook",
+        "ipa": "/ˈbæŋkbʊk/",
+        "meaningZh": "存摺",
+        "category": "finance",
+        "exampleEn": "Insert your bankbook to print recent payroll deposits.",
+        "exampleZh": "放入存摺即可補登近期的薪資入帳明細。",
+        "box": {
+          "x": 56,
+          "y": 41,
+          "w": 18,
+          "h": 16
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "deposit-slip",
+        "word": "deposit slip",
+        "ipa": "/dɪˈpɒzɪt slɪp/",
+        "meaningZh": "存款單",
+        "category": "finance",
+        "exampleEn": "Fill out the account number neatly on the deposit slip.",
+        "exampleZh": "請在存款單上工整填寫帳號。",
+        "box": {
+          "x": 76,
+          "y": 40,
+          "w": 18,
+          "h": 18
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "loan-desk",
+        "word": "loan desk",
+        "ipa": "/ləʊn desk/",
+        "meaningZh": "貸款諮詢檯",
+        "category": "finance",
+        "exampleEn": "Small business owners meet advisors at the loan desk.",
+        "exampleZh": "中小企業主會在貸款諮詢檯與專員洽談。",
+        "box": {
+          "x": 6,
+          "y": 70,
+          "w": 28,
+          "h": 23
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "security-guard",
+        "word": "security guard",
+        "ipa": "/sɪˈkjʊərəti ɡɑːrd/",
+        "meaningZh": "保全警衛",
+        "category": "finance",
+        "exampleEn": "The security guard assists guests at the main lobby.",
+        "exampleZh": "保全人員在銀行主大廳協助引導訪客。",
+        "box": {
+          "x": 43,
+          "y": 69,
+          "w": 12,
+          "h": 23
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "piggy-bank",
+        "word": "savings",
+        "ipa": "/ˈseɪvɪŋz/",
+        "meaningZh": "儲蓄／存款",
+        "category": "finance",
+        "exampleEn": "Automated monthly transfers steadily grow your savings.",
+        "exampleZh": "每月自動轉帳能穩定累積您的儲蓄。",
+        "box": {
+          "x": 69,
+          "y": 74,
+          "w": 22,
+          "h": 18
+        },
+        "labelSide": "top"
+      }
+    ]
+  },
+  {
+    "id": "university",
+    "title": "University & Library",
+    "titleZh": "大學圖書館與講堂英語",
+    "description": "雅思高頻校園、學術研究與圖書館閱讀場景單字。",
+    "hotspots": [
+      {
+        "id": "bookshelf",
+        "word": "bookshelf",
+        "ipa": "/ˈbʊkʃelf/",
+        "meaningZh": "書架／期刊櫃",
+        "category": "academic",
+        "exampleEn": "Reference journals line the upper library bookshelf.",
+        "exampleZh": "參考期刊整齊排在圖書館上層書架上。",
+        "box": {
+          "x": 6,
+          "y": 7,
+          "w": 26,
+          "h": 24
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "projector-screen",
+        "word": "projector screen",
+        "ipa": "/prəˈdʒektər skriːn/",
+        "meaningZh": "投影布幕",
+        "category": "academic",
+        "exampleEn": "Charts appeared clearly on the wide projector screen.",
+        "exampleZh": "統計圖表清晰地顯示在寬敞的投影布幕上。",
+        "box": {
+          "x": 37,
+          "y": 7,
+          "w": 29,
+          "h": 21
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "globe",
+        "word": "globe",
+        "ipa": "/ɡləʊb/",
+        "meaningZh": "地球儀",
+        "category": "academic",
+        "exampleEn": "The seminar explored trade routes on a world globe.",
+        "exampleZh": "這堂研討會透過地球儀探討跨國貿易航線。",
+        "box": {
+          "x": 73,
+          "y": 10,
+          "w": 17,
+          "h": 18
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "lectern",
+        "word": "lectern",
+        "ipa": "/ˈlektərn/",
+        "meaningZh": "講台／演講桌",
+        "category": "academic",
+        "exampleEn": "The professor placed her lecture notes on the lectern.",
+        "exampleZh": "教授將授課講義放在講台上。",
+        "box": {
+          "x": 7,
+          "y": 38,
+          "w": 19,
+          "h": 22
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "textbook",
+        "word": "textbook",
+        "ipa": "/ˈtekstbʊk/",
+        "meaningZh": "教科書",
+        "category": "academic",
+        "exampleEn": "Download supplementary slides alongside the core textbook.",
+        "exampleZh": "除了核心教科書外也請下載補充簡報。",
+        "box": {
+          "x": 30,
+          "y": 41,
+          "w": 19,
+          "h": 19
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "microscope",
+        "word": "microscope",
+        "ipa": "/ˈmaɪkrəskəʊp/",
+        "meaningZh": "顯微鏡",
+        "category": "academic",
+        "exampleEn": "Biology students inspect cell slides under a microscope.",
+        "exampleZh": "生物系學生在顯微鏡下觀察細胞玻片。",
+        "box": {
+          "x": 54,
+          "y": 39,
+          "w": 17,
+          "h": 21
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "study-lamp",
+        "word": "study lamp",
+        "ipa": "/ˈstʌdi læmp/",
+        "meaningZh": "閱讀檯燈",
+        "category": "academic",
+        "exampleEn": "Turn on the warm study lamp for comfortable reading.",
+        "exampleZh": "打開暖光閱讀檯燈讓看書更不傷眼。",
+        "box": {
+          "x": 77,
+          "y": 38,
+          "w": 15,
+          "h": 22
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "diploma",
+        "word": "diploma",
+        "ipa": "/dɪˈpləʊmə/",
+        "meaningZh": "畢業證書／文憑",
+        "category": "academic",
+        "exampleEn": "She received her honors diploma at the June ceremony.",
+        "exampleZh": "她在六月典禮上獲頒榮譽畢業證書。",
+        "box": {
+          "x": 7,
+          "y": 76,
+          "w": 23,
+          "h": 10
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "student-id",
+        "word": "student ID",
+        "ipa": "/ˈstjuːdənt aɪˈdiː/",
+        "meaningZh": "學生證",
+        "category": "academic",
+        "exampleEn": "Tap your student ID card to enter the quiet reading hall.",
+        "exampleZh": "感應學生證即可進入安靜閱覽室。",
+        "box": {
+          "x": 36,
+          "y": 74,
+          "w": 23,
+          "h": 14
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "study-carrel",
+        "word": "study carrel",
+        "ipa": "/ˈstʌdi ˈkærəl/",
+        "meaningZh": "個人自習桌",
+        "category": "academic",
+        "exampleEn": "Reserve a quiet study carrel ahead of final exams.",
+        "exampleZh": "期末考前請先預約安靜的個人自習座。",
+        "box": {
+          "x": 64,
+          "y": 71,
+          "w": 30,
+          "h": 19
+        },
+        "labelSide": "top"
+      }
+    ]
+  },
+  {
+    "id": "conference",
+    "title": "Tech Summit & Conference",
+    "titleZh": "科技論壇與會議廳英語",
+    "description": "國際會議簡報、科技發表會與多益商業演講核心字。",
+    "hotspots": [
+      {
+        "id": "stage-podium",
+        "word": "podium",
+        "ipa": "/ˈpəʊdiəm/",
+        "meaningZh": "演講台",
+        "category": "conference",
+        "exampleEn": "Keynote speakers stepped up to the podium at nine.",
+        "exampleZh": "主題演講者於九點整走上演講台。",
+        "box": {
+          "x": 8,
+          "y": 9,
+          "w": 21,
+          "h": 23
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "bar-chart",
+        "word": "bar chart",
+        "ipa": "/bɑːr tʃɑːrt/",
+        "meaningZh": "長條圖表",
+        "category": "conference",
+        "exampleEn": "Notice the quarterly revenue surge on this bar chart.",
+        "exampleZh": "請看這張長條圖上明顯的季度營收躍升。",
+        "box": {
+          "x": 36,
+          "y": 8,
+          "w": 29,
+          "h": 22
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "server-rack",
+        "word": "server rack",
+        "ipa": "/ˈsɜːrvər ræk/",
+        "meaningZh": "伺服器機櫃",
+        "category": "conference",
+        "exampleEn": "Hardware teams demonstrated a liquid-cooled server rack.",
+        "exampleZh": "硬體團隊展示了全新的液冷伺服器機櫃。",
+        "box": {
+          "x": 71,
+          "y": 7,
+          "w": 23,
+          "h": 24
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "microphone",
+        "word": "microphone",
+        "ipa": "/ˈmaɪkrəfəʊn/",
+        "meaningZh": "麥克風",
+        "category": "conference",
+        "exampleEn": "Wait for the roving microphone during the question session.",
+        "exampleZh": "問答時間請等候傳遞過來的麥克風。",
+        "box": {
+          "x": 9,
+          "y": 40,
+          "w": 11,
+          "h": 19
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "name-badge",
+        "word": "name badge",
+        "ipa": "/neɪm bædʒ/",
+        "meaningZh": "參會識別證",
+        "category": "conference",
+        "exampleEn": "Wear your printed name badge throughout the summit.",
+        "exampleZh": "論壇期間請全程配戴參會名牌識別證。",
+        "box": {
+          "x": 28,
+          "y": 42,
+          "w": 19,
+          "h": 14
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "tablet-device",
+        "word": "tablet",
+        "ipa": "/ˈtæblət/",
+        "meaningZh": "平板電腦",
+        "category": "conference",
+        "exampleEn": "Presenters swipe slides effortlessly on a lightweight tablet.",
+        "exampleZh": "講者用輕薄平板流暢切換簡報投影片。",
+        "box": {
+          "x": 51,
+          "y": 40,
+          "w": 18,
+          "h": 20
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "vr-headset",
+        "word": "VR headset",
+        "ipa": "/ˌviːˈɑːr ˈhedset/",
+        "meaningZh": "VR 頭戴裝置",
+        "category": "conference",
+        "exampleEn": "Attendees lined up to test the spatial VR headset.",
+        "exampleZh": "與會者排隊體驗最新的空間運算 VR 頭盔。",
+        "box": {
+          "x": 74,
+          "y": 43,
+          "w": 19,
+          "h": 12
+        },
+        "labelSide": "bottom"
+      },
+      {
+        "id": "roundtable",
+        "word": "roundtable",
+        "ipa": "/ˈraʊndteɪbəl/",
+        "meaningZh": "圓桌會議",
+        "category": "conference",
+        "exampleEn": "Founders joined an afternoon AI safety roundtable.",
+        "exampleZh": "創辦人們參加了下午的 AI 安全圓桌論壇。",
+        "box": {
+          "x": 7,
+          "y": 74,
+          "w": 27,
+          "h": 18
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "notebook",
+        "word": "notebook",
+        "ipa": "/ˈnəʊtbʊk/",
+        "meaningZh": "筆記本",
+        "category": "conference",
+        "exampleEn": "Jot down key takeaways in your conference notebook.",
+        "exampleZh": "將演講重點隨手記在會議筆記本裡。",
+        "box": {
+          "x": 41,
+          "y": 71,
+          "w": 19,
+          "h": 20
+        },
+        "labelSide": "top"
+      },
+      {
+        "id": "coffee-station",
+        "word": "refreshment station",
+        "ipa": "/rɪˈfreʃmənt ˈsteɪʃən/",
+        "meaningZh": "茶水點心吧",
+        "category": "conference",
+        "exampleEn": "Network with guests over espresso at the refreshment station.",
+        "exampleZh": "在茶水點心吧喝杯咖啡與來賓交流。",
+        "box": {
+          "x": 67,
+          "y": 72,
+          "w": 25,
+          "h": 19
+        },
+        "labelSide": "top"
+      }
+    ]
   }
 ]

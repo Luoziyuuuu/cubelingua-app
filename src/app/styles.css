@@ -951,6 +951,44 @@ body {
   box-shadow: 0 0 0 1px rgba(45, 212, 191, 0.35);
 }
 
+@keyframes islandBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes dashCruise {
+  to { stroke-dashoffset: -26; }
+}
+
+@keyframes beaconPulse {
+  0%, 100% { opacity: 0.75; transform: scale(0.95); }
+  50% { opacity: 0.25; transform: scale(1.12); }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.95; }
+}
+
+.island-bob-0 { animation: islandBob 3.6s ease-in-out infinite; }
+.island-bob-1 { animation: islandBob 3.8s ease-in-out 0.6s infinite; }
+.island-bob-2 { animation: islandBob 4.0s ease-in-out 1.2s infinite; }
+.island-bob-3 { animation: islandBob 3.7s ease-in-out 1.8s infinite; }
+
+.island-route-active {
+  animation: dashCruise 1.8s linear infinite;
+}
+
+.island-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beaconPulse 2.2s ease-in-out infinite;
+}
+
+.map-star-twinkle {
+  animation: starTwinkle 2.8s ease-in-out infinite;
+}
+
 .shop-preview-box {
   margin-top: 14px;
   padding: 12px;

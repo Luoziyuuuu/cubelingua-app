@@ -84,7 +84,7 @@ export const VOCAB_PACKS: VocabPackMeta[] = [
     title: '商務職場多益',
     subtitle: 'TOEIC 會議簡報、合約財務、物流與職場實戰',
     badgeColor: '#38bdf8',
-    countHint: 311,
+    countHint: 451,
   },
   {
     id: 'travel',
@@ -105,7 +105,7 @@ export const VOCAB_PACKS: VocabPackMeta[] = [
     title: '雅思學術高頻',
     subtitle: 'IELTS 環境永續、醫療政策、邏輯推演與學術寫作',
     badgeColor: '#34d399',
-    countHint: 114,
+    countHint: 332,
   },
 ];
 

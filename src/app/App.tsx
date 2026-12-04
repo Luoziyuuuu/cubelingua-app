@@ -72,7 +72,7 @@ export const App: React.FC = () => {
   const [tab, setTab] = useState<TabMode>('home');
   const [railExpanded, setRailExpanded] = useState(false);
   const [selectedSceneIdx, setSelectedSceneIdx] = useState(0);
-  const [wordBankCat, setWordBankCat] = useState<VocabCategoryId | 'all'>('daily');
+  const [wordBankCat, setWordBankCat] = useState<VocabCategoryId | 'all'>('all');
   const [wordBankQuizNonce, setWordBankQuizNonce] = useState<number>(0);
   const [quizLaunchReq, setQuizLaunchReq] = useState<{
     targetId: string;
