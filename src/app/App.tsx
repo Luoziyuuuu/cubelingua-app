@@ -42,6 +42,7 @@ import {
   GameProgressState,
   ROOT_CHAPTERS,
   STAR_RANKS,
+  WORDS_PER_STAR,
   claimDailyBonus,
   getCubeRank,
   getTotalStars,
@@ -237,8 +238,14 @@ export const App: React.FC = () => {
     if (quizMode) {
       if (id === quizTargetId) {
         if (sfxEnabled) playCorrectDing(1);
+        const nextCarry = ((gameProgress.wordStarCarry ?? 0) + 1) % WORDS_PER_STAR;
+        const earnedStarNow = (gameProgress.wordStarCarry ?? 0) + 1 >= WORDS_PER_STAR;
         setGameProgress((prev) => recordAnsweredQuestion(prev, 1, 1));
-        setQuizFeedback(`答對了！就是 ${item.word}（${item.meaningZh}） +1 🪙 · +1 ⭐`);
+        setQuizFeedback(
+          earnedStarNow
+            ? `答對了！就是 ${item.word}（${item.meaningZh}） +1 🪙 · 🎉 集滿 ${WORDS_PER_STAR} 字 +1 ⭐`
+            : `答對了！就是 ${item.word}（${item.meaningZh}） +1 🪙 · 集字 ${nextCarry}/${WORDS_PER_STAR}`
+        );
         speakEnglish(item.word, getSceneWordAudioUrl(item.id));
       } else {
         setQuizFeedback(

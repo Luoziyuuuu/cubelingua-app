@@ -6,6 +6,7 @@ import {
   FaceGearId,
   HeadphoneColorId,
   NeckGearId,
+  SnackGearId,
 } from '../app/gameState';
 
 export interface HeadphoneCubeProps {
@@ -481,6 +482,83 @@ const NeckGearLayer: React.FC<{ neck: NeckGearId; size: number }> = ({ neck, siz
   return null;
 };
 
+const SnackLayer: React.FC<{ snack: SnackGearId; size: number }> = ({ snack, size }) => {
+  if (snack === 'none' || size < 44) return null;
+  const half = size / 2;
+  const tx = half + size * 0.25;
+  const ty = half - size * 0.12;
+
+  if (snack === 'boba') {
+    return (
+      <g transform={`translate(${tx}, ${ty})`}>
+        <line x1={size * 0.02} y1={-size * 0.18} x2={size * 0.07} y2={-size * 0.36} stroke="#2dd4bf" strokeWidth={size * 0.04} strokeLinecap="round" />
+        <polygon points={`${-size * 0.12},${-size * 0.16} ${size * 0.12},${-size * 0.16} ${size * 0.09},${size * 0.14} ${-size * 0.09},${size * 0.14}`} fill="#fcd34d" stroke="#78350f" strokeWidth={size * 0.022} strokeLinejoin="round" />
+        <rect x={-size * 0.135} y={-size * 0.19} width={size * 0.27} height={size * 0.045} rx={size * 0.02} fill="#f8fafc" stroke="#78350f" strokeWidth={size * 0.016} />
+        <circle cx={-size * 0.045} cy={size * 0.08} r={size * 0.022} fill="#292524" />
+        <circle cx={size * 0.015} cy={size * 0.09} r={size * 0.022} fill="#292524" />
+        <circle cx={size * 0.055} cy={size * 0.06} r={size * 0.02} fill="#292524" />
+        <circle cx={-size * 0.01} cy={size * 0.03} r={size * 0.02} fill="#292524" />
+      </g>
+    );
+  }
+
+  if (snack === 'donut') {
+    return (
+      <g transform={`translate(${tx}, ${ty})`}>
+        <circle cx={0} cy={0} r={size * 0.165} fill="#fbbf24" stroke="#92400e" strokeWidth={size * 0.02} />
+        <circle cx={0} cy={-size * 0.015} r={size * 0.145} fill="#f472b6" />
+        <circle cx={0} cy={0} r={size * 0.055} fill="#1e293b" stroke="#92400e" strokeWidth={size * 0.014} />
+        <circle cx={-size * 0.08} cy={-size * 0.07} r={size * 0.018} fill="#fef08a" />
+        <circle cx={size * 0.08} cy={-size * 0.06} r={size * 0.018} fill="#38bdf8" />
+        <circle cx={size * 0.05} cy={size * 0.09} r={size * 0.018} fill="#fef08a" />
+      </g>
+    );
+  }
+
+  if (snack === 'croissant') {
+    return (
+      <g transform={`translate(${tx}, ${ty}) rotate(-14)`}>
+        <ellipse cx={0} cy={0} rx={size * 0.18} ry={size * 0.1} fill="#f59e0b" stroke="#78350f" strokeWidth={size * 0.02} />
+        <path d={`M ${-size * 0.09} ${-size * 0.07} Q ${-size * 0.06} 0 ${-size * 0.09} ${size * 0.07}`} fill="none" stroke="#92400e" strokeWidth={size * 0.018} />
+        <path d={`M ${size * 0.08} ${-size * 0.07} Q ${size * 0.05} 0 ${size * 0.08} ${size * 0.07}`} fill="none" stroke="#92400e" strokeWidth={size * 0.018} />
+        <ellipse cx={0} cy={-size * 0.03} rx={size * 0.07} ry={size * 0.04} fill="#fde68a" opacity={0.65} />
+      </g>
+    );
+  }
+
+  if (snack === 'matcha') {
+    return (
+      <g transform={`translate(${tx}, ${ty})`}>
+        <rect x={-size * 0.12} y={-size * 0.12} width={size * 0.24} height={size * 0.25} rx={size * 0.04} fill="#f8fafc" stroke="#166534" strokeWidth={size * 0.02} />
+        <path d={`M ${size * 0.12} ${-size * 0.06} Q ${size * 0.2} ${-size * 0.06} ${size * 0.2} ${size * 0.02} Q ${size * 0.2} ${size * 0.08} ${size * 0.12} ${size * 0.08}`} fill="none" stroke="#166534" strokeWidth={size * 0.022} />
+        <ellipse cx={0} cy={-size * 0.1} rx={size * 0.1} ry={size * 0.04} fill="#4ade80" />
+        <circle cx={0} cy={size * 0.02} r={size * 0.045} fill="#22c55e" />
+      </g>
+    );
+  }
+
+  if (snack === 'cake') {
+    return (
+      <g transform={`translate(${tx}, ${ty})`}>
+        <polygon points={`${-size * 0.15},${size * 0.12} ${size * 0.16},${size * 0.12} ${size * 0.14},${-size * 0.08} ${-size * 0.14},${-size * 0.01}`} fill="#fde68a" stroke="#92400e" strokeWidth={size * 0.02} strokeLinejoin="round" />
+        <rect x={-size * 0.14} y={size * 0.01} width={size * 0.29} height={size * 0.035} fill="#f472b6" />
+        <polygon points={`${-size * 0.15},${-size * 0.01} ${size * 0.15},${-size * 0.08} ${size * 0.02},${-size * 0.13}`} fill="#ffffff" stroke="#cbd5e1" strokeWidth={size * 0.015} strokeLinejoin="round" />
+        <circle cx={size * 0.02} cy={-size * 0.15} r={size * 0.048} fill="#ef4444" stroke="#7f1d1d" strokeWidth={size * 0.015} />
+      </g>
+    );
+  }
+
+  // icecream
+  return (
+    <g transform={`translate(${tx}, ${ty})`}>
+      <polygon points={`${-size * 0.11},${-size * 0.02} ${size * 0.11},${-size * 0.02} 0,${size * 0.2}`} fill="#f59e0b" stroke="#92400e" strokeWidth={size * 0.02} strokeLinejoin="round" />
+      <circle cx={0} cy={-size * 0.06} r={size * 0.105} fill="#f472b6" stroke="#db2777" strokeWidth={size * 0.016} />
+      <circle cx={0} cy={-size * 0.15} r={size * 0.085} fill="#38bdf8" stroke="#0284c7" strokeWidth={size * 0.016} />
+      <circle cx={size * 0.02} cy={-size * 0.22} r={size * 0.028} fill="#ef4444" />
+    </g>
+  );
+};
+
 /**
  * CubeLingua original mascot: a rounded-square character wearing sleek headphones.
  */
@@ -515,6 +593,8 @@ export const HeadphoneCube: React.FC<HeadphoneCubeProps> = ({
     variant === 'primary' ? loadout?.face ?? 'none' : 'none';
   const neck: NeckGearId =
     variant === 'primary' ? loadout?.neck ?? 'none' : 'none';
+  const snack: SnackGearId =
+    variant === 'primary' ? loadout?.snack ?? 'none' : 'none';
 
   const bandStroke = '#0f172a';
   const [moodIdx, setMoodIdx] = useState(0);
@@ -697,10 +777,11 @@ export const HeadphoneCube: React.FC<HeadphoneCubeProps> = ({
         </>
       )}
 
-      {/* Optional equipped accessories (headwear + face/glasses + neck/chest can stack!) */}
+      {/* Optional equipped accessories (headwear + face/glasses + neck/chest + sidekick snack!) */}
       <NeckGearLayer neck={neck} size={size} />
       <FaceGearLayer face={face} size={size} />
       <AccessoryLayer accessory={accessory} size={size} />
+      <SnackLayer snack={snack} size={size} />
       </g>
     </g>
   );

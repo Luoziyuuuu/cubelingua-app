@@ -31,6 +31,7 @@ import {
 import {
   GameProgressState,
   ROOT_CHAPTERS,
+  WORDS_PER_STAR,
   getTotalStars,
   recordAnsweredQuestion,
   recordStageClear,
@@ -43,7 +44,20 @@ import {
 } from './gameSfx';
 
 type QuizQuestionType = 'meaning' | 'fill-blank' | 'listening' | 'assemble';
-type PlayMode = 'stage-map' | 'playing' | 'stage-result';
+type PlayMode = 'stage-map' | 'stage-prep' | 'playing' | 'stage-result';
+
+const QUIZ_MODE_CARDS: {
+  id: 'mixed' | QuizQuestionType;
+  badge: string;
+  title: string;
+  desc: string;
+}[] = [
+  { id: 'mixed', badge: '🎲 推薦', title: '全部混合（含拼圖）', desc: '看動畫＋拼詞根＋聽力＋填空全方位記憶' },
+  { id: 'meaning', badge: '🎬 圖像', title: '看動畫選字義', desc: '透過方塊幾何動畫秒懂詞根核心含義' },
+  { id: 'assemble', badge: '🧩 動手', title: '詞根拼圖組字', desc: '點擊前綴與詞根積木拼出完整單字' },
+  { id: 'listening', badge: '🎧 聽力', title: '聽音辨字挑戰', desc: '直接聽發音選單字，練就直覺聽力反射' },
+  { id: 'fill-blank', badge: '✍️ 語境', title: '情境例句填空', desc: '放進完整英文句子裡掌握實際用法' },
+];
 
 interface QuizItem {
   card: RootAffixCard;
@@ -98,6 +112,8 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
 }) => {
   const [playMode, setPlayMode] = useState<PlayMode>('stage-map');
   const [activeStageId, setActiveStageId] = useState<string>('all');
+  const [prepStageId, setPrepStageId] = useState<string>('all');
+  const [earnedWordStarLastQ, setEarnedWordStarLastQ] = useState<boolean>(false);
   const [stageSearch, setStageSearch] = useState<string>('');
   const [activePoolOverride, setActivePoolOverride] = useState<QuizItem[] | null>(null);
   const [quizTypeFilter, setQuizTypeFilter] = useState<'mixed' | QuizQuestionType>('mixed');
@@ -325,7 +341,9 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
 
     const nextCombo = isRight ? combo + 1 : 0;
     const coinReward = isRight ? (nextCombo >= 3 ? 3 : 2) : 0;
-    const starsEarned = isRight ? 1 : 0;
+    const wordUnits = isRight ? 1 : 0;
+    const prevCarry = gameProgress.wordStarCarry ?? 0;
+    const gainedStarNow = isRight && prevCarry + wordUnits >= WORDS_PER_STAR;
     const nextCoinsTotal = roundCoins + coinReward;
     const nextCorrectTotal = roundCorrect + (isRight ? 1 : 0);
 
@@ -333,8 +351,9 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     setMaxCombo((prev) => Math.max(prev, nextCombo));
     setRoundCorrect(nextCorrectTotal);
     setRoundCoins(nextCoinsTotal);
+    setEarnedWordStarLastQ(gainedStarNow);
 
-    const updatedProgress = recordAnsweredQuestion(gameProgress, coinReward, starsEarned);
+    const updatedProgress = recordAnsweredQuestion(gameProgress, coinReward, wordUnits);
     onUpdateGameProgress(updatedProgress);
 
     if (sfxEnabled) {
@@ -534,9 +553,13 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                 <button
                   type="button"
                   className="tab-btn active"
-                  onClick={() => startStage(activeStageId, false)}
+                  onClick={() => {
+                    if (sfxEnabled) playClickTick();
+                    setPrepStageId(activeStageId);
+                    setPlayMode('stage-prep');
+                  }}
                 >
-                  <Sparkles size={16} /> 開始闖關
+                  <Sparkles size={16} /> 開始闖關（可選題型）
                 </button>
                 <button
                   type="button"
@@ -652,7 +675,11 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                             className={`tab-btn ${chapterUnlocked ? 'active' : ''}`}
                             disabled={!chapterUnlocked}
                             style={{ padding: '8px 14px', fontSize: '0.86rem' }}
-                            onClick={() => startStage(lesson.id, false)}
+                            onClick={() => {
+                              if (sfxEnabled) playClickTick();
+                              setPrepStageId(lesson.id);
+                              setPlayMode('stage-prep');
+                            }}
                           >
                             {chapterUnlocked ? (
                               '挑戰此關 →'
@@ -672,6 +699,100 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
           })}
         </div>
       )}
+
+      {/* ==================== STAGE PREP (MODE PICKER) VIEW ==================== */}
+      {playMode === 'stage-prep' && (() => {
+        const prepLessonIdx = rootAffixLessons.findIndex((l) => l.id === prepStageId);
+        const prepLesson = prepLessonIdx >= 0 ? rootAffixLessons[prepLessonIdx] : null;
+        const prepItems = getPoolForStage(prepStageId);
+        const questionCount = Math.min(8, Math.max(STAGE_SIZE, prepItems.length));
+
+        return (
+          <div className="panel" style={{ maxWidth: 760, margin: '0 auto' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+              <span className="quiz-type-tag">
+                {prepLesson ? `STAGE ${prepLessonIdx + 1} · 出擊前準備` : '綜合詞根試煉 · 出擊前準備'}
+              </span>
+              <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 700 }}>
+                本次共 {questionCount} 題 · 通關可拿 1～3 ⭐
+              </span>
+            </div>
+
+            <h2 style={{ margin: '10px 0 4px', fontSize: '1.35rem' }}>
+              {prepLesson ? prepLesson.title : `全部 ${rootAffixLessons.length} 個詞根混合試煉`}
+            </h2>
+            <div style={{ color: 'var(--text-teal)', fontSize: '0.9rem', fontWeight: 700 }}>
+              {prepLesson ? `${prepLesson.rootLabel} · ${prepLesson.cards.length} 個核心單字` : `從 ${allItems.length} 個核心詞根字隨機出題`}
+            </div>
+            {prepLesson && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+                {prepLesson.cards.map((c) => (
+                  <span
+                    key={c.id}
+                    className="morpheme-pill"
+                    style={{ fontSize: '0.78rem', padding: '3px 9px' }}
+                  >
+                    <strong>{c.word}</strong> {c.meaningZh}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <div style={{ marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--border-subtle)' }}>
+              <div style={{ fontSize: '0.94rem', fontWeight: 800, marginBottom: 10, color: 'var(--text-primary)' }}>
+                Step 1 · 選擇這關要玩的題型：
+              </div>
+              <div className="prep-mode-grid">
+                {QUIZ_MODE_CARDS.map((mode) => {
+                  const selected = quizTypeFilter === mode.id;
+                  return (
+                    <button
+                      key={mode.id}
+                      type="button"
+                      className={`prep-mode-card ${selected ? 'active' : ''}`}
+                      onClick={() => {
+                        if (sfxEnabled) playClickTick();
+                        setQuizTypeFilter(mode.id);
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
+                        <span style={{ fontSize: '0.76rem', fontWeight: 800, color: selected ? '#2dd4bf' : 'var(--text-gold)' }}>
+                          {mode.badge}
+                        </span>
+                        {selected && (
+                          <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#2dd4bf' }}>✓ 已選擇</span>
+                        )}
+                      </div>
+                      <div style={{ fontSize: '0.98rem', fontWeight: 800 }}>{mode.title}</div>
+                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+                        {mode.desc}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div style={{ marginTop: 20, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+              <button
+                type="button"
+                className="tab-btn"
+                onClick={() => setPlayMode('stage-map')}
+              >
+                ← 換其他關卡
+              </button>
+              <button
+                type="button"
+                className="tab-btn active"
+                style={{ padding: '11px 22px', fontSize: '1rem', fontWeight: 800 }}
+                onClick={() => startStage(prepStageId, false)}
+              >
+                <Sparkles size={17} /> 立即開始挑戰（{questionCount} 題）→
+              </button>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* ==================== PLAYING VIEW ==================== */}
       {playMode === 'playing' && (
@@ -984,7 +1105,10 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
               {answered ? (
                 isCorrect ? (
                   <span style={{ color: '#4ade80', display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                    <CheckCircle2 size={20} /> 答對了！+{combo >= 3 ? 3 : 2} 金幣 · +1 ⭐
+                    <CheckCircle2 size={20} /> 答對了！+{combo >= 3 ? 3 : 2} 金幣{' '}
+                    {earnedWordStarLastQ
+                      ? `· 🎉 集滿 ${WORDS_PER_STAR} 字 +1 ⭐`
+                      : `· 集字 ${gameProgress.wordStarCarry ?? 0}/${WORDS_PER_STAR}`}
                   </span>
                 ) : (
                   <span style={{ color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: 8 }}>

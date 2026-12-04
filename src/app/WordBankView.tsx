@@ -24,7 +24,7 @@ import {
 import { getRootWordAudioUrl } from '../data/audioManifest';
 import { VocabVectorBadge, preloadEmojiSprites } from '../components/VocabVectorBadge';
 import { RootMotionGraphic } from '../components/RootMotionGraphic';
-import { CubeLoadout } from './gameState';
+import { CubeLoadout, WORDS_PER_STAR } from './gameState';
 import { speakEnglish } from './speech';
 import { Grade, Rating, StoredReviewState, formatDueDelta } from './fsrsHelper';
 import { playCorrectDing, playLevelWinFanfare, playWrongBuzz } from './gameSfx';
@@ -203,10 +203,10 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
         {quizFinished ? (
           <div style={{ textAlign: 'center', padding: '20px 10px' }}>
             <h2 style={{ margin: '0 0 8px' }}>主題快測完成！</h2>
-            <p style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>
-              答對 <strong style={{ color: 'var(--text-teal)' }}>{quizScore} / {quizQueue.length}</strong> 題
-              （獲得 <strong style={{ color: '#fbbf24' }}>+{quizScore} 🪙 · +{quizScore} ⭐</strong>）
-            </p>
+              <p style={{ color: 'var(--text-muted)', fontSize: '1rem' }}>
+                答對 <strong style={{ color: 'var(--text-teal)' }}>{quizScore} / {quizQueue.length}</strong> 題
+                （獲得 <strong style={{ color: '#fbbf24' }}>+{quizScore} 🪙 · 單字集星能量 +{quizScore}</strong>）
+              </p>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 18 }}>
               <button
                 type="button"
@@ -313,11 +313,11 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
               <div style={{ marginTop: 16 }}>
                 <div className="next-q-inline-bar" style={{ marginTop: 0, marginBottom: 12 }}>
                   <div>
-                    {isRight ? (
-                      <span style={{ color: '#4ade80', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
-                        <CheckCircle2 size={18} /> 答對了！+1 金幣 · +1 ⭐
-                      </span>
-                    ) : (
+                      {isRight ? (
+                        <span style={{ color: '#4ade80', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
+                          <CheckCircle2 size={18} /> 答對了！+1 金幣 · 集字 +1/{WORDS_PER_STAR} ⭐
+                        </span>
+                      ) : (
                       <span style={{ color: '#f87171', display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}>
                         <XCircle size={18} /> 正確意思：{currentQ.target.meaningZh}
                       </span>

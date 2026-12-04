@@ -11,6 +11,7 @@ import {
   NeckGearId,
   SHOP_ITEMS,
   ShopItem,
+  SnackGearId,
   getTotalStars,
 } from './gameState';
 import { playClickTick, playUnlockSparkle } from './gameSfx';
@@ -21,13 +22,14 @@ interface CubeShopModalProps {
   onClose: () => void;
 }
 
-const SLOTS: ShopItem['slot'][] = ['skin', 'headphone', 'accessory', 'face', 'neck'];
+const SLOTS: ShopItem['slot'][] = ['skin', 'headphone', 'accessory', 'face', 'neck', 'snack'];
 
 function getSlotValue(loadout: CubeLoadout, slot: ShopItem['slot']): string {
   if (slot === 'skin') return loadout.skin;
   if (slot === 'headphone') return loadout.headphone;
   if (slot === 'face') return loadout.face ?? 'none';
   if (slot === 'neck') return loadout.neck ?? 'none';
+  if (slot === 'snack') return loadout.snack ?? 'none';
   return loadout.accessory;
 }
 
@@ -37,6 +39,7 @@ function setSlotValue(loadout: CubeLoadout, slot: ShopItem['slot'], value: ShopI
   else if (slot === 'headphone') next.headphone = value as HeadphoneColorId;
   else if (slot === 'face') next.face = value as FaceGearId;
   else if (slot === 'neck') next.neck = value as NeckGearId;
+  else if (slot === 'snack') next.snack = value as SnackGearId;
   else next.accessory = value as AccessoryId;
   return next;
 }
@@ -52,6 +55,7 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
     accessory: progress.loadout.accessory,
     face: progress.loadout.face ?? 'none',
     neck: progress.loadout.neck ?? 'none',
+    snack: progress.loadout.snack ?? 'none',
   }));
 
   const totalStars = getTotalStars(progress);
@@ -135,10 +139,12 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
       accessory: progress.loadout.accessory,
       face: progress.loadout.face ?? 'none',
       neck: progress.loadout.neck ?? 'none',
+      snack: progress.loadout.snack ?? 'none',
     });
   };
 
   const sections: { title: string; slot: ShopItem['slot'] }[] = [
+    { title: '🍰 方塊零食區（陪讀點心 · 可與全套造型疊搭）', slot: 'snack' },
     { title: '方塊外觀顏色', slot: 'skin' },
     { title: '耳罩款式配色', slot: 'headphone' },
     { title: '頭頂配件（可與眼鏡、頸飾疊穿）', slot: 'accessory' },
@@ -148,87 +154,102 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-card" style={{ maxWidth: 680 }} onClick={(e) => e.stopPropagation()}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Shirt size={20} color="#fbbf24" />
-            <h2 style={{ margin: 0, fontSize: '1.22rem' }}>方塊造型屋（自由試穿 · 確認再付費）</h2>
-          </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <span className="stat-badge streak">🪙 {progress.coins} 金幣</span>
-            <button className="icon-btn" onClick={onClose} aria-label="關閉造型屋">
-              <X size={16} />
-            </button>
-          </div>
-        </div>
-
-        {/* Live Avatar Preview (shows draft outfit safely before buying) */}
-        <div className="shop-preview-box">
-          <svg width={166} height={166} viewBox="-115 -135 230 235">
-            <HeadphoneCube cx={0} cy={12} size={112} happy loadout={draft} idleAnimate />
-          </svg>
-          <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
-            點選任何未解鎖配件都能<strong style={{ color: 'var(--text-gold)' }}>免費預覽試穿</strong>，滿意後再按下方確認購買！
-          </div>
-        </div>
-
-        {/* Sticky Checkout / Try-On Confirmation Bar */}
-        {pendingItems.length > 0 && (
-          <div className="shop-tryon-bar">
-            {coinPendingItems.length > 0 && (
-              <>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-                  <div style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--text-gold)' }}>
-                    ✨ 試穿中（尚未付款）：{coinPendingItems.map((i) => `${i.name} (${i.price}🪙)`).join(' ＋ ')}
-                  </div>
-                  <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                    合計：{pendingTotalCost} 🪙
-                  </div>
-                </div>
-              </>
-            )}
-
-            {starPendingItems.length > 0 && (
-              <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#38bdf8' }}>
-                ⭐ 養成限定試穿：{starPendingItems.map((i) => `${i.name}（需集滿 ${i.starMilestone} ⭐，目前 ${totalStars} ⭐）`).join('、')}
-              </div>
-            )}
-
-            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-              {coinPendingItems.length > 0 && (
-                <button
-                  type="button"
-                  className="tab-btn active"
-                  style={{
-                    flex: 1,
-                    justifyContent: 'center',
-                    background: canAffordAll ? '#eab308' : '#334155',
-                    borderColor: canAffordAll ? '#facc15' : '#475569',
-                    color: canAffordAll ? '#0f172a' : '#94a3b8',
-                    fontWeight: 800,
-                  }}
-                  disabled={!canAffordAll}
-                  onClick={handleConfirmPurchase}
-                >
-                  <ShoppingBag size={16} />{' '}
-                  {canAffordAll
-                    ? `確認購買並穿戴（-${pendingTotalCost} 🪙）`
-                    : `金幣不足（還差 ${pendingTotalCost - progress.coins} 🪙）`}
-                </button>
-              )}
-              <button
-                type="button"
-                className="icon-btn"
-                onClick={handleResetTryOn}
-              >
-                <RotateCcw size={15} /> 取消試穿
+      <div className="modal-card shop-modal-card" onClick={(e) => e.stopPropagation()}>
+        {/* Pinned Top Stage: Title + Live Cube Preview + Try-On Checkout stays fixed while scrolling below */}
+        <div className="shop-sticky-header">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+              <Shirt size={20} color="#fbbf24" />
+              <h2 style={{ margin: 0, fontSize: '1.14rem' }}>方塊造型屋 · 自由試穿</h2>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexShrink: 0 }}>
+              <span className="stat-badge streak">🪙 {progress.coins}</span>
+              <button className="icon-btn" onClick={onClose} aria-label="關閉造型屋">
+                <X size={16} />
               </button>
             </div>
           </div>
-        )}
 
-        {/* Shop Categories */}
-        {sections.map((sec) => (
+          <div
+            className="shop-preview-box"
+            style={{
+              marginTop: 10,
+              padding: '8px 14px',
+              flexDirection: 'row',
+              justifyContent: 'center',
+              gap: 14,
+              flexWrap: 'wrap',
+              textAlign: 'left',
+            }}
+          >
+            <svg width={138} height={116} viewBox="-115 -118 245 205" style={{ flexShrink: 0 }}>
+              <HeadphoneCube cx={-4} cy={12} size={94} happy loadout={draft} idleAnimate />
+            </svg>
+            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', maxWidth: 280, lineHeight: 1.5 }}>
+              <div style={{ fontWeight: 800, color: 'var(--text-primary)', marginBottom: 2 }}>
+                即時試穿預覽（已固定於頂部）
+              </div>
+              往下滑動可自由試穿任何造型與零食，確認滿意再一次結帳！
+            </div>
+          </div>
+
+          {pendingItems.length > 0 && (
+            <div className="shop-tryon-bar" style={{ marginTop: 10, padding: '10px 12px' }}>
+              {coinPendingItems.length > 0 && (
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                  <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-gold)' }}>
+                    ✨ 試穿中：{coinPendingItems.map((i) => `${i.name} (${i.price}🪙)`).join(' ＋ ')}
+                  </div>
+                  <div style={{ fontSize: '0.86rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                    合計：{pendingTotalCost} 🪙
+                  </div>
+                </div>
+              )}
+
+              {starPendingItems.length > 0 && (
+                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#38bdf8' }}>
+                  ⭐ 養成限定試穿：{starPendingItems.map((i) => `${i.name}（需集滿 ${i.starMilestone} ⭐，目前 ${totalStars} ⭐）`).join('、')}
+                </div>
+              )}
+
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                {coinPendingItems.length > 0 && (
+                  <button
+                    type="button"
+                    className="tab-btn active"
+                    style={{
+                      flex: 1,
+                      justifyContent: 'center',
+                      padding: '8px 12px',
+                      background: canAffordAll ? '#eab308' : '#334155',
+                      borderColor: canAffordAll ? '#facc15' : '#475569',
+                      color: canAffordAll ? '#0f172a' : '#94a3b8',
+                      fontWeight: 800,
+                    }}
+                    disabled={!canAffordAll}
+                    onClick={handleConfirmPurchase}
+                  >
+                    <ShoppingBag size={15} />{' '}
+                    {canAffordAll
+                      ? `確認購買並穿戴（-${pendingTotalCost} 🪙）`
+                      : `金幣不足（還差 ${pendingTotalCost - progress.coins} 🪙）`}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="icon-btn"
+                  onClick={handleResetTryOn}
+                >
+                  <RotateCcw size={14} /> 取消試穿
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Scrollable Shop Shelves */}
+        <div className="shop-scroll-body">
+          {sections.map((sec) => (
           <div key={sec.slot} style={{ marginTop: 18 }}>
             <div style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: 8 }}>
               {sec.title}
@@ -282,6 +303,7 @@ export const CubeShopModal: React.FC<CubeShopModalProps> = ({
             </div>
           </div>
         ))}
+        </div>
       </div>
     </div>
   );

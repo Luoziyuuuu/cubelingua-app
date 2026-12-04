@@ -35,18 +35,30 @@ export type NeckGearId =
   | 'cape'
   | 'star-wings';
 
+export type SnackGearId =
+  | 'none'
+  | 'boba'
+  | 'donut'
+  | 'croissant'
+  | 'matcha'
+  | 'cake'
+  | 'icecream';
+
+export const WORDS_PER_STAR = 20;
+
 export interface CubeLoadout {
   skin: CubeSkinId;
   headphone: HeadphoneColorId;
   accessory: AccessoryId;
   face?: FaceGearId;
   neck?: NeckGearId;
+  snack?: SnackGearId;
 }
 
 export interface ShopItem {
   id: string;
-  slot: 'skin' | 'headphone' | 'accessory' | 'face' | 'neck';
-  value: CubeSkinId | HeadphoneColorId | AccessoryId | FaceGearId | NeckGearId;
+  slot: 'skin' | 'headphone' | 'accessory' | 'face' | 'neck' | 'snack';
+  value: CubeSkinId | HeadphoneColorId | AccessoryId | FaceGearId | NeckGearId | SnackGearId;
   name: string;
   price: number;
   swatch: string;
@@ -179,6 +191,7 @@ export interface StageRecord {
 export interface GameProgressState {
   coins: number;
   cumulativeStars?: number;
+  wordStarCarry?: number;
   unlockedIds: string[];
   loadout: CubeLoadout;
   stageRecords: Record<string, StageRecord>;
@@ -235,6 +248,15 @@ export const SHOP_ITEMS: ShopItem[] = [
   { id: 'neck:medal', slot: 'neck', value: 'medal', name: '詞根大師金牌', price: 85, swatch: '#fbbf24' },
   { id: 'neck:cape', slot: 'neck', value: 'cape', name: '小小英雄披風', price: 95, swatch: '#dc2626' },
   { id: 'neck:star-wings', slot: 'neck', value: 'star-wings', name: '極光星耀羽翼', price: 0, swatch: '#38bdf8', starMilestone: 50 },
+
+  // Study Snacks (Sidekick treats!)
+  { id: 'snack:none', slot: 'snack', value: 'none', name: '無點心', price: 0, swatch: '#475569' },
+  { id: 'snack:boba', slot: 'snack', value: 'boba', name: '黑糖珍珠奶茶', price: 25, swatch: '#d97706' },
+  { id: 'snack:donut', slot: 'snack', value: 'donut', name: '草莓糖霜甜甜圈', price: 30, swatch: '#f472b6' },
+  { id: 'snack:croissant', slot: 'snack', value: 'croissant', name: '金黃香烤可頌', price: 35, swatch: '#f59e0b' },
+  { id: 'snack:matcha', slot: 'snack', value: 'matcha', name: '日式抹茶拿鐵', price: 40, swatch: '#22c55e' },
+  { id: 'snack:cake', slot: 'snack', value: 'cake', name: '鮮奶油草莓蛋糕', price: 50, swatch: '#fb7185' },
+  { id: 'snack:icecream', slot: 'snack', value: 'icecream', name: '晴空雙球冰淇淋', price: 60, swatch: '#38bdf8' },
 ];
 
 const GAME_STORAGE_KEY = 'cubelingua_game_progress_v1';
@@ -242,13 +264,15 @@ const GAME_STORAGE_KEY = 'cubelingua_game_progress_v1';
 const DEFAULT_STATE: GameProgressState = {
   coins: 30, // starter coins so players can try the shop early!
   cumulativeStars: 0,
-  unlockedIds: ['skin:coral', 'hp:mint', 'acc:none', 'face:none', 'neck:none'],
+  wordStarCarry: 0,
+  unlockedIds: ['skin:coral', 'hp:mint', 'acc:none', 'face:none', 'neck:none', 'snack:none'],
   loadout: {
     skin: 'coral',
     headphone: 'mint',
     accessory: 'none',
     face: 'none',
     neck: 'none',
+    snack: 'none',
   },
   stageRecords: {},
   dailyStreak: 0,
@@ -327,7 +351,7 @@ export function saveGameProgress(state: GameProgressState): void {
 export function recordAnsweredQuestion(
   state: GameProgressState,
   coinsEarned: number,
-  starsEarned = 0
+  correctWordsEarned = 0
 ): GameProgressState {
   const today = getTodayKey();
   const yesterday = getYesterdayKey();
@@ -337,10 +361,16 @@ export function recordAnsweredQuestion(
     nextStreak = state.lastPlayedDate === yesterday ? state.dailyStreak + 1 : 1;
   }
 
+  const prevCarry = state.wordStarCarry ?? 0;
+  const totalCarry = prevCarry + correctWordsEarned;
+  const bonusStars = Math.floor(totalCarry / WORDS_PER_STAR);
+  const nextCarry = totalCarry % WORDS_PER_STAR;
+
   const next = syncStarUnlocks({
     ...state,
     coins: state.coins + coinsEarned,
-    cumulativeStars: getTotalStars(state) + starsEarned,
+    cumulativeStars: getTotalStars(state) + bonusStars,
+    wordStarCarry: nextCarry,
     dailyStreak: Math.max(1, nextStreak),
     lastPlayedDate: today,
     todayAnswered: (state.lastPlayedDate === today ? state.todayAnswered : 0) + 1,

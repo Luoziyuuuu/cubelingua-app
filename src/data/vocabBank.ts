@@ -109,45 +109,65 @@ export const VOCAB_PACKS: VocabPackMeta[] = [
   },
 ];
 
-function inferLevel(category: VocabCategoryId, word: string, rootTag?: string): VocabLevel {
+const IELTS_WORDS = new Set([
+  // Advanced roots & academic tech/research terms
+  'secede', 'concede', 'submerge', 'perspective', 'spectator', 'deduct', 'abstract', 'suppress',
+  'infrastructure', 'emit', 'omit', 'evidence', 'revise', 'supervise', 'audible', 'incredible',
+  'credential', 'corrupt', 'contradict', 'verdict', 'suspend', 'advocate', 'provoke', 'revoke',
+  'autobiography', 'telegraph', 'microscope', 'telescope', 'biology', 'psychology', 'chronological',
+  'synchronize', 'sympathy', 'empathy', 'antipathy', 'antibiotic', 'antivirus', 'multilingual',
+  'monologue', 'dialogue', 'apology', 'preface', 'postscript', 'underestimate', 'coexist',
+  'mislead', 'irregular', 'illegal', 'clarify', 'optimize', 'algorithm', 'artificial intelligence',
+  'authenticate', 'automate', 'bandwidth', 'binary', 'chatbot', 'climate', 'compile', 'compress',
+  'cybersecurity', 'dynamic', 'ecosystem', 'embed', 'encrypt', 'environment', 'firewall',
+  'framework', 'generate', 'latency', 'logic', 'metadata', 'open-source', 'parameter', 'privacy',
+  'protocol', 'query', 'queue', 'renewable', 'repository', 'sustainability', 'sync', 'syntax',
+  'virtual', 'fluent', 'fluctuate', 'influence', 'affluent', 'superfluous', 'influx', 'eloquent',
+  'analogous', 'equivalent', 'equity', 'disparity', 'credible', 'fidelity',
+]);
+
+const TOEIC_WORDS = new Set([
+  // Workplace roots, business travel logistics, & enterprise IT operations
+  'precede', 'recede', 'proceed', 'exceed', 'access', 'export', 'import', 'propose', 'deposit',
+  'postpone', 'submit', 'subscribe', 'transfer', 'translate', 'transmit', 'transform', 'transparent',
+  'inspect', 'respect', 'expect', 'prospect', 'conduct', 'reduce', 'extract', 'distract',
+  'contract', 'compress', 'impress', 'depress', 'prescribe', 'manuscript', 'construct', 'instruct',
+  'structure', 'admit', 'permit', 'mission', 'dismiss', 'uniform', 'depend', 'independent',
+  'concept', 'factory', 'manufacture', 'benefit', 'efficient', 'prefer', 'refer', 'conference',
+  'project', 'reject', 'promote', 'compel', 'propel', 'maintain', 'obtain', 'retain', 'sustain',
+  'convention', 'forecast', 'overcome', 'overflow', 'interact', 'international', 'cooperate',
+  'reunion', 'flexible', 'reliable', 'simplify', 'memorize', 'leadership', 'adequate', 'confidential',
+  // Travel TOEIC overlap
+  'accommodation', 'baggage claim', 'boarding pass', 'car rental', 'commute', 'concierge',
+  'connecting flight', 'currency exchange', 'customs', 'customs declaration', 'departure',
+  'direct flight', "driver's license", 'duty-free allowance', 'embassy', 'exchange rate',
+  'immigration', 'insurance claim', 'itinerary', 'jet lag', 'layover', 'lost and found',
+  'luggage storage', 'power outlet', 'prescription', 'reservation', 'room service', 'shuttle',
+  'tax refund', 'terminal', 'timetable', 'transfer station', 'turbulence', 'wake-up call',
+  // Enterprise IT & Dev workplace
+  'archive', 'backup', 'buffer', 'bug', 'cache', 'chart', 'cluster', 'code', 'command',
+  'component', 'compute', 'config', 'connect', 'console', 'content', 'cookie', 'creator',
+  'credentials', 'dashboard', 'database', 'debug', 'default', 'deploy', 'directory', 'display',
+  'domain', 'engine', 'feature', 'filter', 'format', 'frontend', 'function', 'gradient',
+  'graphic', 'hardware', 'hashtag', 'header', 'highlight', 'hosting', 'index', 'install',
+  'interface', 'keyword', 'launch', 'layout', 'library', 'local', 'markdown', 'metric',
+  'modal', 'model', 'module', 'monitor', 'navigate', 'notification', 'package', 'pattern',
+  'platform', 'plugin', 'portal', 'process', 'profile', 'program', 'progress', 'prompt',
+  'publish', 'random', 'react', 'realtime', 'release', 'render', 'responsive', 'script',
+  'security', 'server', 'session', 'signal', 'software', 'source', 'split', 'static',
+  'storage', 'stream', 'style', 'summary', 'system', 'tag', 'template', 'test', 'theme',
+  'thumbnail', 'timeline', 'timer', 'toggle', 'tool', 'traffic', 'tutorial', 'update',
+  'variable', 'vector', 'version', 'widget', 'workflow', 'workspace',
+]);
+
+function inferLevel(category: VocabCategoryId, word: string): VocabLevel {
   if (category === 'ielts') return 'ielts';
   if (category === 'business') return 'toeic';
+  if (category === 'daily') return 'basic';
 
   const w = word.toLowerCase();
-  const r = (rootTag ?? '').toLowerCase();
-
-  if (
-    r.includes('bio') ||
-    r.includes('chron') ||
-    r.includes('astr') ||
-    r.includes('meter') ||
-    r.includes('log') ||
-    r.includes('loqu') ||
-    r.includes('equ') ||
-    r.includes('par') ||
-    r.includes('flu') ||
-    r.includes('cred') ||
-    r.includes('fid') ||
-    /^(algorithm|authentication|autonomous|biodiversity|carbon|cryptography|ecosystem|emissions|encryption|ethical|infrastructure|latency|quantum|renewable|scalability|semantic|sustainability|telemetry|vulnerability|anomaly|deduce|contradict|hypothesis|synthesis)/.test(
-      w
-    )
-  ) {
-    return 'ielts';
-  }
-
-  if (
-    category === 'tech' ||
-    /^(itinerary|reservation|boarding|customs|currency|insurance|accommodation|conference|exhibition|brochure|receipt|exchange|schedule|facility|baggage|transfer|shuttle|commute|voucher)/.test(
-      w
-    ) ||
-    r.includes('contract') ||
-    r.includes('sect') ||
-    r.includes('struct') ||
-    r.includes('trans')
-  ) {
-    return 'toeic';
-  }
-
+  if (IELTS_WORDS.has(w)) return 'ielts';
+  if (TOEIC_WORDS.has(w)) return 'toeic';
   return 'basic';
 }
 
@@ -192,7 +212,7 @@ function hydratePack(category: VocabCategoryId, rows: RawVocabTuple[]): VocabEnt
     return {
       id: `${category}-${slug}-${idx}`,
       category,
-      level: inferLevel(category, word, rootTag),
+      level: inferLevel(category, word),
       word,
       partOfSpeech: pos,
       meaningZh: zh,
