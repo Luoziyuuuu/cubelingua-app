@@ -6461,5 +6461,1007 @@
         "durationSec": 5
       }
     ]
+  },
+  {
+    "id": "lumin-luc-family",
+    "title": "詞根 lum / luc（光・清晰）",
+    "rootLabel": "lum / luc = light / clear (光芒・明亮)",
+    "subtitle": "雅思與科技文章常見：illuminate 闡明、luminous 發光、translucent 透光。",
+    "cards": [
+      {
+        "id": "illuminate",
+        "word": "illuminate",
+        "partOfSpeech": "v.",
+        "ipa": "/ɪˈluːmɪneɪt/",
+        "meaningZh": "照明；闡明講解",
+        "parts": [
+          {
+            "text": "il",
+            "meaning": "向內 (in)",
+            "highlight": false
+          },
+          {
+            "text": "lumin",
+            "meaning": "光 (light)",
+            "highlight": true
+          },
+          {
+            "text": "ate",
+            "meaning": "動詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Diagrams illuminate how word roots build families.",
+        "exampleZh": "圖解清楚闡明詞根如何串起字族。",
+        "highlightToken": "illuminate",
+        "animation": "ex-out",
+        "durationSec": 5
+      },
+      {
+        "id": "luminous",
+        "word": "luminous",
+        "partOfSpeech": "adj.",
+        "ipa": "/ˈluːmɪnəs/",
+        "meaningZh": "發光的；閃亮的",
+        "parts": [
+          {
+            "text": "lumin",
+            "meaning": "光 (light)",
+            "highlight": true
+          },
+          {
+            "text": "ous",
+            "meaning": "充滿…的",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Luminous buoys guide ships into harbor at dusk.",
+        "exampleZh": "發光浮標在黃昏指引船隻進港。",
+        "highlightToken": "luminous",
+        "animation": "root-spin",
+        "durationSec": 5
+      },
+      {
+        "id": "lucid",
+        "word": "lucid",
+        "partOfSpeech": "adj.",
+        "ipa": "/ˈluːsɪd/",
+        "meaningZh": "清晰易懂的；清醒的",
+        "parts": [
+          {
+            "text": "luc",
+            "meaning": "光明 (light)",
+            "highlight": true
+          },
+          {
+            "text": "id",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Lucid charts simplify complex climate reports.",
+        "exampleZh": "清晰易懂的圖表簡化了複雜氣候報告。",
+        "highlightToken": "lucid",
+        "animation": "spect-look",
+        "durationSec": 5
+      },
+      {
+        "id": "translucent",
+        "word": "translucent",
+        "partOfSpeech": "adj.",
+        "ipa": "/trænzˈluːsənt/",
+        "meaningZh": "半透明透光的",
+        "parts": [
+          {
+            "text": "trans",
+            "meaning": "穿過 (across)",
+            "highlight": false
+          },
+          {
+            "text": "luc",
+            "meaning": "光線 (light)",
+            "highlight": true
+          },
+          {
+            "text": "ent",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Translucent glass lets warm daylight enter.",
+        "exampleZh": "半透明玻璃讓溫暖日光透進室內。",
+        "highlightToken": "translucent",
+        "animation": "trans-across",
+        "durationSec": 5
+      },
+      {
+        "id": "elucidate",
+        "word": "elucidate",
+        "partOfSpeech": "v.",
+        "ipa": "/ɪˈluːsɪdeɪt/",
+        "meaningZh": "釐清；詳加說明",
+        "parts": [
+          {
+            "text": "e",
+            "meaning": "向外說清 (out)",
+            "highlight": false
+          },
+          {
+            "text": "lucid",
+            "meaning": "光明清晰 (clear)",
+            "highlight": true
+          },
+          {
+            "text": "ate",
+            "meaning": "動詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Case notes elucidate each tax deduction rule.",
+        "exampleZh": "範例筆記釐清了每條減稅規定。",
+        "highlightToken": "elucidate",
+        "animation": "ex-out",
+        "durationSec": 5
+      },
+      {
+        "id": "illustrate",
+        "word": "illustrate",
+        "partOfSpeech": "v.",
+        "ipa": "/ˈɪləstreɪt/",
+        "meaningZh": "舉例說明；配插畫",
+        "parts": [
+          {
+            "text": "il",
+            "meaning": "打光呈現 (on)",
+            "highlight": false
+          },
+          {
+            "text": "lustr",
+            "meaning": "光亮 (bright)",
+            "highlight": true
+          },
+          {
+            "text": "ate",
+            "meaning": "動詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Cube graphics illustrate every prefix vividly.",
+        "exampleZh": "方塊圖像生動舉例說明每個字首。",
+        "highlightToken": "illustrate",
+        "animation": "spect-look",
+        "durationSec": 5
+      }
+    ]
+  },
+  {
+    "id": "morph-mut-family",
+    "title": "詞根 morph / mut（形態・交換轉變）",
+    "rootLabel": "morph / mut = form / change (形狀・變化)",
+    "subtitle": "生活與多益雅思雙棲：commute 通勤、mutual 互相、metamorphosis 蛻變。",
+    "cards": [
+      {
+        "id": "commute",
+        "word": "commute",
+        "partOfSpeech": "v. / n.",
+        "ipa": "/kəˈmjuːt/",
+        "meaningZh": "通勤往返",
+        "parts": [
+          {
+            "text": "com",
+            "meaning": "來回共同 (together)",
+            "highlight": false
+          },
+          {
+            "text": "mut",
+            "meaning": "交換位置 (change)",
+            "highlight": true
+          },
+          {
+            "text": "e",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Many workers commute smoothly by electric rail.",
+        "exampleZh": "許多上班族搭電動鐵路順暢通勤。",
+        "highlightToken": "commute",
+        "animation": "trans-across",
+        "durationSec": 5
+      },
+      {
+        "id": "mutual",
+        "word": "mutual",
+        "partOfSpeech": "adj.",
+        "ipa": "/ˈmjuːtʃuəl/",
+        "meaningZh": "相互的；共同的",
+        "parts": [
+          {
+            "text": "mut",
+            "meaning": "交換彼此 (change)",
+            "highlight": true
+          },
+          {
+            "text": "ual",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Partners signed deals built on mutual respect.",
+        "exampleZh": "合作夥伴簽署基於互敬互重的協議。",
+        "highlightToken": "mutual",
+        "animation": "invert-flip",
+        "durationSec": 5
+      },
+      {
+        "id": "mutate",
+        "word": "mutate",
+        "partOfSpeech": "v.",
+        "ipa": "/mjuːˈteɪt/",
+        "meaningZh": "變異；轉變形態",
+        "parts": [
+          {
+            "text": "mut",
+            "meaning": "改變 (change)",
+            "highlight": true
+          },
+          {
+            "text": "ate",
+            "meaning": "動詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Seasonal viruses can slowly mutate over winters.",
+        "exampleZh": "季節性病毒可能會在幾個冬天後逐步變異。",
+        "highlightToken": "mutate",
+        "animation": "rupt-break",
+        "durationSec": 5
+      },
+      {
+        "id": "immutable",
+        "word": "immutable",
+        "partOfSpeech": "adj.",
+        "ipa": "/ɪˈmjuːtəbəl/",
+        "meaningZh": "不可變的；永恆不改的",
+        "parts": [
+          {
+            "text": "im",
+            "meaning": "不 (not)",
+            "highlight": false
+          },
+          {
+            "text": "mut",
+            "meaning": "改變 (change)",
+            "highlight": true
+          },
+          {
+            "text": "able",
+            "meaning": "可…的",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Clear safety laws protect immutable human rights.",
+        "exampleZh": "明確的法律保護不可改變的基本人權。",
+        "highlightToken": "immutable",
+        "animation": "struct-stack",
+        "durationSec": 5
+      },
+      {
+        "id": "metamorphosis",
+        "word": "metamorphosis",
+        "partOfSpeech": "n.",
+        "ipa": "/ˌmetəˈmɔːrfəsɪs/",
+        "meaningZh": "徹底蛻變；變態發育",
+        "parts": [
+          {
+            "text": "meta",
+            "meaning": "轉變跨越 (change)",
+            "highlight": false
+          },
+          {
+            "text": "morph",
+            "meaning": "形狀 (form)",
+            "highlight": true
+          },
+          {
+            "text": "osis",
+            "meaning": "過程狀態",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "City alleys went through a cheerful green metamorphosis.",
+        "exampleZh": "老巷弄經歷了一場令人愉悅的綠色蛻變。",
+        "highlightToken": "metamorphosis",
+        "animation": "invert-flip",
+        "durationSec": 5
+      },
+      {
+        "id": "amorphous",
+        "word": "amorphous",
+        "partOfSpeech": "adj.",
+        "ipa": "/əˈmɔːrfəs/",
+        "meaningZh": "無定形的；結構模糊的",
+        "parts": [
+          {
+            "text": "a",
+            "meaning": "無 (without)",
+            "highlight": false
+          },
+          {
+            "text": "morph",
+            "meaning": "形狀 (form)",
+            "highlight": true
+          },
+          {
+            "text": "ous",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Turn amorphous goals into concrete daily steps.",
+        "exampleZh": "把模糊空泛的目標化成具體每日行動。",
+        "highlightToken": "amorphous",
+        "animation": "divert-branch",
+        "durationSec": 5
+      }
+    ]
+  },
+  {
+    "id": "cogn-gnos-family",
+    "title": "詞根 cogn / gnos（認知・識別・診斷）",
+    "rootLabel": "cogn / gnos = know (知道・認識)",
+    "subtitle": "高頻心理與醫學詞根：recognize 認出、cognitive 認知、diagnose 診斷。",
+    "cards": [
+      {
+        "id": "recognize",
+        "word": "recognize",
+        "partOfSpeech": "v.",
+        "ipa": "/ˈrekəɡnaɪz/",
+        "meaningZh": "認出；認可表揚",
+        "parts": [
+          {
+            "text": "re",
+            "meaning": "再次 (again)",
+            "highlight": false
+          },
+          {
+            "text": "cogn",
+            "meaning": "知道認識 (know)",
+            "highlight": true
+          },
+          {
+            "text": "ize",
+            "meaning": "動詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Listen closely until you recognize common prefixes.",
+        "exampleZh": "仔細聆聽直到能一眼認出常見前綴。",
+        "highlightToken": "recognize",
+        "animation": "revert-back",
+        "durationSec": 5
+      },
+      {
+        "id": "cognitive",
+        "word": "cognitive",
+        "partOfSpeech": "adj.",
+        "ipa": "/ˈkɒɡnətɪv/",
+        "meaningZh": "認知的；思考理解的",
+        "parts": [
+          {
+            "text": "cogn",
+            "meaning": "認知 (know)",
+            "highlight": true
+          },
+          {
+            "text": "itive",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Memory games train focus and cognitive speed.",
+        "exampleZh": "記憶小遊戲能訓練專注與大腦認知速度。",
+        "highlightToken": "cognitive",
+        "animation": "spect-look",
+        "durationSec": 5
+      },
+      {
+        "id": "cognition",
+        "word": "cognition",
+        "partOfSpeech": "n.",
+        "ipa": "/kɒɡˈnɪʃən/",
+        "meaningZh": "認知能力",
+        "parts": [
+          {
+            "text": "cogn",
+            "meaning": "認識理解 (know)",
+            "highlight": true
+          },
+          {
+            "text": "ition",
+            "meaning": "名詞過程",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Adequate rest keeps daytime cognition sharp.",
+        "exampleZh": "充足睡眠讓白天的認知思考維持敏銳。",
+        "highlightToken": "cognition",
+        "animation": "root-spin",
+        "durationSec": 5
+      },
+      {
+        "id": "diagnose",
+        "word": "diagnose",
+        "partOfSpeech": "v.",
+        "ipa": "/ˌdaɪəɡˈnəʊz/",
+        "meaningZh": "診斷（病因或問題）",
+        "parts": [
+          {
+            "text": "dia",
+            "meaning": "看穿貫穿 (through)",
+            "highlight": false
+          },
+          {
+            "text": "gnos",
+            "meaning": "知道明白 (know)",
+            "highlight": true
+          },
+          {
+            "text": "e",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Early scans help clinicians diagnose problems promptly.",
+        "exampleZh": "早期檢查能協助醫師及時診斷病情。",
+        "highlightToken": "diagnose",
+        "animation": "spect-look",
+        "durationSec": 5
+      },
+      {
+        "id": "ignore",
+        "word": "ignore",
+        "partOfSpeech": "v.",
+        "ipa": "/ɪɡˈnɔːr/",
+        "meaningZh": "忽略；刻意不理會",
+        "parts": [
+          {
+            "text": "i",
+            "meaning": "不 (not)",
+            "highlight": false
+          },
+          {
+            "text": "gnor",
+            "meaning": "知曉 (know)",
+            "highlight": true
+          },
+          {
+            "text": "e",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Do not ignore overdue flashcards on your radar.",
+        "exampleZh": "別忽略記憶雷達上到期的單字卡喔。",
+        "highlightToken": "ignore",
+        "animation": "divert-branch",
+        "durationSec": 5
+      },
+      {
+        "id": "ignorant",
+        "word": "ignorant",
+        "partOfSpeech": "adj.",
+        "ipa": "/ˈɪɡnərənt/",
+        "meaningZh": "不知情的；無知的",
+        "parts": [
+          {
+            "text": "i",
+            "meaning": "不 (not)",
+            "highlight": false
+          },
+          {
+            "text": "gnor",
+            "meaning": "知曉 (know)",
+            "highlight": true
+          },
+          {
+            "text": "ant",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Reading daily keeps students far from being ignorant.",
+        "exampleZh": "每天閱讀讓學生不會孤陋寡聞。",
+        "highlightToken": "ignorant",
+        "animation": "divert-branch",
+        "durationSec": 5
+      }
+    ]
+  },
+  {
+    "id": "sens-sent-family",
+    "title": "詞根 sens / sent（感覺・判斷・同意）",
+    "rootLabel": "sens / sent = feel / think (感受・意念)",
+    "subtitle": "生活與多益雅思交匯：sensitive 敏銳、sensible 明智、consensus 共識。",
+    "cards": [
+      {
+        "id": "sense",
+        "word": "sense",
+        "partOfSpeech": "n. / v.",
+        "ipa": "/sens/",
+        "meaningZh": "感官；意義；察覺",
+        "parts": [
+          {
+            "text": "sens",
+            "meaning": "感受知覺 (feel)",
+            "highlight": true
+          },
+          {
+            "text": "e",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Context examples make every abstract root make sense.",
+        "exampleZh": "情境例句讓每個抽象詞根都變得有道理。",
+        "highlightToken": "sense",
+        "animation": "dict-speak",
+        "durationSec": 5
+      },
+      {
+        "id": "sensitive",
+        "word": "sensitive",
+        "partOfSpeech": "adj.",
+        "ipa": "/ˈsensɪtɪv/",
+        "meaningZh": "敏感的；體貼敏銳的",
+        "parts": [
+          {
+            "text": "sens",
+            "meaning": "感受 (feel)",
+            "highlight": true
+          },
+          {
+            "text": "itive",
+            "meaning": "易…的",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Keep privacy data sensitive inside encrypted vaults.",
+        "exampleZh": "將個人敏感資料妥善存於加密庫中。",
+        "highlightToken": "sensitive",
+        "animation": "pend-hang",
+        "durationSec": 5
+      },
+      {
+        "id": "sensible",
+        "word": "sensible",
+        "partOfSpeech": "adj.",
+        "ipa": "/ˈsensəbəl/",
+        "meaningZh": "明智合理的",
+        "parts": [
+          {
+            "text": "sens",
+            "meaning": "理性知覺 (sense)",
+            "highlight": true
+          },
+          {
+            "text": "ible",
+            "meaning": "有…特質",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Reviewing twenty words daily is a sensible goal.",
+        "exampleZh": "每天複習二十個單字是合理務實的目標。",
+        "highlightToken": "sensible",
+        "animation": "struct-stack",
+        "durationSec": 5
+      },
+      {
+        "id": "consent",
+        "word": "consent",
+        "partOfSpeech": "n. / v.",
+        "ipa": "/kənˈsent/",
+        "meaningZh": "同意；准許",
+        "parts": [
+          {
+            "text": "con",
+            "meaning": "共同 (together)",
+            "highlight": false
+          },
+          {
+            "text": "sent",
+            "meaning": "感覺想法 (feel)",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Explicit user consent protects app account privacy.",
+        "exampleZh": "明確的使用者同意保障帳號隱私。",
+        "highlightToken": "consent",
+        "animation": "mit-send",
+        "durationSec": 5
+      },
+      {
+        "id": "consensus",
+        "word": "consensus",
+        "partOfSpeech": "n.",
+        "ipa": "/kənˈsensəs/",
+        "meaningZh": "普遍共識；一致意見",
+        "parts": [
+          {
+            "text": "con",
+            "meaning": "共同 (together)",
+            "highlight": false
+          },
+          {
+            "text": "sens",
+            "meaning": "感受意見 (feel)",
+            "highlight": true
+          },
+          {
+            "text": "us",
+            "meaning": "名詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Scientists reached broad consensus on solar storage.",
+        "exampleZh": "科學家對太陽能儲能達成廣泛共識。",
+        "highlightToken": "consensus",
+        "animation": "struct-stack",
+        "durationSec": 5
+      },
+      {
+        "id": "resent",
+        "word": "resent",
+        "partOfSpeech": "v.",
+        "ipa": "/rɪˈzent/",
+        "meaningZh": "怨恨；反感",
+        "parts": [
+          {
+            "text": "re",
+            "meaning": "反彈不滿 (against)",
+            "highlight": false
+          },
+          {
+            "text": "sent",
+            "meaning": "感受 (feel)",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Commuters resent unexpected bridge closures.",
+        "exampleZh": "通勤族對臨時封橋感到十分不滿。",
+        "highlightToken": "resent",
+        "animation": "revert-back",
+        "durationSec": 5
+      }
+    ]
+  },
+  {
+    "id": "solv-solut-family",
+    "title": "詞根 solv / solut（解開・解決・決斷）",
+    "rootLabel": "solv / solut = loosen / release (鬆開・解決)",
+    "subtitle": "解決問題與合約常考：solve 解決、resolve 化解、dissolve 溶解、solution 解法。",
+    "cards": [
+      {
+        "id": "solve",
+        "word": "solve",
+        "partOfSpeech": "v.",
+        "ipa": "/sɒlv/",
+        "meaningZh": "解決（難題）；解答",
+        "parts": [
+          {
+            "text": "solv",
+            "meaning": "解開鬆綁 (loosen)",
+            "highlight": true
+          },
+          {
+            "text": "e",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Smart habits solve forgetfulness step by step.",
+        "exampleZh": "好習慣一步步解決背完就忘的困擾。",
+        "highlightToken": "solve",
+        "animation": "ex-out",
+        "durationSec": 5
+      },
+      {
+        "id": "resolve",
+        "word": "resolve",
+        "partOfSpeech": "v. / n.",
+        "ipa": "/rɪˈzɒlv/",
+        "meaningZh": "解決（衝突）；堅定決心",
+        "parts": [
+          {
+            "text": "re",
+            "meaning": "徹底再次 (back)",
+            "highlight": false
+          },
+          {
+            "text": "solv",
+            "meaning": "解開 (loosen)",
+            "highlight": true
+          },
+          {
+            "text": "e",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Mediation helped resolve the vendor dispute amicably.",
+        "exampleZh": "調解協助和平解決了這起廠商爭議。",
+        "highlightToken": "resolve",
+        "animation": "revert-back",
+        "durationSec": 5
+      },
+      {
+        "id": "dissolve",
+        "word": "dissolve",
+        "partOfSpeech": "v.",
+        "ipa": "/dɪˈzɒlv/",
+        "meaningZh": "溶解；解散終止",
+        "parts": [
+          {
+            "text": "dis",
+            "meaning": "分散化開 (apart)",
+            "highlight": false
+          },
+          {
+            "text": "solv",
+            "meaning": "鬆解 (loosen)",
+            "highlight": true
+          },
+          {
+            "text": "e",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Stir gently until brown sugar dissolves in tea.",
+        "exampleZh": "輕輕攪拌直到黑糖在熱茶裡化開。",
+        "highlightToken": "dissolve",
+        "animation": "divert-branch",
+        "durationSec": 5
+      },
+      {
+        "id": "solution",
+        "word": "solution",
+        "partOfSpeech": "n.",
+        "ipa": "/səˈluːʃən/",
+        "meaningZh": "解決方案；溶液",
+        "parts": [
+          {
+            "text": "solut",
+            "meaning": "解開 (loosen)",
+            "highlight": true
+          },
+          {
+            "text": "ion",
+            "meaning": "名詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Green buses offer a practical solution for city smog.",
+        "exampleZh": "電動公車為都市霧霾提供務實解法。",
+        "highlightToken": "solution",
+        "animation": "ex-out",
+        "durationSec": 5
+      },
+      {
+        "id": "absolute",
+        "word": "absolute",
+        "partOfSpeech": "adj.",
+        "ipa": "/ˈæbsəluːt/",
+        "meaningZh": "絕對的；完全無條件的",
+        "parts": [
+          {
+            "text": "ab",
+            "meaning": "脫離一切限制 (away)",
+            "highlight": false
+          },
+          {
+            "text": "solut",
+            "meaning": "完全釋放 (free)",
+            "highlight": true
+          },
+          {
+            "text": "e",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Absolute silence is unnecessary with gentle study music.",
+        "exampleZh": "有輕柔學習背景音樂時並不需要絕對靜音。",
+        "highlightToken": "absolute",
+        "animation": "invert-flip",
+        "durationSec": 5
+      },
+      {
+        "id": "resolute",
+        "word": "resolute",
+        "partOfSpeech": "adj.",
+        "ipa": "/ˈrezəluːt/",
+        "meaningZh": "果斷堅決的",
+        "parts": [
+          {
+            "text": "re",
+            "meaning": "徹底 (again)",
+            "highlight": false
+          },
+          {
+            "text": "solut",
+            "meaning": "定斷 (loosen)",
+            "highlight": true
+          },
+          {
+            "text": "e",
+            "meaning": "詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Stay resolute and finish one root stage daily.",
+        "exampleZh": "保持堅定每天完成一關詞根挑戰。",
+        "highlightToken": "resolute",
+        "animation": "struct-stack",
+        "durationSec": 5
+      }
+    ]
+  },
+  {
+    "id": "cur-cour-family",
+    "title": "詞根 cur / cour（流動・發生・照料）",
+    "rootLabel": "cur / cour = run / care (奔跑・發生・照料)",
+    "subtitle": "多益財務與雅思高頻：current 當前、currency 貨幣、occur 發生、accurate 精確。",
+    "cards": [
+      {
+        "id": "current",
+        "word": "current",
+        "partOfSpeech": "adj. / n.",
+        "ipa": "/ˈkʌrənt/",
+        "meaningZh": "當前的；水流電流",
+        "parts": [
+          {
+            "text": "curr",
+            "meaning": "奔跑流動 (run)",
+            "highlight": true
+          },
+          {
+            "text": "ent",
+            "meaning": "正在…的",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Check current arrival status on the departure board.",
+        "exampleZh": "在出發看板查看當前的班機動態。",
+        "highlightToken": "current",
+        "animation": "pend-hang",
+        "durationSec": 5
+      },
+      {
+        "id": "currency",
+        "word": "currency",
+        "partOfSpeech": "n.",
+        "ipa": "/ˈkʌrənsi/",
+        "meaningZh": "流通貨幣；通貨",
+        "parts": [
+          {
+            "text": "curr",
+            "meaning": "流通 (run)",
+            "highlight": true
+          },
+          {
+            "text": "ency",
+            "meaning": "名詞事物",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Exchange cash safely at the airport currency booth.",
+        "exampleZh": "在機場換匯櫃檯安全兌換當地貨幣。",
+        "highlightToken": "currency",
+        "animation": "trans-across",
+        "durationSec": 5
+      },
+      {
+        "id": "occur",
+        "word": "occur",
+        "partOfSpeech": "v.",
+        "ipa": "/əˈkɜːr/",
+        "meaningZh": "發生；突然浮現念頭",
+        "parts": [
+          {
+            "text": "oc",
+            "meaning": "迎面遇到 (toward)",
+            "highlight": false
+          },
+          {
+            "text": "cur",
+            "meaning": "跑來發生 (run)",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Rainstorms rarely occur without shifting barometers.",
+        "exampleZh": "暴風雨很少在氣壓沒變化下突然發生。",
+        "highlightToken": "occur",
+        "animation": "precede-walk",
+        "durationSec": 5
+      },
+      {
+        "id": "concur",
+        "word": "concur",
+        "partOfSpeech": "v.",
+        "ipa": "/kənˈkɜːr/",
+        "meaningZh": "意見一致；同時發生",
+        "parts": [
+          {
+            "text": "con",
+            "meaning": "跑往同處 (together)",
+            "highlight": false
+          },
+          {
+            "text": "cur",
+            "meaning": "跑動 (run)",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Health boards concur on adding park walking paths.",
+        "exampleZh": "衛生委員會一致贊同增設公園步行道。",
+        "highlightToken": "concur",
+        "animation": "precede-walk",
+        "durationSec": 5
+      },
+      {
+        "id": "incur",
+        "word": "incur",
+        "partOfSpeech": "v.",
+        "ipa": "/ɪnˈkɜːr/",
+        "meaningZh": "招致（費用或損失）",
+        "parts": [
+          {
+            "text": "in",
+            "meaning": "跑進承受 (into)",
+            "highlight": false
+          },
+          {
+            "text": "cur",
+            "meaning": "跑動 (run)",
+            "highlight": true
+          }
+        ],
+        "exampleEn": "Overdue accounts may incur small service fees.",
+        "exampleZh": "逾期帳戶可能會產生少許服務手續費。",
+        "highlightToken": "incur",
+        "animation": "press-squeeze",
+        "durationSec": 5
+      },
+      {
+        "id": "accurate",
+        "word": "accurate",
+        "partOfSpeech": "adj.",
+        "ipa": "/ˈækjərət/",
+        "meaningZh": "精確準確的",
+        "parts": [
+          {
+            "text": "ac",
+            "meaning": "用心朝向 (to)",
+            "highlight": false
+          },
+          {
+            "text": "cur",
+            "meaning": "細心照料 (care)",
+            "highlight": true
+          },
+          {
+            "text": "ate",
+            "meaning": "形容詞尾",
+            "highlight": false
+          }
+        ],
+        "exampleEn": "Accurate word tags help target your exam level.",
+        "exampleZh": "精準單字分級能幫你鎖定考試難度。",
+        "highlightToken": "accurate",
+        "animation": "spect-look",
+        "durationSec": 5
+      }
+    ]
   }
 ]

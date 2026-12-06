@@ -1,223 +1,2513 @@
 [
-  ["invert","v.","使顛倒","If you invert the cup, the water falls out.","把杯子倒過來水就會流出來。","vert (轉)","in:向內|vert:轉"],
-  ["divert","v.","使轉向；轉移","Police diverted traffic away from the bridge.","警方將車流引導遠離橋樑。","vert (轉)","di:離開|vert:轉"],
-  ["revert","v.","恢復；重回","Settings revert to default after reboot.","重啟後設定會恢復預設。","vert (轉)","re:往回|vert:轉"],
-  ["convert","v.","轉換；改變","This tool converts PDF files into images.","這工具能把 PDF 轉成圖片。","vert (轉)","con:完全|vert:轉"],
-  ["advertise","v.","登廣告；宣傳","They advertise new courses on social media.","他們在社群媒體宣傳新課程。","vert (轉)","ad:朝向|vert:轉"],
-  ["versatile","adj.","多才多藝的；多用途的","She is a versatile designer and coder.","她是位全能的設計師與工程師。","vert (轉)","vers:轉|atile:易於"],
-  ["reverse","v./adj.","反轉；倒車","Please reverse the car carefully.","請小心倒車。","vert (轉)","re:往回|verse:轉"],
-  ["diverse","adj.","多樣化的","Our team comes from diverse backgrounds.","我們團隊來自多元背景。","vert (轉)","di:分開|verse:轉"],
-  ["precede","v.","先於；走在前面","A short speech will precede the ceremony.","典禮前會有一段簡短致詞。","cede (走)","pre:在前|cede:走"],
-  ["recede","v.","後退；消退","The floodwaters began to recede at noon.","洪水在中午開始退去。","cede (走)","re:往回|cede:走"],
-  ["secede","v.","退出；脫離","Two regions voted to secede from the alliance.","兩個地區投票決定退出聯盟。","cede (走)","se:分開|cede:走"],
-  ["concede","v.","讓步；承認","He refused to concede defeat easily.","他不願輕易認輸。","cede (走)","con:完全|cede:讓"],
-  ["proceed","v.","繼續前進；著手","Let us proceed to the next agenda item.","我們繼續進行下一個議程。","cede (走)","pro:向前|ceed:走"],
-  ["exceed","v.","超越；超過","Your progress will exceed expectations.","你的進步會超出預期。","cede (走)","ex:超出|ceed:走"],
-  ["succeed","v.","成功；繼承","Hard work helps you succeed over time.","長期努力能幫助你成功。","cede (走)","suc:在後|ceed:走"],
-  ["access","n./v.","存取；進入權","Students have free access to the library.","學生可以免費使用圖書館。","cede (走)","ac:朝向|cess:走"],
-  ["export","v./n.","出口；匯出","Taiwan exports chips across the globe.","台灣將晶片出口到世界各地。","ex- / port","ex:向外|port:搬運"],
-  ["import","v./n.","進口；匯入","We import fresh fruit from local farms.","我們從各地農場進口新鮮水果。","port (搬運)","im:向內|port:搬運"],
-  ["transport","v./n.","運輸；交通工具","Trains transport thousands of commuters daily.","火車每天運送成千上萬的通勤族。","trans- / port","trans:跨越|port:搬運"],
-  ["portable","adj.","可攜帶的；輕便的","A portable charger is essential for travel.","行動電源是旅行必備品。","port (搬運)","port:拿|able:可"],
-  ["support","v./n.","支持；支撐","Thank you for your support on this project.","感謝你對這個專案的支持。","port (搬運)","sup:在下方|port:支撐"],
-  ["report","n./v.","報告；報導","Please submit the weekly report by Friday.","請在週五前提交週報。","port (搬運)","re:帶回|port:帶"],
-  ["exclude","v.","排除；不包括","The price excludes tax and shipping.","這個價格不包含稅金與運費。","ex- (向外)","ex:向外|clude:關閉"],
-  ["include","v.","包含；包括","Breakfast is included in the room rate.","房價已經包含早餐。","clud (關閉)","in:向內|clude:關"],
-  ["conclude","v.","總結；推斷","Let us conclude the meeting with action items.","我們用待辦事項來總結會議吧。","clud (關閉)","con:完全|clude:結束"],
-  ["exit","v./n.","離開；出口","Use the nearest exit in case of fire.","發生火災時請走最近的出口。","ex- (向外)","ex:向外|it:走"],
-  ["expose","v.","暴露；揭露","The article exposed hidden security flaws.","這篇文章揭露了隱藏的資安漏洞。","ex- / pos","ex:向外|pose:放"],
-  ["compose","v.","組成；創作","She loves to compose gentle piano music.","她喜歡創作輕柔的鋼琴曲。","pos (放)","com:一起|pose:放"],
-  ["propose","v.","提議；求婚","I propose we test the prototype tomorrow.","我提議明天測試原型。","pos (放)","pro:向前|pose:放"],
-  ["deposit","n./v.","存款；押金","You need to pay a security deposit first.","你需要先付一筆押金。","pos (放)","de:向下|posit:放"],
-  ["postpone","v.","延期；推遲","We decided to postpone the outdoor picnic.","我們決定把戶外野餐延期。","pon (放)","post:在後|pone:放"],
-  ["subway","n.","地鐵；地下道","Taking the subway saves time in traffic.","塞車時搭地鐵比較省時間。","sub- (下)","sub:在下方|way:路"],
-  ["submarine","n.","潛水艇","The submarine dove beneath the icy waves.","潛水艇潛入冰冷的海浪之下。","sub- (下)","sub:在下方|marine:海"],
-  ["submerge","v.","淹沒；潛入","Heavy rains may submerge low streets.","大雨可能會淹沒低窪街道。","sub- (下)","sub:向下|merge:沉"],
-  ["subtitle","n.","字幕；副標題","English subtitles improve listening skills.","英文字幕有助於提升聽力。","sub- (下)","sub:在下方|title:標題"],
-  ["submit","v.","提交；屈服","Submit your application before midnight.","請在午夜前提交申請。","sub- / mit","sub:向下|mit:送"],
-  ["subscribe","v.","訂閱；贊成","Subscribe to get weekly study tips.","訂閱即可獲得每週學習技巧。","sub- / scrib","sub:在下方|scribe:寫"],
-  ["transfer","v./n.","轉移；轉乘；轉帳","Transfer to the red line at Central Station.","在中央車站轉乘紅線。","trans- (跨)","trans:跨越|fer:帶"],
-  ["translate","v.","翻譯","Can you translate this sign for me?","你可以幫我翻譯這個標誌嗎？","trans- (跨)","trans:跨越|late:搬"],
-  ["transmit","v.","傳送；傳播","Satellites transmit data in milliseconds.","衛星幾毫秒內就能傳送資料。","trans- / mit","trans:跨越|mit:送"],
-  ["transform","v.","徹底改變；變形","AI tools can transform how we study.","AI 工具能改變我們學習的方式。","trans- / form","trans:跨越|form:形狀"],
-  ["transparent","adj.","透明的；坦誠的","Keep the pricing clear and transparent.","保持價格清楚透明。","trans- (跨)","trans:穿透|par:看見"],
-  ["inspect","v.","檢查；視察","Engineers inspect the bridge every year.","工程師每年都會檢查這座橋。","spect (看)","in:向內|spect:看"],
-  ["respect","n./v.","尊重；尊敬","Respect each other's opinions during debate.","討論時請尊重彼此的意見。","spect (看)","re:回頭|spect:看"],
-  ["expect","v.","預期；期待","We expect sunny weather this weekend.","我們預期這週末會放晴。","spect (看)","ex:向外|spect:看"],
-  ["prospect","n.","前景；可能性","The startup has bright career prospects.","這家新創前景看俏。","spect (看)","pro:向前|spect:看"],
-  ["perspective","n.","觀點；透視法","Try viewing the problem from a new perspective.","試著從新角度看這個問題。","spect (看)","per:穿透|spect:看"],
-  ["spectator","n.","觀眾；旁觀者","Thousands of spectators cheered in the stadium.","數千名觀眾在體育場歡呼。","spect (看)","spect:看|ator:人"],
-  ["conduct","v./n.","引導；執行；行為","We will conduct a short survey today.","我們今天會進行一項簡短調查。","duct (引導)","con:一起|duct:引導"],
-  ["introduce","v.","介紹；引進","Let me introduce our new teammate.","讓我介紹一下我們的新隊友。","duc (引導)","intro:向內|duce:引導"],
-  ["produce","v./n.","生產；農產品","This factory produces electric bikes.","這家工廠生產電動自行車。","duc (引導)","pro:向前|duce:引導"],
-  ["reduce","v.","減少；降低","Reusable bags help reduce plastic waste.","環保袋能減少塑膠垃圾。","duc (引導)","re:往回|duce:拉"],
-  ["deduct","v.","扣除；推論","Tax will be deducted from the total pay.","稅金會從總薪資中扣除。","duct (引導)","de:向下|duct:引"],
-  ["educate","v.","教育；培養","Games can educate kids in a fun way.","遊戲可以用有趣的方式教育孩子。","duc (引導)","e:出來|duc:引導"],
-  ["attract","v.","吸引","Bright animations attract young learners.","明亮的動畫能吸引年輕學習者。","tract (拉)","at:朝向|tract:拉"],
-  ["extract","v./n.","提取；摘錄","Extract the zip folder before running it.","執行前請先解壓縮資料夾。","tract (拉)","ex:向外|tract:拉"],
-  ["distract","v.","使分心","Loud notifications distract you from study.","吵鬧的通知會讓你讀書分心。","tract (拉)","dis:分開|tract:拉"],
-  ["contract","n./v.","合約；收縮","Read the rental contract carefully before signing.","簽約前請仔細閱讀租賃合約。","tract (拉)","con:一起|tract:拉"],
-  ["abstract","adj./n.","抽象的；摘要","Keep the summary clear, not too abstract.","摘要要清楚，不要太抽象。","tract (拉)","abs:離開|tract:拉"],
-  ["compress","v.","壓縮","Compress large images to speed up loading.","壓縮大圖片可以加快網頁載入。","press (壓)","com:一起|press:壓"],
-  ["express","v./adj.","表達；特快的","Words cannot express how grateful I am.","言語無法表達我的感激之情。","press (壓)","ex:向外|press:擠出"],
-  ["impress","v.","留下深刻印象","Her fluent English impressed the interviewer.","她流利的英文讓面試官印象深刻。","press (壓)","im:向內|press:壓印"],
-  ["depress","v.","使沮喪；按下","Dark winter days can depress your mood.","陰暗的冬天有時讓人心情低落。","press (壓)","de:向下|press:壓"],
-  ["pressure","n.","壓力；氣壓","Take a deep breath under work pressure.","工作壓力大時先深呼吸一下。","press (壓)","press:壓|ure:名詞"],
-  ["describe","v.","描述；形容","Describe what you see in the picture.","描述你在圖片中看到的東西。","scrib (寫)","de:向下|scribe:寫"],
-  ["prescribe","v.","開處方；規定","The doctor prescribed medicine for my cough.","醫生開了治咳嗽的藥。","scrib (寫)","pre:預先|scribe:寫"],
-  ["script","n.","劇本；腳本","Write a clean video script before recording.","錄影前先寫一份簡潔的影片腳本。","script (寫)","script:寫"],
-  ["manuscript","n.","手稿；原稿","The author sent the manuscript to the editor.","作者把書稿寄給編輯。","script (寫)","manu:手|script:寫"],
-  ["construct","v.","建造；建構","Workers will construct a new park here.","工人將在這裡建造一座新公園。","struct (建)","con:一起|struct:建"],
-  ["instruct","v.","指導；指示","The app instructs you step by step.","這個 App 會一步步指導你。","struct (建)","in:向內|struct:建立"],
-  ["destruct","v.","破壞；毀壞","Do not let fear destruct your confidence.","別讓恐懼摧毀你的自信。","struct (建)","de:向下|struct:拆毀"],
-  ["structure","n.","結構；建築物","Understanding word structure makes reading easier.","懂字根結構會讓閱讀變輕鬆。","struct (建)","struct:建|ure:名詞"],
-  ["infrastructure","n.","基礎設施","Good internet infrastructure helps remote work.","良好的網路基建有助於遠距工作。","struct (建)","infra:在下方|struct:建設"],
-  ["admit","v.","承認；准許進入","He was brave enough to admit his mistake.","他很勇敢承認自己的錯誤。","mit (送)","ad:朝向|mit:送"],
-  ["emit","v.","發出；排放","Electric cars emit zero tailpipe exhaust.","電動車零排氣排放。","mit (送)","e:向外|mit:送"],
-  ["omit","v.","省略；遺漏","Do not omit any important details.","別遺漏任何重要細節。","mit (送)","o:離開|mit:放過"],
-  ["permit","v./n.","允許；許可證","Parking is not permitted in this zone.","此區域禁止停車。","mit (送)","per:穿透|mit:送"],
-  ["mission","n.","任務；使命","Our mission is making vocabulary fun.","我們的使命是讓背單字變有趣。","miss (送)","miss:派遣|ion:名詞"],
-  ["dismiss","v.","解散；駁回","The manager dismissed the early rumor.","經理駁回了早先的謠言。","miss (送)","dis:分開|miss:送走"],
-  ["visible","adj.","看得見的","The mountain peak is visible on clear days.","晴天時看得到山頂。","vis (看)","vis:看|ible:可"],
-  ["vision","n.","視力；遠見","Good leaders share a clear vision.","好領導者擁有清晰的願景。","vis (看)","vis:看|ion:名詞"],
-  ["revise","v.","修訂；複習","Always revise your essay before submitting.","交作業前要再修訂一次文章。","vis (看)","re:再次|vise:看"],
-  ["supervise","v.","監督；管理","She supervises a team of ten designers.","她帶領一個十人的設計師團隊。","vis (看)","super:在上方|vise:看"],
-  ["provide","v.","提供；供應","We provide free audio for every word.","我們為每個單字提供免費發音。","vid (看)","pro:提前|vide:看顧"],
-  ["evidence","n.","證據；跡象","There is clear evidence of steady progress.","有明顯證據顯示穩定進步。","vid (看)","e:出來|vid:看見"],
-  ["audio","n./adj.","音訊；聲音的","Tap the button to play the audio clip.","點擊按鈕播放語音片段。","aud (聽)","aud:聽|io:名詞"],
-  ["audience","n.","觀眾；聽眾","Short videos engage a global audience.","短影音吸引全球觀眾。","aud (聽)","aud:聽|ience:群體"],
-  ["audible","adj.","聽得見的","Speak loudly so your voice is audible.","說話大聲一點讓大家聽得見。","aud (聽)","aud:聽|ible:可"],
-  ["credit","n./v.","信用；學分；讚譽","Pay by credit card or mobile wallet.","可用信用卡或行動支付結帳。","cred (信)","cred:相信|it:名詞"],
-  ["incredible","adj.","難以置信的；極好的","The animation looks incredible on mobile!","這動畫在手機上看太棒了！","cred (信)","in:不|cred:信|ible:可"],
-  ["credential","n.","憑證；證書","Save your login credentials securely.","妥善保存你的登入憑證。","cred (信)","cred:信|ential:憑證"],
-  ["interrupt","v.","打斷；中斷","Please do not interrupt while others speak.","別人說話時請勿插嘴打斷。","rupt (破)","inter:在中間|rupt:打斷"],
-  ["erupt","v.","爆發；噴發","A volcano can erupt with little warning.","火山可能在幾乎無預警下噴發。","rupt (破)","e:向外|rupt:爆破"],
-  ["bankrupt","adj.","破產的","Poor planning made the shop go bankrupt.","規劃不良讓那家店倒閉破產。","rupt (破)","bank:銀行|rupt:破"],
-  ["corrupt","adj./v.","貪腐的；損壞","Corrupt files cannot be opened properly.","損壞的檔案無法正常開啟。","rupt (破)","cor:完全|rupt:壞"],
-  ["predict","v.","預測；預言","No one can predict the future with certainty.","沒人能百分百預測未來。","dict (說)","pre:預先|dict:說"],
-  ["dictate","v.","口述；支配","Speak slowly when you dictate notes.","口述筆記時請說慢一點。","dict (說)","dict:說|ate:動詞"],
-  ["contradict","v.","反駁；與…矛盾","His actions contradict his earlier promise.","他的行為與先前的承諾矛盾。","dict (說)","contra:相反|dict:說"],
-  ["verdict","n.","裁決；定論","The jury reached a unanimous verdict.","陪審團達成了無異議裁決。","dict (說)","ver:真實|dict:說"],
-  ["reform","v./n.","改革；改善","Education reform takes patience and effort.","教育改革需要耐心與努力。","form (形)","re:再次|form:塑造"],
-  ["inform","v.","通知；告知","Please inform me if the schedule changes.","時程若有變動請通知我。","form (形)","in:向內|form:成形"],
-  ["perform","v.","表演；執行","The app performs smoothly on older phones.","這 App 在舊手機上依然流暢執行。","form (形)","per:徹底|form:完成"],
-  ["uniform","n./adj.","制服；一致的","Students wear a neat blue uniform.","學生穿著整齊的藍色制服。","form (形)","uni:單一|form:樣式"],
-  ["depend","v.","依賴；視情況而定","Success depends on daily practice.","成功取決於每天練習。","pend (掛)","de:向下|pend:垂掛"],
-  ["suspend","v.","暫停；懸掛","We decided to suspend the service tonight.","我們決定今晚暫停服務維護。","pend (掛)","sus:在下方|pend:掛"],
-  ["independent","adj.","獨立的；自主的","She is an independent content creator.","她是位獨立內容創作者。","pend (掛)","in:不|de:下|pend:靠"],
-  ["accept","v.","接受；認可","Accept the challenge and earn stars!","接受挑戰並贏得星星吧！","cept (拿)","ac:朝向|cept:拿"],
-  ["concept","n.","概念；觀念","Animations explain abstract concepts clearly.","動畫能把抽象概念講得很清楚。","cept (拿)","con:一起|cept:抓"],
-  ["except","prep.","除了…之外","The shop opens daily except Sundays.","這家店除了週日以外每天營業。","cept (拿)","ex:向外|cept:拿出"],
-  ["capture","v./n.","捕捉；擷取","Capture a screenshot of your high score.","把你的高分畫面截圖下來吧。","cap (抓)","capt:抓|ure:動作"],
-  ["factory","n.","工廠","The factory switched to solar energy.","這座工廠改用太陽能發電。","fact (做)","fact:製造|ory:場所"],
-  ["manufacture","v./n.","製造；生產","They manufacture eco-friendly water bottles.","他們製造環保水壺。","fact (做)","manu:手|fact:做"],
-  ["benefit","n./v.","益處；受益","Learners benefit from spaced repetition.","學習者能從間隔重複中受益。","bene / fit","bene:好|fit:做"],
-  ["efficient","adj.","有效率的","Root study is an efficient memory method.","詞根學習是高效率的記憶法。","fic (做)","ef:出來|fic:做"],
-  ["prefer","v.","偏好；更喜歡","Do you prefer audio quizzes or puzzles?","你比較喜歡聽力測驗還是拼圖題？","fer (帶)","pre:在先|fer:拿"],
-  ["refer","v.","參考；提到","Refer to the dictionary tab anytime.","隨時可以參考單字圖鑑分頁。","fer (帶)","re:回頭|fer:帶"],
-  ["offer","v./n.","提供；錄取通知","We offer free daily practice rounds.","我們提供免費的每日練習關卡。","fer (帶)","of:朝向|fer:帶來"],
-  ["suffer","v.","遭受；忍受","Do not suffer from boring rote memorization.","別再忍受枯燥的死記硬背了。","fer (帶)","suf:在下方|fer:承受"],
-  ["conference","n.","大型會議；研討會","She gave a talk at the tech conference.","她在科技研討會上發表了演講。","fer (帶)","con:一起|fer:帶來"],
-  ["inject","v.","注射；注入","Music injects energy into the lesson.","音樂為課程注入了活力。","ject (投擲)","in:向內|ject:投"],
-  ["project","n./v.","專案；投射","We built this project in a week.","我們在一週內做出了這個專案。","ject (投擲)","pro:向前|ject:投"],
-  ["reject","v.","拒絕；退回","Never be afraid to learn after rejection.","別害怕在被拒絕後繼續學習。","ject (投擲)","re:往回|ject:丟"],
-  ["subject","n./adj.","主題；科目；受試者","English is her favorite school subject.","英文是她最喜歡的學校科目。","ject (投擲)","sub:在下方|ject:放置"],
-  ["object","n./v.","物體；目標；反對","Tap any object in the store scene.","點擊商店場景裡的任何物品。","ject (投擲)","ob:面對|ject:擺放"],
-  ["promote","v.","促進；升遷；推廣","Promote your channel with short videos.","用短影音來推廣你的頻道。","mot (動)","pro:向前|mote:移動"],
-  ["remote","adj.","遙遠的；遠端的","Remote work lets us live anywhere.","遠距工作讓我們能住在任何地方。","mot (動)","re:向後|mote:移"],
-  ["emotion","n.","情緒；情感","Cute expressions show clear emotion.","可愛的表情傳達出清楚的情緒。","mot (動)","e:出來|mot:波動"],
-  ["motivate","v.","激勵；驅動","Game coins motivate students to keep going.","遊戲金幣能激勵學生繼續學習。","mot (動)","mot:動|ivate:使"],
-  ["momentum","n.","動力；動能","Keep your daily study momentum alive!","保持你每天學習的衝勁！","mot (動)","mot:動|mentum:名詞"],
-  ["compel","v.","強迫；迫使","Curiosity compelled him to click the link.","好奇心驅使他點開了連結。","pel (推)","com:完全|pel:推"],
-  ["repel","v.","擊退；排斥","Two north poles repel each other.","磁鐵的兩個北極會互相排斥。","pel (推)","re:往回|pel:推"],
-  ["propel","v.","推進；驅動","Wind propellers propel the small boat.","風力螺旋槳推進這艘小船。","pel (推)","pro:向前|pel:推"],
-  ["impulse","n.","衝動；脈衝","Think twice before making an impulse buy.","衝動購物前先三思而後行。","puls (推)","im:向內|pulse:推"],
-  ["contain","v.","包含；容納","Each pack contains two hundred useful words.","每個主題包收錄兩百個實用單字。","tain (握)","con:一起|tain:裝"],
-  ["maintain","v.","維持；保養","Maintain your streak by answering one quiz.","每天答一題就能維持連勝紀錄。","tain (握)","main:手|tain:握住"],
-  ["obtain","v.","獲得；取得","Obtain stars by scoring over seventy percent.","正確率超過七成就能獲得星星。","tain (握)","ob:朝向|tain:拿"],
-  ["retain","v.","保留；記住","Visual cues help you retain new words.","視覺線索能幫你牢記新單字。","tain (握)","re:向後|tain:留住"],
-  ["sustain","v.","維持；支撐","Clean energy helps sustain our planet.","乾淨能源有助於永續保護地球。","tain (握)","sus:在下方|tain:撐住"],
-  ["prevent","v.","預防；阻止","Wash hands often to prevent catching colds.","勤洗手能預防感冒。","vent (來)","pre:提前|vent:來到"],
-  ["invent","v.","發明；編造","Who invented the modern smartphone?","是誰發明了現代智慧型手機？","vent (來)","in:進入|vent:來到"],
-  ["event","n.","事件；活動","The live stream event starts at eight.","直播活動將在八點開始。","vent (來)","e:出來|vent:發生"],
-  ["adventure","n.","冒險；奇遇","Start your vocabulary adventure today!","今天就展開你的單字冒險吧！","vent (來)","ad:朝向|vent:來到"],
-  ["convention","n.","大會；慣例","Comic fans gathered at the annual convention.","動漫迷齊聚在年度大會上。","vent (來)","con:一起|vent:來"],
-  ["vocal","adj.","聲音的；直言的","Take care of your vocal cords before speaking.","演講前要好好保護聲帶。","voc (聲音)","voc:喊|al:形容詞"],
-  ["vocabulary","n.","詞彙；單字量","Build your vocabulary five minutes a day.","每天花五分鐘擴充你的單字量。","voc (聲音)","voc:詞|abulary:集合"],
-  ["advocate","v./n.","提倡；倡導者","Teachers advocate active learning habits.","老師們提倡主動學習的習慣。","voc (聲音)","ad:朝向|voc:呼喊"],
-  ["provoke","v.","激起；挑釁","Good questions provoke deep thinking.","好問題能激發深度思考。","voc (聲音)","pro:向前|voke:喚起"],
-  ["revoke","v.","撤銷；廢除","The system can revoke an expired token.","系統會撤銷已過期的憑證。","voc (聲音)","re:往回|voke:叫回"],
-  ["autobiography","n.","自傳","She wrote an inspiring autobiography.","她寫了一本鼓舞人心的自傳。","auto / bio","auto:自己|bio:生命|graph:寫"],
-  ["photograph","n./v.","照片；拍攝","Take a photograph of the sunset.","拍一張夕陽的照片吧。","photo / graph","photo:光|graph:寫"],
-  ["telegraph","n.","電報","Telegraphs carried urgent news long ago.","以前的人靠電報傳遞緊急消息。","tele / graph","tele:遠|graph:寫"],
-  ["telephone","n.","電話","Answer the telephone in the office.","去接一下辦公室的電話。","tele / phone","tele:遠|phone:聲音"],
-  ["microphone","n.","麥克風","Speak clearly into the microphone.","對著麥克風清楚地說話。","micro / phone","micro:微小|phone:聲音"],
-  ["microscope","n.","顯微鏡","Students viewed cells under a microscope.","學生在顯微鏡下觀察細胞。","micro / scope","micro:小|scope:看"],
-  ["telescope","n.","望遠鏡","Watch the stars through a telescope.","透過望遠鏡觀賞星星。","tele / scope","tele:遠|scope:看"],
-  ["biology","n.","生物學","Biology explains how living things grow.","生物學解釋生物如何成長。","bio / logy","bio:生命|logy:學科"],
-  ["psychology","n.","心理學","Psychology helps us understand habits.","心理學幫助我們了解習慣。","psych / logy","psych:心靈|logy:學科"],
-  ["technology","n.","科技；技術","Modern technology makes learning interactive.","現代科技讓學習變得能互動。","techno / logy","techno:技術|logy:學科"],
-  ["chronological","adj.","按時間順序的","List the events in chronological order.","請按時間先後順序排列事件。","chrono (時間)","chrono:時間|logic:順序"],
-  ["synchronize","v.","同步","Your audio and slides synchronize smoothly.","你的音訊與畫面流暢同步。","chrono (時間)","syn:一起|chron:時間"],
-  ["sympathy","n.","同情；體諒","She showed genuine sympathy for her friend.","她對朋友表達了真誠的同情。","path (感受)","sym:一起|pathy:感受"],
-  ["empathy","n.","同理心","Empathy makes team communication warmer.","同理心讓團隊溝通更有溫度。","path (感受)","em:進入|pathy:感受"],
-  ["antipathy","n.","反感；厭惡","He felt strong antipathy toward unfair rules.","他對不公平的規定感到強烈反感。","path (感受)","anti:反對|pathy:感覺"],
-  ["antibiotic","n.","抗生素","Finish the antibiotic course as directed.","請照指示吃完抗生素療程。","anti / bio","anti:對抗|bio:生命"],
-  ["antivirus","n.","防毒軟體","Update your antivirus software regularly.","定期更新你的防毒軟體。","anti (反)","anti:對抗|virus:病毒"],
-  ["bicycle","n.","腳踏車","Riding a bicycle is great morning exercise.","騎腳踏車是很棒的晨間運動。","bi (二)","bi:兩個|cycle:輪圈"],
-  ["recycle","v.","回收再利用","Recycle paper and aluminum cans properly.","妥善回收紙類與鋁罐。","re / cycle","re:再次|cycle:循環"],
-  ["tricycle","n.","三輪車","The toddler rode a bright red tricycle.","幼兒騎著一台鮮紅色的三輪車。","tri (三)","tri:三個|cycle:輪"],
-  ["triangle","n.","三角形","Draw a neat triangle on the whiteboard.","在白板上畫一個整齊的三角形。","tri (三)","tri:三|angle:角"],
-  ["unicorn","n.","獨角獸","The startup grew into a tech unicorn.","這家新創成長為科技獨角獸。","uni (一)","uni:一|corn:角"],
-  ["unique","adj.","獨特的；唯一的","Make your channel style unique and memorable.","做出獨特又令人難忘的頻道風格。","uni (一)","uni:唯一|que:形容詞"],
-  ["unify","v.","統一；統合","One JSON file helps unify app and video.","一份 JSON 檔能統一 App 與影片資料。","uni (一)","uni:單一|fy:使"],
-  ["multilingual","adj.","多語的","Multilingual skills open global doors.","多語能力為你打開世界的大門。","multi (多)","multi:多|lingu:語言"],
-  ["multimedia","n.","多媒體","Multimedia lessons mix text, art, and sound.","多媒體課程結合文字、插畫與聲音。","multi (多)","multi:多|media:媒體"],
-  ["multitask","v.","多工處理","It is hard to multitask while studying.","讀書時很難同時分心做很多事。","multi (多)","multi:多|task:任務"],
-  ["monologue","n.","獨白；單口相聲","The actor practiced his opening monologue.","演員練習他的開場獨白。","mono (單)","mono:單一|logue:說"],
-  ["dialogue","n.","對話","Practice natural daily dialogue with friends.","和朋友練習自然的日常對話。","dia (對/穿)","dia:彼此|logue:說"],
-  ["catalog","n.","目錄；型錄","Browse the entire word catalog by theme.","依主題瀏覽完整的單字目錄。","log (言/錄)","cata:向下|log:列舉"],
-  ["apology","n.","道歉","He sent a sincere apology for the delay.","他為延誤送出了真誠的道歉。","log (言)","apo:離開|logy:言辭"],
-  ["preface","n.","序言；前言","Read the preface to understand the book.","讀一下序言來了解這本書。","pre (前)","pre:在前|face:說"],
-  ["preview","n./v.","預覽；搶先看","Preview the animation before exporting.","匯出前先預覽一下動畫。","pre (前)","pre:預先|view:看"],
-  ["postscript","n.","附註 (P.S.)","She added a warm postscript at the end.","她在信尾加了一段溫暖的附註。","post (後)","post:在後|script:寫"],
-  ["postwar","adj.","戰後的","The museum displays postwar art pieces.","博物館展出戰後藝術作品。","post (後)","post:在後|war:戰爭"],
-  ["forehead","n.","額頭","Put your hand on your forehead to check heat.","把手放在額頭上摸摸看有沒有燙。","fore (前)","fore:前面|head:頭"],
-  ["forecast","n./v.","預報；預測","Check the weather forecast before hiking.","爬山前先看天氣預報。","fore (前)","fore:預先|cast:投測"],
-  ["overcome","v.","克服；戰勝","Practice helps you overcome stage fright.","練習能幫你克服怯場。","over (跨)","over:越過|come:來"],
-  ["overflow","v./n.","溢出；滿出來","Do not let the coffee cup overflow.","別讓咖啡杯滿出來了。","over (過)","over:超過|flow:流"],
-  ["underestimate","v.","低估","Never underestimate daily five-minute habits.","別低估每天五分鐘習慣的力量。","under (低)","under:在下方|estimate:估計"],
-  ["underline","v.","畫底線；強調","Underline key roots while reading notes.","讀筆記時把重要詞根畫上底線。","under (下)","under:在下方|line:線"],
-  ["interact","v.","互動；交流","Tap objects to interact with the scene.","點擊物件與場景互動。","inter (互)","inter:互相|act:行動"],
-  ["international","adj.","國際的","English connects international communities.","英語連結了國際社群。","inter (間)","inter:之間|nation:國家"],
-  ["cooperate","v.","合作；配合","Different teams cooperate on the launch.","不同團隊合作完成上線。","co (共)","co:共同|operate:運作"],
-  ["coexist","v.","共存","Work and rest can coexist peacefully.","工作與休息可以和平共存。","co (共)","co:共同|exist:存在"],
-  ["reunion","n.","團圓；同學會","We planned a family reunion for Sunday.","我們計畫週日辦一場家庭聚會。","re / uni","re:再次|uni:合為一"],
-  ["rebuild","v.","重建","Rebuild the site after editing the words.","改完單字後重新建置網站。","re (再)","re:再次|build:建造"],
-  ["misunderstand","v.","誤解","Listen closely so you do not misunderstand.","仔細聽才不會誤解意思。","mis (錯)","mis:錯誤|understand:理解"],
-  ["mislead","v.","誤導","Clickbait titles can easily mislead readers.","標題黨很容易誤導讀者。","mis (錯)","mis:錯誤|lead:引導"],
-  ["disagree","v.","不同意","It is okay to politely disagree.","禮貌地表達不同意見沒關係。","dis (反)","dis:不|agree:同意"],
-  ["disappear","v.","消失","The loading spinner will disappear soon.","載入圈圈很快就會消失。","dis (反)","dis:不|appear:出現"],
-  ["impossible","adj.","不可能的","Nothing is impossible with steady practice.","只要持續練習，沒有什麼不可能。","im (不)","im:不|possible:可能"],
-  ["impatient","adj.","沒耐心的","Wait calmly without getting impatient.","保持冷靜等待，不要沒耐心。","im (不)","im:不|patient:有耐心"],
-  ["invisible","adj.","看不見的","Wi-Fi signals are invisible to the eye.","Wi-Fi 訊號是肉眼看不見的。","in / vis","in:不|vis:看|ible:可"],
-  ["incorrect","adj.","不正確的","Review any incorrect answers right away.","立刻複習答錯的題目。","in (不)","in:不|correct:正確"],
-  ["irregular","adj.","不規則的","Practice irregular verbs every weekend.","每個週末練習不規則動詞。","ir (不)","ir:不|regular:規則"],
-  ["illegal","adj.","非法的","Downloading pirated movies is illegal.","下載盜版電影是違法的。","il (不)","il:不|legal:合法"],
-  ["endless","adj.","無盡的","Curiosity unlocks endless learning paths.","好奇心開啟無止盡的學習之路。","-less (無)","end:結束|less:沒有"],
-  ["careless","adj.","粗心的","Check carefully to avoid careless mistakes.","仔細檢查避免粗心犯錯。","-less (無)","care:小心|less:沒有"],
-  ["helpful","adj.","有幫助的","Visual hints are super helpful for beginners.","視覺提示對初學者非常有幫助。","-ful (滿)","help:幫助|ful:充滿"],
-  ["colorful","adj.","色彩繽紛的","Colorful icons make the app lively.","繽紛的圖示讓 App 更有活力。","-ful (滿)","color:色彩|ful:充滿"],
-  ["creative","adj.","有創意的","Think of a creative channel slogan.","想一個有創意的頻道標語吧。","-ive (具)","create:創造|ive:傾向"],
-  ["active","adj.","活躍的；主動的","Active recall beats passive reading.","主動回憶比被動閱讀更有效。","-ive (具)","act:行動|ive:傾向"],
-  ["flexible","adj.","彈性的；靈活的","Web apps offer a flexible study schedule.","網頁 App 提供彈性的學習時間。","-ible (可)","flex:彎曲|ible:可"],
-  ["reliable","adj.","可靠的","Save progress in a reliable cloud database.","把進度存進可靠的雲端資料庫。","-able (可)","rely:依賴|able:可"],
-  ["simplify","v.","簡化","Simplify complex grammar into clear patterns.","把複雜文法簡化成清楚句型。","-ify (使)","simple:簡單|ify:使成為"],
-  ["clarify","v.","澄清；說明白","Examples help clarify the exact meaning.","例句有助於釐清確切含義。","-ify (使)","clar:清楚|ify:使"],
-  ["memorize","v.","記憶；背誦","Do not memorize blindly without context.","不要脫離情境盲目死背。","-ize (使)","memory:記憶|ize:使"],
-  ["optimize","v.","最佳化","Optimize image sizes for mobile users.","為手機用戶最佳化圖片大小。","-ize (使)","optim:最佳|ize:使"],
-  ["freedom","n.","自由","Financial planning brings long-term freedom.","財務規劃帶來長遠的自由。","-dom (領域)","free:自由|dom:狀態"],
-  ["wisdom","n.","智慧","Experience brings practical wisdom.","經驗帶來實用的智慧。","-dom (狀態)","wise:明智|dom:狀態"],
-  ["friendship","n.","友誼","True friendship lasts across distances.","真正的友誼能跨越距離長存。","-ship (關係)","friend:朋友|ship:關係"],
-  ["leadership","n.","領導力","Good leadership inspires the whole team.","好的領導力能鼓舞整個團隊。","-ship (能力)","leader:領導者|ship:能力"]
+  [
+    "invert",
+    "v.",
+    "使顛倒",
+    "If you invert the cup, the water falls out.",
+    "把杯子倒過來水就會流出來。",
+    "vert (轉)",
+    "in:向內|vert:轉"
+  ],
+  [
+    "divert",
+    "v.",
+    "使轉向；轉移",
+    "Police diverted traffic away from the bridge.",
+    "警方將車流引導遠離橋樑。",
+    "vert (轉)",
+    "di:離開|vert:轉"
+  ],
+  [
+    "revert",
+    "v.",
+    "恢復；重回",
+    "Settings revert to default after reboot.",
+    "重啟後設定會恢復預設。",
+    "vert (轉)",
+    "re:往回|vert:轉"
+  ],
+  [
+    "convert",
+    "v.",
+    "轉換；改變",
+    "This tool converts PDF files into images.",
+    "這工具能把 PDF 轉成圖片。",
+    "vert (轉)",
+    "con:完全|vert:轉"
+  ],
+  [
+    "advertise",
+    "v.",
+    "登廣告；宣傳",
+    "They advertise new courses on social media.",
+    "他們在社群媒體宣傳新課程。",
+    "vert (轉)",
+    "ad:朝向|vert:轉"
+  ],
+  [
+    "versatile",
+    "adj.",
+    "多才多藝的；多用途的",
+    "She is a versatile designer and coder.",
+    "她是位全能的設計師與工程師。",
+    "vert (轉)",
+    "vers:轉|atile:易於"
+  ],
+  [
+    "reverse",
+    "v./adj.",
+    "反轉；倒車",
+    "Please reverse the car carefully.",
+    "請小心倒車。",
+    "vert (轉)",
+    "re:往回|verse:轉"
+  ],
+  [
+    "diverse",
+    "adj.",
+    "多樣化的",
+    "Our team comes from diverse backgrounds.",
+    "我們團隊來自多元背景。",
+    "vert (轉)",
+    "di:分開|verse:轉"
+  ],
+  [
+    "precede",
+    "v.",
+    "先於；走在前面",
+    "A short speech will precede the ceremony.",
+    "典禮前會有一段簡短致詞。",
+    "cede (走)",
+    "pre:在前|cede:走"
+  ],
+  [
+    "recede",
+    "v.",
+    "後退；消退",
+    "The floodwaters began to recede at noon.",
+    "洪水在中午開始退去。",
+    "cede (走)",
+    "re:往回|cede:走"
+  ],
+  [
+    "secede",
+    "v.",
+    "退出；脫離",
+    "Two regions voted to secede from the alliance.",
+    "兩個地區投票決定退出聯盟。",
+    "cede (走)",
+    "se:分開|cede:走"
+  ],
+  [
+    "concede",
+    "v.",
+    "讓步；承認",
+    "He refused to concede defeat easily.",
+    "他不願輕易認輸。",
+    "cede (走)",
+    "con:完全|cede:讓"
+  ],
+  [
+    "proceed",
+    "v.",
+    "繼續前進；著手",
+    "Let us proceed to the next agenda item.",
+    "我們繼續進行下一個議程。",
+    "cede (走)",
+    "pro:向前|ceed:走"
+  ],
+  [
+    "exceed",
+    "v.",
+    "超越；超過",
+    "Your progress will exceed expectations.",
+    "你的進步會超出預期。",
+    "cede (走)",
+    "ex:超出|ceed:走"
+  ],
+  [
+    "succeed",
+    "v.",
+    "成功；繼承",
+    "Hard work helps you succeed over time.",
+    "長期努力能幫助你成功。",
+    "cede (走)",
+    "suc:在後|ceed:走"
+  ],
+  [
+    "access",
+    "n./v.",
+    "存取；進入權",
+    "Students have free access to the library.",
+    "學生可以免費使用圖書館。",
+    "cede (走)",
+    "ac:朝向|cess:走"
+  ],
+  [
+    "export",
+    "v./n.",
+    "出口；匯出",
+    "Taiwan exports chips across the globe.",
+    "台灣將晶片出口到世界各地。",
+    "ex- / port",
+    "ex:向外|port:搬運"
+  ],
+  [
+    "import",
+    "v./n.",
+    "進口；匯入",
+    "We import fresh fruit from local farms.",
+    "我們從各地農場進口新鮮水果。",
+    "port (搬運)",
+    "im:向內|port:搬運"
+  ],
+  [
+    "transport",
+    "v./n.",
+    "運輸；交通工具",
+    "Trains transport thousands of commuters daily.",
+    "火車每天運送成千上萬的通勤族。",
+    "trans- / port",
+    "trans:跨越|port:搬運"
+  ],
+  [
+    "portable",
+    "adj.",
+    "可攜帶的；輕便的",
+    "A portable charger is essential for travel.",
+    "行動電源是旅行必備品。",
+    "port (搬運)",
+    "port:拿|able:可"
+  ],
+  [
+    "support",
+    "v./n.",
+    "支持；支撐",
+    "Thank you for your support on this project.",
+    "感謝你對這個專案的支持。",
+    "port (搬運)",
+    "sup:在下方|port:支撐"
+  ],
+  [
+    "report",
+    "n./v.",
+    "報告；報導",
+    "Please submit the weekly report by Friday.",
+    "請在週五前提交週報。",
+    "port (搬運)",
+    "re:帶回|port:帶"
+  ],
+  [
+    "exclude",
+    "v.",
+    "排除；不包括",
+    "The price excludes tax and shipping.",
+    "這個價格不包含稅金與運費。",
+    "ex- (向外)",
+    "ex:向外|clude:關閉"
+  ],
+  [
+    "include",
+    "v.",
+    "包含；包括",
+    "Breakfast is included in the room rate.",
+    "房價已經包含早餐。",
+    "clud (關閉)",
+    "in:向內|clude:關"
+  ],
+  [
+    "conclude",
+    "v.",
+    "總結；推斷",
+    "Let us conclude the meeting with action items.",
+    "我們用待辦事項來總結會議吧。",
+    "clud (關閉)",
+    "con:完全|clude:結束"
+  ],
+  [
+    "exit",
+    "v./n.",
+    "離開；出口",
+    "Use the nearest exit in case of fire.",
+    "發生火災時請走最近的出口。",
+    "ex- (向外)",
+    "ex:向外|it:走"
+  ],
+  [
+    "expose",
+    "v.",
+    "暴露；揭露",
+    "The article exposed hidden security flaws.",
+    "這篇文章揭露了隱藏的資安漏洞。",
+    "ex- / pos",
+    "ex:向外|pose:放"
+  ],
+  [
+    "compose",
+    "v.",
+    "組成；創作",
+    "She loves to compose gentle piano music.",
+    "她喜歡創作輕柔的鋼琴曲。",
+    "pos (放)",
+    "com:一起|pose:放"
+  ],
+  [
+    "propose",
+    "v.",
+    "提議；求婚",
+    "I propose we test the prototype tomorrow.",
+    "我提議明天測試原型。",
+    "pos (放)",
+    "pro:向前|pose:放"
+  ],
+  [
+    "deposit",
+    "n./v.",
+    "存款；押金",
+    "You need to pay a security deposit first.",
+    "你需要先付一筆押金。",
+    "pos (放)",
+    "de:向下|posit:放"
+  ],
+  [
+    "postpone",
+    "v.",
+    "延期；推遲",
+    "We decided to postpone the outdoor picnic.",
+    "我們決定把戶外野餐延期。",
+    "pon (放)",
+    "post:在後|pone:放"
+  ],
+  [
+    "subway",
+    "n.",
+    "地鐵；地下道",
+    "Taking the subway saves time in traffic.",
+    "塞車時搭地鐵比較省時間。",
+    "sub- (下)",
+    "sub:在下方|way:路"
+  ],
+  [
+    "submarine",
+    "n.",
+    "潛水艇",
+    "The submarine dove beneath the icy waves.",
+    "潛水艇潛入冰冷的海浪之下。",
+    "sub- (下)",
+    "sub:在下方|marine:海"
+  ],
+  [
+    "submerge",
+    "v.",
+    "淹沒；潛入",
+    "Heavy rains may submerge low streets.",
+    "大雨可能會淹沒低窪街道。",
+    "sub- (下)",
+    "sub:向下|merge:沉"
+  ],
+  [
+    "subtitle",
+    "n.",
+    "字幕；副標題",
+    "English subtitles improve listening skills.",
+    "英文字幕有助於提升聽力。",
+    "sub- (下)",
+    "sub:在下方|title:標題"
+  ],
+  [
+    "submit",
+    "v.",
+    "提交；屈服",
+    "Submit your application before midnight.",
+    "請在午夜前提交申請。",
+    "sub- / mit",
+    "sub:向下|mit:送"
+  ],
+  [
+    "subscribe",
+    "v.",
+    "訂閱；贊成",
+    "Subscribe to get weekly study tips.",
+    "訂閱即可獲得每週學習技巧。",
+    "sub- / scrib",
+    "sub:在下方|scribe:寫"
+  ],
+  [
+    "transfer",
+    "v./n.",
+    "轉移；轉乘；轉帳",
+    "Transfer to the red line at Central Station.",
+    "在中央車站轉乘紅線。",
+    "trans- (跨)",
+    "trans:跨越|fer:帶"
+  ],
+  [
+    "translate",
+    "v.",
+    "翻譯",
+    "Can you translate this sign for me?",
+    "你可以幫我翻譯這個標誌嗎？",
+    "trans- (跨)",
+    "trans:跨越|late:搬"
+  ],
+  [
+    "transmit",
+    "v.",
+    "傳送；傳播",
+    "Satellites transmit data in milliseconds.",
+    "衛星幾毫秒內就能傳送資料。",
+    "trans- / mit",
+    "trans:跨越|mit:送"
+  ],
+  [
+    "transform",
+    "v.",
+    "徹底改變；變形",
+    "AI tools can transform how we study.",
+    "AI 工具能改變我們學習的方式。",
+    "trans- / form",
+    "trans:跨越|form:形狀"
+  ],
+  [
+    "transparent",
+    "adj.",
+    "透明的；坦誠的",
+    "Keep the pricing clear and transparent.",
+    "保持價格清楚透明。",
+    "trans- (跨)",
+    "trans:穿透|par:看見"
+  ],
+  [
+    "inspect",
+    "v.",
+    "檢查；視察",
+    "Engineers inspect the bridge every year.",
+    "工程師每年都會檢查這座橋。",
+    "spect (看)",
+    "in:向內|spect:看"
+  ],
+  [
+    "respect",
+    "n./v.",
+    "尊重；尊敬",
+    "Respect each other's opinions during debate.",
+    "討論時請尊重彼此的意見。",
+    "spect (看)",
+    "re:回頭|spect:看"
+  ],
+  [
+    "expect",
+    "v.",
+    "預期；期待",
+    "We expect sunny weather this weekend.",
+    "我們預期這週末會放晴。",
+    "spect (看)",
+    "ex:向外|spect:看"
+  ],
+  [
+    "prospect",
+    "n.",
+    "前景；可能性",
+    "The startup has bright career prospects.",
+    "這家新創前景看俏。",
+    "spect (看)",
+    "pro:向前|spect:看"
+  ],
+  [
+    "perspective",
+    "n.",
+    "觀點；透視法",
+    "Try viewing the problem from a new perspective.",
+    "試著從新角度看這個問題。",
+    "spect (看)",
+    "per:穿透|spect:看"
+  ],
+  [
+    "spectator",
+    "n.",
+    "觀眾；旁觀者",
+    "Thousands of spectators cheered in the stadium.",
+    "數千名觀眾在體育場歡呼。",
+    "spect (看)",
+    "spect:看|ator:人"
+  ],
+  [
+    "conduct",
+    "v./n.",
+    "引導；執行；行為",
+    "We will conduct a short survey today.",
+    "我們今天會進行一項簡短調查。",
+    "duct (引導)",
+    "con:一起|duct:引導"
+  ],
+  [
+    "introduce",
+    "v.",
+    "介紹；引進",
+    "Let me introduce our new teammate.",
+    "讓我介紹一下我們的新隊友。",
+    "duc (引導)",
+    "intro:向內|duce:引導"
+  ],
+  [
+    "produce",
+    "v./n.",
+    "生產；農產品",
+    "This factory produces electric bikes.",
+    "這家工廠生產電動自行車。",
+    "duc (引導)",
+    "pro:向前|duce:引導"
+  ],
+  [
+    "reduce",
+    "v.",
+    "減少；降低",
+    "Reusable bags help reduce plastic waste.",
+    "環保袋能減少塑膠垃圾。",
+    "duc (引導)",
+    "re:往回|duce:拉"
+  ],
+  [
+    "deduct",
+    "v.",
+    "扣除；推論",
+    "Tax will be deducted from the total pay.",
+    "稅金會從總薪資中扣除。",
+    "duct (引導)",
+    "de:向下|duct:引"
+  ],
+  [
+    "educate",
+    "v.",
+    "教育；培養",
+    "Games can educate kids in a fun way.",
+    "遊戲可以用有趣的方式教育孩子。",
+    "duc (引導)",
+    "e:出來|duc:引導"
+  ],
+  [
+    "attract",
+    "v.",
+    "吸引",
+    "Bright animations attract young learners.",
+    "明亮的動畫能吸引年輕學習者。",
+    "tract (拉)",
+    "at:朝向|tract:拉"
+  ],
+  [
+    "extract",
+    "v./n.",
+    "提取；摘錄",
+    "Extract the zip folder before running it.",
+    "執行前請先解壓縮資料夾。",
+    "tract (拉)",
+    "ex:向外|tract:拉"
+  ],
+  [
+    "distract",
+    "v.",
+    "使分心",
+    "Loud notifications distract you from study.",
+    "吵鬧的通知會讓你讀書分心。",
+    "tract (拉)",
+    "dis:分開|tract:拉"
+  ],
+  [
+    "contract",
+    "n./v.",
+    "合約；收縮",
+    "Read the rental contract carefully before signing.",
+    "簽約前請仔細閱讀租賃合約。",
+    "tract (拉)",
+    "con:一起|tract:拉"
+  ],
+  [
+    "abstract",
+    "adj./n.",
+    "抽象的；摘要",
+    "Keep the summary clear, not too abstract.",
+    "摘要要清楚，不要太抽象。",
+    "tract (拉)",
+    "abs:離開|tract:拉"
+  ],
+  [
+    "compress",
+    "v.",
+    "壓縮",
+    "Compress large images to speed up loading.",
+    "壓縮大圖片可以加快網頁載入。",
+    "press (壓)",
+    "com:一起|press:壓"
+  ],
+  [
+    "express",
+    "v./adj.",
+    "表達；特快的",
+    "Words cannot express how grateful I am.",
+    "言語無法表達我的感激之情。",
+    "press (壓)",
+    "ex:向外|press:擠出"
+  ],
+  [
+    "impress",
+    "v.",
+    "留下深刻印象",
+    "Her fluent English impressed the interviewer.",
+    "她流利的英文讓面試官印象深刻。",
+    "press (壓)",
+    "im:向內|press:壓印"
+  ],
+  [
+    "depress",
+    "v.",
+    "使沮喪；按下",
+    "Dark winter days can depress your mood.",
+    "陰暗的冬天有時讓人心情低落。",
+    "press (壓)",
+    "de:向下|press:壓"
+  ],
+  [
+    "pressure",
+    "n.",
+    "壓力；氣壓",
+    "Take a deep breath under work pressure.",
+    "工作壓力大時先深呼吸一下。",
+    "press (壓)",
+    "press:壓|ure:名詞"
+  ],
+  [
+    "describe",
+    "v.",
+    "描述；形容",
+    "Describe what you see in the picture.",
+    "描述你在圖片中看到的東西。",
+    "scrib (寫)",
+    "de:向下|scribe:寫"
+  ],
+  [
+    "prescribe",
+    "v.",
+    "開處方；規定",
+    "The doctor prescribed medicine for my cough.",
+    "醫生開了治咳嗽的藥。",
+    "scrib (寫)",
+    "pre:預先|scribe:寫"
+  ],
+  [
+    "script",
+    "n.",
+    "劇本；腳本",
+    "Write a clean video script before recording.",
+    "錄影前先寫一份簡潔的影片腳本。",
+    "script (寫)",
+    "script:寫"
+  ],
+  [
+    "manuscript",
+    "n.",
+    "手稿；原稿",
+    "The author sent the manuscript to the editor.",
+    "作者把書稿寄給編輯。",
+    "script (寫)",
+    "manu:手|script:寫"
+  ],
+  [
+    "construct",
+    "v.",
+    "建造；建構",
+    "Workers will construct a new park here.",
+    "工人將在這裡建造一座新公園。",
+    "struct (建)",
+    "con:一起|struct:建"
+  ],
+  [
+    "instruct",
+    "v.",
+    "指導；指示",
+    "The app instructs you step by step.",
+    "這個 App 會一步步指導你。",
+    "struct (建)",
+    "in:向內|struct:建立"
+  ],
+  [
+    "destruct",
+    "v.",
+    "破壞；毀壞",
+    "Do not let fear destruct your confidence.",
+    "別讓恐懼摧毀你的自信。",
+    "struct (建)",
+    "de:向下|struct:拆毀"
+  ],
+  [
+    "structure",
+    "n.",
+    "結構；建築物",
+    "Understanding word structure makes reading easier.",
+    "懂字根結構會讓閱讀變輕鬆。",
+    "struct (建)",
+    "struct:建|ure:名詞"
+  ],
+  [
+    "infrastructure",
+    "n.",
+    "基礎設施",
+    "Good internet infrastructure helps remote work.",
+    "良好的網路基建有助於遠距工作。",
+    "struct (建)",
+    "infra:在下方|struct:建設"
+  ],
+  [
+    "admit",
+    "v.",
+    "承認；准許進入",
+    "He was brave enough to admit his mistake.",
+    "他很勇敢承認自己的錯誤。",
+    "mit (送)",
+    "ad:朝向|mit:送"
+  ],
+  [
+    "emit",
+    "v.",
+    "發出；排放",
+    "Electric cars emit zero tailpipe exhaust.",
+    "電動車零排氣排放。",
+    "mit (送)",
+    "e:向外|mit:送"
+  ],
+  [
+    "omit",
+    "v.",
+    "省略；遺漏",
+    "Do not omit any important details.",
+    "別遺漏任何重要細節。",
+    "mit (送)",
+    "o:離開|mit:放過"
+  ],
+  [
+    "permit",
+    "v./n.",
+    "允許；許可證",
+    "Parking is not permitted in this zone.",
+    "此區域禁止停車。",
+    "mit (送)",
+    "per:穿透|mit:送"
+  ],
+  [
+    "mission",
+    "n.",
+    "任務；使命",
+    "Our mission is making vocabulary fun.",
+    "我們的使命是讓背單字變有趣。",
+    "miss (送)",
+    "miss:派遣|ion:名詞"
+  ],
+  [
+    "dismiss",
+    "v.",
+    "解散；駁回",
+    "The manager dismissed the early rumor.",
+    "經理駁回了早先的謠言。",
+    "miss (送)",
+    "dis:分開|miss:送走"
+  ],
+  [
+    "visible",
+    "adj.",
+    "看得見的",
+    "The mountain peak is visible on clear days.",
+    "晴天時看得到山頂。",
+    "vis (看)",
+    "vis:看|ible:可"
+  ],
+  [
+    "vision",
+    "n.",
+    "視力；遠見",
+    "Good leaders share a clear vision.",
+    "好領導者擁有清晰的願景。",
+    "vis (看)",
+    "vis:看|ion:名詞"
+  ],
+  [
+    "revise",
+    "v.",
+    "修訂；複習",
+    "Always revise your essay before submitting.",
+    "交作業前要再修訂一次文章。",
+    "vis (看)",
+    "re:再次|vise:看"
+  ],
+  [
+    "supervise",
+    "v.",
+    "監督；管理",
+    "She supervises a team of ten designers.",
+    "她帶領一個十人的設計師團隊。",
+    "vis (看)",
+    "super:在上方|vise:看"
+  ],
+  [
+    "provide",
+    "v.",
+    "提供；供應",
+    "We provide free audio for every word.",
+    "我們為每個單字提供免費發音。",
+    "vid (看)",
+    "pro:提前|vide:看顧"
+  ],
+  [
+    "evidence",
+    "n.",
+    "證據；跡象",
+    "There is clear evidence of steady progress.",
+    "有明顯證據顯示穩定進步。",
+    "vid (看)",
+    "e:出來|vid:看見"
+  ],
+  [
+    "audio",
+    "n./adj.",
+    "音訊；聲音的",
+    "Tap the button to play the audio clip.",
+    "點擊按鈕播放語音片段。",
+    "aud (聽)",
+    "aud:聽|io:名詞"
+  ],
+  [
+    "audience",
+    "n.",
+    "觀眾；聽眾",
+    "Short videos engage a global audience.",
+    "短影音吸引全球觀眾。",
+    "aud (聽)",
+    "aud:聽|ience:群體"
+  ],
+  [
+    "audible",
+    "adj.",
+    "聽得見的",
+    "Speak loudly so your voice is audible.",
+    "說話大聲一點讓大家聽得見。",
+    "aud (聽)",
+    "aud:聽|ible:可"
+  ],
+  [
+    "credit",
+    "n./v.",
+    "信用；學分；讚譽",
+    "Pay by credit card or mobile wallet.",
+    "可用信用卡或行動支付結帳。",
+    "cred (信)",
+    "cred:相信|it:名詞"
+  ],
+  [
+    "incredible",
+    "adj.",
+    "難以置信的；極好的",
+    "The animation looks incredible on mobile!",
+    "這動畫在手機上看太棒了！",
+    "cred (信)",
+    "in:不|cred:信|ible:可"
+  ],
+  [
+    "credential",
+    "n.",
+    "憑證；證書",
+    "Save your login credentials securely.",
+    "妥善保存你的登入憑證。",
+    "cred (信)",
+    "cred:信|ential:憑證"
+  ],
+  [
+    "interrupt",
+    "v.",
+    "打斷；中斷",
+    "Please do not interrupt while others speak.",
+    "別人說話時請勿插嘴打斷。",
+    "rupt (破)",
+    "inter:在中間|rupt:打斷"
+  ],
+  [
+    "erupt",
+    "v.",
+    "爆發；噴發",
+    "A volcano can erupt with little warning.",
+    "火山可能在幾乎無預警下噴發。",
+    "rupt (破)",
+    "e:向外|rupt:爆破"
+  ],
+  [
+    "bankrupt",
+    "adj.",
+    "破產的",
+    "Poor planning made the shop go bankrupt.",
+    "規劃不良讓那家店倒閉破產。",
+    "rupt (破)",
+    "bank:銀行|rupt:破"
+  ],
+  [
+    "corrupt",
+    "adj./v.",
+    "貪腐的；損壞",
+    "Corrupt files cannot be opened properly.",
+    "損壞的檔案無法正常開啟。",
+    "rupt (破)",
+    "cor:完全|rupt:壞"
+  ],
+  [
+    "predict",
+    "v.",
+    "預測；預言",
+    "No one can predict the future with certainty.",
+    "沒人能百分百預測未來。",
+    "dict (說)",
+    "pre:預先|dict:說"
+  ],
+  [
+    "dictate",
+    "v.",
+    "口述；支配",
+    "Speak slowly when you dictate notes.",
+    "口述筆記時請說慢一點。",
+    "dict (說)",
+    "dict:說|ate:動詞"
+  ],
+  [
+    "contradict",
+    "v.",
+    "反駁；與…矛盾",
+    "His actions contradict his earlier promise.",
+    "他的行為與先前的承諾矛盾。",
+    "dict (說)",
+    "contra:相反|dict:說"
+  ],
+  [
+    "verdict",
+    "n.",
+    "裁決；定論",
+    "The jury reached a unanimous verdict.",
+    "陪審團達成了無異議裁決。",
+    "dict (說)",
+    "ver:真實|dict:說"
+  ],
+  [
+    "reform",
+    "v./n.",
+    "改革；改善",
+    "Education reform takes patience and effort.",
+    "教育改革需要耐心與努力。",
+    "form (形)",
+    "re:再次|form:塑造"
+  ],
+  [
+    "inform",
+    "v.",
+    "通知；告知",
+    "Please inform me if the schedule changes.",
+    "時程若有變動請通知我。",
+    "form (形)",
+    "in:向內|form:成形"
+  ],
+  [
+    "perform",
+    "v.",
+    "表演；執行",
+    "The app performs smoothly on older phones.",
+    "這 App 在舊手機上依然流暢執行。",
+    "form (形)",
+    "per:徹底|form:完成"
+  ],
+  [
+    "uniform",
+    "n./adj.",
+    "制服；一致的",
+    "Students wear a neat blue uniform.",
+    "學生穿著整齊的藍色制服。",
+    "form (形)",
+    "uni:單一|form:樣式"
+  ],
+  [
+    "depend",
+    "v.",
+    "依賴；視情況而定",
+    "Success depends on daily practice.",
+    "成功取決於每天練習。",
+    "pend (掛)",
+    "de:向下|pend:垂掛"
+  ],
+  [
+    "suspend",
+    "v.",
+    "暫停；懸掛",
+    "We decided to suspend the service tonight.",
+    "我們決定今晚暫停服務維護。",
+    "pend (掛)",
+    "sus:在下方|pend:掛"
+  ],
+  [
+    "independent",
+    "adj.",
+    "獨立的；自主的",
+    "She is an independent content creator.",
+    "她是位獨立內容創作者。",
+    "pend (掛)",
+    "in:不|de:下|pend:靠"
+  ],
+  [
+    "accept",
+    "v.",
+    "接受；認可",
+    "Accept the challenge and earn stars!",
+    "接受挑戰並贏得星星吧！",
+    "cept (拿)",
+    "ac:朝向|cept:拿"
+  ],
+  [
+    "concept",
+    "n.",
+    "概念；觀念",
+    "Animations explain abstract concepts clearly.",
+    "動畫能把抽象概念講得很清楚。",
+    "cept (拿)",
+    "con:一起|cept:抓"
+  ],
+  [
+    "except",
+    "prep.",
+    "除了…之外",
+    "The shop opens daily except Sundays.",
+    "這家店除了週日以外每天營業。",
+    "cept (拿)",
+    "ex:向外|cept:拿出"
+  ],
+  [
+    "capture",
+    "v./n.",
+    "捕捉；擷取",
+    "Capture a screenshot of your high score.",
+    "把你的高分畫面截圖下來吧。",
+    "cap (抓)",
+    "capt:抓|ure:動作"
+  ],
+  [
+    "factory",
+    "n.",
+    "工廠",
+    "The factory switched to solar energy.",
+    "這座工廠改用太陽能發電。",
+    "fact (做)",
+    "fact:製造|ory:場所"
+  ],
+  [
+    "manufacture",
+    "v./n.",
+    "製造；生產",
+    "They manufacture eco-friendly water bottles.",
+    "他們製造環保水壺。",
+    "fact (做)",
+    "manu:手|fact:做"
+  ],
+  [
+    "benefit",
+    "n./v.",
+    "益處；受益",
+    "Learners benefit from spaced repetition.",
+    "學習者能從間隔重複中受益。",
+    "bene / fit",
+    "bene:好|fit:做"
+  ],
+  [
+    "efficient",
+    "adj.",
+    "有效率的",
+    "Root study is an efficient memory method.",
+    "詞根學習是高效率的記憶法。",
+    "fic (做)",
+    "ef:出來|fic:做"
+  ],
+  [
+    "prefer",
+    "v.",
+    "偏好；更喜歡",
+    "Do you prefer audio quizzes or puzzles?",
+    "你比較喜歡聽力測驗還是拼圖題？",
+    "fer (帶)",
+    "pre:在先|fer:拿"
+  ],
+  [
+    "refer",
+    "v.",
+    "參考；提到",
+    "Refer to the dictionary tab anytime.",
+    "隨時可以參考單字圖鑑分頁。",
+    "fer (帶)",
+    "re:回頭|fer:帶"
+  ],
+  [
+    "offer",
+    "v./n.",
+    "提供；錄取通知",
+    "We offer free daily practice rounds.",
+    "我們提供免費的每日練習關卡。",
+    "fer (帶)",
+    "of:朝向|fer:帶來"
+  ],
+  [
+    "suffer",
+    "v.",
+    "遭受；忍受",
+    "Do not suffer from boring rote memorization.",
+    "別再忍受枯燥的死記硬背了。",
+    "fer (帶)",
+    "suf:在下方|fer:承受"
+  ],
+  [
+    "conference",
+    "n.",
+    "大型會議；研討會",
+    "She gave a talk at the tech conference.",
+    "她在科技研討會上發表了演講。",
+    "fer (帶)",
+    "con:一起|fer:帶來"
+  ],
+  [
+    "inject",
+    "v.",
+    "注射；注入",
+    "Music injects energy into the lesson.",
+    "音樂為課程注入了活力。",
+    "ject (投擲)",
+    "in:向內|ject:投"
+  ],
+  [
+    "project",
+    "n./v.",
+    "專案；投射",
+    "We built this project in a week.",
+    "我們在一週內做出了這個專案。",
+    "ject (投擲)",
+    "pro:向前|ject:投"
+  ],
+  [
+    "reject",
+    "v.",
+    "拒絕；退回",
+    "Never be afraid to learn after rejection.",
+    "別害怕在被拒絕後繼續學習。",
+    "ject (投擲)",
+    "re:往回|ject:丟"
+  ],
+  [
+    "subject",
+    "n./adj.",
+    "主題；科目；受試者",
+    "English is her favorite school subject.",
+    "英文是她最喜歡的學校科目。",
+    "ject (投擲)",
+    "sub:在下方|ject:放置"
+  ],
+  [
+    "object",
+    "n./v.",
+    "物體；目標；反對",
+    "Tap any object in the store scene.",
+    "點擊商店場景裡的任何物品。",
+    "ject (投擲)",
+    "ob:面對|ject:擺放"
+  ],
+  [
+    "promote",
+    "v.",
+    "促進；升遷；推廣",
+    "Promote your channel with short videos.",
+    "用短影音來推廣你的頻道。",
+    "mot (動)",
+    "pro:向前|mote:移動"
+  ],
+  [
+    "remote",
+    "adj.",
+    "遙遠的；遠端的",
+    "Remote work lets us live anywhere.",
+    "遠距工作讓我們能住在任何地方。",
+    "mot (動)",
+    "re:向後|mote:移"
+  ],
+  [
+    "emotion",
+    "n.",
+    "情緒；情感",
+    "Cute expressions show clear emotion.",
+    "可愛的表情傳達出清楚的情緒。",
+    "mot (動)",
+    "e:出來|mot:波動"
+  ],
+  [
+    "motivate",
+    "v.",
+    "激勵；驅動",
+    "Game coins motivate students to keep going.",
+    "遊戲金幣能激勵學生繼續學習。",
+    "mot (動)",
+    "mot:動|ivate:使"
+  ],
+  [
+    "momentum",
+    "n.",
+    "動力；動能",
+    "Keep your daily study momentum alive!",
+    "保持你每天學習的衝勁！",
+    "mot (動)",
+    "mot:動|mentum:名詞"
+  ],
+  [
+    "compel",
+    "v.",
+    "強迫；迫使",
+    "Curiosity compelled him to click the link.",
+    "好奇心驅使他點開了連結。",
+    "pel (推)",
+    "com:完全|pel:推"
+  ],
+  [
+    "repel",
+    "v.",
+    "擊退；排斥",
+    "Two north poles repel each other.",
+    "磁鐵的兩個北極會互相排斥。",
+    "pel (推)",
+    "re:往回|pel:推"
+  ],
+  [
+    "propel",
+    "v.",
+    "推進；驅動",
+    "Wind propellers propel the small boat.",
+    "風力螺旋槳推進這艘小船。",
+    "pel (推)",
+    "pro:向前|pel:推"
+  ],
+  [
+    "impulse",
+    "n.",
+    "衝動；脈衝",
+    "Think twice before making an impulse buy.",
+    "衝動購物前先三思而後行。",
+    "puls (推)",
+    "im:向內|pulse:推"
+  ],
+  [
+    "contain",
+    "v.",
+    "包含；容納",
+    "Each pack contains two hundred useful words.",
+    "每個主題包收錄兩百個實用單字。",
+    "tain (握)",
+    "con:一起|tain:裝"
+  ],
+  [
+    "maintain",
+    "v.",
+    "維持；保養",
+    "Maintain your streak by answering one quiz.",
+    "每天答一題就能維持連勝紀錄。",
+    "tain (握)",
+    "main:手|tain:握住"
+  ],
+  [
+    "obtain",
+    "v.",
+    "獲得；取得",
+    "Obtain stars by scoring over seventy percent.",
+    "正確率超過七成就能獲得星星。",
+    "tain (握)",
+    "ob:朝向|tain:拿"
+  ],
+  [
+    "retain",
+    "v.",
+    "保留；記住",
+    "Visual cues help you retain new words.",
+    "視覺線索能幫你牢記新單字。",
+    "tain (握)",
+    "re:向後|tain:留住"
+  ],
+  [
+    "sustain",
+    "v.",
+    "維持；支撐",
+    "Clean energy helps sustain our planet.",
+    "乾淨能源有助於永續保護地球。",
+    "tain (握)",
+    "sus:在下方|tain:撐住"
+  ],
+  [
+    "prevent",
+    "v.",
+    "預防；阻止",
+    "Wash hands often to prevent catching colds.",
+    "勤洗手能預防感冒。",
+    "vent (來)",
+    "pre:提前|vent:來到"
+  ],
+  [
+    "invent",
+    "v.",
+    "發明；編造",
+    "Who invented the modern smartphone?",
+    "是誰發明了現代智慧型手機？",
+    "vent (來)",
+    "in:進入|vent:來到"
+  ],
+  [
+    "event",
+    "n.",
+    "事件；活動",
+    "The live stream event starts at eight.",
+    "直播活動將在八點開始。",
+    "vent (來)",
+    "e:出來|vent:發生"
+  ],
+  [
+    "adventure",
+    "n.",
+    "冒險；奇遇",
+    "Start your vocabulary adventure today!",
+    "今天就展開你的單字冒險吧！",
+    "vent (來)",
+    "ad:朝向|vent:來到"
+  ],
+  [
+    "convention",
+    "n.",
+    "大會；慣例",
+    "Comic fans gathered at the annual convention.",
+    "動漫迷齊聚在年度大會上。",
+    "vent (來)",
+    "con:一起|vent:來"
+  ],
+  [
+    "vocal",
+    "adj.",
+    "聲音的；直言的",
+    "Take care of your vocal cords before speaking.",
+    "演講前要好好保護聲帶。",
+    "voc (聲音)",
+    "voc:喊|al:形容詞"
+  ],
+  [
+    "vocabulary",
+    "n.",
+    "詞彙；單字量",
+    "Build your vocabulary five minutes a day.",
+    "每天花五分鐘擴充你的單字量。",
+    "voc (聲音)",
+    "voc:詞|abulary:集合"
+  ],
+  [
+    "advocate",
+    "v./n.",
+    "提倡；倡導者",
+    "Teachers advocate active learning habits.",
+    "老師們提倡主動學習的習慣。",
+    "voc (聲音)",
+    "ad:朝向|voc:呼喊"
+  ],
+  [
+    "provoke",
+    "v.",
+    "激起；挑釁",
+    "Good questions provoke deep thinking.",
+    "好問題能激發深度思考。",
+    "voc (聲音)",
+    "pro:向前|voke:喚起"
+  ],
+  [
+    "revoke",
+    "v.",
+    "撤銷；廢除",
+    "The system can revoke an expired token.",
+    "系統會撤銷已過期的憑證。",
+    "voc (聲音)",
+    "re:往回|voke:叫回"
+  ],
+  [
+    "autobiography",
+    "n.",
+    "自傳",
+    "She wrote an inspiring autobiography.",
+    "她寫了一本鼓舞人心的自傳。",
+    "auto / bio",
+    "auto:自己|bio:生命|graph:寫"
+  ],
+  [
+    "photograph",
+    "n./v.",
+    "照片；拍攝",
+    "Take a photograph of the sunset.",
+    "拍一張夕陽的照片吧。",
+    "photo / graph",
+    "photo:光|graph:寫"
+  ],
+  [
+    "telegraph",
+    "n.",
+    "電報",
+    "Telegraphs carried urgent news long ago.",
+    "以前的人靠電報傳遞緊急消息。",
+    "tele / graph",
+    "tele:遠|graph:寫"
+  ],
+  [
+    "telephone",
+    "n.",
+    "電話",
+    "Answer the telephone in the office.",
+    "去接一下辦公室的電話。",
+    "tele / phone",
+    "tele:遠|phone:聲音"
+  ],
+  [
+    "microphone",
+    "n.",
+    "麥克風",
+    "Speak clearly into the microphone.",
+    "對著麥克風清楚地說話。",
+    "micro / phone",
+    "micro:微小|phone:聲音"
+  ],
+  [
+    "microscope",
+    "n.",
+    "顯微鏡",
+    "Students viewed cells under a microscope.",
+    "學生在顯微鏡下觀察細胞。",
+    "micro / scope",
+    "micro:小|scope:看"
+  ],
+  [
+    "telescope",
+    "n.",
+    "望遠鏡",
+    "Watch the stars through a telescope.",
+    "透過望遠鏡觀賞星星。",
+    "tele / scope",
+    "tele:遠|scope:看"
+  ],
+  [
+    "biology",
+    "n.",
+    "生物學",
+    "Biology explains how living things grow.",
+    "生物學解釋生物如何成長。",
+    "bio / logy",
+    "bio:生命|logy:學科"
+  ],
+  [
+    "psychology",
+    "n.",
+    "心理學",
+    "Psychology helps us understand habits.",
+    "心理學幫助我們了解習慣。",
+    "psych / logy",
+    "psych:心靈|logy:學科"
+  ],
+  [
+    "technology",
+    "n.",
+    "科技；技術",
+    "Modern technology makes learning interactive.",
+    "現代科技讓學習變得能互動。",
+    "techno / logy",
+    "techno:技術|logy:學科"
+  ],
+  [
+    "chronological",
+    "adj.",
+    "按時間順序的",
+    "List the events in chronological order.",
+    "請按時間先後順序排列事件。",
+    "chrono (時間)",
+    "chrono:時間|logic:順序"
+  ],
+  [
+    "synchronize",
+    "v.",
+    "同步",
+    "Your audio and slides synchronize smoothly.",
+    "你的音訊與畫面流暢同步。",
+    "chrono (時間)",
+    "syn:一起|chron:時間"
+  ],
+  [
+    "sympathy",
+    "n.",
+    "同情；體諒",
+    "She showed genuine sympathy for her friend.",
+    "她對朋友表達了真誠的同情。",
+    "path (感受)",
+    "sym:一起|pathy:感受"
+  ],
+  [
+    "empathy",
+    "n.",
+    "同理心",
+    "Empathy makes team communication warmer.",
+    "同理心讓團隊溝通更有溫度。",
+    "path (感受)",
+    "em:進入|pathy:感受"
+  ],
+  [
+    "antipathy",
+    "n.",
+    "反感；厭惡",
+    "He felt strong antipathy toward unfair rules.",
+    "他對不公平的規定感到強烈反感。",
+    "path (感受)",
+    "anti:反對|pathy:感覺"
+  ],
+  [
+    "antibiotic",
+    "n.",
+    "抗生素",
+    "Finish the antibiotic course as directed.",
+    "請照指示吃完抗生素療程。",
+    "anti / bio",
+    "anti:對抗|bio:生命"
+  ],
+  [
+    "antivirus",
+    "n.",
+    "防毒軟體",
+    "Update your antivirus software regularly.",
+    "定期更新你的防毒軟體。",
+    "anti (反)",
+    "anti:對抗|virus:病毒"
+  ],
+  [
+    "bicycle",
+    "n.",
+    "腳踏車",
+    "Riding a bicycle is great morning exercise.",
+    "騎腳踏車是很棒的晨間運動。",
+    "bi (二)",
+    "bi:兩個|cycle:輪圈"
+  ],
+  [
+    "recycle",
+    "v.",
+    "回收再利用",
+    "Recycle paper and aluminum cans properly.",
+    "妥善回收紙類與鋁罐。",
+    "re / cycle",
+    "re:再次|cycle:循環"
+  ],
+  [
+    "tricycle",
+    "n.",
+    "三輪車",
+    "The toddler rode a bright red tricycle.",
+    "幼兒騎著一台鮮紅色的三輪車。",
+    "tri (三)",
+    "tri:三個|cycle:輪"
+  ],
+  [
+    "triangle",
+    "n.",
+    "三角形",
+    "Draw a neat triangle on the whiteboard.",
+    "在白板上畫一個整齊的三角形。",
+    "tri (三)",
+    "tri:三|angle:角"
+  ],
+  [
+    "unicorn",
+    "n.",
+    "獨角獸",
+    "The startup grew into a tech unicorn.",
+    "這家新創成長為科技獨角獸。",
+    "uni (一)",
+    "uni:一|corn:角"
+  ],
+  [
+    "unique",
+    "adj.",
+    "獨特的；唯一的",
+    "Make your channel style unique and memorable.",
+    "做出獨特又令人難忘的頻道風格。",
+    "uni (一)",
+    "uni:唯一|que:形容詞"
+  ],
+  [
+    "unify",
+    "v.",
+    "統一；統合",
+    "One JSON file helps unify app and video.",
+    "一份 JSON 檔能統一 App 與影片資料。",
+    "uni (一)",
+    "uni:單一|fy:使"
+  ],
+  [
+    "multilingual",
+    "adj.",
+    "多語的",
+    "Multilingual skills open global doors.",
+    "多語能力為你打開世界的大門。",
+    "multi (多)",
+    "multi:多|lingu:語言"
+  ],
+  [
+    "multimedia",
+    "n.",
+    "多媒體",
+    "Multimedia lessons mix text, art, and sound.",
+    "多媒體課程結合文字、插畫與聲音。",
+    "multi (多)",
+    "multi:多|media:媒體"
+  ],
+  [
+    "multitask",
+    "v.",
+    "多工處理",
+    "It is hard to multitask while studying.",
+    "讀書時很難同時分心做很多事。",
+    "multi (多)",
+    "multi:多|task:任務"
+  ],
+  [
+    "monologue",
+    "n.",
+    "獨白；單口相聲",
+    "The actor practiced his opening monologue.",
+    "演員練習他的開場獨白。",
+    "mono (單)",
+    "mono:單一|logue:說"
+  ],
+  [
+    "dialogue",
+    "n.",
+    "對話",
+    "Practice natural daily dialogue with friends.",
+    "和朋友練習自然的日常對話。",
+    "dia (對/穿)",
+    "dia:彼此|logue:說"
+  ],
+  [
+    "catalog",
+    "n.",
+    "目錄；型錄",
+    "Browse the entire word catalog by theme.",
+    "依主題瀏覽完整的單字目錄。",
+    "log (言/錄)",
+    "cata:向下|log:列舉"
+  ],
+  [
+    "apology",
+    "n.",
+    "道歉",
+    "He sent a sincere apology for the delay.",
+    "他為延誤送出了真誠的道歉。",
+    "log (言)",
+    "apo:離開|logy:言辭"
+  ],
+  [
+    "preface",
+    "n.",
+    "序言；前言",
+    "Read the preface to understand the book.",
+    "讀一下序言來了解這本書。",
+    "pre (前)",
+    "pre:在前|face:說"
+  ],
+  [
+    "preview",
+    "n./v.",
+    "預覽；搶先看",
+    "Preview the animation before exporting.",
+    "匯出前先預覽一下動畫。",
+    "pre (前)",
+    "pre:預先|view:看"
+  ],
+  [
+    "postscript",
+    "n.",
+    "附註 (P.S.)",
+    "She added a warm postscript at the end.",
+    "她在信尾加了一段溫暖的附註。",
+    "post (後)",
+    "post:在後|script:寫"
+  ],
+  [
+    "postwar",
+    "adj.",
+    "戰後的",
+    "The museum displays postwar art pieces.",
+    "博物館展出戰後藝術作品。",
+    "post (後)",
+    "post:在後|war:戰爭"
+  ],
+  [
+    "forehead",
+    "n.",
+    "額頭",
+    "Put your hand on your forehead to check heat.",
+    "把手放在額頭上摸摸看有沒有燙。",
+    "fore (前)",
+    "fore:前面|head:頭"
+  ],
+  [
+    "forecast",
+    "n./v.",
+    "預報；預測",
+    "Check the weather forecast before hiking.",
+    "爬山前先看天氣預報。",
+    "fore (前)",
+    "fore:預先|cast:投測"
+  ],
+  [
+    "overcome",
+    "v.",
+    "克服；戰勝",
+    "Practice helps you overcome stage fright.",
+    "練習能幫你克服怯場。",
+    "over (跨)",
+    "over:越過|come:來"
+  ],
+  [
+    "overflow",
+    "v./n.",
+    "溢出；滿出來",
+    "Do not let the coffee cup overflow.",
+    "別讓咖啡杯滿出來了。",
+    "over (過)",
+    "over:超過|flow:流"
+  ],
+  [
+    "underestimate",
+    "v.",
+    "低估",
+    "Never underestimate daily five-minute habits.",
+    "別低估每天五分鐘習慣的力量。",
+    "under (低)",
+    "under:在下方|estimate:估計"
+  ],
+  [
+    "underline",
+    "v.",
+    "畫底線；強調",
+    "Underline key roots while reading notes.",
+    "讀筆記時把重要詞根畫上底線。",
+    "under (下)",
+    "under:在下方|line:線"
+  ],
+  [
+    "interact",
+    "v.",
+    "互動；交流",
+    "Tap objects to interact with the scene.",
+    "點擊物件與場景互動。",
+    "inter (互)",
+    "inter:互相|act:行動"
+  ],
+  [
+    "international",
+    "adj.",
+    "國際的",
+    "English connects international communities.",
+    "英語連結了國際社群。",
+    "inter (間)",
+    "inter:之間|nation:國家"
+  ],
+  [
+    "cooperate",
+    "v.",
+    "合作；配合",
+    "Different teams cooperate on the launch.",
+    "不同團隊合作完成上線。",
+    "co (共)",
+    "co:共同|operate:運作"
+  ],
+  [
+    "coexist",
+    "v.",
+    "共存",
+    "Work and rest can coexist peacefully.",
+    "工作與休息可以和平共存。",
+    "co (共)",
+    "co:共同|exist:存在"
+  ],
+  [
+    "reunion",
+    "n.",
+    "團圓；同學會",
+    "We planned a family reunion for Sunday.",
+    "我們計畫週日辦一場家庭聚會。",
+    "re / uni",
+    "re:再次|uni:合為一"
+  ],
+  [
+    "rebuild",
+    "v.",
+    "重建",
+    "Rebuild the site after editing the words.",
+    "改完單字後重新建置網站。",
+    "re (再)",
+    "re:再次|build:建造"
+  ],
+  [
+    "misunderstand",
+    "v.",
+    "誤解",
+    "Listen closely so you do not misunderstand.",
+    "仔細聽才不會誤解意思。",
+    "mis (錯)",
+    "mis:錯誤|understand:理解"
+  ],
+  [
+    "mislead",
+    "v.",
+    "誤導",
+    "Clickbait titles can easily mislead readers.",
+    "標題黨很容易誤導讀者。",
+    "mis (錯)",
+    "mis:錯誤|lead:引導"
+  ],
+  [
+    "disagree",
+    "v.",
+    "不同意",
+    "It is okay to politely disagree.",
+    "禮貌地表達不同意見沒關係。",
+    "dis (反)",
+    "dis:不|agree:同意"
+  ],
+  [
+    "disappear",
+    "v.",
+    "消失",
+    "The loading spinner will disappear soon.",
+    "載入圈圈很快就會消失。",
+    "dis (反)",
+    "dis:不|appear:出現"
+  ],
+  [
+    "impossible",
+    "adj.",
+    "不可能的",
+    "Nothing is impossible with steady practice.",
+    "只要持續練習，沒有什麼不可能。",
+    "im (不)",
+    "im:不|possible:可能"
+  ],
+  [
+    "impatient",
+    "adj.",
+    "沒耐心的",
+    "Wait calmly without getting impatient.",
+    "保持冷靜等待，不要沒耐心。",
+    "im (不)",
+    "im:不|patient:有耐心"
+  ],
+  [
+    "invisible",
+    "adj.",
+    "看不見的",
+    "Wi-Fi signals are invisible to the eye.",
+    "Wi-Fi 訊號是肉眼看不見的。",
+    "in / vis",
+    "in:不|vis:看|ible:可"
+  ],
+  [
+    "incorrect",
+    "adj.",
+    "不正確的",
+    "Review any incorrect answers right away.",
+    "立刻複習答錯的題目。",
+    "in (不)",
+    "in:不|correct:正確"
+  ],
+  [
+    "irregular",
+    "adj.",
+    "不規則的",
+    "Practice irregular verbs every weekend.",
+    "每個週末練習不規則動詞。",
+    "ir (不)",
+    "ir:不|regular:規則"
+  ],
+  [
+    "illegal",
+    "adj.",
+    "非法的",
+    "Downloading pirated movies is illegal.",
+    "下載盜版電影是違法的。",
+    "il (不)",
+    "il:不|legal:合法"
+  ],
+  [
+    "endless",
+    "adj.",
+    "無盡的",
+    "Curiosity unlocks endless learning paths.",
+    "好奇心開啟無止盡的學習之路。",
+    "-less (無)",
+    "end:結束|less:沒有"
+  ],
+  [
+    "careless",
+    "adj.",
+    "粗心的",
+    "Check carefully to avoid careless mistakes.",
+    "仔細檢查避免粗心犯錯。",
+    "-less (無)",
+    "care:小心|less:沒有"
+  ],
+  [
+    "helpful",
+    "adj.",
+    "有幫助的",
+    "Visual hints are super helpful for beginners.",
+    "視覺提示對初學者非常有幫助。",
+    "-ful (滿)",
+    "help:幫助|ful:充滿"
+  ],
+  [
+    "colorful",
+    "adj.",
+    "色彩繽紛的",
+    "Colorful icons make the app lively.",
+    "繽紛的圖示讓 App 更有活力。",
+    "-ful (滿)",
+    "color:色彩|ful:充滿"
+  ],
+  [
+    "creative",
+    "adj.",
+    "有創意的",
+    "Think of a creative channel slogan.",
+    "想一個有創意的頻道標語吧。",
+    "-ive (具)",
+    "create:創造|ive:傾向"
+  ],
+  [
+    "active",
+    "adj.",
+    "活躍的；主動的",
+    "Active recall beats passive reading.",
+    "主動回憶比被動閱讀更有效。",
+    "-ive (具)",
+    "act:行動|ive:傾向"
+  ],
+  [
+    "flexible",
+    "adj.",
+    "彈性的；靈活的",
+    "Web apps offer a flexible study schedule.",
+    "網頁 App 提供彈性的學習時間。",
+    "-ible (可)",
+    "flex:彎曲|ible:可"
+  ],
+  [
+    "reliable",
+    "adj.",
+    "可靠的",
+    "Save progress in a reliable cloud database.",
+    "把進度存進可靠的雲端資料庫。",
+    "-able (可)",
+    "rely:依賴|able:可"
+  ],
+  [
+    "simplify",
+    "v.",
+    "簡化",
+    "Simplify complex grammar into clear patterns.",
+    "把複雜文法簡化成清楚句型。",
+    "-ify (使)",
+    "simple:簡單|ify:使成為"
+  ],
+  [
+    "clarify",
+    "v.",
+    "澄清；說明白",
+    "Examples help clarify the exact meaning.",
+    "例句有助於釐清確切含義。",
+    "-ify (使)",
+    "clar:清楚|ify:使"
+  ],
+  [
+    "memorize",
+    "v.",
+    "記憶；背誦",
+    "Do not memorize blindly without context.",
+    "不要脫離情境盲目死背。",
+    "-ize (使)",
+    "memory:記憶|ize:使"
+  ],
+  [
+    "optimize",
+    "v.",
+    "最佳化",
+    "Optimize image sizes for mobile users.",
+    "為手機用戶最佳化圖片大小。",
+    "-ize (使)",
+    "optim:最佳|ize:使"
+  ],
+  [
+    "freedom",
+    "n.",
+    "自由",
+    "Financial planning brings long-term freedom.",
+    "財務規劃帶來長遠的自由。",
+    "-dom (領域)",
+    "free:自由|dom:狀態"
+  ],
+  [
+    "wisdom",
+    "n.",
+    "智慧",
+    "Experience brings practical wisdom.",
+    "經驗帶來實用的智慧。",
+    "-dom (狀態)",
+    "wise:明智|dom:狀態"
+  ],
+  [
+    "friendship",
+    "n.",
+    "友誼",
+    "True friendship lasts across distances.",
+    "真正的友誼能跨越距離長存。",
+    "-ship (關係)",
+    "friend:朋友|ship:關係"
+  ],
+  [
+    "leadership",
+    "n.",
+    "領導力",
+    "Good leadership inspires the whole team.",
+    "好的領導力能鼓舞整個團隊。",
+    "-ship (能力)",
+    "leader:領導者|ship:能力"
+  ],
+  [
+    "chronicle",
+    "n./v.",
+    "編年史；按時間記錄",
+    "Museum exhibits chronicle a century of urban transit.",
+    "博物館展覽按時間記錄了一個世紀的都市交通。",
+    "chron 時間",
+    "chron:時間|icle:紀錄物"
+  ],
+  [
+    "chronicler",
+    "n.",
+    "編年史學家；紀錄者",
+    "A careful chronicler documented island fishing customs.",
+    "細心的記錄者保存了島嶼漁村風俗。",
+    "chron 時間",
+    "chron:時間|ic:的|ler:人"
+  ],
+  [
+    "anachronism",
+    "n.",
+    "時代錯置；落伍事物",
+    "Typewriters look like a charming anachronism in cloud offices.",
+    "打字機在雲端辦公室就像迷人的時代錯置物品。",
+    "chron 時間",
+    "ana:向後錯|chron:時間|ism:現象"
+  ],
+  [
+    "thermal",
+    "adj.",
+    "熱能的；保暖的",
+    "Wear thermal socks when camping above two thousand meters.",
+    "在海拔兩千公尺以上露營請穿保暖襪。",
+    "therm 熱",
+    "therm:熱|al:的"
+  ],
+  [
+    "thermostat",
+    "n.",
+    "自動恆溫控制器",
+    "Smart thermostats trim winter heating bills effortlessly.",
+    "智慧恆溫器能輕鬆降低冬季暖氣帳單。",
+    "therm+sta 維持熱度",
+    "therm:熱|stat:站立固定"
+  ],
+  [
+    "geothermal",
+    "adj.",
+    "地熱的（地球熱能）",
+    "Iceland powers homes reliably with clean geothermal steam.",
+    "冰島用潔淨地熱蒸氣穩定供應家用電力。",
+    "geo+therm 地＋熱",
+    "geo:地|therm:熱|al:的"
+  ],
+  [
+    "hydroelectric",
+    "adj.",
+    "水力發電的",
+    "Hydroelectric dams balance sudden solar power dips.",
+    "水力發電大壩能平衡太陽能的瞬時波動。",
+    "hydr 水",
+    "hydro:水|electr:電|ic:的"
+  ],
+  [
+    "dehydrate",
+    "v.",
+    "使脫水；乾燥保存",
+    "De-hydrate summer mangoes gently into chewy camp snacks.",
+    "將夏季芒果低溫烘乾製成露營果乾。",
+    "hydr 水",
+    "de:去除|hydr:水|ate:動詞"
+  ],
+  [
+    "hydrate",
+    "v.",
+    "補充水分；使水合",
+    "Hydrate early before climbing sunny steep trails.",
+    "走上陽光陡坡步道前先充分補水。",
+    "hydr 水",
+    "hydr:水|ate:動詞"
+  ],
+  [
+    "geology",
+    "n.",
+    "地質學",
+    "Coastal cliffs reveal million-year geology layers clearly.",
+    "海崖清楚露出百萬年地質岩層。",
+    "geo+log 土地研究",
+    "geo:土地|logy:學科"
+  ],
+  [
+    "geometry",
+    "n.",
+    "幾何學",
+    "Hexagons show efficient packing geometry in beehives.",
+    "六角形展現了蜂巢極具效率的幾何結構。",
+    "geo+meter 土地測量",
+    "geo:土地|metry:測量"
+  ],
+  [
+    "lunar",
+    "adj.",
+    "月亮的；陰曆的",
+    "Astronomers photographed crisp lunar craters at midnight.",
+    "天文學家在午夜拍下清晰的月球隕石坑。",
+    "lun 月亮",
+    "lun:月亮|ar:的"
+  ],
+  [
+    "solar",
+    "adj.",
+    "太陽的；太陽能的",
+    "Solar panels charge station batteries all afternoon.",
+    "太陽能板整個下午都在替車站電池充電。",
+    "sol 太陽",
+    "sol:太陽|ar:的"
+  ],
+  [
+    "solstice",
+    "n.",
+    "至日（夏至／冬至）",
+    "June solstice brings the year’s longest sunlit evening.",
+    "夏至帶來全年最長的白晝傍晚。",
+    "sol+st 太陽停駐",
+    "sol:太陽|stic:站立"
+  ],
+  [
+    "luminous",
+    "adj.",
+    "發光的；清晰的",
+    "Luminous harbor buoys guide fishing boats through mist.",
+    "發光浮標在濃霧中指引漁船進港。",
+    "lumin 光",
+    "lumin:光|ous:的"
+  ],
+  [
+    "translucent",
+    "adj.",
+    "半透明透光的",
+    "Frosted translucent glass lets daylight soften hallways.",
+    "磨砂半透明玻璃讓日光柔和照亮走廊。",
+    "trans+luc 透光過去",
+    "trans:穿越|luc:光|ent:的"
+  ],
+  [
+    "lucid",
+    "adj.",
+    "清晰易懂的；神智清醒的",
+    "Clear examples turn dense grammar rules into lucid takeaways.",
+    "清楚範例把艱深文法變成清晰易懂的重點。",
+    "luc 光明清楚",
+    "luc:光|id:的"
+  ],
+  [
+    "illuminate",
+    "v.",
+    "照明；闡明講解",
+    "Diagrams illuminate how compound prefixes alter word direction.",
+    "圖解清楚闡明了前綴如何改變單字方向。",
+    "il+lumin 照亮",
+    "il:向內|lumin:光|ate:動詞"
+  ],
+  [
+    "morph",
+    "v./n.",
+    "漸變形態；變形",
+    "Old rail warehouses morphed into sunny weekend markets.",
+    "老舊鐵路倉庫轉型變身成陽光週末市集。",
+    "morph 形狀",
+    "morph:形態"
+  ],
+  [
+    "metamorphosis",
+    "n.",
+    "徹底蛻變；變態",
+    "The library renovation felt like a joyful metamorphosis.",
+    "圖書館翻修宛如一場令人欣喜的徹底蛻變。",
+    "meta+morph 跨越變形",
+    "meta:轉變|morph:形態|osis:過程"
+  ],
+  [
+    "amorphous",
+    "adj.",
+    "無固定形狀的；模糊的",
+    "Turn amorphous study wishes into a daily 10-minute calendar habit.",
+    "把模糊念書願望化為每日十分鐘行事曆習慣。",
+    "a+morph 無固定形態",
+    "a:無|morph:形狀|ous:的"
+  ],
+  [
+    "pathetic",
+    "adj.",
+    "可憐感人的；引起同情的",
+    "Rain soaked the stray kitten into a pathetic shivering ball.",
+    "大雨把流浪小貓淋成一團惹人憐愛的小毛球。",
+    "path 感受痛苦",
+    "path:情感|etic:的"
+  ],
+  [
+    "apathy",
+    "n.",
+    "冷漠；無動於衷",
+    "Local youth gardens cured neighborhood civic apathy.",
+    "青年社區菜園治癒了鄰里間的公民冷漠。",
+    "a+path 無感受",
+    "a:無|path:情感|y:名詞"
+  ],
+  [
+    "philanthropy",
+    "n.",
+    "慈善事業；博愛精神",
+    "Alumni philanthropy funded twenty free STEM scholarships.",
+    "校友慈善捐資贊助了二十個免費理工獎學金。",
+    "phil+anthrop 愛人",
+    "phil:愛|anthrop:人類|y:名詞"
+  ],
+  [
+    "philosophy",
+    "n.",
+    "哲學；人生理念",
+    "CubeLingua’s philosophy replaces cramming with visual roots.",
+    "CubeLingua 的理念是用圖像詞根取代死記。",
+    "phil+soph 愛智慧",
+    "phil:愛|soph:智慧|y:名詞"
+  ],
+  [
+    "sophisticated",
+    "adj.",
+    "精密世故的；高雅進階的",
+    "Weather radar uses sophisticated Doppler wind math.",
+    "氣象雷達運用了精密的都卜勒風場演算法。",
+    "soph 智慧成熟",
+    "soph:智慧|istic+ated:的"
+  ],
+  [
+    "omniscient",
+    "adj.",
+    "無所不知的",
+    "No single textbook holds omniscient answers to language evolution.",
+    "沒有單一本書能囊括語言演化的所有答案。",
+    "omni+sci 全知",
+    "omni:全部|sci:知道|ent:的"
+  ],
+  [
+    "omnipresent",
+    "adj.",
+    "無處不在的",
+    "Digital bar-codes have grown omnipresent across retail.",
+    "數位條碼已在零售店裡隨處可見。",
+    "omni+pre 全在場",
+    "omni:全部|present:存在"
+  ],
+  [
+    "polyglot",
+    "n./adj.",
+    "通曉多國語言的人",
+    "Comparing Latin roots makes learning much easier for aspiring polyglots.",
+    "比較拉丁詞根讓想學多語的人事半功倍。",
+    "poly+glot 多語言",
+    "poly:多|glot:舌頭語言"
+  ],
+  [
+    "polygonal",
+    "adj.",
+    "多邊形的",
+    "Designers tiled soft polygonal cushions along the lounge wall.",
+    "設計師在休息室牆面鋪設了幾何多邊形靠墊。",
+    "poly+gon 多角",
+    "poly:多|gon:角|al:的"
+  ],
+  [
+    "macroeconomic",
+    "adj.",
+    "總體經濟的",
+    "Macroeconomic stability keeps mortgage borrowing predictable.",
+    "總體經濟穩定讓房貸利率更容易預測。",
+    "macro 大規模",
+    "macro:大|econom:經濟|ic:的"
+  ],
+  [
+    "microcosm",
+    "n.",
+    "微觀縮影",
+    "A busy café often acts as a lively city microcosm.",
+    "繁忙咖啡店經常就像城市生活的活潑縮影。",
+    "micro+cosm 小宇宙",
+    "micro:小|cosm:宇宙世界"
+  ],
+  [
+    "equilibrium",
+    "n.",
+    "動態平衡",
+    "Clean wetlands preserve coastal fish equilibrium.",
+    "潔淨濕地維持著沿岸魚群的生態平衡。",
+    "equi+libr 相等天秤",
+    "equi:等|libr:天秤|ium:狀態"
+  ],
+  [
+    "equator",
+    "n.",
+    "赤道",
+    "Warm sunlight strikes nations along the equator year-round.",
+    "全年熾熱陽光直射赤道沿線國家。",
+    "equ 平均平分",
+    "equ:平分|ator:物"
+  ],
+  [
+    "magnify",
+    "v.",
+    "放大（倍數或重要性）",
+    "Pocket lenses magnify delicate moss spores neatly.",
+    "口袋放大鏡能清晰放大細微苔癬孢子。",
+    "magn+fy 變大",
+    "magn:大|fy:使…"
+  ],
+  [
+    "magnitude",
+    "n.",
+    "量級；巨大程度",
+    "Sensors measure earthquake magnitude within seconds.",
+    "感測器能在數秒內測出地震規模震度。",
+    "magn 大",
+    "magn:大|itude:程度"
+  ],
+  [
+    "minimize",
+    "v.",
+    "把…減到最少",
+    "Reusable jars help minimize kitchen packaging waste.",
+    "可重複使用玻璃罐能將廚房包裝浪費降至最低。",
+    "min+ize 使變小",
+    "min:小|ize:動詞"
+  ],
+  [
+    "minuscule",
+    "adj.",
+    "極微小的",
+    "Only minuscule crumbs remained after kids found the cookies.",
+    "孩子們發現餅乾後只剩極微小的餅乾屑。",
+    "min 極小",
+    "min:小|uscule:極微"
+  ],
+  [
+    "multitude",
+    "n.",
+    "大量；眾多人群",
+    "A multitude of autumn stars glitter above dark peaks.",
+    "無數秋夜繁星在深邃山峰上閃耀。",
+    "mult 多",
+    "mult:多|itude:狀態"
+  ],
+  [
+    "multipurpose",
+    "adj.",
+    "多用途的",
+    "A folding cloth bag makes a handy multipurpose tote.",
+    "摺疊布袋是很實用的多用途提袋。",
+    "multi 多",
+    "multi:多|purpose:用途"
+  ],
+  [
+    "automate",
+    "v.",
+    "使自動化運作",
+    "Smart timers automate porch lights safely every sunset.",
+    "智慧定時器在每天日落後自動安全開啟門燈。",
+    "auto+mat 自己動",
+    "auto:自己|mat:動|ate:動詞"
+  ],
+  [
+    "autonomous",
+    "adj.",
+    "自主獨立的",
+    "Students turn into autonomous learners with spaced review.",
+    "透過間隔重複，學生會成長為自主學習者。",
+    "auto+nom 自律",
+    "auto:自己|nom:法則|ous:的"
+  ],
+  [
+    "recognize",
+    "v.",
+    "認出；表彰認可",
+    "Listen twice until you recognize the root sound smoothly.",
+    "多聽兩遍直到能順暢認出該詞根發音。",
+    "re+cogn 再次認知",
+    "re:再|cogn:知道|ize:動詞"
+  ],
+  [
+    "cognitive",
+    "adj.",
+    "大腦認知的",
+    "Puzzles give morning coffee a cheerful cognitive boost.",
+    "解謎遊戲給晨間咖啡配上一劑愉快的認知暖身。",
+    "cogn 認知",
+    "cogn:知道|itive:的"
+  ],
+  [
+    "cognition",
+    "n.",
+    "認知思考能力",
+    "Outdoor walks sharpen creative cognition right before writing.",
+    "寫作前去戶外散步一圈能喚醒創意認知。",
+    "cogn 認知",
+    "cogn:知道|ition:名詞"
+  ],
+  [
+    "diagnose",
+    "v.",
+    "診斷病症；研判原因",
+    "Early scans help specialists diagnose issues promptly.",
+    "早期掃描協助專科醫師即時診斷問題。",
+    "dia+gnos 透徹知道",
+    "dia:穿過|gnos:知道"
+  ],
+  [
+    "ignore",
+    "v.",
+    "忽視；不予理會",
+    "Never ignore flashing warning lights on mountain roads.",
+    "山路行車絕不要忽視閃爍警告燈。",
+    "i+gnor 不知不理",
+    "i:不|gnor:知道"
+  ],
+  [
+    "ignorant",
+    "adj.",
+    "無知的；一無所知的",
+    "Travel makes nobody ignorant of cultural diversity.",
+    "旅行讓人不再對文化多樣性一無所知。",
+    "i+gnor 不知",
+    "i:不|gnor:知道|ant:的"
+  ],
+  [
+    "sensitive",
+    "adj.",
+    "敏銳的；敏感體貼的",
+    "Screen readers depend on keyboard-sensitive HTML links.",
+    "螢幕閱讀器仰賴對鍵盤操作敏感的無障礙連結。",
+    "sens 感覺",
+    "sens:感覺|itive:的"
+  ],
+  [
+    "sensible",
+    "adj.",
+    "明智合情理的",
+    "Packing layered sweaters for spring trips is sensible.",
+    "春季旅行多帶一件薄毛衣是明智之舉。",
+    "sens 知覺理性",
+    "sens:理性感覺|ible:可…的"
+  ],
+  [
+    "consent",
+    "n./v.",
+    "同意；明確准許",
+    "Always get explicit user consent before recording clips.",
+    "錄音或錄影前請務必取得明確同意。",
+    "con+sent 同感同意",
+    "con:共同|sent:感覺"
+  ],
+  [
+    "resent",
+    "v.",
+    "對…心生怨恨反感",
+    "Staff resent surprise late-night weekend meetings.",
+    "員工十分反感突如其來的週末深夜會議。",
+    "re+sent 反感",
+    "re:反|sent:感覺"
+  ],
+  [
+    "resolve",
+    "v./n.",
+    "解決；決心",
+    "Team huddles quickly resolve shipping miscommunications.",
+    "團隊短會能迅速解決貨運溝通誤會。",
+    "re+solv 解開",
+    "re:再|solv:解開"
+  ],
+  [
+    "dissolve",
+    "v.",
+    "溶解；解散組織",
+    "Warm tea helps rock sugar dissolve cleanly in seconds.",
+    "熱茶能讓冰糖在幾秒內徹底溶解。",
+    "dis+solv 分散解開",
+    "dis:分開|solv:解開"
+  ],
+  [
+    "resolute",
+    "adj.",
+    "堅定不移的",
+    "Resolute daily fifteen-minute reading wins any exam.",
+    "堅定不移地每天讀十五分鐘能戰勝任何考試。",
+    "re+solut 堅決",
+    "re:完全|solut:解開堅定"
+  ],
+  [
+    "currency",
+    "n.",
+    "流通貨幣；流行度",
+    "Digital wallets switch smoothly between local currencies.",
+    "數位錢包能在各國當地貨幣間流暢切換。",
+    "curr 流動運行",
+    "curr:跑・流通|ency:物"
+  ],
+  [
+    "concur",
+    "v.",
+    "同意看法一致",
+    "Both reviewers concur on keeping illustrations simple.",
+    "兩位審閱者一致同意維持插畫簡潔風格。",
+    "con+cur 跑往同處",
+    "con:共同|cur:跑"
+  ],
+  [
+    "accurate",
+    "adj.",
+    "精準準確的",
+    "Double-check every medical dosage to stay accurate.",
+    "再三核對每筆藥量以保持精準。",
+    "ac+cur 用心照料",
+    "ac:朝向|cur:照顧|ate:的"
+  ]
 ]

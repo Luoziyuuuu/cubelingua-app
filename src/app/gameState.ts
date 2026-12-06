@@ -111,10 +111,10 @@ export const ROOT_CHAPTERS: RootChapter[] = [
   {
     id: 'ch4',
     title: '第 4 區 · 大師科學與學術殿堂',
-    subtitle: '生命、天文、邏輯與多益雅思核心（第 25–40 關）',
+    subtitle: '生命、天文、光影邏輯與多益雅思核心（第 25–46 關）',
     minStars: 45,
     startIdx: 24,
-    endIdx: 39,
+    endIdx: 45,
   },
 ];
 

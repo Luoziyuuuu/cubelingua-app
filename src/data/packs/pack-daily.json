@@ -1,300 +1,3418 @@
 [
-  ["breakfast","n.","早餐","I usually have eggs and toast for breakfast.","我早餐通常吃蛋和吐司。"],
-  ["lunch","n.","午餐","Let us grab a quick lunch near the station.","我們在車站附近快速吃個午餐吧。"],
-  ["dinner","n.","晚餐","My family cooks dinner together on Sundays.","我們家週日會一起煮晚餐。"],
-  ["grocery","n.","雜貨；食品雜貨","I need to buy groceries on my way home.","我回家路上要去買菜和日用品。"],
-  ["kitchen","n.","廚房","Fresh coffee aroma filled the kitchen.","新鮮咖啡香飄滿整個廚房。"],
-  ["refrigerator","n.","冰箱","Put the leftover milk back in the refrigerator.","把剩下的牛奶放回冰箱。"],
-  ["microwave","n.","微波爐","Heat the soup in the microwave for one minute.","把湯放進微波爐加熱一分鐘。"],
-  ["kettle","n.","熱水壺","Boil some water in the electric kettle.","用電熱水壺燒點開水。"],
-  ["pillow","n.","枕頭","A soft pillow helps you sleep comfortably.","軟枕頭能讓你睡得更舒服。"],
-  ["blanket","n.","毯子；棉被","Pull the warm blanket up on chilly nights.","微涼的夜晚把暖和的毯子蓋好。"],
-  ["towel","n.","毛巾","Hang the wet towel up to dry.","把濕毛巾掛起來晾乾。"],
-  ["toothbrush","n.","牙刷","Replace your toothbrush every three months.","每三個月更換一次牙刷。"],
-  ["shampoo","n.","洗髮精","We ran out of shampoo in the shower.","浴室裡的洗髮精用完了。"],
-  ["laundry","n.","待洗衣物；洗衣","I have to do the laundry tonight.","我今晚必須洗衣服。"],
-  ["vacuum","v./n.","吸塵；吸塵器","Vacuum the living room carpet on Saturday.","週六用吸塵器吸客廳地毯。"],
-  ["trash","n.","垃圾","Take out the trash before eight o'clock.","八點前把垃圾拿出去倒。"],
-  ["umbrella","n.","雨傘","Bring an umbrella in case it rains later.","帶把傘以防等一下下雨。"],
-  ["jacket","n.","外套；夾克","Put on a light jacket before going out.","出門前穿一件薄外套。"],
-  ["sneakers","n.","運動鞋","Comfortable sneakers are great for walking.","好穿的運動鞋很適合走路。"],
-  ["backpack","n.","後背包","Pack your water bottle in your backpack.","把水壺裝進你的後背包裡。"],
-  ["wallet","n.","錢包","Check if you have your wallet and keys.","檢查一下錢包和鑰匙帶了沒。"],
-  ["glasses","n.","眼鏡","Where did I leave my reading glasses?","我把老花眼鏡放在哪裡了？"],
-  ["charger","n.","充電器","My phone battery is low; pass the charger.","手機快沒電了，把充電器遞給我。"],
-  ["headphones","n.","頭戴式耳機","Put on your headphones to focus on study.","戴上耳機專心學習吧。"],
-  ["alarm","n.","鬧鐘；警報","Set your morning alarm for seven.","把明天早上的鬧鐘設在七點。"],
-  ["mirror","n.","鏡子","Smile at yourself in the mirror today.","今天對著鏡子裡的自己微笑吧。"],
-  ["curtain","n.","窗簾","Open the curtains to let morning sunlight in.","拉開窗簾讓晨光照進來。"],
-  ["balcony","n.","陽台","We grow herbs on our sunny balcony.","我們在陽光充足的陽台種香草。"],
-  ["neighbor","n.","鄰居","Our neighbor kindly watered our plants.","我們的鄰居好心幫我們澆花。"],
-  ["apartment","n.","公寓","They rented a cozy two-bedroom apartment.","他們租了一間溫馨的兩房公寓。"],
-  ["furniture","n.","家具","Wooden furniture makes the room feel warm.","木頭家具讓房間感覺很溫暖。"],
-  ["sofa","n.","沙發","Relax on the sofa after a long day.","忙碌一天後在沙發上放鬆一下。"],
-  ["drawer","n.","抽屜","Spare batteries are in the top drawer.","備用電池在最上面的抽屜裡。"],
-  ["keychain","n.","鑰匙圈","Attach the tag to your keychain.","把吊牌掛在你的鑰匙圈上。"],
-  ["grocery bag","n.","購物袋","Keep a reusable grocery bag in your car.","車上放一個環保購物袋備用。"],
-  ["ingredient","n.","食材；原料","Fresh ingredients make simple dishes delicious.","新鮮食材讓簡單料理變美味。"],
-  ["recipe","n.","食譜","Follow this easy recipe for banana bread.","照這份簡單食譜做香蕉麵包吧。"],
-  ["delicious","adj.","美味的","The homemade noodles taste delicious.","這碗手打麵吃起來真美味。"],
-  ["spicy","adj.","辣的","Do you like spicy curry or mild?","你喜歡辣咖哩還是不辣的？"],
-  ["crispy","adj.","酥脆的","The fried chicken skin is super crispy.","炸雞皮超級酥脆。"],
-  ["fresh","adj.","新鮮的","Buy fresh vegetables at the morning market.","去早市買新鮮蔬菜。"],
-  ["sweet","adj.","甜的","This mango is naturally sweet and juicy.","這顆芒果天然香甜又多汁。"],
-  ["bitter","adj.","苦的","Dark chocolate has a slightly bitter taste.","黑巧克力帶有一點微苦的風味。"],
-  ["sour","adj.","酸的","Add a drop of sour lemon juice.","加一滴酸酸的檸檬汁。"],
-  ["salty","adj.","鹹的","Avoid eating overly salty snacks at night.","晚上避免吃太鹹的零食。"],
-  ["beverage","n.","飲料","Cold beverages are on the bottom shelf.","冷飲放在最下層的架子上。"],
-  ["smoothie","n.","果昔；冰沙","Blend berries and yogurt into a smoothie.","把莓果跟優格打成果昔。"],
-  ["oatmeal","n.","燕麥片","Warm oatmeal keeps you full until noon.","熱燕麥片能讓你飽到中午。"],
-  ["sandwich","n.","三明治","Pack a turkey sandwich for the picnic.","野餐帶個火雞肉三明治吧。"],
-  ["noodles","n.","麵條","Beef noodles are a classic comfort food.","牛肉麵是經典的療癒美食。"],
-  ["dumpling","n.","水餃","We made handmade dumplings on the weekend.","我們週末自己包手工水餃。"],
-  ["dessert","n.","甜點","Save room for pudding as dessert.","留點胃吃布丁當甜點。"],
-  ["chocolate","n.","巧克力","A piece of chocolate lifts your mood.","吃一塊巧克力能讓心情變好。"],
-  ["popcorn","n.","爆米花","Grab popcorn before the movie starts.","電影開始前先拿爆米花。"],
-  ["exercise","n./v.","運動；鍛鍊","Light exercise boosts your daily energy.","輕度運動能提升日常活力。"],
-  ["stretch","v./n.","伸展；拉筋","Stand up and stretch every hour.","每隔一小時站起來伸展一下。"],
-  ["jogging","n.","慢跑","Morning jogging along the river feels great.","早上沿著河邊慢跑感覺很棒。"],
-  ["yoga","n.","瑜珈","Ten minutes of yoga calms the mind.","十分鐘瑜珈能讓心靈平靜。"],
-  ["healthy","adj.","健康的","Balanced meals keep your body healthy.","均衡飲食讓身體保持健康。"],
-  ["habit","n.","習慣","Small daily habits build big results.","每天的小習慣累積成大成果。"],
-  ["sleepy","adj.","想睡的","I feel sleepy after a heavy lunch.","午餐吃太飽後覺得好想睡。"],
-  ["energetic","adj.","精力充沛的","She always looks cheerful and energetic.","她看起來總是開朗又充滿活力。"],
-  ["relaxed","adj.","放鬆的","Listen to lo-fi beats to feel relaxed.","聽點輕音樂讓自己放輕鬆。"],
-  ["anxious","adj.","焦慮的","Deep breathing helps when you feel anxious.","感到焦慮時深呼吸很有幫助。"],
-  ["excited","adj.","興奮的","Kids are excited about the summer trip.","孩子們對夏天的旅行感到興奮。"],
-  ["proud","adj.","驕傲的；自豪的","Be proud of every small step forward.","為每一個小進步感到自豪。"],
-  ["grateful","adj.","感激的","I am grateful for helpful friends around me.","很感謝身邊總有樂於助人的朋友。"],
-  ["curious","adj.","好奇的","Stay curious and keep asking questions.","保持好奇心並持續發問。"],
-  ["patient","adj.","有耐心的","Be patient when learning a new language.","學新語言時要對自己有耐心。"],
-  ["confident","adj.","有自信的","Practice speaking out loud to feel confident.","大聲唸出來能讓你更有自信。"],
-  ["creative","adj.","有創意的","Try a creative approach to solve the puzzle.","試試有創意的方法解開這題。"],
-  ["honest","adj.","誠實的","An honest answer builds strong trust.","誠實的回答能建立深厚的信任。"],
-  ["polite","adj.","有禮貌的","Saying please and thank you is polite.","常說請和謝謝是很有禮貌的。"],
-  ["generous","adj.","慷慨的","Thank you for your generous encouragement.","謝謝你慷慨的鼓勵。"],
-  ["sunny","adj.","晴朗的","Let us eat lunch outside on this sunny day.","趁今天天氣晴朗去外面吃午餐吧。"],
-  ["cloudy","adj.","多雲的","The sky looks cloudy; it might cool down.","天空多雲，天氣可能會變涼。"],
-  ["rainy","adj.","下雨的","Rainy afternoons are cozy for reading.","下雨的午後很適合窩在家看書。"],
-  ["windy","adj.","風大的","Hold onto your hat on windy streets.","走在風大的街上要扶好帽子。"],
-  ["humid","adj.","潮濕的","Summers in Taipei can feel very humid.","台北的夏天感覺會非常潮濕。"],
-  ["breeze","n.","微風","A cool ocean breeze blew across the beach.","涼爽的海風吹過沙灘。"],
-  ["thunder","n.","雷聲","We heard distant thunder before the rain.","下雨前我們聽見遠處的雷聲。"],
-  ["rainbow","n.","彩虹","A bright rainbow appeared after the shower.","陣雨過後出現了一道明亮的彩虹。"],
-  ["season","n.","季節","Autumn is my favorite season of the year.","秋天是一年當中最喜歡的季節。"],
-  ["temperature","n.","氣溫；溫度","The temperature drops quickly after sunset.","日落後氣溫下降得很快。"],
-  ["weekend","n.","週末","Any fun plans for the upcoming weekend?","即將到來的週末有什麼好玩計畫嗎？"],
-  ["holiday","n.","假日；節日","Families travel together during the holiday.","全家人在連假期間一起去旅行。"],
-  ["schedule","n./v.","行程表；安排","Put your study time into your daily schedule.","把學習時間排進每天的行事曆裡。"],
-  ["appointment","n.","預約；約會","I have a dentist appointment at three.","我三點鐘有個牙醫預約。"],
-  ["celebrate","v.","慶祝","Let us celebrate passing the final exam!","一起慶祝通過期末考吧！"],
-  ["birthday","n.","生日","Happy birthday and best wishes to you!","祝你生日快樂、事事順心！"],
-  ["invitation","n.","邀請函","Thanks for the dinner invitation tonight.","謝謝你今晚的晚餐邀請。"],
-  ["present","n.","禮物","Wrap the birthday present with blue ribbon.","用藍色緞帶把生日禮物包起來。"],
-  ["concert","n.","演唱會；音樂會","We bought front-row tickets for the concert.","我們買了演唱會前排的票。"],
-  ["museum","n.","博物館","The art museum is free on Wednesdays.","美術館每週三免費入場。"],
-  ["library","n.","圖書館","The library is a quiet place to study.","圖書館是個安靜讀書的好地方。"],
-  ["bookstore","n.","書店","Spend Sunday afternoon browsing a bookstore.","週日下午逛逛書店真愜意。"],
-  ["cinema","n.","電影院","Watch the new sci-fi movie at the cinema.","去電影院看那部新科幻片吧。"],
-  ["bakery","n.","麵包店","The bakery smells like warm cinnamon rolls.","麵包店裡飄著剛出爐肉桂捲的香氣。"],
-  ["supermarket","n.","超市","Buy fresh milk and fruit at the supermarket.","去超市買鮮奶和水果。"],
-  ["pharmacy","n.","藥局","Pick up painkillers at the corner pharmacy.","去轉角藥局買止痛藥。"],
-  ["post office","n.","郵局","Mail this postcard at the post office.","去郵局把這張明信片寄出去。"],
-  ["bank","n.","銀行","Open a savings account at the local bank.","去附近銀行開一個儲蓄帳戶。"],
-  ["hospital","n.","醫院","Visit a friend recovering in the hospital.","去醫院探望正在康復的朋友。"],
-  ["park","n.","公園","Walk your dog in the neighborhood park.","在社區公園裡遛狗散步。"],
-  ["garden","n.","花園","Yellow sunflowers bloom in the garden.","花園裡盛開著黃色的向日葵。"],
-  ["river","n.","河流","Bike paths run smoothly beside the river.","自行車道沿著河岸平順延伸。"],
-  ["mountain","n.","山","Climb the mountain early to see sunrise.","清晨爬山看日出。"],
-  ["beach","n.","海灘","Build sandcastles on the sandy beach.","在沙灘上堆沙堡。"],
-  ["ocean","n.","海洋","Protect the ocean by reducing plastic use.","減少用塑膠來保護海洋。"],
-  ["island","n.","島嶼","Take a ferry boat to the small island.","搭渡輪前往那座小島。"],
-  ["forest","n.","森林","Tall pine trees shade the quiet forest.","高大的松樹替寧靜的森林遮蔭。"],
-  ["sunrise","n.","日出","Wake up early to catch the golden sunrise.","早起欣賞金色的日出。"],
-  ["sunset","n.","日落；夕陽","The orange sunset reflected on the water.","橘紅的夕陽倒映在水面上。"],
-  ["bargain","n./v.","特價品；議價","Finding half-price jackets was a real bargain.","買到半價外套真是撿到便宜。"],
-  ["discount","n.","折扣","Students get a twenty percent discount here.","學生在這裡享有八折優惠。"],
-  ["receipt","n.","收據；發票","Keep the receipt in case you exchange it.","保留收據以防需要換貨。"],
-  ["refund","n./v.","退款","Ask for a refund if the item arrives broken.","商品若寄來時損壞可申請退款。"],
-  ["exchange","v./n.","交換；換貨","Can I exchange this shirt for a medium?","請問這件襯衫可以換 M 號嗎？"],
-  ["delivery","n.","外送；快遞","Food delivery arrived in twenty minutes.","餐點外送二十分鐘就送到了。"],
-  ["package","n.","包裹","Sign for the package at the front desk.","在一樓櫃檯簽收包裹。"],
-  ["cash","n.","現金","Smaller street stalls only accept cash.","小攤販通常只收現金。"],
-  ["coin","n.","硬幣","Collect game coins by finishing levels.","過關就能收集遊戲金幣。"],
-  ["price","n.","價格","Check the price tag before checking out.","結帳前先確認一下價格標籤。"],
-  ["expensive","adj.","昂貴的","Handmade leather bags can be quite expensive.","手工皮包通常相當昂貴。"],
-  ["affordable","adj.","負擔得起的","This cafe serves affordable lunch sets.","這間咖啡廳提供平價午餐套餐。"],
-  ["quality","n.","品質","Choose quality shoes that last for years.","挑選耐穿好幾年的高品質鞋子。"],
-  ["popular","adj.","受歡迎的","Matcha lattes are very popular this season.","抹茶拿鐵這季非常受歡迎。"],
-  ["crowded","adj.","擁擠的","Subways get crowded around eight a.m.","地鐵早上八點左右非常擁擠。"],
-  ["quiet","adj.","安靜的","Find a quiet corner to practice listening.","找一個安靜角落練習聽力。"],
-  ["clean","adj./v.","乾淨的；打掃","Keep your desk clean for better focus.","保持桌面整潔更能專心。"],
-  ["messy","adj.","凌亂的","Tidy up the messy cables behind your desk.","整理一下桌後凌亂的電線。"],
-  ["bright","adj.","明亮的","Bright lighting reduces eye strain.","明亮的燈光能減少眼睛疲勞。"],
-  ["cozy","adj.","溫馨舒適的","Light a candle to make the room cozy.","點個蠟燭讓房間更溫馨。"],
-  ["modern","adj.","現代的","Our city has many modern public libraries.","我們城市有很多現代化的公共圖書館。"],
-  ["traditional","adj.","傳統的","Try traditional snacks at the night market.","在夜市品嚐傳統小吃。"],
-  ["camera","n.","相機","Bring a camera to capture travel memories.","帶上相機捕捉旅行回憶。"],
-  ["photo","n.","照片","Share your favorite travel photo online.","在網路上分享你最愛的旅遊照片。"],
-  ["diary","n.","日記","Write three English sentences in your diary.","在日記裡寫三句英文。"],
-  ["journal","n.","日誌；筆記本","Keep a study journal to track new words.","準備一本學習筆記記錄新單字。"],
-  ["magazine","n.","雜誌","Read design magazines for color inspiration.","閱讀設計雜誌尋找配色靈感。"],
-  ["newspaper","n.","報紙","Older folks still enjoy morning newspapers.","長輩們依然喜歡看早報。"],
-  ["novel","n.","小說","Reading short novels builds reading speed.","讀短篇小說能訓練閱讀速度。"],
-  ["hobby","n.","嗜好；興趣","Painting watercolors is a relaxing hobby.","畫水彩是個很療癒的嗜好。"],
-  ["guitar","n.","吉他","He learned to play acoustic guitar online.","他在網路上自學彈木吉他。"],
-  ["piano","n.","鋼琴","Soft piano music helps me study at night.","輕柔的鋼琴音樂陪我晚上讀書。"],
-  ["painting","n.","畫作；繪畫","Hang the landscape painting on the wall.","把那幅風景畫掛在牆上。"],
-  ["puzzle","n.","拼圖；謎題","Word puzzles make studying feel like play.","單字拼圖讓讀書像玩遊戲一樣。"],
-  ["gardenia","n.","梔子花","White gardenias smell sweet in early summer.","初夏的白色梔子花香氣迷人。"],
-  ["puppy","n.","小狗","The playful puppy chased the yellow ball.","愛玩的小狗追著黃色球跑。"],
-  ["kitten","n.","小貓","A tiny kitten slept peacefully on the rug.","小貓在地毯上安詳地睡著了。"],
-  ["relative","n.","親戚","We visit relatives during Lunar New Year.","我們過年期間會去拜訪親戚。"],
-  ["cousin","n.","堂／表兄弟姊妹","My cousin moved to Tokyo last spring.","我表哥去年春天搬去東京了。"],
-  ["colleague","n.","同事","Discuss ideas openly with your colleagues.","和同事大方討論想法。"],
-  ["classmate","n.","同學","Study together with a supportive classmate.","和互相打氣的同學一起讀書。"],
-  ["friendship","n.","友情","Shared hobbies strengthen childhood friendship.","共同興趣讓童年友情更深厚。"],
-  ["promise","v./n.","承諾","Keep every promise you make to friends.","信守對朋友許下的每個承諾。"],
-  ["advice","n.","建議","Ask a mentor for practical career advice.","向導師請教實用的職涯建議。"],
-  ["secret","n./adj.","秘密","Consistency is the secret to fluency.","持續不斷是流利開口的秘密。"],
-  ["surprise","n./v.","驚喜","Plan a small surprise party for her.","幫她策劃一場小驚喜派對。"],
-  ["memory","n.","記憶；回憶","Connect sounds to images for better memory.","把聲音跟圖像連結起來記更牢。"],
-  ["dream","n./v.","夢想；做夢","Follow your dream step by step.","一步一步追尋你的夢想。"],
-  ["goal","n.","目標","Set a small goal of ten words a day.","訂下每天十個單字的小目標。"],
-  ["effort","n.","努力","Every small effort counts over the year.","整年下來每一份小努力都很算數。"],
-  ["success","n.","成功","Celebrate small wins on your road to success.","慶祝通往成功路上的每個小勝利。"],
-  ["mistake","n.","錯誤","Learning from mistakes makes you faster.","從錯誤中學習會讓你進步更快。"],
-  ["practice","n./v.","練習","Five minutes of practice beats zero.","每天練習五分鐘遠勝過完全不練。"],
-  ["improve","v.","改善；進步","Your listening will improve week by week.","你的聽力會一週比一週更進步。"],
-  ["review","v./n.","複習；評論","Review tricky words before going to sleep.","睡前複習幾個難記的單字。"],
-  ["remember","v.","記得","Roots help you remember unfamiliar words.","詞根能幫你記住沒見過的單字。"],
-  ["forget","v.","忘記","Spaced repetition stops you from forgetting.","間隔重複能防止你忘記單字。"],
-  ["decide","v.","決定","Decide which topic you want to learn first.","決定你今天想先學哪一個主題。"],
-  ["choose","v.","選擇","Choose the answer that matches the meaning.","選出符合意思的答案。"],
-  ["share","v.","分享","Share this quiz app with study buddies.","把這個測驗 App 分享給戰友。"],
-  ["compare","v.","比較","Compare two prefixes to spot the difference.","比較兩個字首就能看出差異。"],
-  ["repair","v.","修理","Repair the broken chair leg with glue.","用膠水修好斷掉的椅腳。"],
-  ["borrow","v.","借入","May I borrow your pen for a second?","可以借你的筆用一下嗎？"],
-  ["lend","v.","借出","Could you lend me your charger?","能把你的充電器借我嗎？"],
-  ["invite","v.","邀請","Invite your friends to beat your high score.","邀請朋友來挑戰你的最高分。"],
-  ["arrive","v.","到達","We will arrive at the station at six.","我們六點會抵達車站。"],
-  ["depart","v.","出發；離開","The morning train departs on time.","早班火車準時發車。"],
-  ["wait","v.","等待","Wait a moment while the page loads.","網頁載入時請稍等一下。"],
-  ["hurry","v./n.","趕快；匆忙","Hurry up or we will miss the bus!","快一點，不然要錯過公車了！"],
-  ["relax","v.","放鬆","Take a break and relax your eyes.","休息一下讓眼睛放鬆。"],
-  ["smile","v./n.","微笑","A warm smile starts a great conversation.","溫暖的微笑能開啟好對話。"],
-  ["laugh","v.","大笑","Funny cartoons make everyone laugh.","有趣的卡通讓大家都笑了。"],
-  ["listen","v.","聆聽","Listen closely to the vowel sound.","仔細聽那個母音的發音。"],
-  ["speak","v.","說話；講","Speak clearly without worrying about speed.","清楚地說出來，不用急著講快。"],
-  ["repeat","v.","重複；跟讀","Listen and repeat each sentence twice.","聽完之後把每個句子跟讀兩遍。"],
-  ["explain","v.","解釋","Pictures explain meanings faster than text.","圖片比純文字更快解釋字義。"],
-  ["answer","n./v.","回答；答案","Tap the correct answer to earn coins.","點擊正確答案賺取金幣。"],
-  ["question","n.","問題","Every quiz round has five fun questions.","每回合測驗有五道有趣題目。"],
-  ["story","n.","故事","Learn vocabulary inside a real-life story.","在真實生活故事裡學單字。"],
-  ["moment","n.","時刻；片刻","Enjoy every small learning moment today.","享受今天每一個小小的學習片刻。"],
-  ["morning","n.","早晨","Review five cards with your morning coffee.","早上喝咖啡時複習五張單字卡。"],
-  ["afternoon","n.","下午","Take a quick quiz break this afternoon.","今天下午花點時間玩個小測驗吧。"],
-  ["evening","n.","傍晚；晚上","Evening review locks words into memory.","晚上的複習能把單字鎖進記憶裡。"],
-  ["tomorrow","n./adv.","明天","Come back tomorrow to keep your streak!","明天記得回來維持你的打卡連勝！"],
-  ["yesterday","n./adv.","昨天","You learned ten new words yesterday.","你昨天學會了十個新單字。"],
-  ["always","adv.","總是","She always brings a reusable bottle.","她總是隨身帶著環保水壺。"],
-  ["usually","adv.","通常","We usually drink tea after dinner.","我們晚餐後通常會喝茶。"],
-  ["sometimes","adv.","有時候","Sometimes I take a different bus home.","有時候我會搭另一班公車回家。"],
-  ["seldom","adv.","很少","He seldom eats fast food on weekdays.","他平日很少吃速食。"],
-  ["already","adv.","已經","I have already finished today's quiz.","我已經完成今天的測驗了。"],
-  ["almost","adv.","幾乎","We are almost ready to leave.","我們幾乎準備好要出門了。"],
-  ["enough","adj./adv.","足夠的","Get enough sleep before a big exam.","大考前要睡飽才行。"],
-  ["several","adj.","幾個；數個","We tried several local dishes tonight.","我們今晚點了好幾道當地菜。"],
-  ["probably","adv.","大概；很可能","It will probably clear up by noon.","中午以前大概就會放晴了。"],
-  ["actually","adv.","其實；實際上","Root clues are actually easy to spot.","詞根線索其實很好認出來。"],
-  ["especially","adv.","特別；尤其","Stretch your neck, especially after desk work.","伸展一下脖子，尤其是久坐辦公後。"],
-  ["suddenly","adv.","突然","Rain suddenly poured down at dusk.","黃昏時突然下起傾盆大雨。"],
-  ["gradually","adv.","逐漸地","Your reading speed grows gradually.","你的閱讀速度會逐漸變快。"],
-  ["meanwhile","adv.","同時；在此期間","Boil water; meanwhile, chop the carrots.","煮水；同時把紅蘿蔔切塊。"],
-  ["therefore","adv.","因此；所以","I missed the bus; therefore, I walked.","我錯過公車，因此走路去。"],
-  ["however","adv.","然而；不過","The box looked small; however, it was heavy.","盒子看起來小，不過很重。"],
-  ["although","conj.","雖然","Although tired, she finished five more cards.","雖然累了，她還是多背了五張字卡。"],
-  ["unless","conj.","除非","Do not skip sleep unless it is urgent.","除非緊急，不要熬夜不睡。"],
-  ["against","prep.","反對；靠著","Lean the umbrella against the wall.","把雨傘靠在牆邊。"],
-  ["among","prep.","在…之中","Pick your favorite snack among these three.","從這三種零食裡挑你最愛的。"],
-  ["between","prep.","在兩者之間","The cafe sits between the bank and bakery.","咖啡廳位在銀行和麵包店中間。"],
-  ["beside","prep.","在…旁邊","Leave your shoes neatly beside the door.","把鞋子整齊放在門邊。"],
-  ["through","prep.","穿過；透過","Sunlight shone through the clean window.","陽光透過乾淨的窗戶照進來。"],
-  ["during","prep.","在…期間","Stay hydrated during summer workouts.","夏天運動期間要多補充水分。"],
-  ["without","prep.","沒有","Practice speaking without fear of errors.","別怕犯錯地大膽練習開口說。"],
-  ["comfortable","adj.","舒服的","Wear comfortable clothes for the flight.","搭飛機穿舒適一點的衣服。"],
-  ["convenient","adj.","方便的","Mobile payments are super convenient.","行動支付超級方便。"],
-  ["necessary","adj.","必要的","Warm coats are necessary in January.","一月出門一定要穿保暖外套。"],
-  ["important","adj.","重要的","Sleep is just as important as study.","睡眠和讀書一樣重要。"],
-  ["familiar","adj.","熟悉的","That melody sounds very familiar.","那段旋律聽起來好耳熟。"],
-  ["available","adj.","有空的；可用的","Are seats still available near the window?","靠窗的位置還有空位嗎？"],
-  ["possible","adj.","可能的","Is it possible to reschedule for Friday?","可以改約到星期五嗎？"],
-  ["similar","adj.","相似的","These two recipes taste quite similar.","這兩份食譜吃起來很相似。"],
-  ["different","adj.","不同的","Try a different route home today.","今天換條不同的路回家看看。"],
-  ["difficult","adj.","困難的","Hard words get easier after three reviews.","難字複習三次後就會變簡單。"],
-  ["simple","adj.","簡單的","Keep your daily routine simple and steady.","讓每天的作息簡單又穩定。"],
-  ["polite","adj.","禮貌的","Give a polite nod to the bus driver.","對公車司機禮貌地點頭致意。"],
-  ["careful","adj.","小心的","Be careful with the hot soup bowl.","小心這碗熱湯很燙。"],
-  ["clever","adj.","聰明的；靈巧的","That is a clever way to pack shirts.","那真是折襯衫的好聰明方法。"],
-  ["brave","adj.","勇敢的","It is brave to speak a second language.","勇敢開口講第二語言很棒。"],
-  ["calm","adj.","冷靜的；平靜的","Stay calm when answering tricky questions.","遇到難題時保持冷靜。"],
-  ["cheerful","adj.","開朗的","Yellow flowers give the room a cheerful vibe.","黃色花朵讓房間充滿開朗氣氛。"],
-  ["hungry","adj.","飢餓的","I am hungry enough to eat two bowls.","我餓到可以吃下兩大碗。"],
-  ["thirsty","adj.","口渴的","Drink plain water when you feel thirsty.","口渴時多喝白開水。"],
-  ["full","adj.","飽的；滿的","I am totally full after that dessert.","吃完那個甜點我完全飽了。"],
-  ["tired","adj.","疲倦的","Take a short nap if you feel tired.","覺得累就小睡十五分鐘吧。"],
-  ["bored","adj.","無聊的","Play a word game when bored on trains.","搭火車無聊時就來玩單字遊戲。"],
-  ["worried","adj.","擔心的","Do not feel worried about making mistakes.","別擔心會犯錯。"],
-  ["pleased","adj.","高興的；滿意的","We are pleased with the clean design.","我們對這個乾淨的設計很滿意。"],
-  ["satisfied","adj.","滿足的；滿意的","Feel satisfied after finishing one stage.","完成一關後好好享受成就感吧。"],
-  ["cleanse","v.","清潔","Cleanse your face before going to bed.","睡前把臉洗乾淨。"],
-  ["cook","v./n.","煮飯；廚師","Learn to cook three easy weekday meals.","學會做三道簡單的平日料理。"],
-  ["bake","v.","烘焙","Bake warm cookies on rainy Sundays.","下雨的週日來烤暖呼呼的餅乾。"],
-  ["boil","v.","煮沸","Boil eggs for seven minutes for soft yolks.","水煮蛋煮七分鐘會有半熟蛋黃。"],
-  ["fry","v.","油煎；油炸","Fry garlic gently until golden brown.","把蒜頭小火煎到金黃色。"],
-  ["slice","v./n.","切片；一片","Slice fresh strawberries over the yogurt.","把新鮮草莓切片鋪在優格上。"],
-  ["pour","v.","倒；傾注","Pour hot water slowly over coffee grounds.","把熱水慢慢倒進咖啡粉裡。"],
-  ["stir","v.","攪拌","Stir the soup gently every two minutes.","每兩分鐘輕輕攪拌一下湯。"],
-  ["taste","v./n.","品嚐；味道","Taste the sauce before adding more salt.","再加鹽之前先試喝看看醬汁。"],
-  ["wash","v.","清洗","Wash fresh apples under running water.","用流動清水把蘋果洗乾淨。"],
-  ["wipe","v.","擦拭","Wipe the kitchen counter after cooking.","煮完飯順手擦乾淨流理台。"],
-  ["fold","v.","折疊","Fold warm clothes right out of the dryer.","衣服剛烘好就趁熱折起來。"],
-  ["hang","v.","懸掛","Hang your coat on the wooden hook.","把外套掛在木頭掛鉤上。"],
-  ["lock","v./n.","鎖；鎖上","Remember to lock the front door at night.","晚上記得鎖好大門。"],
-  ["knock","v.","敲門","Knock politely before entering the office.","進辦公室前先禮貌敲門。"],
-  ["open","v./adj.","打開；營業中的","Open the window for fresh morning air.","打開窗戶呼吸新鮮晨間空氣。"],
-  ["close","v./adj.","關閉；親近的","Close unused tabs to save battery.","關掉沒用的分頁省電。"],
-  ["turn on","phr.","打開（電源）","Turn on the desk lamp before reading.","讀書前先把檯燈打開。"],
-  ["turn off","phr.","關掉（電源）","Turn off lights when leaving a room.","離開房間時隨手關燈。"],
-  ["pick up","phr.","撿起；順路拿；接人","Pick up dry cleaning on your way back.","回程順路去拿乾洗衣物。"],
-  ["put away","phr.","收好","Put away winter sweaters in spring.","春天把厚毛衣收好。"],
-  ["throw away","phr.","丟棄","Do not throw away reusable glass jars.","別丟掉可以重複使用的玻璃罐。"],
-  ["look for","phr.","尋找","Look for your keys near the entryway.","去玄關附近找找看鑰匙。"],
-  ["find out","phr.","查明；發現","Play the quiz to find out your score.","玩測驗看看自己能拿幾分。"],
-  ["take care","phr.","保重；照顧","Take good care of your eyes and posture.","好好照顧自己的眼睛與坐姿。"],
-  ["wake up","phr.","醒來","Wake up ten minutes earlier for stretching.","早起十分鐘伸展身體。"],
-  ["fall asleep","phr.","入睡","Put your phone away to fall asleep faster.","放下手機會更快入睡。"],
-  ["get dressed","phr.","穿好衣服","Get dressed quickly; the bus comes soon.","快穿好衣服，公車快來了。"],
-  ["brush","v./n.","刷；刷子","Brush your teeth gently for two minutes.","輕輕刷牙兩分鐘。"],
-  ["shower","n./v.","淋浴","Take a warm shower to wash off fatigue.","洗個熱水澡沖掉疲憊。"],
-  ["rest","v./n.","休息","Rest your eyes every forty minutes.","每四十分鐘讓眼睛休息一下。"],
-  ["walk","v./n.","走路；散步","Walk fifteen minutes after dinner daily.","每天晚餐後散步十五分鐘。"],
-  ["run","v.","跑步","Run slowly at a comfortable breathing pace.","以呼吸舒服的速度慢慢跑。"],
-  ["jump","v.","跳躍","The cube loves to jump across gaps.","小方塊最喜歡跳過平台缺口。"],
-  ["climb","v.","攀爬","Climb the stone stairs up to the temple.","爬上石階前往山頂寺廟。"],
-  ["swim","v.","游泳","Swim two laps to cool down in July.","七月游兩趟消暑一下。"],
-  ["drive","v.","開車","Drive safely in heavy evening rain.","傍晚大雨開車要小心安全。"],
-  ["ride","v.","騎乘；搭乘","Ride a shared bike to the riverside park.","騎共享單車去河濱公園。"],
-  ["carry","v.","攜帶；搬運","Carry an umbrella inside your tote bag.","在托特包裡放一把折疊傘。"],
-  ["hold","v.","握住；舉辦","Hold the hot paper cup carefully.","小心拿好燙手的紙杯。"],
-  ["drop","v.","掉落；放下","Be careful not to drop your glass bottle.","小心別把玻璃瓶摔掉了。"],
-  ["push","v.","推","Push the door gently to enter the shop.","輕輕推開門走進店裡。"],
-  ["pull","v.","拉","Pull the chair closer to the table.","把椅子拉近桌子一點。"],
-  ["break","v.","打破；休息","Take a five-minute coffee break now.","現在休息五分鐘喝杯咖啡吧。"],
-  ["fix","v.","修理；解決","Fix the loose screw on the cabinet.","鎖緊櫃子上鬆掉的螺絲。"],
-  ["save","v.","存錢；儲存","Save part of your paycheck every month.","每個月固定存下一部分薪水。"],
-  ["spend","v.","花費","Spend weekends exploring new cafes.","週末花點時間探索新咖啡廳。"],
-  ["count","v.","數數；算數","Count how many stars you earned today.","數一數今天拿了幾顆星星。"],
-  ["measure","v.","測量","Measure two cups of flour for pancakes.","量兩杯麵粉來做鬆餅。"],
-  ["weigh","v.","秤重","Weigh luggage on the bathroom scale first.","先用體重計量看看行李重量。"]
+  [
+    "breakfast",
+    "n.",
+    "早餐",
+    "I usually have eggs and toast for breakfast.",
+    "我早餐通常吃蛋和吐司。"
+  ],
+  [
+    "lunch",
+    "n.",
+    "午餐",
+    "Let us grab a quick lunch near the station.",
+    "我們在車站附近快速吃個午餐吧。"
+  ],
+  [
+    "dinner",
+    "n.",
+    "晚餐",
+    "My family cooks dinner together on Sundays.",
+    "我們家週日會一起煮晚餐。"
+  ],
+  [
+    "grocery",
+    "n.",
+    "雜貨；食品雜貨",
+    "I need to buy groceries on my way home.",
+    "我回家路上要去買菜和日用品。"
+  ],
+  [
+    "kitchen",
+    "n.",
+    "廚房",
+    "Fresh coffee aroma filled the kitchen.",
+    "新鮮咖啡香飄滿整個廚房。"
+  ],
+  [
+    "refrigerator",
+    "n.",
+    "冰箱",
+    "Put the leftover milk back in the refrigerator.",
+    "把剩下的牛奶放回冰箱。"
+  ],
+  [
+    "microwave",
+    "n.",
+    "微波爐",
+    "Heat the soup in the microwave for one minute.",
+    "把湯放進微波爐加熱一分鐘。"
+  ],
+  [
+    "kettle",
+    "n.",
+    "熱水壺",
+    "Boil some water in the electric kettle.",
+    "用電熱水壺燒點開水。"
+  ],
+  [
+    "pillow",
+    "n.",
+    "枕頭",
+    "A soft pillow helps you sleep comfortably.",
+    "軟枕頭能讓你睡得更舒服。"
+  ],
+  [
+    "blanket",
+    "n.",
+    "毯子；棉被",
+    "Pull the warm blanket up on chilly nights.",
+    "微涼的夜晚把暖和的毯子蓋好。"
+  ],
+  [
+    "towel",
+    "n.",
+    "毛巾",
+    "Hang the wet towel up to dry.",
+    "把濕毛巾掛起來晾乾。"
+  ],
+  [
+    "toothbrush",
+    "n.",
+    "牙刷",
+    "Replace your toothbrush every three months.",
+    "每三個月更換一次牙刷。"
+  ],
+  [
+    "shampoo",
+    "n.",
+    "洗髮精",
+    "We ran out of shampoo in the shower.",
+    "浴室裡的洗髮精用完了。"
+  ],
+  [
+    "laundry",
+    "n.",
+    "待洗衣物；洗衣",
+    "I have to do the laundry tonight.",
+    "我今晚必須洗衣服。"
+  ],
+  [
+    "vacuum",
+    "v./n.",
+    "吸塵；吸塵器",
+    "Vacuum the living room carpet on Saturday.",
+    "週六用吸塵器吸客廳地毯。"
+  ],
+  [
+    "trash",
+    "n.",
+    "垃圾",
+    "Take out the trash before eight o'clock.",
+    "八點前把垃圾拿出去倒。"
+  ],
+  [
+    "umbrella",
+    "n.",
+    "雨傘",
+    "Bring an umbrella in case it rains later.",
+    "帶把傘以防等一下下雨。"
+  ],
+  [
+    "jacket",
+    "n.",
+    "外套；夾克",
+    "Put on a light jacket before going out.",
+    "出門前穿一件薄外套。"
+  ],
+  [
+    "sneakers",
+    "n.",
+    "運動鞋",
+    "Comfortable sneakers are great for walking.",
+    "好穿的運動鞋很適合走路。"
+  ],
+  [
+    "backpack",
+    "n.",
+    "後背包",
+    "Pack your water bottle in your backpack.",
+    "把水壺裝進你的後背包裡。"
+  ],
+  [
+    "wallet",
+    "n.",
+    "錢包",
+    "Check if you have your wallet and keys.",
+    "檢查一下錢包和鑰匙帶了沒。"
+  ],
+  [
+    "glasses",
+    "n.",
+    "眼鏡",
+    "Where did I leave my reading glasses?",
+    "我把老花眼鏡放在哪裡了？"
+  ],
+  [
+    "charger",
+    "n.",
+    "充電器",
+    "My phone battery is low; pass the charger.",
+    "手機快沒電了，把充電器遞給我。"
+  ],
+  [
+    "headphones",
+    "n.",
+    "頭戴式耳機",
+    "Put on your headphones to focus on study.",
+    "戴上耳機專心學習吧。"
+  ],
+  [
+    "alarm",
+    "n.",
+    "鬧鐘；警報",
+    "Set your morning alarm for seven.",
+    "把明天早上的鬧鐘設在七點。"
+  ],
+  [
+    "mirror",
+    "n.",
+    "鏡子",
+    "Smile at yourself in the mirror today.",
+    "今天對著鏡子裡的自己微笑吧。"
+  ],
+  [
+    "curtain",
+    "n.",
+    "窗簾",
+    "Open the curtains to let morning sunlight in.",
+    "拉開窗簾讓晨光照進來。"
+  ],
+  [
+    "balcony",
+    "n.",
+    "陽台",
+    "We grow herbs on our sunny balcony.",
+    "我們在陽光充足的陽台種香草。"
+  ],
+  [
+    "neighbor",
+    "n.",
+    "鄰居",
+    "Our neighbor kindly watered our plants.",
+    "我們的鄰居好心幫我們澆花。"
+  ],
+  [
+    "apartment",
+    "n.",
+    "公寓",
+    "They rented a cozy two-bedroom apartment.",
+    "他們租了一間溫馨的兩房公寓。"
+  ],
+  [
+    "furniture",
+    "n.",
+    "家具",
+    "Wooden furniture makes the room feel warm.",
+    "木頭家具讓房間感覺很溫暖。"
+  ],
+  [
+    "sofa",
+    "n.",
+    "沙發",
+    "Relax on the sofa after a long day.",
+    "忙碌一天後在沙發上放鬆一下。"
+  ],
+  [
+    "drawer",
+    "n.",
+    "抽屜",
+    "Spare batteries are in the top drawer.",
+    "備用電池在最上面的抽屜裡。"
+  ],
+  [
+    "keychain",
+    "n.",
+    "鑰匙圈",
+    "Attach the tag to your keychain.",
+    "把吊牌掛在你的鑰匙圈上。"
+  ],
+  [
+    "grocery bag",
+    "n.",
+    "購物袋",
+    "Keep a reusable grocery bag in your car.",
+    "車上放一個環保購物袋備用。"
+  ],
+  [
+    "ingredient",
+    "n.",
+    "食材；原料",
+    "Fresh ingredients make simple dishes delicious.",
+    "新鮮食材讓簡單料理變美味。"
+  ],
+  [
+    "recipe",
+    "n.",
+    "食譜",
+    "Follow this easy recipe for banana bread.",
+    "照這份簡單食譜做香蕉麵包吧。"
+  ],
+  [
+    "delicious",
+    "adj.",
+    "美味的",
+    "The homemade noodles taste delicious.",
+    "這碗手打麵吃起來真美味。"
+  ],
+  [
+    "spicy",
+    "adj.",
+    "辣的",
+    "Do you like spicy curry or mild?",
+    "你喜歡辣咖哩還是不辣的？"
+  ],
+  [
+    "crispy",
+    "adj.",
+    "酥脆的",
+    "The fried chicken skin is super crispy.",
+    "炸雞皮超級酥脆。"
+  ],
+  [
+    "fresh",
+    "adj.",
+    "新鮮的",
+    "Buy fresh vegetables at the morning market.",
+    "去早市買新鮮蔬菜。"
+  ],
+  [
+    "sweet",
+    "adj.",
+    "甜的",
+    "This mango is naturally sweet and juicy.",
+    "這顆芒果天然香甜又多汁。"
+  ],
+  [
+    "bitter",
+    "adj.",
+    "苦的",
+    "Dark chocolate has a slightly bitter taste.",
+    "黑巧克力帶有一點微苦的風味。"
+  ],
+  [
+    "sour",
+    "adj.",
+    "酸的",
+    "Add a drop of sour lemon juice.",
+    "加一滴酸酸的檸檬汁。"
+  ],
+  [
+    "salty",
+    "adj.",
+    "鹹的",
+    "Avoid eating overly salty snacks at night.",
+    "晚上避免吃太鹹的零食。"
+  ],
+  [
+    "beverage",
+    "n.",
+    "飲料",
+    "Cold beverages are on the bottom shelf.",
+    "冷飲放在最下層的架子上。"
+  ],
+  [
+    "smoothie",
+    "n.",
+    "果昔；冰沙",
+    "Blend berries and yogurt into a smoothie.",
+    "把莓果跟優格打成果昔。"
+  ],
+  [
+    "oatmeal",
+    "n.",
+    "燕麥片",
+    "Warm oatmeal keeps you full until noon.",
+    "熱燕麥片能讓你飽到中午。"
+  ],
+  [
+    "sandwich",
+    "n.",
+    "三明治",
+    "Pack a turkey sandwich for the picnic.",
+    "野餐帶個火雞肉三明治吧。"
+  ],
+  [
+    "noodles",
+    "n.",
+    "麵條",
+    "Beef noodles are a classic comfort food.",
+    "牛肉麵是經典的療癒美食。"
+  ],
+  [
+    "dumpling",
+    "n.",
+    "水餃",
+    "We made handmade dumplings on the weekend.",
+    "我們週末自己包手工水餃。"
+  ],
+  [
+    "dessert",
+    "n.",
+    "甜點",
+    "Save room for pudding as dessert.",
+    "留點胃吃布丁當甜點。"
+  ],
+  [
+    "chocolate",
+    "n.",
+    "巧克力",
+    "A piece of chocolate lifts your mood.",
+    "吃一塊巧克力能讓心情變好。"
+  ],
+  [
+    "popcorn",
+    "n.",
+    "爆米花",
+    "Grab popcorn before the movie starts.",
+    "電影開始前先拿爆米花。"
+  ],
+  [
+    "exercise",
+    "n./v.",
+    "運動；鍛鍊",
+    "Light exercise boosts your daily energy.",
+    "輕度運動能提升日常活力。"
+  ],
+  [
+    "stretch",
+    "v./n.",
+    "伸展；拉筋",
+    "Stand up and stretch every hour.",
+    "每隔一小時站起來伸展一下。"
+  ],
+  [
+    "jogging",
+    "n.",
+    "慢跑",
+    "Morning jogging along the river feels great.",
+    "早上沿著河邊慢跑感覺很棒。"
+  ],
+  [
+    "yoga",
+    "n.",
+    "瑜珈",
+    "Ten minutes of yoga calms the mind.",
+    "十分鐘瑜珈能讓心靈平靜。"
+  ],
+  [
+    "healthy",
+    "adj.",
+    "健康的",
+    "Balanced meals keep your body healthy.",
+    "均衡飲食讓身體保持健康。"
+  ],
+  [
+    "habit",
+    "n.",
+    "習慣",
+    "Small daily habits build big results.",
+    "每天的小習慣累積成大成果。"
+  ],
+  [
+    "sleepy",
+    "adj.",
+    "想睡的",
+    "I feel sleepy after a heavy lunch.",
+    "午餐吃太飽後覺得好想睡。"
+  ],
+  [
+    "energetic",
+    "adj.",
+    "精力充沛的",
+    "She always looks cheerful and energetic.",
+    "她看起來總是開朗又充滿活力。"
+  ],
+  [
+    "relaxed",
+    "adj.",
+    "放鬆的",
+    "Listen to lo-fi beats to feel relaxed.",
+    "聽點輕音樂讓自己放輕鬆。"
+  ],
+  [
+    "anxious",
+    "adj.",
+    "焦慮的",
+    "Deep breathing helps when you feel anxious.",
+    "感到焦慮時深呼吸很有幫助。"
+  ],
+  [
+    "excited",
+    "adj.",
+    "興奮的",
+    "Kids are excited about the summer trip.",
+    "孩子們對夏天的旅行感到興奮。"
+  ],
+  [
+    "proud",
+    "adj.",
+    "驕傲的；自豪的",
+    "Be proud of every small step forward.",
+    "為每一個小進步感到自豪。"
+  ],
+  [
+    "grateful",
+    "adj.",
+    "感激的",
+    "I am grateful for helpful friends around me.",
+    "很感謝身邊總有樂於助人的朋友。"
+  ],
+  [
+    "curious",
+    "adj.",
+    "好奇的",
+    "Stay curious and keep asking questions.",
+    "保持好奇心並持續發問。"
+  ],
+  [
+    "patient",
+    "adj.",
+    "有耐心的",
+    "Be patient when learning a new language.",
+    "學新語言時要對自己有耐心。"
+  ],
+  [
+    "confident",
+    "adj.",
+    "有自信的",
+    "Practice speaking out loud to feel confident.",
+    "大聲唸出來能讓你更有自信。"
+  ],
+  [
+    "creative",
+    "adj.",
+    "有創意的",
+    "Try a creative approach to solve the puzzle.",
+    "試試有創意的方法解開這題。"
+  ],
+  [
+    "honest",
+    "adj.",
+    "誠實的",
+    "An honest answer builds strong trust.",
+    "誠實的回答能建立深厚的信任。"
+  ],
+  [
+    "polite",
+    "adj.",
+    "有禮貌的",
+    "Saying please and thank you is polite.",
+    "常說請和謝謝是很有禮貌的。"
+  ],
+  [
+    "generous",
+    "adj.",
+    "慷慨的",
+    "Thank you for your generous encouragement.",
+    "謝謝你慷慨的鼓勵。"
+  ],
+  [
+    "sunny",
+    "adj.",
+    "晴朗的",
+    "Let us eat lunch outside on this sunny day.",
+    "趁今天天氣晴朗去外面吃午餐吧。"
+  ],
+  [
+    "cloudy",
+    "adj.",
+    "多雲的",
+    "The sky looks cloudy; it might cool down.",
+    "天空多雲，天氣可能會變涼。"
+  ],
+  [
+    "rainy",
+    "adj.",
+    "下雨的",
+    "Rainy afternoons are cozy for reading.",
+    "下雨的午後很適合窩在家看書。"
+  ],
+  [
+    "windy",
+    "adj.",
+    "風大的",
+    "Hold onto your hat on windy streets.",
+    "走在風大的街上要扶好帽子。"
+  ],
+  [
+    "humid",
+    "adj.",
+    "潮濕的",
+    "Summers in Taipei can feel very humid.",
+    "台北的夏天感覺會非常潮濕。"
+  ],
+  [
+    "breeze",
+    "n.",
+    "微風",
+    "A cool ocean breeze blew across the beach.",
+    "涼爽的海風吹過沙灘。"
+  ],
+  [
+    "thunder",
+    "n.",
+    "雷聲",
+    "We heard distant thunder before the rain.",
+    "下雨前我們聽見遠處的雷聲。"
+  ],
+  [
+    "rainbow",
+    "n.",
+    "彩虹",
+    "A bright rainbow appeared after the shower.",
+    "陣雨過後出現了一道明亮的彩虹。"
+  ],
+  [
+    "season",
+    "n.",
+    "季節",
+    "Autumn is my favorite season of the year.",
+    "秋天是一年當中最喜歡的季節。"
+  ],
+  [
+    "temperature",
+    "n.",
+    "氣溫；溫度",
+    "The temperature drops quickly after sunset.",
+    "日落後氣溫下降得很快。"
+  ],
+  [
+    "weekend",
+    "n.",
+    "週末",
+    "Any fun plans for the upcoming weekend?",
+    "即將到來的週末有什麼好玩計畫嗎？"
+  ],
+  [
+    "holiday",
+    "n.",
+    "假日；節日",
+    "Families travel together during the holiday.",
+    "全家人在連假期間一起去旅行。"
+  ],
+  [
+    "schedule",
+    "n./v.",
+    "行程表；安排",
+    "Put your study time into your daily schedule.",
+    "把學習時間排進每天的行事曆裡。"
+  ],
+  [
+    "appointment",
+    "n.",
+    "預約；約會",
+    "I have a dentist appointment at three.",
+    "我三點鐘有個牙醫預約。"
+  ],
+  [
+    "celebrate",
+    "v.",
+    "慶祝",
+    "Let us celebrate passing the final exam!",
+    "一起慶祝通過期末考吧！"
+  ],
+  [
+    "birthday",
+    "n.",
+    "生日",
+    "Happy birthday and best wishes to you!",
+    "祝你生日快樂、事事順心！"
+  ],
+  [
+    "invitation",
+    "n.",
+    "邀請函",
+    "Thanks for the dinner invitation tonight.",
+    "謝謝你今晚的晚餐邀請。"
+  ],
+  [
+    "present",
+    "n.",
+    "禮物",
+    "Wrap the birthday present with blue ribbon.",
+    "用藍色緞帶把生日禮物包起來。"
+  ],
+  [
+    "concert",
+    "n.",
+    "演唱會；音樂會",
+    "We bought front-row tickets for the concert.",
+    "我們買了演唱會前排的票。"
+  ],
+  [
+    "museum",
+    "n.",
+    "博物館",
+    "The art museum is free on Wednesdays.",
+    "美術館每週三免費入場。"
+  ],
+  [
+    "library",
+    "n.",
+    "圖書館",
+    "The library is a quiet place to study.",
+    "圖書館是個安靜讀書的好地方。"
+  ],
+  [
+    "bookstore",
+    "n.",
+    "書店",
+    "Spend Sunday afternoon browsing a bookstore.",
+    "週日下午逛逛書店真愜意。"
+  ],
+  [
+    "cinema",
+    "n.",
+    "電影院",
+    "Watch the new sci-fi movie at the cinema.",
+    "去電影院看那部新科幻片吧。"
+  ],
+  [
+    "bakery",
+    "n.",
+    "麵包店",
+    "The bakery smells like warm cinnamon rolls.",
+    "麵包店裡飄著剛出爐肉桂捲的香氣。"
+  ],
+  [
+    "supermarket",
+    "n.",
+    "超市",
+    "Buy fresh milk and fruit at the supermarket.",
+    "去超市買鮮奶和水果。"
+  ],
+  [
+    "pharmacy",
+    "n.",
+    "藥局",
+    "Pick up painkillers at the corner pharmacy.",
+    "去轉角藥局買止痛藥。"
+  ],
+  [
+    "post office",
+    "n.",
+    "郵局",
+    "Mail this postcard at the post office.",
+    "去郵局把這張明信片寄出去。"
+  ],
+  [
+    "bank",
+    "n.",
+    "銀行",
+    "Open a savings account at the local bank.",
+    "去附近銀行開一個儲蓄帳戶。"
+  ],
+  [
+    "hospital",
+    "n.",
+    "醫院",
+    "Visit a friend recovering in the hospital.",
+    "去醫院探望正在康復的朋友。"
+  ],
+  [
+    "park",
+    "n.",
+    "公園",
+    "Walk your dog in the neighborhood park.",
+    "在社區公園裡遛狗散步。"
+  ],
+  [
+    "garden",
+    "n.",
+    "花園",
+    "Yellow sunflowers bloom in the garden.",
+    "花園裡盛開著黃色的向日葵。"
+  ],
+  [
+    "river",
+    "n.",
+    "河流",
+    "Bike paths run smoothly beside the river.",
+    "自行車道沿著河岸平順延伸。"
+  ],
+  [
+    "mountain",
+    "n.",
+    "山",
+    "Climb the mountain early to see sunrise.",
+    "清晨爬山看日出。"
+  ],
+  [
+    "beach",
+    "n.",
+    "海灘",
+    "Build sandcastles on the sandy beach.",
+    "在沙灘上堆沙堡。"
+  ],
+  [
+    "ocean",
+    "n.",
+    "海洋",
+    "Protect the ocean by reducing plastic use.",
+    "減少用塑膠來保護海洋。"
+  ],
+  [
+    "island",
+    "n.",
+    "島嶼",
+    "Take a ferry boat to the small island.",
+    "搭渡輪前往那座小島。"
+  ],
+  [
+    "forest",
+    "n.",
+    "森林",
+    "Tall pine trees shade the quiet forest.",
+    "高大的松樹替寧靜的森林遮蔭。"
+  ],
+  [
+    "sunrise",
+    "n.",
+    "日出",
+    "Wake up early to catch the golden sunrise.",
+    "早起欣賞金色的日出。"
+  ],
+  [
+    "sunset",
+    "n.",
+    "日落；夕陽",
+    "The orange sunset reflected on the water.",
+    "橘紅的夕陽倒映在水面上。"
+  ],
+  [
+    "bargain",
+    "n./v.",
+    "特價品；議價",
+    "Finding half-price jackets was a real bargain.",
+    "買到半價外套真是撿到便宜。"
+  ],
+  [
+    "discount",
+    "n.",
+    "折扣",
+    "Students get a twenty percent discount here.",
+    "學生在這裡享有八折優惠。"
+  ],
+  [
+    "receipt",
+    "n.",
+    "收據；發票",
+    "Keep the receipt in case you exchange it.",
+    "保留收據以防需要換貨。"
+  ],
+  [
+    "refund",
+    "n./v.",
+    "退款",
+    "Ask for a refund if the item arrives broken.",
+    "商品若寄來時損壞可申請退款。"
+  ],
+  [
+    "exchange",
+    "v./n.",
+    "交換；換貨",
+    "Can I exchange this shirt for a medium?",
+    "請問這件襯衫可以換 M 號嗎？"
+  ],
+  [
+    "delivery",
+    "n.",
+    "外送；快遞",
+    "Food delivery arrived in twenty minutes.",
+    "餐點外送二十分鐘就送到了。"
+  ],
+  [
+    "package",
+    "n.",
+    "包裹",
+    "Sign for the package at the front desk.",
+    "在一樓櫃檯簽收包裹。"
+  ],
+  [
+    "cash",
+    "n.",
+    "現金",
+    "Smaller street stalls only accept cash.",
+    "小攤販通常只收現金。"
+  ],
+  [
+    "coin",
+    "n.",
+    "硬幣",
+    "Collect game coins by finishing levels.",
+    "過關就能收集遊戲金幣。"
+  ],
+  [
+    "price",
+    "n.",
+    "價格",
+    "Check the price tag before checking out.",
+    "結帳前先確認一下價格標籤。"
+  ],
+  [
+    "expensive",
+    "adj.",
+    "昂貴的",
+    "Handmade leather bags can be quite expensive.",
+    "手工皮包通常相當昂貴。"
+  ],
+  [
+    "affordable",
+    "adj.",
+    "負擔得起的",
+    "This cafe serves affordable lunch sets.",
+    "這間咖啡廳提供平價午餐套餐。"
+  ],
+  [
+    "quality",
+    "n.",
+    "品質",
+    "Choose quality shoes that last for years.",
+    "挑選耐穿好幾年的高品質鞋子。"
+  ],
+  [
+    "popular",
+    "adj.",
+    "受歡迎的",
+    "Matcha lattes are very popular this season.",
+    "抹茶拿鐵這季非常受歡迎。"
+  ],
+  [
+    "crowded",
+    "adj.",
+    "擁擠的",
+    "Subways get crowded around eight a.m.",
+    "地鐵早上八點左右非常擁擠。"
+  ],
+  [
+    "quiet",
+    "adj.",
+    "安靜的",
+    "Find a quiet corner to practice listening.",
+    "找一個安靜角落練習聽力。"
+  ],
+  [
+    "clean",
+    "adj./v.",
+    "乾淨的；打掃",
+    "Keep your desk clean for better focus.",
+    "保持桌面整潔更能專心。"
+  ],
+  [
+    "messy",
+    "adj.",
+    "凌亂的",
+    "Tidy up the messy cables behind your desk.",
+    "整理一下桌後凌亂的電線。"
+  ],
+  [
+    "bright",
+    "adj.",
+    "明亮的",
+    "Bright lighting reduces eye strain.",
+    "明亮的燈光能減少眼睛疲勞。"
+  ],
+  [
+    "cozy",
+    "adj.",
+    "溫馨舒適的",
+    "Light a candle to make the room cozy.",
+    "點個蠟燭讓房間更溫馨。"
+  ],
+  [
+    "modern",
+    "adj.",
+    "現代的",
+    "Our city has many modern public libraries.",
+    "我們城市有很多現代化的公共圖書館。"
+  ],
+  [
+    "traditional",
+    "adj.",
+    "傳統的",
+    "Try traditional snacks at the night market.",
+    "在夜市品嚐傳統小吃。"
+  ],
+  [
+    "camera",
+    "n.",
+    "相機",
+    "Bring a camera to capture travel memories.",
+    "帶上相機捕捉旅行回憶。"
+  ],
+  [
+    "photo",
+    "n.",
+    "照片",
+    "Share your favorite travel photo online.",
+    "在網路上分享你最愛的旅遊照片。"
+  ],
+  [
+    "diary",
+    "n.",
+    "日記",
+    "Write three English sentences in your diary.",
+    "在日記裡寫三句英文。"
+  ],
+  [
+    "journal",
+    "n.",
+    "日誌；筆記本",
+    "Keep a study journal to track new words.",
+    "準備一本學習筆記記錄新單字。"
+  ],
+  [
+    "magazine",
+    "n.",
+    "雜誌",
+    "Read design magazines for color inspiration.",
+    "閱讀設計雜誌尋找配色靈感。"
+  ],
+  [
+    "newspaper",
+    "n.",
+    "報紙",
+    "Older folks still enjoy morning newspapers.",
+    "長輩們依然喜歡看早報。"
+  ],
+  [
+    "novel",
+    "n.",
+    "小說",
+    "Reading short novels builds reading speed.",
+    "讀短篇小說能訓練閱讀速度。"
+  ],
+  [
+    "hobby",
+    "n.",
+    "嗜好；興趣",
+    "Painting watercolors is a relaxing hobby.",
+    "畫水彩是個很療癒的嗜好。"
+  ],
+  [
+    "guitar",
+    "n.",
+    "吉他",
+    "He learned to play acoustic guitar online.",
+    "他在網路上自學彈木吉他。"
+  ],
+  [
+    "piano",
+    "n.",
+    "鋼琴",
+    "Soft piano music helps me study at night.",
+    "輕柔的鋼琴音樂陪我晚上讀書。"
+  ],
+  [
+    "painting",
+    "n.",
+    "畫作；繪畫",
+    "Hang the landscape painting on the wall.",
+    "把那幅風景畫掛在牆上。"
+  ],
+  [
+    "puzzle",
+    "n.",
+    "拼圖；謎題",
+    "Word puzzles make studying feel like play.",
+    "單字拼圖讓讀書像玩遊戲一樣。"
+  ],
+  [
+    "gardenia",
+    "n.",
+    "梔子花",
+    "White gardenias smell sweet in early summer.",
+    "初夏的白色梔子花香氣迷人。"
+  ],
+  [
+    "puppy",
+    "n.",
+    "小狗",
+    "The playful puppy chased the yellow ball.",
+    "愛玩的小狗追著黃色球跑。"
+  ],
+  [
+    "kitten",
+    "n.",
+    "小貓",
+    "A tiny kitten slept peacefully on the rug.",
+    "小貓在地毯上安詳地睡著了。"
+  ],
+  [
+    "relative",
+    "n.",
+    "親戚",
+    "We visit relatives during Lunar New Year.",
+    "我們過年期間會去拜訪親戚。"
+  ],
+  [
+    "cousin",
+    "n.",
+    "堂／表兄弟姊妹",
+    "My cousin moved to Tokyo last spring.",
+    "我表哥去年春天搬去東京了。"
+  ],
+  [
+    "colleague",
+    "n.",
+    "同事",
+    "Discuss ideas openly with your colleagues.",
+    "和同事大方討論想法。"
+  ],
+  [
+    "classmate",
+    "n.",
+    "同學",
+    "Study together with a supportive classmate.",
+    "和互相打氣的同學一起讀書。"
+  ],
+  [
+    "friendship",
+    "n.",
+    "友情",
+    "Shared hobbies strengthen childhood friendship.",
+    "共同興趣讓童年友情更深厚。"
+  ],
+  [
+    "promise",
+    "v./n.",
+    "承諾",
+    "Keep every promise you make to friends.",
+    "信守對朋友許下的每個承諾。"
+  ],
+  [
+    "advice",
+    "n.",
+    "建議",
+    "Ask a mentor for practical career advice.",
+    "向導師請教實用的職涯建議。"
+  ],
+  [
+    "secret",
+    "n./adj.",
+    "秘密",
+    "Consistency is the secret to fluency.",
+    "持續不斷是流利開口的秘密。"
+  ],
+  [
+    "surprise",
+    "n./v.",
+    "驚喜",
+    "Plan a small surprise party for her.",
+    "幫她策劃一場小驚喜派對。"
+  ],
+  [
+    "memory",
+    "n.",
+    "記憶；回憶",
+    "Connect sounds to images for better memory.",
+    "把聲音跟圖像連結起來記更牢。"
+  ],
+  [
+    "dream",
+    "n./v.",
+    "夢想；做夢",
+    "Follow your dream step by step.",
+    "一步一步追尋你的夢想。"
+  ],
+  [
+    "goal",
+    "n.",
+    "目標",
+    "Set a small goal of ten words a day.",
+    "訂下每天十個單字的小目標。"
+  ],
+  [
+    "effort",
+    "n.",
+    "努力",
+    "Every small effort counts over the year.",
+    "整年下來每一份小努力都很算數。"
+  ],
+  [
+    "success",
+    "n.",
+    "成功",
+    "Celebrate small wins on your road to success.",
+    "慶祝通往成功路上的每個小勝利。"
+  ],
+  [
+    "mistake",
+    "n.",
+    "錯誤",
+    "Learning from mistakes makes you faster.",
+    "從錯誤中學習會讓你進步更快。"
+  ],
+  [
+    "practice",
+    "n./v.",
+    "練習",
+    "Five minutes of practice beats zero.",
+    "每天練習五分鐘遠勝過完全不練。"
+  ],
+  [
+    "improve",
+    "v.",
+    "改善；進步",
+    "Your listening will improve week by week.",
+    "你的聽力會一週比一週更進步。"
+  ],
+  [
+    "review",
+    "v./n.",
+    "複習；評論",
+    "Review tricky words before going to sleep.",
+    "睡前複習幾個難記的單字。"
+  ],
+  [
+    "remember",
+    "v.",
+    "記得",
+    "Roots help you remember unfamiliar words.",
+    "詞根能幫你記住沒見過的單字。"
+  ],
+  [
+    "forget",
+    "v.",
+    "忘記",
+    "Spaced repetition stops you from forgetting.",
+    "間隔重複能防止你忘記單字。"
+  ],
+  [
+    "decide",
+    "v.",
+    "決定",
+    "Decide which topic you want to learn first.",
+    "決定你今天想先學哪一個主題。"
+  ],
+  [
+    "choose",
+    "v.",
+    "選擇",
+    "Choose the answer that matches the meaning.",
+    "選出符合意思的答案。"
+  ],
+  [
+    "share",
+    "v.",
+    "分享",
+    "Share this quiz app with study buddies.",
+    "把這個測驗 App 分享給戰友。"
+  ],
+  [
+    "compare",
+    "v.",
+    "比較",
+    "Compare two prefixes to spot the difference.",
+    "比較兩個字首就能看出差異。"
+  ],
+  [
+    "repair",
+    "v.",
+    "修理",
+    "Repair the broken chair leg with glue.",
+    "用膠水修好斷掉的椅腳。"
+  ],
+  [
+    "borrow",
+    "v.",
+    "借入",
+    "May I borrow your pen for a second?",
+    "可以借你的筆用一下嗎？"
+  ],
+  [
+    "lend",
+    "v.",
+    "借出",
+    "Could you lend me your charger?",
+    "能把你的充電器借我嗎？"
+  ],
+  [
+    "invite",
+    "v.",
+    "邀請",
+    "Invite your friends to beat your high score.",
+    "邀請朋友來挑戰你的最高分。"
+  ],
+  [
+    "arrive",
+    "v.",
+    "到達",
+    "We will arrive at the station at six.",
+    "我們六點會抵達車站。"
+  ],
+  [
+    "depart",
+    "v.",
+    "出發；離開",
+    "The morning train departs on time.",
+    "早班火車準時發車。"
+  ],
+  [
+    "wait",
+    "v.",
+    "等待",
+    "Wait a moment while the page loads.",
+    "網頁載入時請稍等一下。"
+  ],
+  [
+    "hurry",
+    "v./n.",
+    "趕快；匆忙",
+    "Hurry up or we will miss the bus!",
+    "快一點，不然要錯過公車了！"
+  ],
+  [
+    "relax",
+    "v.",
+    "放鬆",
+    "Take a break and relax your eyes.",
+    "休息一下讓眼睛放鬆。"
+  ],
+  [
+    "smile",
+    "v./n.",
+    "微笑",
+    "A warm smile starts a great conversation.",
+    "溫暖的微笑能開啟好對話。"
+  ],
+  [
+    "laugh",
+    "v.",
+    "大笑",
+    "Funny cartoons make everyone laugh.",
+    "有趣的卡通讓大家都笑了。"
+  ],
+  [
+    "listen",
+    "v.",
+    "聆聽",
+    "Listen closely to the vowel sound.",
+    "仔細聽那個母音的發音。"
+  ],
+  [
+    "speak",
+    "v.",
+    "說話；講",
+    "Speak clearly without worrying about speed.",
+    "清楚地說出來，不用急著講快。"
+  ],
+  [
+    "repeat",
+    "v.",
+    "重複；跟讀",
+    "Listen and repeat each sentence twice.",
+    "聽完之後把每個句子跟讀兩遍。"
+  ],
+  [
+    "explain",
+    "v.",
+    "解釋",
+    "Pictures explain meanings faster than text.",
+    "圖片比純文字更快解釋字義。"
+  ],
+  [
+    "answer",
+    "n./v.",
+    "回答；答案",
+    "Tap the correct answer to earn coins.",
+    "點擊正確答案賺取金幣。"
+  ],
+  [
+    "question",
+    "n.",
+    "問題",
+    "Every quiz round has five fun questions.",
+    "每回合測驗有五道有趣題目。"
+  ],
+  [
+    "story",
+    "n.",
+    "故事",
+    "Learn vocabulary inside a real-life story.",
+    "在真實生活故事裡學單字。"
+  ],
+  [
+    "moment",
+    "n.",
+    "時刻；片刻",
+    "Enjoy every small learning moment today.",
+    "享受今天每一個小小的學習片刻。"
+  ],
+  [
+    "morning",
+    "n.",
+    "早晨",
+    "Review five cards with your morning coffee.",
+    "早上喝咖啡時複習五張單字卡。"
+  ],
+  [
+    "afternoon",
+    "n.",
+    "下午",
+    "Take a quick quiz break this afternoon.",
+    "今天下午花點時間玩個小測驗吧。"
+  ],
+  [
+    "evening",
+    "n.",
+    "傍晚；晚上",
+    "Evening review locks words into memory.",
+    "晚上的複習能把單字鎖進記憶裡。"
+  ],
+  [
+    "tomorrow",
+    "n./adv.",
+    "明天",
+    "Come back tomorrow to keep your streak!",
+    "明天記得回來維持你的打卡連勝！"
+  ],
+  [
+    "yesterday",
+    "n./adv.",
+    "昨天",
+    "You learned ten new words yesterday.",
+    "你昨天學會了十個新單字。"
+  ],
+  [
+    "always",
+    "adv.",
+    "總是",
+    "She always brings a reusable bottle.",
+    "她總是隨身帶著環保水壺。"
+  ],
+  [
+    "usually",
+    "adv.",
+    "通常",
+    "We usually drink tea after dinner.",
+    "我們晚餐後通常會喝茶。"
+  ],
+  [
+    "sometimes",
+    "adv.",
+    "有時候",
+    "Sometimes I take a different bus home.",
+    "有時候我會搭另一班公車回家。"
+  ],
+  [
+    "seldom",
+    "adv.",
+    "很少",
+    "He seldom eats fast food on weekdays.",
+    "他平日很少吃速食。"
+  ],
+  [
+    "already",
+    "adv.",
+    "已經",
+    "I have already finished today's quiz.",
+    "我已經完成今天的測驗了。"
+  ],
+  [
+    "almost",
+    "adv.",
+    "幾乎",
+    "We are almost ready to leave.",
+    "我們幾乎準備好要出門了。"
+  ],
+  [
+    "enough",
+    "adj./adv.",
+    "足夠的",
+    "Get enough sleep before a big exam.",
+    "大考前要睡飽才行。"
+  ],
+  [
+    "several",
+    "adj.",
+    "幾個；數個",
+    "We tried several local dishes tonight.",
+    "我們今晚點了好幾道當地菜。"
+  ],
+  [
+    "probably",
+    "adv.",
+    "大概；很可能",
+    "It will probably clear up by noon.",
+    "中午以前大概就會放晴了。"
+  ],
+  [
+    "actually",
+    "adv.",
+    "其實；實際上",
+    "Root clues are actually easy to spot.",
+    "詞根線索其實很好認出來。"
+  ],
+  [
+    "especially",
+    "adv.",
+    "特別；尤其",
+    "Stretch your neck, especially after desk work.",
+    "伸展一下脖子，尤其是久坐辦公後。"
+  ],
+  [
+    "suddenly",
+    "adv.",
+    "突然",
+    "Rain suddenly poured down at dusk.",
+    "黃昏時突然下起傾盆大雨。"
+  ],
+  [
+    "gradually",
+    "adv.",
+    "逐漸地",
+    "Your reading speed grows gradually.",
+    "你的閱讀速度會逐漸變快。"
+  ],
+  [
+    "meanwhile",
+    "adv.",
+    "同時；在此期間",
+    "Boil water; meanwhile, chop the carrots.",
+    "煮水；同時把紅蘿蔔切塊。"
+  ],
+  [
+    "therefore",
+    "adv.",
+    "因此；所以",
+    "I missed the bus; therefore, I walked.",
+    "我錯過公車，因此走路去。"
+  ],
+  [
+    "however",
+    "adv.",
+    "然而；不過",
+    "The box looked small; however, it was heavy.",
+    "盒子看起來小，不過很重。"
+  ],
+  [
+    "although",
+    "conj.",
+    "雖然",
+    "Although tired, she finished five more cards.",
+    "雖然累了，她還是多背了五張字卡。"
+  ],
+  [
+    "unless",
+    "conj.",
+    "除非",
+    "Do not skip sleep unless it is urgent.",
+    "除非緊急，不要熬夜不睡。"
+  ],
+  [
+    "against",
+    "prep.",
+    "反對；靠著",
+    "Lean the umbrella against the wall.",
+    "把雨傘靠在牆邊。"
+  ],
+  [
+    "among",
+    "prep.",
+    "在…之中",
+    "Pick your favorite snack among these three.",
+    "從這三種零食裡挑你最愛的。"
+  ],
+  [
+    "between",
+    "prep.",
+    "在兩者之間",
+    "The cafe sits between the bank and bakery.",
+    "咖啡廳位在銀行和麵包店中間。"
+  ],
+  [
+    "beside",
+    "prep.",
+    "在…旁邊",
+    "Leave your shoes neatly beside the door.",
+    "把鞋子整齊放在門邊。"
+  ],
+  [
+    "through",
+    "prep.",
+    "穿過；透過",
+    "Sunlight shone through the clean window.",
+    "陽光透過乾淨的窗戶照進來。"
+  ],
+  [
+    "during",
+    "prep.",
+    "在…期間",
+    "Stay hydrated during summer workouts.",
+    "夏天運動期間要多補充水分。"
+  ],
+  [
+    "without",
+    "prep.",
+    "沒有",
+    "Practice speaking without fear of errors.",
+    "別怕犯錯地大膽練習開口說。"
+  ],
+  [
+    "comfortable",
+    "adj.",
+    "舒服的",
+    "Wear comfortable clothes for the flight.",
+    "搭飛機穿舒適一點的衣服。"
+  ],
+  [
+    "convenient",
+    "adj.",
+    "方便的",
+    "Mobile payments are super convenient.",
+    "行動支付超級方便。"
+  ],
+  [
+    "necessary",
+    "adj.",
+    "必要的",
+    "Warm coats are necessary in January.",
+    "一月出門一定要穿保暖外套。"
+  ],
+  [
+    "important",
+    "adj.",
+    "重要的",
+    "Sleep is just as important as study.",
+    "睡眠和讀書一樣重要。"
+  ],
+  [
+    "familiar",
+    "adj.",
+    "熟悉的",
+    "That melody sounds very familiar.",
+    "那段旋律聽起來好耳熟。"
+  ],
+  [
+    "available",
+    "adj.",
+    "有空的；可用的",
+    "Are seats still available near the window?",
+    "靠窗的位置還有空位嗎？"
+  ],
+  [
+    "possible",
+    "adj.",
+    "可能的",
+    "Is it possible to reschedule for Friday?",
+    "可以改約到星期五嗎？"
+  ],
+  [
+    "similar",
+    "adj.",
+    "相似的",
+    "These two recipes taste quite similar.",
+    "這兩份食譜吃起來很相似。"
+  ],
+  [
+    "different",
+    "adj.",
+    "不同的",
+    "Try a different route home today.",
+    "今天換條不同的路回家看看。"
+  ],
+  [
+    "difficult",
+    "adj.",
+    "困難的",
+    "Hard words get easier after three reviews.",
+    "難字複習三次後就會變簡單。"
+  ],
+  [
+    "simple",
+    "adj.",
+    "簡單的",
+    "Keep your daily routine simple and steady.",
+    "讓每天的作息簡單又穩定。"
+  ],
+  [
+    "polite",
+    "adj.",
+    "禮貌的",
+    "Give a polite nod to the bus driver.",
+    "對公車司機禮貌地點頭致意。"
+  ],
+  [
+    "careful",
+    "adj.",
+    "小心的",
+    "Be careful with the hot soup bowl.",
+    "小心這碗熱湯很燙。"
+  ],
+  [
+    "clever",
+    "adj.",
+    "聰明的；靈巧的",
+    "That is a clever way to pack shirts.",
+    "那真是折襯衫的好聰明方法。"
+  ],
+  [
+    "brave",
+    "adj.",
+    "勇敢的",
+    "It is brave to speak a second language.",
+    "勇敢開口講第二語言很棒。"
+  ],
+  [
+    "calm",
+    "adj.",
+    "冷靜的；平靜的",
+    "Stay calm when answering tricky questions.",
+    "遇到難題時保持冷靜。"
+  ],
+  [
+    "cheerful",
+    "adj.",
+    "開朗的",
+    "Yellow flowers give the room a cheerful vibe.",
+    "黃色花朵讓房間充滿開朗氣氛。"
+  ],
+  [
+    "hungry",
+    "adj.",
+    "飢餓的",
+    "I am hungry enough to eat two bowls.",
+    "我餓到可以吃下兩大碗。"
+  ],
+  [
+    "thirsty",
+    "adj.",
+    "口渴的",
+    "Drink plain water when you feel thirsty.",
+    "口渴時多喝白開水。"
+  ],
+  [
+    "full",
+    "adj.",
+    "飽的；滿的",
+    "I am totally full after that dessert.",
+    "吃完那個甜點我完全飽了。"
+  ],
+  [
+    "tired",
+    "adj.",
+    "疲倦的",
+    "Take a short nap if you feel tired.",
+    "覺得累就小睡十五分鐘吧。"
+  ],
+  [
+    "bored",
+    "adj.",
+    "無聊的",
+    "Play a word game when bored on trains.",
+    "搭火車無聊時就來玩單字遊戲。"
+  ],
+  [
+    "worried",
+    "adj.",
+    "擔心的",
+    "Do not feel worried about making mistakes.",
+    "別擔心會犯錯。"
+  ],
+  [
+    "pleased",
+    "adj.",
+    "高興的；滿意的",
+    "We are pleased with the clean design.",
+    "我們對這個乾淨的設計很滿意。"
+  ],
+  [
+    "satisfied",
+    "adj.",
+    "滿足的；滿意的",
+    "Feel satisfied after finishing one stage.",
+    "完成一關後好好享受成就感吧。"
+  ],
+  [
+    "cleanse",
+    "v.",
+    "清潔",
+    "Cleanse your face before going to bed.",
+    "睡前把臉洗乾淨。"
+  ],
+  [
+    "cook",
+    "v./n.",
+    "煮飯；廚師",
+    "Learn to cook three easy weekday meals.",
+    "學會做三道簡單的平日料理。"
+  ],
+  [
+    "bake",
+    "v.",
+    "烘焙",
+    "Bake warm cookies on rainy Sundays.",
+    "下雨的週日來烤暖呼呼的餅乾。"
+  ],
+  [
+    "boil",
+    "v.",
+    "煮沸",
+    "Boil eggs for seven minutes for soft yolks.",
+    "水煮蛋煮七分鐘會有半熟蛋黃。"
+  ],
+  [
+    "fry",
+    "v.",
+    "油煎；油炸",
+    "Fry garlic gently until golden brown.",
+    "把蒜頭小火煎到金黃色。"
+  ],
+  [
+    "slice",
+    "v./n.",
+    "切片；一片",
+    "Slice fresh strawberries over the yogurt.",
+    "把新鮮草莓切片鋪在優格上。"
+  ],
+  [
+    "pour",
+    "v.",
+    "倒；傾注",
+    "Pour hot water slowly over coffee grounds.",
+    "把熱水慢慢倒進咖啡粉裡。"
+  ],
+  [
+    "stir",
+    "v.",
+    "攪拌",
+    "Stir the soup gently every two minutes.",
+    "每兩分鐘輕輕攪拌一下湯。"
+  ],
+  [
+    "taste",
+    "v./n.",
+    "品嚐；味道",
+    "Taste the sauce before adding more salt.",
+    "再加鹽之前先試喝看看醬汁。"
+  ],
+  [
+    "wash",
+    "v.",
+    "清洗",
+    "Wash fresh apples under running water.",
+    "用流動清水把蘋果洗乾淨。"
+  ],
+  [
+    "wipe",
+    "v.",
+    "擦拭",
+    "Wipe the kitchen counter after cooking.",
+    "煮完飯順手擦乾淨流理台。"
+  ],
+  [
+    "fold",
+    "v.",
+    "折疊",
+    "Fold warm clothes right out of the dryer.",
+    "衣服剛烘好就趁熱折起來。"
+  ],
+  [
+    "hang",
+    "v.",
+    "懸掛",
+    "Hang your coat on the wooden hook.",
+    "把外套掛在木頭掛鉤上。"
+  ],
+  [
+    "lock",
+    "v./n.",
+    "鎖；鎖上",
+    "Remember to lock the front door at night.",
+    "晚上記得鎖好大門。"
+  ],
+  [
+    "knock",
+    "v.",
+    "敲門",
+    "Knock politely before entering the office.",
+    "進辦公室前先禮貌敲門。"
+  ],
+  [
+    "open",
+    "v./adj.",
+    "打開；營業中的",
+    "Open the window for fresh morning air.",
+    "打開窗戶呼吸新鮮晨間空氣。"
+  ],
+  [
+    "close",
+    "v./adj.",
+    "關閉；親近的",
+    "Close unused tabs to save battery.",
+    "關掉沒用的分頁省電。"
+  ],
+  [
+    "turn on",
+    "phr.",
+    "打開（電源）",
+    "Turn on the desk lamp before reading.",
+    "讀書前先把檯燈打開。"
+  ],
+  [
+    "turn off",
+    "phr.",
+    "關掉（電源）",
+    "Turn off lights when leaving a room.",
+    "離開房間時隨手關燈。"
+  ],
+  [
+    "pick up",
+    "phr.",
+    "撿起；順路拿；接人",
+    "Pick up dry cleaning on your way back.",
+    "回程順路去拿乾洗衣物。"
+  ],
+  [
+    "put away",
+    "phr.",
+    "收好",
+    "Put away winter sweaters in spring.",
+    "春天把厚毛衣收好。"
+  ],
+  [
+    "throw away",
+    "phr.",
+    "丟棄",
+    "Do not throw away reusable glass jars.",
+    "別丟掉可以重複使用的玻璃罐。"
+  ],
+  [
+    "look for",
+    "phr.",
+    "尋找",
+    "Look for your keys near the entryway.",
+    "去玄關附近找找看鑰匙。"
+  ],
+  [
+    "find out",
+    "phr.",
+    "查明；發現",
+    "Play the quiz to find out your score.",
+    "玩測驗看看自己能拿幾分。"
+  ],
+  [
+    "take care",
+    "phr.",
+    "保重；照顧",
+    "Take good care of your eyes and posture.",
+    "好好照顧自己的眼睛與坐姿。"
+  ],
+  [
+    "wake up",
+    "phr.",
+    "醒來",
+    "Wake up ten minutes earlier for stretching.",
+    "早起十分鐘伸展身體。"
+  ],
+  [
+    "fall asleep",
+    "phr.",
+    "入睡",
+    "Put your phone away to fall asleep faster.",
+    "放下手機會更快入睡。"
+  ],
+  [
+    "get dressed",
+    "phr.",
+    "穿好衣服",
+    "Get dressed quickly; the bus comes soon.",
+    "快穿好衣服，公車快來了。"
+  ],
+  [
+    "brush",
+    "v./n.",
+    "刷；刷子",
+    "Brush your teeth gently for two minutes.",
+    "輕輕刷牙兩分鐘。"
+  ],
+  [
+    "shower",
+    "n./v.",
+    "淋浴",
+    "Take a warm shower to wash off fatigue.",
+    "洗個熱水澡沖掉疲憊。"
+  ],
+  [
+    "rest",
+    "v./n.",
+    "休息",
+    "Rest your eyes every forty minutes.",
+    "每四十分鐘讓眼睛休息一下。"
+  ],
+  [
+    "walk",
+    "v./n.",
+    "走路；散步",
+    "Walk fifteen minutes after dinner daily.",
+    "每天晚餐後散步十五分鐘。"
+  ],
+  [
+    "run",
+    "v.",
+    "跑步",
+    "Run slowly at a comfortable breathing pace.",
+    "以呼吸舒服的速度慢慢跑。"
+  ],
+  [
+    "jump",
+    "v.",
+    "跳躍",
+    "The cube loves to jump across gaps.",
+    "小方塊最喜歡跳過平台缺口。"
+  ],
+  [
+    "climb",
+    "v.",
+    "攀爬",
+    "Climb the stone stairs up to the temple.",
+    "爬上石階前往山頂寺廟。"
+  ],
+  [
+    "swim",
+    "v.",
+    "游泳",
+    "Swim two laps to cool down in July.",
+    "七月游兩趟消暑一下。"
+  ],
+  [
+    "drive",
+    "v.",
+    "開車",
+    "Drive safely in heavy evening rain.",
+    "傍晚大雨開車要小心安全。"
+  ],
+  [
+    "ride",
+    "v.",
+    "騎乘；搭乘",
+    "Ride a shared bike to the riverside park.",
+    "騎共享單車去河濱公園。"
+  ],
+  [
+    "carry",
+    "v.",
+    "攜帶；搬運",
+    "Carry an umbrella inside your tote bag.",
+    "在托特包裡放一把折疊傘。"
+  ],
+  [
+    "hold",
+    "v.",
+    "握住；舉辦",
+    "Hold the hot paper cup carefully.",
+    "小心拿好燙手的紙杯。"
+  ],
+  [
+    "drop",
+    "v.",
+    "掉落；放下",
+    "Be careful not to drop your glass bottle.",
+    "小心別把玻璃瓶摔掉了。"
+  ],
+  [
+    "push",
+    "v.",
+    "推",
+    "Push the door gently to enter the shop.",
+    "輕輕推開門走進店裡。"
+  ],
+  [
+    "pull",
+    "v.",
+    "拉",
+    "Pull the chair closer to the table.",
+    "把椅子拉近桌子一點。"
+  ],
+  [
+    "break",
+    "v.",
+    "打破；休息",
+    "Take a five-minute coffee break now.",
+    "現在休息五分鐘喝杯咖啡吧。"
+  ],
+  [
+    "fix",
+    "v.",
+    "修理；解決",
+    "Fix the loose screw on the cabinet.",
+    "鎖緊櫃子上鬆掉的螺絲。"
+  ],
+  [
+    "save",
+    "v.",
+    "存錢；儲存",
+    "Save part of your paycheck every month.",
+    "每個月固定存下一部分薪水。"
+  ],
+  [
+    "spend",
+    "v.",
+    "花費",
+    "Spend weekends exploring new cafes.",
+    "週末花點時間探索新咖啡廳。"
+  ],
+  [
+    "count",
+    "v.",
+    "數數；算數",
+    "Count how many stars you earned today.",
+    "數一數今天拿了幾顆星星。"
+  ],
+  [
+    "measure",
+    "v.",
+    "測量",
+    "Measure two cups of flour for pancakes.",
+    "量兩杯麵粉來做鬆餅。"
+  ],
+  [
+    "weigh",
+    "v.",
+    "秤重",
+    "Weigh luggage on the bathroom scale first.",
+    "先用體重計量看看行李重量。"
+  ],
+  [
+    "ability",
+    "n.",
+    "能力；才能",
+    "Daily practice builds your ability to think in English.",
+    "每天練習能培養用英文思考的能力。"
+  ],
+  [
+    "absent",
+    "adj.",
+    "缺席的；不在場的",
+    "Two students were absent because of the heavy rain.",
+    "有兩位學生因為大雨而缺席。"
+  ],
+  [
+    "accept",
+    "v.",
+    "接受；答應",
+    "She gladly accepted our invitation to the dinner party.",
+    "她欣然接受了我們的晚餐派對邀請。"
+  ],
+  [
+    "accident",
+    "n.",
+    "意外事故",
+    "Drive slowly near schools to avoid any traffic accident.",
+    "在學校附近請慢速行駛以避免交通事故。"
+  ],
+  [
+    "active",
+    "adj.",
+    "活躍的；積極的",
+    "My grandfather stays active by walking his dog every morning.",
+    "我爺爺每天早起遛狗以保持活力。"
+  ],
+  [
+    "activity",
+    "n.",
+    "活動",
+    "Cooking together is a fun weekend activity for families.",
+    "一起下廚是週末很棒的親子活動。"
+  ],
+  [
+    "actor",
+    "n.",
+    "演員",
+    "The young actor practiced his lines in front of a mirror.",
+    "那位年輕演員對著鏡子練習台詞。"
+  ],
+  [
+    "add",
+    "v.",
+    "加入；增加",
+    "Add a pinch of salt before serving the soup.",
+    "湯端上桌前加一小撮鹽。"
+  ],
+  [
+    "admire",
+    "v.",
+    "欽佩；欣賞",
+    "I really admire how calm she stays under pressure.",
+    "我很欽佩她在壓力下依然保持冷靜。"
+  ],
+  [
+    "adult",
+    "n./adj.",
+    "成年人；成人的",
+    "Adult tickets cost ten dollars at the city zoo.",
+    "市立動物園的成人票一張十美元。"
+  ],
+  [
+    "afraid",
+    "adj.",
+    "害怕的；擔心的",
+    "Do not be afraid to make mistakes when speaking.",
+    "開口說話時不要害怕犯錯。"
+  ],
+  [
+    "agree",
+    "v.",
+    "同意；贊成",
+    "We all agree that earlier bedtime improves focus.",
+    "大家都同意早睡能提升專注力。"
+  ],
+  [
+    "ahead",
+    "adv.",
+    "在前方；提前",
+    "There is a quiet bakery just two blocks ahead.",
+    "往前走兩個街區就有一家安靜的麵包店。"
+  ],
+  [
+    "alive",
+    "adj.",
+    "活著的；充滿生氣的",
+    "The night market comes alive after six every evening.",
+    "夜市每晚六點過後變得熱鬧非凡。"
+  ],
+  [
+    "allow",
+    "v.",
+    "允許；准許",
+    "The park does not allow loud speakers after dusk.",
+    "這座公園傍晚過後不准使用大聲喇叭。"
+  ],
+  [
+    "alone",
+    "adj./adv.",
+    "單獨的；獨自地",
+    "She enjoys reading alone by the sunlit window.",
+    "她喜歡獨自坐在陽光灑落的窗邊看書。"
+  ],
+  [
+    "aloud",
+    "adv.",
+    "大聲地；朗讀地",
+    "Reading sentences aloud helps train your ear.",
+    "把句子大聲唸出來能幫助訓練聽力。"
+  ],
+  [
+    "amount",
+    "n.",
+    "數量；總額",
+    "Pour a small amount of honey over the oatmeal.",
+    "在燕麥片上淋一點蜂蜜。"
+  ],
+  [
+    "anger",
+    "n.",
+    "憤怒；生氣",
+    "Deep breathing helps ease sudden anger quickly.",
+    "深呼吸能迅速舒緩突如其來的怒氣。"
+  ],
+  [
+    "animal",
+    "n.",
+    "動物",
+    "Every stray animal deserves a safe warm shelter.",
+    "每隻流浪動物都值得一個安全溫暖的家。"
+  ],
+  [
+    "ankle",
+    "n.",
+    "腳踝",
+    "He twisted his ankle while jogging on wet leaves.",
+    "他在踩到濕落葉慢跑時扭傷了腳踝。"
+  ],
+  [
+    "appear",
+    "v.",
+    "出現；顯得",
+    "A bright rainbow appeared right after the afternoon shower.",
+    "午後陣雨剛停，一道鮮明的彩虹便出現了。"
+  ],
+  [
+    "apple",
+    "n.",
+    "蘋果",
+    "Slice a crisp apple to pack in your lunchbox.",
+    "切一顆脆蘋果放進便當盒裡。"
+  ],
+  [
+    "apron",
+    "n.",
+    "圍裙",
+    "Put on a cotton apron before frying eggs.",
+    "煎蛋前先穿上棉質圍裙。"
+  ],
+  [
+    "area",
+    "n.",
+    "區域；面積",
+    "Kids love the soft play area near the library entrance.",
+    "孩子們喜歡圖書館入口旁的軟墊遊戲區。"
+  ],
+  [
+    "armchair",
+    "n.",
+    "扶手椅",
+    "Grandma sits in her cozy armchair to knit scarves.",
+    "奶奶坐在她舒適的扶手椅上織圍巾。"
+  ],
+  [
+    "arrange",
+    "v.",
+    "整理；安排",
+    "Let us arrange the chairs in a friendly circle.",
+    "我們把椅子排成一個親切的圓圈吧。"
+  ],
+  [
+    "art",
+    "n.",
+    "藝術；美術",
+    "Watercolor art helps kids express feelings without words.",
+    "水彩畫能幫助孩子不靠文字表達情感。"
+  ],
+  [
+    "ashamed",
+    "adj.",
+    "感到羞愧的；不好意思的",
+    "Never feel ashamed when asking a helpful question.",
+    "問一個實用的問題時千萬別覺得不好意思。"
+  ],
+  [
+    "asleep",
+    "adj.",
+    "睡著的",
+    "The puppy fell asleep on top of my warm sneakers.",
+    "小狗睡在我暖呼呼的運動鞋上。"
+  ],
+  [
+    "athlete",
+    "n.",
+    "運動員",
+    "Young athletes warm up carefully before every race.",
+    "年輕運動員每次賽前都會仔細暖身。"
+  ],
+  [
+    "attention",
+    "n.",
+    "注意力；專心",
+    "Please pay close attention to the baking timer.",
+    "請密切注意烤箱計時器。"
+  ],
+  [
+    "autumn",
+    "n.",
+    "秋天",
+    "Golden leaves cover the mountain trails every autumn.",
+    "每年秋天金黃落葉鋪滿山間步道。"
+  ],
+  [
+    "awake",
+    "adj.",
+    "醒著的",
+    "Herbal tea keeps me relaxed instead of wide awake.",
+    "花草茶讓我放鬆，不會讓我睡不著。"
+  ],
+  [
+    "away",
+    "adv.",
+    "離開；在遠處",
+    "Put muddy shoes away before stepping onto the rug.",
+    "踩上地毯前先把沾泥巴的鞋子收起來。"
+  ],
+  [
+    "baby",
+    "n.",
+    "嬰兒；小寶寶",
+    "The baby laughed every time the bell rang.",
+    "每次鈴鐺響起小寶寶就咯咯笑。"
+  ],
+  [
+    "backyard",
+    "n.",
+    "後院",
+    "We planted fresh tomatoes in the sunny backyard.",
+    "我們在陽光充足的後院種了新鮮番茄。"
+  ],
+  [
+    "balloon",
+    "n.",
+    "氣球",
+    "Colorful balloons greeted children at the book fair.",
+    "五彩氣球在書展入口迎接孩子們。"
+  ],
+  [
+    "banana",
+    "n.",
+    "香蕉",
+    "Blend a ripe banana with yogurt for a quick smoothie.",
+    "把熟香蕉和優格打在一起做快速奶昔。"
+  ],
+  [
+    "band",
+    "n.",
+    "樂團；帶子",
+    "Our high-school band practices in the music room.",
+    "我們高中樂團在音樂教室練習。"
+  ],
+  [
+    "baseball",
+    "n.",
+    "棒球",
+    "Friends played catch with a baseball at the riverside.",
+    "朋友們在河濱公園玩棒球傳接球。"
+  ],
+  [
+    "basket",
+    "n.",
+    "籃子",
+    "Place clean folded towels inside the woven basket.",
+    "把摺好的乾淨毛巾放進編織籃。"
+  ],
+  [
+    "bathroom",
+    "n.",
+    "浴室；洗手間",
+    "Open the bathroom window after taking a hot shower.",
+    "洗完熱水澡後打開浴室窗戶通風。"
+  ],
+  [
+    "bean",
+    "n.",
+    "豆子；咖啡豆",
+    "Freshly roasted coffee beans smell wonderful.",
+    "剛烘焙好的咖啡豆聞起來真香。"
+  ],
+  [
+    "bear",
+    "n./v.",
+    "熊；承受忍受",
+    "A teddy bear sat neatly on the child’s bed.",
+    "泰迪熊整齊坐在孩子的床上。"
+  ],
+  [
+    "beard",
+    "n.",
+    "鬍鬚",
+    "The friendly baker trimmed his short beard neatly.",
+    "親切的麵包師傅修剪好了短鬍子。"
+  ],
+  [
+    "beautiful",
+    "adj.",
+    "美麗的；極好的",
+    "Thank you for sharing such a beautiful sunset photo.",
+    "謝謝你分享這麼美的日落照片。"
+  ],
+  [
+    "become",
+    "v.",
+    "成為；變得",
+    "Daily small steps soon become lasting habits.",
+    "每天的小步伐很快就會養成持久習慣。"
+  ],
+  [
+    "bedroom",
+    "n.",
+    "臥室",
+    "Keep your bedroom cool and dark for better sleep.",
+    "保持臥室涼爽昏暗能睡得更好。"
+  ],
+  [
+    "bee",
+    "n.",
+    "蜜蜂",
+    "Busy honey bees buzzed among the yellow flowers.",
+    "忙碌的蜜蜂在黃花叢間嗡嗡飛舞。"
+  ],
+  [
+    "believe",
+    "v.",
+    "相信；認為",
+    "Believe in steady progress even on slow days.",
+    "即使在進度緩慢的日子也要相信穩步向前。"
+  ],
+  [
+    "bell",
+    "n.",
+    "鈴；鐘聲",
+    "The school bell rings at eight fifteen sharp.",
+    "學校鐘聲在八點十五分準時響起。"
+  ],
+  [
+    "belong",
+    "v.",
+    "屬於；應放於",
+    "Does this silver umbrella belong to someone here?",
+    "這把銀色雨傘是這裡誰的嗎？"
+  ],
+  [
+    "belt",
+    "n.",
+    "皮帶；腰帶",
+    "Fasten your seat belt as soon as you sit down.",
+    "一坐下就請繫好安全帶。"
+  ],
+  [
+    "bench",
+    "n.",
+    "長椅",
+    "Let us rest on that wooden bench under the oak tree.",
+    "我們去橡樹下那張木長椅休息吧。"
+  ],
+  [
+    "bicycle",
+    "n.",
+    "腳踏車",
+    "Riding a bicycle saves gas and keeps you fit.",
+    "騎腳踏車既省油又能保持健康。"
+  ],
+  [
+    "bird",
+    "n.",
+    "小鳥",
+    "A blue bird sang softly outside my balcony.",
+    "一隻藍鳥在我陽台外輕聲鳴唱。"
+  ],
+  [
+    "biscuit",
+    "n.",
+    "餅乾；比司吉",
+    "Enjoy a warm butter biscuit with afternoon tea.",
+    "配著下午茶享用一塊溫熱奶油餅乾。"
+  ],
+  [
+    "blackboard",
+    "n.",
+    "黑板",
+    "The math teacher wrote three clear examples on the blackboard.",
+    "數學老師在黑板上寫了三個清楚範例。"
+  ],
+  [
+    "blank",
+    "adj./n.",
+    "空白的；空格",
+    "Fill in each blank with the word that fits best.",
+    "用最適合的單字填入每個空格。"
+  ],
+  [
+    "blind",
+    "adj.",
+    "盲目的；拉簾",
+    "Pull down the window blind to block the afternoon sun.",
+    "拉下窗簾遮住午後刺眼的陽光。"
+  ],
+  [
+    "block",
+    "n./v.",
+    "街區；積木；阻擋",
+    "Walk two blocks north to reach the train station.",
+    "往北走兩個街區就到火車站了。"
+  ],
+  [
+    "blouse",
+    "n.",
+    "女式襯衫",
+    "She ironed her white silk blouse before work.",
+    "她上班前燙好了白色絲質襯衫。"
+  ],
+  [
+    "board",
+    "n./v.",
+    "木板；布告欄；登車船",
+    "Pin the community event flyer on the hall board.",
+    "把社區活動傳單釘在大廳布告欄上。"
+  ],
+  [
+    "boat",
+    "n.",
+    "小船；遊船",
+    "We rented a rowboat on the calm mountain lake.",
+    "我們在平靜的山中湖泊租了一艘划艇。"
+  ],
+  [
+    "bone",
+    "n.",
+    "骨頭",
+    "Calcium and sunlight help keep your bones strong.",
+    "鈣質與陽光有助維持骨骼強健。"
+  ],
+  [
+    "bookcase",
+    "n.",
+    "書櫃",
+    "Sort travel guides onto the middle shelf of the bookcase.",
+    "把旅遊指南分類放在書櫃中層。"
+  ],
+  [
+    "boot",
+    "n.",
+    "靴子",
+    "Wear waterproof boots when hiking through wet mud.",
+    "走過濕泥巴步道時請穿防水靴。"
+  ],
+  [
+    "border",
+    "n.",
+    "邊界；邊框",
+    "Plant bright marigolds along the garden border.",
+    "沿著花園邊緣種一排明亮的萬壽菊。"
+  ],
+  [
+    "boss",
+    "n.",
+    "老闆；上司",
+    "My boss thanked the crew for finishing early.",
+    "我的老闆感謝全隊提早完成任務。"
+  ],
+  [
+    "bottle",
+    "n.",
+    "瓶子",
+    "Carry a reusable metal bottle to refill cold water.",
+    "帶一個環保金屬水壺隨時裝冷水。"
+  ],
+  [
+    "bottom",
+    "n./adj.",
+    "底部；最下面的",
+    "Sign your full name near the bottom of the page.",
+    "在頁面下方簽上您的全名。"
+  ],
+  [
+    "bowl",
+    "n.",
+    "碗",
+    "Serve hot chicken soup in a deep ceramic bowl.",
+    "用深陶瓷碗盛裝熱雞湯。"
+  ],
+  [
+    "box",
+    "n.",
+    "盒子；箱子",
+    "Pack winter sweaters inside a labeled storage box.",
+    "把冬季毛衣收進貼好標籤的收納箱。"
+  ],
+  [
+    "branch",
+    "n.",
+    "樹枝；分店",
+    "A new bakery branch opened right across from the bank.",
+    "一家新的麵包分店開在銀行對面。"
+  ],
+  [
+    "bread",
+    "n.",
+    "麵包",
+    "Toast two slices of wheat bread for a quick snack.",
+    "烤兩片全麥麵包當快速點心。"
+  ],
+  [
+    "breath",
+    "n.",
+    "呼吸；一口氣",
+    "Take a slow breath and enjoy the crisp forest air.",
+    "慢慢深吸一口氣感受清新的森林空氣。"
+  ],
+  [
+    "brick",
+    "n.",
+    "磚塊",
+    "Old red brick walls give the street warm charm.",
+    "老舊紅磚牆為街道增添溫暖韻味。"
+  ],
+  [
+    "bridge",
+    "n.",
+    "橋樑",
+    "Cross the pedestrian bridge to see city lights reflect.",
+    "走過人行天橋欣賞城市燈火倒影。"
+  ],
+  [
+    "bring",
+    "v.",
+    "帶來；攜帶",
+    "Remember to bring an umbrella just in case.",
+    "記得帶把雨傘以備不時之需。"
+  ],
+  [
+    "broom",
+    "n.",
+    "掃帚",
+    "Sweep fallen leaves off the porch with a broom.",
+    "用掃帚把門廊上的落葉掃乾淨。"
+  ],
+  [
+    "brother",
+    "n.",
+    "兄弟",
+    "My younger brother cooks spicy noodles surprisingly well.",
+    "我弟弟煮辣味拌麵出乎意料地好吃。"
+  ],
+  [
+    "brown",
+    "adj./n.",
+    "棕色的；咖啡色",
+    "Roast nuts turn golden brown in ten minutes.",
+    "堅果烘烤十分鐘就會呈現金黃棕色。"
+  ],
+  [
+    "bucket",
+    "n.",
+    "水桶",
+    "Fill a bucket with soapy water to wash the bike.",
+    "在水桶裡裝肥皂水來清洗腳踏車。"
+  ],
+  [
+    "build",
+    "v.",
+    "建造；建立",
+    "Build a positive routine one small step at a time.",
+    "每次一小步慢慢建立正向習慣。"
+  ],
+  [
+    "butter",
+    "n.",
+    "奶油",
+    "Spread soft butter lightly over warm garlic toast.",
+    "在溫熱蒜味吐司上輕抹一層軟化奶油。"
+  ],
+  [
+    "butterfly",
+    "n.",
+    "蝴蝶",
+    "Orange butterflies rested on lavender blossoms.",
+    "橘色蝴蝶停在薰衣草花朵上休息。"
+  ],
+  [
+    "button",
+    "n.",
+    "鈕扣；按鈕",
+    "Press the green button to replay today’s word.",
+    "按下綠色按鈕重聽今天的單字。"
+  ],
+  [
+    "cabbage",
+    "n.",
+    "高麗菜",
+    "Chop fresh green cabbage thinly for crunchy slaw.",
+    "把新鮮高麗菜切細絲做成爽脆沙拉。"
+  ],
+  [
+    "cake",
+    "n.",
+    "蛋糕",
+    "Bake a soft sponge cake for Dad’s birthday.",
+    "為爸爸的生日烤一個鬆軟海綿蛋糕。"
+  ],
+  [
+    "calendar",
+    "n.",
+    "日曆；行事曆",
+    "Circle your exam date on the kitchen calendar.",
+    "在廚房日曆上圈出你的考試日期。"
+  ],
+  [
+    "candle",
+    "n.",
+    "蠟燭",
+    "Light a scented lavender candle while relaxing.",
+    "放鬆時點一盞薰衣草香氛蠟燭。"
+  ],
+  [
+    "candy",
+    "n.",
+    "糖果",
+    "Keep mint candy inside your pocket after lunch.",
+    "午餐後在口袋放幾顆薄荷糖。"
+  ],
+  [
+    "cap",
+    "n.",
+    "鴨舌帽；瓶蓋",
+    "Screw the bottle cap tight before tossing it in your bag.",
+    "把水瓶丟進包包前先將瓶蓋鎖緊。"
+  ],
+  [
+    "carrot",
+    "n.",
+    "胡蘿蔔",
+    "Sweet roasted carrots taste great beside grilled chicken.",
+    "香甜烤紅蘿蔔搭配烤雞超對味。"
+  ],
+  [
+    "catch",
+    "v.",
+    "接住；趕上（車）",
+    "Hurry up if you want to catch the 8:15 express bus.",
+    "想趕上八點十五分快速公車的話動作要快。"
+  ],
+  [
+    "ceiling",
+    "n.",
+    "天花板",
+    "Hang paper lanterns gently from the dining ceiling.",
+    "把紙燈籠輕掛在餐廳天花板上。"
+  ],
+  [
+    "center",
+    "n.",
+    "中心；中心點",
+    "Place the fruit bowl right in the center of the table.",
+    "把水果碗擺在餐桌正中央。"
+  ],
+  [
+    "century",
+    "n.",
+    "世紀（一百年）",
+    "Trains transformed travel within a single century.",
+    "火車在短短一世紀內徹底改變了旅行。"
+  ],
+  [
+    "cereal",
+    "n.",
+    "早餐穀片",
+    "Pour cold oat milk over crunchy morning cereal.",
+    "在酥脆早餐穀片上淋冰燕麥奶。"
+  ],
+  [
+    "chair",
+    "n.",
+    "椅子",
+    "Pull up an extra chair for our surprise guest.",
+    "幫臨時來訪的客人多拉一張椅子。"
+  ],
+  [
+    "chalk",
+    "n.",
+    "粉筆",
+    "Kids drew colorful stars on the driveway with chalk.",
+    "孩子們用粉筆在車道畫滿彩色星星。"
+  ],
+  [
+    "chance",
+    "n.",
+    "機會；可能性",
+    "Take every chance to practice speaking aloud.",
+    "把握每一次大聲開口練習說英文的機會。"
+  ],
+  [
+    "change",
+    "v./n.",
+    "改變；零錢",
+    "Keep small coins ready for exact bus change.",
+    "身上備好零錢方便投幣搭公車。"
+  ],
+  [
+    "cheap",
+    "adj.",
+    "便宜的；划算的",
+    "Street dumplings here are tasty and cheap.",
+    "這裡的街邊水餃既美味又平價。"
+  ],
+  [
+    "cheek",
+    "n.",
+    "臉頰",
+    "Cool winter wind turned her cheeks rosy pink.",
+    "冰涼冬風讓她的雙頰紅撲撲的。"
+  ],
+  [
+    "cheese",
+    "n.",
+    "起司；乳酪",
+    "Melt cheddar cheese inside warm scrambled eggs.",
+    "把切達起司融進滑嫩炒蛋裡。"
+  ],
+  [
+    "cherry",
+    "n.",
+    "櫻桃",
+    "Fresh red cherries taste sweetest in June.",
+    "新鮮紅櫻桃在六月最香甜。"
+  ],
+  [
+    "chess",
+    "n.",
+    "西洋棋",
+    "They played two quiet games of chess after dinner.",
+    "晚飯後他們安靜下了兩盤西洋棋。"
+  ],
+  [
+    "chicken",
+    "n.",
+    "雞肉；小雞",
+    "Marinate chicken breast with lemon and garlic.",
+    "用檸檬與大蒜醃製雞胸肉。"
+  ],
+  [
+    "child",
+    "n.",
+    "兒童；小孩",
+    "Every curious child loves asking why stars shine.",
+    "每個好奇的孩子都喜歡問星星為什麼發亮。"
+  ],
+  [
+    "chin",
+    "n.",
+    "下巴",
+    "He rested his chin in his hand while solving puzzles.",
+    "他在解謎時用手托著下巴思考。"
+  ],
+  [
+    "circle",
+    "n./v.",
+    "圓圈；圈起來",
+    "Circle all three correct answers with a blue pen.",
+    "用藍筆圈出三個正確答案。"
+  ],
+  [
+    "city",
+    "n.",
+    "城市",
+    "Public bikes make exploring the city effortless.",
+    "公共自行車讓探索這座城市毫不費力。"
+  ],
+  [
+    "class",
+    "n.",
+    "班級；課程",
+    "Our Tuesday yoga class ends at seven thirty.",
+    "我們週二的瑜伽課七點半結束。"
+  ],
+  [
+    "clay",
+    "n.",
+    "黏土；陶土",
+    "Pottery beginners shape small tea cups out of clay.",
+    "陶藝初學者用黏土捏出小茶杯。"
+  ],
+  [
+    "clock",
+    "n.",
+    "時鐘",
+    "The station wall clock reads ten past nine.",
+    "車站牆鐘顯示九點十分。"
+  ],
+  [
+    "cloth",
+    "n.",
+    "布料；抹布",
+    "Wipe camera lenses gently with a soft dry cloth.",
+    "用柔軟乾布輕輕擦拭相機鏡頭。"
+  ],
+  [
+    "cloud",
+    "n.",
+    "雲朵；雲端",
+    "White puffy clouds drifted slowly above the harbor.",
+    "蓬鬆白雲在港灣上方緩慢飄過。"
+  ],
+  [
+    "club",
+    "n.",
+    "社團；俱樂部",
+    "Join the Saturday running club along the riverbank.",
+    "加入週六的河畔慢跑社團吧。"
+  ],
+  [
+    "coat",
+    "n.",
+    "大衣；外套",
+    "Hang your wool coat inside the hallway closet.",
+    "把羊毛大衣掛進走廊衣櫃。"
+  ],
+  [
+    "cold",
+    "adj./n.",
+    "寒冷的；感冒",
+    "Dress warmly so you do not catch a spring cold.",
+    "穿暖和點才不會著涼感冒。"
+  ],
+  [
+    "collect",
+    "v.",
+    "收集；領取",
+    "Collect stamps from every national park you visit.",
+    "收集你造訪過的每個國家公園印章。"
+  ],
+  [
+    "comb",
+    "n./v.",
+    "梳子；梳理",
+    "Pack a folding pocket comb in your travel pouch.",
+    "在旅行收納袋放一把摺疊隨身梳。"
+  ],
+  [
+    "common",
+    "adj.",
+    "常見的；共同的",
+    "Typos are a common mistake when rushing emails.",
+    "趕著寫信時拼字錯誤是很常見的失誤。"
+  ],
+  [
+    "cookie",
+    "n.",
+    "手工餅乾",
+    "Freshly baked oat cookies cool on the wire rack.",
+    "剛烤好的燕麥餅乾正放在鐵架上放涼。"
+  ],
+  [
+    "cool",
+    "adj./v.",
+    "涼爽的；很酷的；冷卻",
+    "Evening breezes cool the rooftop patio after sunset.",
+    "日落後晚風替屋頂露台帶來涼意。"
+  ],
+  [
+    "corn",
+    "n.",
+    "玉米",
+    "Sweet yellow corn pairs nicely with butter and pepper.",
+    "香甜黃玉米配奶油和胡椒超好吃。"
+  ],
+  [
+    "corner",
+    "n.",
+    "轉角；角落",
+    "Wait by the flower shop on the corner.",
+    "在轉角花店旁等我。"
+  ],
+  [
+    "cotton",
+    "n.",
+    "棉花；純棉",
+    "Soft cotton sheets keep summer beds breathable.",
+    "柔軟純棉床單讓夏日睡眠透氣舒適。"
+  ],
+  [
+    "cough",
+    "v./n.",
+    "咳嗽",
+    "Drink warm honey water to soothe a dry cough.",
+    "喝溫蜂蜜水舒緩乾咳。"
+  ],
+  [
+    "countryside",
+    "n.",
+    "鄉間；郊外田野",
+    "Cycling through the quiet countryside clears the mind.",
+    "騎單車穿梭寧靜鄉野讓思緒豁然開朗。"
+  ],
+  [
+    "courage",
+    "n.",
+    "勇氣",
+    "It takes courage to speak a new language in public.",
+    "在眾人面前開口說新語言需要勇氣。"
+  ],
+  [
+    "course",
+    "n.",
+    "課程；一道菜；方向",
+    "Enroll in a short weekend pottery course.",
+    "報名一個簡短的週末陶藝課程。"
+  ],
+  [
+    "cover",
+    "v./n.",
+    "蓋住；封面；涵蓋",
+    "Cover the pot with a glass lid so soup simmers.",
+    "蓋上玻璃鍋蓋讓湯頭小火慢燉。"
+  ],
+  [
+    "cow",
+    "n.",
+    "乳牛",
+    "Cows grazed peacefully across the green valley.",
+    "牛群在翠綠山谷間悠閒吃草。"
+  ],
+  [
+    "crayon",
+    "n.",
+    "蠟筆",
+    "Give kids brightly colored crayons for rainy afternoons.",
+    "雨天下午給孩子們一盒色彩繽紛的蠟筆吧。"
+  ],
+  [
+    "cream",
+    "n.",
+    "鮮奶油；乳霜",
+    "Top fresh strawberries with light whipped cream.",
+    "在新鮮草莓上點綴輕盈打發鮮奶油。"
+  ],
+  [
+    "crowd",
+    "n./v.",
+    "人群；擠滿",
+    "Friendly cheers rose from the weekend marathon crowd.",
+    "週末馬拉松現場人群爆出熱情歡呼。"
+  ],
+  [
+    "cry",
+    "v./n.",
+    "哭泣；大喊",
+    "Onions always make amateur cooks cry.",
+    "洋蔥總是讓新手廚師眼淚直流。"
+  ],
+  [
+    "cupboard",
+    "n.",
+    "碗櫥；收納櫃",
+    "Stack clean cereal bowls in the lower cupboard.",
+    "把乾淨麥片碗疊放進下方碗櫥。"
+  ],
+  [
+    "cure",
+    "v./n.",
+    "治癒；療法",
+    "Laughter and good company cure a gloomy mood fast.",
+    "笑聲與好友陪伴能快速治癒低落心情。"
+  ],
+  [
+    "curl",
+    "v./n.",
+    "捲曲；捲髮",
+    "Steam makes curly hair frizz on humid mornings.",
+    "潮濕早晨的水氣容易讓捲髮毛躁。"
+  ],
+  [
+    "cushion",
+    "n.",
+    "靠墊；抱枕",
+    "Fluff the sofa cushions before guests arrive.",
+    "客人來訪前拍鬆沙發抱枕。"
+  ],
+  [
+    "cycle",
+    "n./v.",
+    "循環；騎腳踏車",
+    "Rinse and repeat the wash cycle for muddy towels.",
+    "把沾泥巴的毛巾再洗清一遍。"
+  ],
+  [
+    "dance",
+    "v./n.",
+    "跳舞；舞蹈",
+    "Friends danced cheerfully around the campfire.",
+    "朋友們圍著營火開心地跳舞。"
+  ],
+  [
+    "danger",
+    "n.",
+    "危險",
+    "Yellow warning cones signal road work danger ahead.",
+    "黃色三角錐標示前方道路施工危險。"
+  ],
+  [
+    "dark",
+    "adj.",
+    "黑暗的；深色的",
+    "Switch on the porch light before it gets dark.",
+    "天黑前先把門廊燈打開。"
+  ],
+  [
+    "date",
+    "n.",
+    "日期；約會；紅棗",
+    "Check the expiration date printed on fresh yogurt.",
+    "確認新鮮優格印上的保存期限。"
+  ],
+  [
+    "daughter",
+    "n.",
+    "女兒",
+    "Their daughter won first prize at the spelling bee.",
+    "他們的女兒在拼字比賽拿下第一名。"
+  ],
+  [
+    "dear",
+    "adj.",
+    "親愛的；珍貴的",
+    "A dear friend sent handmade cookies from Taipei.",
+    "一位好友從台北寄來手工餅乾。"
+  ],
+  [
+    "deep",
+    "adj.",
+    "深的；深沉的",
+    "Take two deep breaths before giving your toast.",
+    "致詞前先做兩次深呼吸。"
+  ],
+  [
+    "deer",
+    "n.",
+    "鹿",
+    "We spotted a spotted deer near the quiet cedar trail.",
+    "我們在靜謐杉木步道旁看見一隻梅花鹿。"
+  ],
+  [
+    "desk",
+    "n.",
+    "書桌；辦公桌",
+    "Clear clutter off your desk before studying tonight.",
+    "今晚念書前先把桌面雜物清空。"
+  ],
+  [
+    "dictionary",
+    "n.",
+    "字典",
+    "Look up unfamiliar idioms inside an example dictionary.",
+    "查閱附例句的字典來認識不熟的慣用語。"
+  ],
+  [
+    "dig",
+    "v.",
+    "挖掘；翻土",
+    "Dig a shallow hole before planting tulip bulbs.",
+    "種鬱金香球莖前先挖一個淺土坑。"
+  ],
+  [
+    "dining room",
+    "n.",
+    "飯廳；餐廳",
+    "Warm pendant lamps glow brightly over the dining room.",
+    "暖色吊燈在飯廳餐桌上方柔和發光。"
+  ],
+  [
+    "dirty",
+    "adj.",
+    "髒的",
+    "Toss dirty gym socks straight into the laundry hamper.",
+    "把穿髒的運動襪直接丟進洗衣籃。"
+  ],
+  [
+    "dish",
+    "n.",
+    "盤子；一道菜",
+    "Who volunteered to wash dinner dishes tonight?",
+    "今晚誰自願洗晚餐盤子呢？"
+  ],
+  [
+    "doctor",
+    "n.",
+    "醫師；博士",
+    "Drink plenty of water and follow your doctor’s advice.",
+    "多喝水並遵從醫師指示休養。"
+  ],
+  [
+    "doll",
+    "n.",
+    "洋娃娃",
+    "She sewed a tiny knit scarf for her vintage doll.",
+    "她替心愛的復古娃娃縫了一條小毛線圍巾。"
+  ],
+  [
+    "doorbell",
+    "n.",
+    "門鈴",
+    "The delivery rider rang the front doorbell twice.",
+    "外送員按了兩聲前門門鈴。"
+  ],
+  [
+    "double",
+    "adj./v.",
+    "雙倍的；加倍",
+    "Double the pancake batter recipe if six guests join.",
+    "若六位客人要來就把鬆餅糊食譜份量加倍。"
+  ],
+  [
+    "dozen",
+    "n.",
+    "一打（十二個）",
+    "Pick up half a dozen blueberry bagels on your way.",
+    "順路買半打藍莓貝果回來。"
+  ],
+  [
+    "draw",
+    "v.",
+    "畫畫；拉開；領取",
+    "Draw simple doodles beside new words to memorize faster.",
+    "在生字旁畫簡單塗鴉能記更快。"
+  ],
+  [
+    "dress",
+    "n./v.",
+    "洋裝；穿衣",
+    "Dress in breathable layers during changeable mountain weather.",
+    "山區天氣多變時採透氣洋蔥式穿搭。"
+  ],
+  [
+    "drum",
+    "n./v.",
+    "鼓；打鼓",
+    "Steady drum beats keep everyone rowing in rhythm.",
+    "穩定的鼓聲讓所有人按節奏一起划槳。"
+  ],
+  [
+    "dry",
+    "adj./v.",
+    "乾燥的；擦乾",
+    "Hang wet raincoats on the balcony rack to dry.",
+    "把濕雨衣掛在陽台架上晾乾。"
+  ],
+  [
+    "duck",
+    "n.",
+    "鴨子",
+    "Three white ducks paddled across the quiet pond.",
+    "三隻白鴨子划過寧靜池塘。"
+  ],
+  [
+    "dust",
+    "n./v.",
+    "灰塵；擦拭灰塵",
+    "Dust bookshelves once a month to keep air clean.",
+    "每月擦拭書架灰塵保持空氣清新。"
+  ],
+  [
+    "eager",
+    "adj.",
+    "熱切的；渴望的",
+    "Curious puppies are eager to explore new backyard scents.",
+    "好奇小狗迫不及待探索後院的新氣味。"
+  ],
+  [
+    "ear",
+    "n.",
+    "耳朵；聽覺",
+    "Warm wool earmuffs keep your ears cozy in winter.",
+    "暖和毛線耳罩在冬天保護耳朵不受凍。"
+  ],
+  [
+    "early",
+    "adj./adv.",
+    "早的；提早地",
+    "Waking up twenty minutes early gives you quiet reading time.",
+    "早起二十分鐘能換來安靜的閱讀時光。"
+  ],
+  [
+    "earn",
+    "v.",
+    "賺取；贏得",
+    "Clear pronunciation helps earn bonus speaking points.",
+    "清晰發音有助贏得口說高分。"
+  ],
+  [
+    "earth",
+    "n.",
+    "地球；泥土",
+    "Planting native trees helps keep our earth cool.",
+    "種植原生樹種有助替地球降溫。"
+  ],
+  [
+    "east",
+    "n./adj.",
+    "東方；東邊的",
+    "Morning sunlight streams in from the east window.",
+    "晨光從東邊窗戶灑進屋內。"
+  ],
+  [
+    "easy",
+    "adj.",
+    "簡單的；輕鬆的",
+    "Reviewing five flashcards a day feels surprisingly easy.",
+    "每天複習五張單字卡意外地輕鬆無壓力。"
+  ],
+  [
+    "edge",
+    "n.",
+    "邊緣；邊角",
+    "Keep hot tea away from the table edge.",
+    "熱茶請放離桌緣遠一點。"
+  ],
+  [
+    "egg",
+    "n.",
+    "雞蛋",
+    "Poach two fresh eggs gently over simmering water.",
+    "在微沸的水裡輕輕水波煮兩顆新鮮雞蛋。"
+  ],
+  [
+    "elbow",
+    "n.",
+    "手肘",
+    "Rest your elbows lightly off the formal dinner table.",
+    "正式用餐時手肘輕靠桌外較有禮貌。"
+  ],
+  [
+    "elderly",
+    "adj.",
+    "年長的；高齡的",
+    "Offer priority seating gladly to elderly commuters.",
+    "主動把博愛座讓給年長通勤族。"
+  ],
+  [
+    "elephant",
+    "n.",
+    "大象",
+    "An elephant splashed cool river mud across its back.",
+    "一隻大象把清涼河泥潑在自己背上。"
+  ],
+  [
+    "empty",
+    "adj./v.",
+    "空的；倒空",
+    "Empty the compost bin every two nights.",
+    "每隔兩晚倒一次廚餘堆肥桶。"
+  ],
+  [
+    "enemy",
+    "n.",
+    "敵人；大敵",
+    "Distraction is the biggest enemy of deep focus.",
+    "分心是深度專注的最大敵人。"
+  ],
+  [
+    "enjoy",
+    "v.",
+    "享受；喜愛",
+    "Enjoy a peaceful coffee break without checking notifications.",
+    "享受不看手機通知的寧靜咖啡時間。"
+  ],
+  [
+    "enter",
+    "v.",
+    "進入；輸入",
+    "Enter your nickname to save daily scores.",
+    "輸入暱稱即可保存每日分數。"
+  ],
+  [
+    "envelope",
+    "n.",
+    "信封",
+    "Seal the handwritten thank-you card inside a cream envelope.",
+    "把手寫感謝卡封進米白色信封。"
+  ],
+  [
+    "equal",
+    "adj.",
+    "相等的；平等的",
+    "Split the fresh pizza into six equal slices.",
+    "把剛烤好的披薩平分成六片。"
+  ],
+  [
+    "eraser",
+    "n.",
+    "橡皮擦",
+    "Borrow a clean white eraser during sketching class.",
+    "素描課時借一塊乾淨的白色橡皮擦。"
+  ],
+  [
+    "example",
+    "n.",
+    "例子；示範",
+    "Reading a natural example cements every word meaning.",
+    "讀一段自然例句能牢牢記住每個單字字意。"
+  ]
 ]

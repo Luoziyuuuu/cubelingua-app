@@ -1,198 +1,2284 @@
 [
-  ["airport","n.","機場","Arrive at the airport two hours before takeoff.","起飛前兩小時抵達機場。"],
-  ["airline","n.","航空公司","Which airline offers direct flights to London?","哪家航空公司有直飛倫敦的班機？"],
-  ["boarding","n.","登機","Boarding starts thirty minutes before departure.","起飛前三十分鐘開始登機。"],
-  ["boarding pass","n.","登機證","Save your mobile boarding pass on your phone.","把電子登機證存在手機裡。"],
-  ["passport","n.","護照","Make sure your passport is valid for six months.","確認護照效期還有六個月以上。"],
-  ["visa","n.","簽證","Check if you need a tourist visa first.","先確認是否需要辦理觀光簽證。"],
-  ["customs","n.","海關","Declare restricted items at customs.","在海關申報受管制物品。"],
-  ["immigration","n.","入境審查","Wait in line at the immigration counter.","在入境審查櫃檯排隊等候。"],
-  ["luggage","n.","行李","Weigh your luggage before heading out.","出門前先秤一下行李重量。"],
-  ["suitcase","n.","行李箱","Pack light into a carry-on suitcase.","把東西精簡打包進登機箱。"],
-  ["carry-on","n.","隨身行李","Keep valuables inside your carry-on bag.","把貴重物品放在隨身行李裡。"],
-  ["baggage claim","n.","行李提領處","Pick up your checked bag at baggage claim.","去行李提領處領取託運行李。"],
-  ["check-in","n.","報到；入住","Online check-in saves time at the airport.","線上報到能省下在機場排隊的時間。"],
-  ["terminal","n.","航廈","The shuttle connects Terminal 1 and Terminal 2.","接駁車連接第一與第二航廈。"],
-  ["gate","n.","登機門","Double-check the gate number on the screen.","在螢幕上再確認一次登機門號碼。"],
-  ["aisle","n.","走道","Would you prefer a window or aisle seat?","你比較喜歡靠窗還是靠走道的座位？"],
-  ["turbulence","n.","亂流","Fasten your seatbelt during turbulence.","遇上亂流時請繫好安全帶。"],
-  ["layover","n.","轉機停留","We have a three-hour layover in Tokyo.","我們在東京有三小時轉機時間。"],
-  ["round-trip","adj.","來回的","Book a round-trip ticket for a better fare.","訂來回機票票價比較划算。"],
-  ["one-way","adj.","單程的","A one-way train ticket costs five euros.","單程火車票要五歐元。"],
-  ["delay","n./v.","延誤","Heavy fog caused a two-hour flight delay.","濃霧導致班機延誤兩小時。"],
-  ["cancel","v.","取消","You can cancel the hotel booking for free.","你可以免費取消這筆飯店訂房。"],
-  ["itinerary","n.","行程表","Share the trip itinerary with your family.","把旅遊行程表分享給家人。"],
-  ["reservation","n.","預訂；預約","I have a reservation under Chen.","我有用陳這個姓氏訂位。"],
-  ["accommodation","n.","住宿","Book quiet accommodation near the metro.","訂一間靠近地鐵站的安靜住宿。"],
-  ["hotel","n.","飯店","The hotel provides free breakfast until ten.","飯店提供免費早餐到十點。"],
-  ["hostel","n.","青年旅館","Solo travelers often stay in friendly hostels.","獨旅者常住氣氛友善的青年旅館。"],
-  ["lobby","n.","大廳","Meet me in the hotel lobby at nine.","九點在飯店大廳碰面吧。"],
-  ["reception","n.","接待櫃檯","Ask the reception desk for extra pillows.","向接待櫃檯索取額外枕頭。"],
-  ["concierge","n.","禮賓部","The concierge booked great dinner seats.","禮賓人員幫我們訂了超棒的晚餐座位。"],
-  ["keycard","n.","房卡","Tap the keycard to operate the elevator.","刷房卡才能操作電梯。"],
-  ["checkout","n.","退房；結帳","Checkout time is eleven a.m. sharp.","退房時間是早上十一點整。"],
-  ["elevator","n.","電梯","Take the elevator to the fifth floor.","搭電梯上五樓。"],
-  ["escalator","n.","手扶梯","Stand on the right side of the escalator.","搭手扶梯時請靠右站立。"],
-  ["staircase","n.","樓梯","Use the staircase for quick access downstairs.","走樓梯快速下樓。"],
-  ["platform","n.","月台","The express train leaves from Platform 4.","特快車從第四月台發車。"],
-  ["ticket","n.","車票；門票","Keep your train ticket until exiting.","保留車票直到出站為止。"],
-  ["timetable","n.","時刻表","Check the ferry timetable before heading to pier.","去碼頭前先看渡輪時刻表。"],
-  ["commute","v./n.","通勤","How long is your daily morning commute?","你每天早上的通勤時間多長？"],
-  ["ferry","n.","渡輪","Take a scenic ferry across the harbor.","搭風景優美的渡輪橫渡海港。"],
-  ["taxi","n.","計程車","Hail a taxi outside the train station.","在火車站外攔一輛計程車。"],
-  ["shuttle","n.","接駁車","The free airport shuttle runs every fifteen minutes.","免費機場接駁車每十五分鐘一班。"],
-  ["crosswalk","n.","斑馬線","Wait for the green light at the crosswalk.","在斑馬線前等綠燈。"],
-  ["intersection","n.","十字路口","Turn left at the next major intersection.","在下一個大十字路口左轉。"],
-  ["landmark","n.","地標","The red tower is a famous city landmark.","紅色高塔是著名的城市地標。"],
-  ["souvenir","n.","紀念品","Buy handmade magnets as travel souvenirs.","買手工磁鐵當作旅行紀念品。"],
-  ["guidebook","n.","旅遊指南","A good guidebook highlights hidden cafes.","好的旅遊指南會介紹隱藏版咖啡廳。"],
-  ["map","n.","地圖","Download offline maps before hiking abroad.","出國健行前先下載離線地圖。"],
-  ["compass","n.","指南針","Use the phone compass to find north.","用手機指南針找出北方。"],
-  ["direction","n.","方向；指引","Ask a local for directions to the museum.","向當地人問去博物館的路。"],
-  ["attraction","n.","景點","Visit the most popular attraction early morning.","一早先去最熱門的景點避開人潮。"],
-  ["temple","n.","寺廟","Walk quietly inside the historic temple.","在歷史悠久的寺廟內輕聲慢步。"],
-  ["cathedral","n.","大教堂","Admire the stained glass inside the cathedral.","欣賞大教堂裡美麗的彩繪玻璃。"],
-  ["castle","n.","城堡","The hilltop castle overlooks the whole valley.","山頂城堡俯瞰整座山谷。"],
-  ["palace","n.","皇宮；宮殿","Tour the royal palace gardens on foot.","步行參觀皇宮花園。"],
-  ["aquarium","n.","水族館","Kids loved the glowing jellyfish at the aquarium.","孩子們超愛水族館裡發光的水母。"],
-  ["zoo","n.","動物園","See giant pandas at the city zoo.","去市立動物園看大熊貓。"],
-  ["trail","n.","步道","Follow the wooden trail up the hillside.","沿著木棧步道走上山坡。"],
-  ["scenery","n.","風景","Stop to enjoy the breathtaking mountain scenery.","停下來欣賞壯麗的山景。"],
-  ["coastline","n.","海岸線","Drive slowly along the scenic coastline.","沿著風景秀麗的海岸線慢慢開。"],
-  ["harbor","n.","海港","Fishing boats rested calmly in the harbor.","漁船靜靜停泊在海港裡。"],
-  ["bridge","n.","橋樑","Walk across the stone bridge at dusk.","黃昏時走過這座石橋。"],
-  ["square","n.","廣場","Street musicians played in the main square.","街頭藝人在主廣場演奏。"],
-  ["market","n.","市集","Sample fresh fruit at the weekend market.","在週末市集品嚐新鮮水果。"],
-  ["menu","n.","菜單","May I see the drink menu, please?","請問可以看一下飲料單嗎？"],
-  ["waiter","n.","服務生","Ask the waiter for a glass of tap water.","請服務生送來一杯開水。"],
-  ["appetizer","n.","前菜；開胃菜","Let us share two appetizers first.","我們先合點兩道開胃菜。"],
-  ["entree","n.","主餐","What is today's recommended entree?","請問今天推薦的主餐是什麼？"],
-  ["vegetarian","adj./n.","素食的","Do you offer any vegetarian pasta dishes?","你們有提供素食義大利麵嗎？"],
-  ["allergy","n.","過敏","Tell the chef if you have a peanut allergy.","如果對花生過敏一定要先告知主廚。"],
-  ["bill","n.","帳單","Excuse me, could we get the bill?","不好意思，可以幫我們買單嗎？"],
-  ["tip","n./v.","小費","Check whether a service tip is already included.","確認帳單是否已包含小費。"],
-  ["takeout","n.","外帶","Order takeout if you want to eat in the park.","想在公園吃的話可以點外帶。"],
-  ["napkin","n.","餐巾紙","Could I have an extra napkin, please?","可以再給我一張餐巾紙嗎？"],
-  ["cutlery","n.","餐具（刀叉匙）","Clean cutlery is wrapped in paper.","乾淨的餐具用紙巾包著。"],
-  ["chopsticks","n.","筷子","Practice picking up noodles with chopsticks.","練習用筷子夾麵條。"],
-  ["straw","n.","吸管","Do you need a straw for your iced tea?","您的冰茶需要吸管嗎？"],
-  ["sparkling water","n.","氣泡水","Still or sparkling water with your meal?","佐餐要礦泉水還是氣泡水？"],
-  ["currency","n.","貨幣","Exchange some local currency at the airport.","在機場先換一點當地貨幣。"],
-  ["exchange rate","n.","匯率","Check today's exchange rate on your phone.","用手機查一下今天的匯率。"],
-  ["ATM","n.","自動櫃員機","Withdraw cash from a bank ATM safely.","去銀行的提款機安全領現金。"],
-  ["duty-free","adj.","免稅的","Browse duty-free chocolates before boarding.","登機前逛逛免稅店買巧克力。"],
-  ["tax refund","n.","退稅","Keep receipts for airport tax refund counters.","留著發票去機場退稅櫃檯辦理。"],
-  ["embassy","n.","大使館；辦事處","Contact your embassy if you lose your passport.","護照遺失時請聯繫駐外辦事處。"],
-  ["emergency","n.","緊急情況","Save local emergency numbers before flying.","出發前先存好當地緊急救援電話。"],
-  ["ambulance","n.","救護車","Call an ambulance immediately if someone faints.","若有人暈倒請立刻叫救護車。"],
-  ["clinic","n.","診所","Visit a nearby walk-in clinic for mild fever.","輕微發燒可以先去附近診所看診。"],
-  ["prescription","n.","處方箋","Show your prescription to the pharmacist.","把處方箋拿給藥劑師看。"],
-  ["band-aid","n.","OK 繃","Put a band-aid on small blisters from walking.","走路磨破水泡時貼個 OK 繃。"],
-  ["sunscreen","n.","防曬乳","Apply sunscreen every two hours at the beach.","在海邊每兩小時擦一次防曬乳。"],
-  ["sunglasses","n.","太陽眼鏡","Wear UV-blocking sunglasses on bright days.","大晴天要戴防紫外線太陽眼鏡。"],
-  ["adapter","n.","轉接頭","Pack a universal power adapter for Europe.","去歐洲記得帶萬用電源轉接頭。"],
-  ["SIM card","n.","SIM 卡","Buy a local data SIM card at arrivals.","在入境大廳買一張當地網卡。"],
-  ["roaming","n.","漫遊","Turn off costly data roaming before landing.","降落前先關掉昂貴的數據漫遊。"],
-  ["Wi-Fi","n.","無線網路","Connect to free airport Wi-Fi to message home.","連上免費機場 Wi-Fi 跟家人報平安。"],
-  ["translation","n.","翻譯","Use a translation app to read street signs.","用翻譯 App 看懂路邊招牌。"],
-  ["accent","n.","口音","Listening to diverse accents trains your ear.","多聽不同口音能訓練你的聽力。"],
-  ["phrasebook","n.","常用會話手冊","Learn ten polite phrases from a phrasebook.","從會話手冊學十句禮貌用語。"],
-  ["postcard","n.","明信片","Send a postcard home from every city.","每到一個城市就寄一張明信片回家。"],
-  ["stamp","n.","郵票","Buy international postage stamps at the counter.","在櫃檯買國際郵票。"],
-  ["photography","n.","攝影","Golden hour light is best for photography.","日落前的黃金光線最適合攝影。"],
-  ["tripod","n.","三腳架","Use a mini tripod for steady night shots.","用小三腳架拍出穩定的夜景。"],
-  ["backpacker","n.","背包客","Experienced backpackers pack only light layers.","老練背包客只帶輕便分層衣物。"],
-  ["destination","n.","目的地","Kyoto is a dream autumn destination.","京都夢幻的賞楓目的地。"],
-  ["departure","n.","出發；起飛","Monitor the departure screen for updates.","留意起飛看板上的最新動態。"],
-  ["arrival","n.","抵達；入境","Friends waited happily at the arrival gate.","朋友們在入境大廳開心地等著。"],
-  ["journey","n.","旅程","Every journey starts with a single ticket.","每段旅程都從一張車票開始。"],
-  ["adventure","n.","冒險","Try new local street food for an adventure.","嚐嚐當地街頭小吃來場美食冒險。"],
-  ["tour guide","n.","導遊","Our tour guide shared fascinating history.","我們的導遊分享了精彩的歷史故事。"],
-  ["group tour","n.","跟團旅遊","Seniors often enjoy stress-free group tours.","長輩常喜歡輕鬆免規劃的跟團旅遊。"],
-  ["solo travel","n.","獨自旅行","Solo travel builds confidence and independence.","獨旅能培養自信與獨立性。"],
-  ["cruise","n.","郵輪旅行","Book an ocean cruise along the fjord.","預訂一趟峽灣郵輪之旅。"],
-  ["cabin","n.","機艙；船艙；小木屋","Store your coat in the overhead cabin bin.","把外套放進上方機艙行李櫃。"],
-  ["seatbelt","n.","安全帶","Keep your seatbelt fastened while seated.","就座時請隨時繫好安全帶。"],
-  ["jet lag","n.","時差反應","Sunlight helps recover from jet lag faster.","曬太陽有助於更快克服時差。"],
-  ["local","adj./n.","當地的；當地人","Eat where local residents line up.","跟著當地人排隊的地方吃就對了。"],
-  ["hospitality","n.","好客；款待","We loved the warm hospitality of the inn.","我們非常喜歡這家旅店的熱情款待。"],
-  ["culture","n.","文化","Respect local culture and temple dress codes.","尊重當地文化與寺廟服裝規定。"],
-  ["festival","n.","節慶；祭典","Summer lantern festivals light up the night.","夏夜的燈籠祭典點亮了夜空。"],
-  ["parade","n.","遊行","Watch the colorful street parade on Sunday.","週日去看繽紛的街頭遊行。"],
-  ["ticket booth","n.","售票亭","Line up at the ticket booth near the gate.","在入口附近的售票亭排隊買票。"],
-  ["locker","n.","置物櫃","Store heavy bags in a station coin locker.","把重行李寄放在車站投幣置物櫃。"],
-  ["restroom","n.","洗手間","Where is the nearest public restroom?","請問最近的洗手間在哪裡？"],
-  ["drinking fountain","n.","飲水機","Refill your bottle at the drinking fountain.","去飲水機把水壺裝滿。"],
-  ["information desk","n.","服務台","Ask the information desk for a free map.","去服務台拿一份免費地圖。"],
-  ["lost and found","n.","失物招領處","Check lost and found if you drop your scarf.","圍巾掉了去失物招領處找找看。"],
-  ["pickpocket","n.","扒手","Watch out for pickpockets in busy stations.","在擁擠車站要小心扒手。"],
-  ["insurance claim","n.","保險理賠","Keep hospital receipts for your insurance claim.","保留醫院收據以便申請保險理賠。"],
-  ["car rental","n.","租車服務","Compare car rental rates before flying.","出發前先比較各家租車價格。"],
-  ["driver's license","n.","駕照","Bring an international driver's license to drive.","海外自駕記得帶國際駕照。"],
-  ["gas station","n.","加油站","Fill up the tank at a gas station before return.","還車前先去加油站把油加滿。"],
-  ["highway","n.","高速公路","Pay highway tolls automatically by pass.","高速公路過路費透過感應自動扣款。"],
-  ["parking lot","n.","停車場","Remember which level you parked in the lot.","記住你在停車場停在第幾層樓。"],
-  ["toll","n.","過路費","Keep small change ready for highway tolls.","準備零錢繳納高速公路過路費。"],
-  ["traffic jam","n.","塞車","Leave early to avoid evening traffic jams.","早點出門避開傍晚塞車潮。"],
-  ["pedestrian","n.","行人","Pedestrians always have priority at crosswalks.","行人在斑馬線上永遠享有優先權。"],
-  ["subway map","n.","地鐵路線圖","Color-coded subway maps are easy to read.","分色地鐵圖非常容易看懂。"],
-  ["ticket machine","n.","自動售票機","Select English on the ticket machine screen.","在自動售票機螢幕上切換成英文介面。"],
-  ["fare","n.","車資；票價","Tap your transit card to pay the fare.","刷交通卡支付車資。"],
-  ["transfer station","n.","轉乘站","Change lines at the main transfer station.","在主要轉乘站換線。"],
-  ["last train","n.","末班車","Do not miss the last train back downtown.","別錯過回市中心的末班車。"],
-  ["window seat","n.","靠窗座位","I always choose a window seat for cloud views.","我總是選靠窗座位看雲海。"],
-  ["legroom","n.","腿部伸展空間","Exit row seats offer extra legroom.","逃生門那排座位腿部空間比較大。"],
-  ["overhead bin","n.","上方行李櫃","Lift your backpack into the overhead bin.","把背包舉起來放進上方行李櫃。"],
-  ["flight attendant","n.","空服員","The flight attendant offered water and blankets.","空服員遞來開水與毛毯。"],
-  ["duty-free shop","n.","免稅商店","Pick up gifts at the airport duty-free shop.","在機場免稅店挑幾份伴手禮。"],
-  ["currency exchange","n.","外幣兌換處","Compare fees at the currency exchange booth.","比較一下外幣兌換處的手續費。"],
-  ["boarding gate","n.","登機門","Walk briskly to boarding gate twelve.","快步前往十二號登機門。"],
-  ["passport control","n.","護照查驗處","Have your passport open at passport control.","過護照查驗處時先把護照翻開拿好。"],
-  ["traveler","n.","旅人；旅客","Smart travelers carry digital copies of documents.","聰明的旅人會備份證件電子檔。"],
-  ["explore","v.","探索","Walk down side alleys to explore hidden gems.","走進小巷弄探索隱藏美食與風景。"],
-  ["wander","v.","漫步；閒逛","Wander freely through the old town.","在老城區裡自由自在地漫步。"],
-  ["sightseeing","n.","觀光","Take a double-decker bus for city sightseeing.","搭雙層觀光巴士遊覽城市。"],
-  ["landmark tour","n.","地標導覽","Join a walking landmark tour in the morning.","早上參加一場步行地標導覽。"],
-  ["viewpoint","n.","觀景台","Watch city lights from the hilltop viewpoint.","從山頂觀景台俯瞰城市燈火。"],
-  ["waterfall","n.","瀑布","Hear the roaring waterfall along the canyon.","沿著峽谷聽見轟隆作響的瀑布聲。"],
-  ["glacier","n.","冰川","Blue ice glaciers are amazing to behold.","藍冰冰川看起來壯觀極了。"],
-  ["volcano","n.","火山","Hot springs often form near dormant volcanoes.","休火山附近常常形成天然溫泉。"],
-  ["canyon","n.","峽谷","Sunlight painted the deep canyon walls red.","陽光照得深邃的峽谷岩壁一片火紅。"],
-  ["meadow","n.","草地；牧場","Wildflowers bloomed across the green meadow.","野花開滿了翠綠的草地。"],
-  ["desert","n.","沙漠","Stargazing in the desert sky is unforgettable.","在沙漠夜空下觀星令人難忘。"],
-  ["oasis","n.","綠洲","Palm trees surrounded the clear desert oasis.","棕櫚樹環繞著清澈的沙漠綠洲。"],
-  ["camping","n.","露營","Bring a warm sleeping bag for mountain camping.","去山裡露營要帶保暖睡袋。"],
-  ["tent","n.","帳篷","Set up the tent before dusk falls.","在天黑之前把帳篷搭好。"],
-  ["campfire","n.","營火","Roast marshmallows around the warm campfire.","圍著溫暖營火烤棉花糖。"],
-  ["flashlight","n.","手電筒","Pack a small flashlight for night walks.","夜行記得帶一支小手電筒。"],
-  ["compassionate","adj.","友善熱心的","Friendly locals made us feel welcome.","熱心友善的當地人讓我們感到賓至如歸。"],
-  ["memorable","adj.","難忘的","Every sunset on that island was memorable.","那座島上的每次日落都令人難忘。"],
-  ["scenic","adj.","風景優美的","Take the scenic coastal train route.","搭乘風景優美的海線鐵路。"],
-  ["historic","adj.","有歷史意義的","Stroll past historic brick buildings downtown.","漫步經過市中心歷史悠久的紅磚建築。"],
-  ["authentic","adj.","道地的；正宗的","Taste authentic ramen at the tiny counter.","在小吧台品嚐道地拉麵。"],
-  ["refreshing","adj.","清爽提神的","Cold lemon tea is refreshing after walking.","走完路喝杯冰檸檬茶超清爽。"],
-  ["exhausted","adj.","筋疲力盡的","We felt happily exhausted after hiking all day.","爬山一整天後又累又滿足。"],
-  ["comfortable","adj.","舒適的","Wear comfortable walking shoes on city trips.","城市旅行一定要穿好走的鞋子。"],
-  ["convenient","adj.","方便的","Staying near the main station is very convenient.","住在總站附近交通非常方便。"],
-  ["accessible","adj.","無障礙的；可到達的","Most stations provide accessible elevators now.","現在多數車站都設有無障礙電梯。"],
-  ["crowdedness","n.","擁擠度","Apps even show real-time train crowdedness.","App 甚至會顯示即時車廂擁擠度。"],
-  ["budget hotel","n.","平價飯店","Clean budget hotels save money for food.","乾淨平價飯店能省下錢吃大餐。"],
-  ["boutique hotel","n.","精品旅店","Boutique hotels feature unique local art.","精品旅店常融入獨特的在地藝術。"],
-  ["breakfast buffet","n.","自助早餐","The hotel breakfast buffet opens at six.","飯店自助早餐六點開門。"],
-  ["room service","n.","客房服務","Order warm soup via room service at midnight.","半夜叫客房服務送一碗熱湯。"],
-  ["do not disturb","phr.","請勿打擾","Hang the do not disturb sign to sleep late.","想睡晚一點就掛上請勿打擾牌子。"],
-  ["wake-up call","n.","晨喚服務","Set a wake-up call for your early flight.","為早班機預約一個晨喚電話。"],
-  ["extra blanket","n.","額外毛毯","Ask housekeeping for an extra blanket.","請房務多送一條毛毯來。"],
-  ["hairdryer","n.","吹風機","A hairdryer is stored inside the bathroom drawer.","吹風機放在浴室抽屜裡。"],
-  ["power outlet","n.","電源插座","Look for a power outlet beside the bed.","在床邊找一下電源插座。"],
-  ["luggage storage","n.","行李寄放","Leave bags at luggage storage after checkout.","退房後把行李寄放在行李寄存處。"],
-  ["airport lounge","n.","機場貴賓室","Relax in the quiet airport lounge before boarding.","登機前在安靜的機場貴賓室休息。"],
-  ["duty-free allowance","n.","免稅額度","Check your country's duty-free allowance.","出發前確認一下本國的免稅額度。"],
-  ["customs declaration","n.","海關申報單","Fill out the customs declaration honestly.","誠實填寫海關申報單。"],
-  ["boarding time","n.","登機時間","Be at the gate before boarding time.","在登機時間前抵達登機門。"],
-  ["direct flight","n.","直飛班機","Direct flights save hours of transit stress.","直飛班機能省下好幾小時轉機壓力。"],
-  ["connecting flight","n.","轉接班機","Follow purple signs to your connecting flight.","沿著紫色指標前往你的轉機班機。"],
-  ["baggage tag","n.","行李條","Keep your baggage tag stub until arrival.","抵達前要保管好行李條存根。"],
-  ["travel guide","n.","旅遊攻略","Bookmark a local food travel guide online.","在網路上收藏一份在地美食旅遊攻略。"],
-  ["safe travels","phr.","旅途平安","Wishing you safe travels and great photos!","祝你旅途平安、拍出滿滿美照！"]
+  [
+    "airport",
+    "n.",
+    "機場",
+    "Arrive at the airport two hours before takeoff.",
+    "起飛前兩小時抵達機場。"
+  ],
+  [
+    "airline",
+    "n.",
+    "航空公司",
+    "Which airline offers direct flights to London?",
+    "哪家航空公司有直飛倫敦的班機？"
+  ],
+  [
+    "boarding",
+    "n.",
+    "登機",
+    "Boarding starts thirty minutes before departure.",
+    "起飛前三十分鐘開始登機。"
+  ],
+  [
+    "boarding pass",
+    "n.",
+    "登機證",
+    "Save your mobile boarding pass on your phone.",
+    "把電子登機證存在手機裡。"
+  ],
+  [
+    "passport",
+    "n.",
+    "護照",
+    "Make sure your passport is valid for six months.",
+    "確認護照效期還有六個月以上。"
+  ],
+  [
+    "visa",
+    "n.",
+    "簽證",
+    "Check if you need a tourist visa first.",
+    "先確認是否需要辦理觀光簽證。"
+  ],
+  [
+    "customs",
+    "n.",
+    "海關",
+    "Declare restricted items at customs.",
+    "在海關申報受管制物品。"
+  ],
+  [
+    "immigration",
+    "n.",
+    "入境審查",
+    "Wait in line at the immigration counter.",
+    "在入境審查櫃檯排隊等候。"
+  ],
+  [
+    "luggage",
+    "n.",
+    "行李",
+    "Weigh your luggage before heading out.",
+    "出門前先秤一下行李重量。"
+  ],
+  [
+    "suitcase",
+    "n.",
+    "行李箱",
+    "Pack light into a carry-on suitcase.",
+    "把東西精簡打包進登機箱。"
+  ],
+  [
+    "carry-on",
+    "n.",
+    "隨身行李",
+    "Keep valuables inside your carry-on bag.",
+    "把貴重物品放在隨身行李裡。"
+  ],
+  [
+    "baggage claim",
+    "n.",
+    "行李提領處",
+    "Pick up your checked bag at baggage claim.",
+    "去行李提領處領取託運行李。"
+  ],
+  [
+    "check-in",
+    "n.",
+    "報到；入住",
+    "Online check-in saves time at the airport.",
+    "線上報到能省下在機場排隊的時間。"
+  ],
+  [
+    "terminal",
+    "n.",
+    "航廈",
+    "The shuttle connects Terminal 1 and Terminal 2.",
+    "接駁車連接第一與第二航廈。"
+  ],
+  [
+    "gate",
+    "n.",
+    "登機門",
+    "Double-check the gate number on the screen.",
+    "在螢幕上再確認一次登機門號碼。"
+  ],
+  [
+    "aisle",
+    "n.",
+    "走道",
+    "Would you prefer a window or aisle seat?",
+    "你比較喜歡靠窗還是靠走道的座位？"
+  ],
+  [
+    "turbulence",
+    "n.",
+    "亂流",
+    "Fasten your seatbelt during turbulence.",
+    "遇上亂流時請繫好安全帶。"
+  ],
+  [
+    "layover",
+    "n.",
+    "轉機停留",
+    "We have a three-hour layover in Tokyo.",
+    "我們在東京有三小時轉機時間。"
+  ],
+  [
+    "round-trip",
+    "adj.",
+    "來回的",
+    "Book a round-trip ticket for a better fare.",
+    "訂來回機票票價比較划算。"
+  ],
+  [
+    "one-way",
+    "adj.",
+    "單程的",
+    "A one-way train ticket costs five euros.",
+    "單程火車票要五歐元。"
+  ],
+  [
+    "delay",
+    "n./v.",
+    "延誤",
+    "Heavy fog caused a two-hour flight delay.",
+    "濃霧導致班機延誤兩小時。"
+  ],
+  [
+    "cancel",
+    "v.",
+    "取消",
+    "You can cancel the hotel booking for free.",
+    "你可以免費取消這筆飯店訂房。"
+  ],
+  [
+    "itinerary",
+    "n.",
+    "行程表",
+    "Share the trip itinerary with your family.",
+    "把旅遊行程表分享給家人。"
+  ],
+  [
+    "reservation",
+    "n.",
+    "預訂；預約",
+    "I have a reservation under Chen.",
+    "我有用陳這個姓氏訂位。"
+  ],
+  [
+    "accommodation",
+    "n.",
+    "住宿",
+    "Book quiet accommodation near the metro.",
+    "訂一間靠近地鐵站的安靜住宿。"
+  ],
+  [
+    "hotel",
+    "n.",
+    "飯店",
+    "The hotel provides free breakfast until ten.",
+    "飯店提供免費早餐到十點。"
+  ],
+  [
+    "hostel",
+    "n.",
+    "青年旅館",
+    "Solo travelers often stay in friendly hostels.",
+    "獨旅者常住氣氛友善的青年旅館。"
+  ],
+  [
+    "lobby",
+    "n.",
+    "大廳",
+    "Meet me in the hotel lobby at nine.",
+    "九點在飯店大廳碰面吧。"
+  ],
+  [
+    "reception",
+    "n.",
+    "接待櫃檯",
+    "Ask the reception desk for extra pillows.",
+    "向接待櫃檯索取額外枕頭。"
+  ],
+  [
+    "concierge",
+    "n.",
+    "禮賓部",
+    "The concierge booked great dinner seats.",
+    "禮賓人員幫我們訂了超棒的晚餐座位。"
+  ],
+  [
+    "keycard",
+    "n.",
+    "房卡",
+    "Tap the keycard to operate the elevator.",
+    "刷房卡才能操作電梯。"
+  ],
+  [
+    "checkout",
+    "n.",
+    "退房；結帳",
+    "Checkout time is eleven a.m. sharp.",
+    "退房時間是早上十一點整。"
+  ],
+  [
+    "elevator",
+    "n.",
+    "電梯",
+    "Take the elevator to the fifth floor.",
+    "搭電梯上五樓。"
+  ],
+  [
+    "escalator",
+    "n.",
+    "手扶梯",
+    "Stand on the right side of the escalator.",
+    "搭手扶梯時請靠右站立。"
+  ],
+  [
+    "staircase",
+    "n.",
+    "樓梯",
+    "Use the staircase for quick access downstairs.",
+    "走樓梯快速下樓。"
+  ],
+  [
+    "platform",
+    "n.",
+    "月台",
+    "The express train leaves from Platform 4.",
+    "特快車從第四月台發車。"
+  ],
+  [
+    "ticket",
+    "n.",
+    "車票；門票",
+    "Keep your train ticket until exiting.",
+    "保留車票直到出站為止。"
+  ],
+  [
+    "timetable",
+    "n.",
+    "時刻表",
+    "Check the ferry timetable before heading to pier.",
+    "去碼頭前先看渡輪時刻表。"
+  ],
+  [
+    "commute",
+    "v./n.",
+    "通勤",
+    "How long is your daily morning commute?",
+    "你每天早上的通勤時間多長？"
+  ],
+  [
+    "ferry",
+    "n.",
+    "渡輪",
+    "Take a scenic ferry across the harbor.",
+    "搭風景優美的渡輪橫渡海港。"
+  ],
+  [
+    "taxi",
+    "n.",
+    "計程車",
+    "Hail a taxi outside the train station.",
+    "在火車站外攔一輛計程車。"
+  ],
+  [
+    "shuttle",
+    "n.",
+    "接駁車",
+    "The free airport shuttle runs every fifteen minutes.",
+    "免費機場接駁車每十五分鐘一班。"
+  ],
+  [
+    "crosswalk",
+    "n.",
+    "斑馬線",
+    "Wait for the green light at the crosswalk.",
+    "在斑馬線前等綠燈。"
+  ],
+  [
+    "intersection",
+    "n.",
+    "十字路口",
+    "Turn left at the next major intersection.",
+    "在下一個大十字路口左轉。"
+  ],
+  [
+    "landmark",
+    "n.",
+    "地標",
+    "The red tower is a famous city landmark.",
+    "紅色高塔是著名的城市地標。"
+  ],
+  [
+    "souvenir",
+    "n.",
+    "紀念品",
+    "Buy handmade magnets as travel souvenirs.",
+    "買手工磁鐵當作旅行紀念品。"
+  ],
+  [
+    "guidebook",
+    "n.",
+    "旅遊指南",
+    "A good guidebook highlights hidden cafes.",
+    "好的旅遊指南會介紹隱藏版咖啡廳。"
+  ],
+  [
+    "map",
+    "n.",
+    "地圖",
+    "Download offline maps before hiking abroad.",
+    "出國健行前先下載離線地圖。"
+  ],
+  [
+    "compass",
+    "n.",
+    "指南針",
+    "Use the phone compass to find north.",
+    "用手機指南針找出北方。"
+  ],
+  [
+    "direction",
+    "n.",
+    "方向；指引",
+    "Ask a local for directions to the museum.",
+    "向當地人問去博物館的路。"
+  ],
+  [
+    "attraction",
+    "n.",
+    "景點",
+    "Visit the most popular attraction early morning.",
+    "一早先去最熱門的景點避開人潮。"
+  ],
+  [
+    "temple",
+    "n.",
+    "寺廟",
+    "Walk quietly inside the historic temple.",
+    "在歷史悠久的寺廟內輕聲慢步。"
+  ],
+  [
+    "cathedral",
+    "n.",
+    "大教堂",
+    "Admire the stained glass inside the cathedral.",
+    "欣賞大教堂裡美麗的彩繪玻璃。"
+  ],
+  [
+    "castle",
+    "n.",
+    "城堡",
+    "The hilltop castle overlooks the whole valley.",
+    "山頂城堡俯瞰整座山谷。"
+  ],
+  [
+    "palace",
+    "n.",
+    "皇宮；宮殿",
+    "Tour the royal palace gardens on foot.",
+    "步行參觀皇宮花園。"
+  ],
+  [
+    "aquarium",
+    "n.",
+    "水族館",
+    "Kids loved the glowing jellyfish at the aquarium.",
+    "孩子們超愛水族館裡發光的水母。"
+  ],
+  [
+    "zoo",
+    "n.",
+    "動物園",
+    "See giant pandas at the city zoo.",
+    "去市立動物園看大熊貓。"
+  ],
+  [
+    "trail",
+    "n.",
+    "步道",
+    "Follow the wooden trail up the hillside.",
+    "沿著木棧步道走上山坡。"
+  ],
+  [
+    "scenery",
+    "n.",
+    "風景",
+    "Stop to enjoy the breathtaking mountain scenery.",
+    "停下來欣賞壯麗的山景。"
+  ],
+  [
+    "coastline",
+    "n.",
+    "海岸線",
+    "Drive slowly along the scenic coastline.",
+    "沿著風景秀麗的海岸線慢慢開。"
+  ],
+  [
+    "harbor",
+    "n.",
+    "海港",
+    "Fishing boats rested calmly in the harbor.",
+    "漁船靜靜停泊在海港裡。"
+  ],
+  [
+    "bridge",
+    "n.",
+    "橋樑",
+    "Walk across the stone bridge at dusk.",
+    "黃昏時走過這座石橋。"
+  ],
+  [
+    "square",
+    "n.",
+    "廣場",
+    "Street musicians played in the main square.",
+    "街頭藝人在主廣場演奏。"
+  ],
+  [
+    "market",
+    "n.",
+    "市集",
+    "Sample fresh fruit at the weekend market.",
+    "在週末市集品嚐新鮮水果。"
+  ],
+  [
+    "menu",
+    "n.",
+    "菜單",
+    "May I see the drink menu, please?",
+    "請問可以看一下飲料單嗎？"
+  ],
+  [
+    "waiter",
+    "n.",
+    "服務生",
+    "Ask the waiter for a glass of tap water.",
+    "請服務生送來一杯開水。"
+  ],
+  [
+    "appetizer",
+    "n.",
+    "前菜；開胃菜",
+    "Let us share two appetizers first.",
+    "我們先合點兩道開胃菜。"
+  ],
+  [
+    "entree",
+    "n.",
+    "主餐",
+    "What is today's recommended entree?",
+    "請問今天推薦的主餐是什麼？"
+  ],
+  [
+    "vegetarian",
+    "adj./n.",
+    "素食的",
+    "Do you offer any vegetarian pasta dishes?",
+    "你們有提供素食義大利麵嗎？"
+  ],
+  [
+    "allergy",
+    "n.",
+    "過敏",
+    "Tell the chef if you have a peanut allergy.",
+    "如果對花生過敏一定要先告知主廚。"
+  ],
+  [
+    "bill",
+    "n.",
+    "帳單",
+    "Excuse me, could we get the bill?",
+    "不好意思，可以幫我們買單嗎？"
+  ],
+  [
+    "tip",
+    "n./v.",
+    "小費",
+    "Check whether a service tip is already included.",
+    "確認帳單是否已包含小費。"
+  ],
+  [
+    "takeout",
+    "n.",
+    "外帶",
+    "Order takeout if you want to eat in the park.",
+    "想在公園吃的話可以點外帶。"
+  ],
+  [
+    "napkin",
+    "n.",
+    "餐巾紙",
+    "Could I have an extra napkin, please?",
+    "可以再給我一張餐巾紙嗎？"
+  ],
+  [
+    "cutlery",
+    "n.",
+    "餐具（刀叉匙）",
+    "Clean cutlery is wrapped in paper.",
+    "乾淨的餐具用紙巾包著。"
+  ],
+  [
+    "chopsticks",
+    "n.",
+    "筷子",
+    "Practice picking up noodles with chopsticks.",
+    "練習用筷子夾麵條。"
+  ],
+  [
+    "straw",
+    "n.",
+    "吸管",
+    "Do you need a straw for your iced tea?",
+    "您的冰茶需要吸管嗎？"
+  ],
+  [
+    "sparkling water",
+    "n.",
+    "氣泡水",
+    "Still or sparkling water with your meal?",
+    "佐餐要礦泉水還是氣泡水？"
+  ],
+  [
+    "currency",
+    "n.",
+    "貨幣",
+    "Exchange some local currency at the airport.",
+    "在機場先換一點當地貨幣。"
+  ],
+  [
+    "exchange rate",
+    "n.",
+    "匯率",
+    "Check today's exchange rate on your phone.",
+    "用手機查一下今天的匯率。"
+  ],
+  [
+    "ATM",
+    "n.",
+    "自動櫃員機",
+    "Withdraw cash from a bank ATM safely.",
+    "去銀行的提款機安全領現金。"
+  ],
+  [
+    "duty-free",
+    "adj.",
+    "免稅的",
+    "Browse duty-free chocolates before boarding.",
+    "登機前逛逛免稅店買巧克力。"
+  ],
+  [
+    "tax refund",
+    "n.",
+    "退稅",
+    "Keep receipts for airport tax refund counters.",
+    "留著發票去機場退稅櫃檯辦理。"
+  ],
+  [
+    "embassy",
+    "n.",
+    "大使館；辦事處",
+    "Contact your embassy if you lose your passport.",
+    "護照遺失時請聯繫駐外辦事處。"
+  ],
+  [
+    "emergency",
+    "n.",
+    "緊急情況",
+    "Save local emergency numbers before flying.",
+    "出發前先存好當地緊急救援電話。"
+  ],
+  [
+    "ambulance",
+    "n.",
+    "救護車",
+    "Call an ambulance immediately if someone faints.",
+    "若有人暈倒請立刻叫救護車。"
+  ],
+  [
+    "clinic",
+    "n.",
+    "診所",
+    "Visit a nearby walk-in clinic for mild fever.",
+    "輕微發燒可以先去附近診所看診。"
+  ],
+  [
+    "prescription",
+    "n.",
+    "處方箋",
+    "Show your prescription to the pharmacist.",
+    "把處方箋拿給藥劑師看。"
+  ],
+  [
+    "band-aid",
+    "n.",
+    "OK 繃",
+    "Put a band-aid on small blisters from walking.",
+    "走路磨破水泡時貼個 OK 繃。"
+  ],
+  [
+    "sunscreen",
+    "n.",
+    "防曬乳",
+    "Apply sunscreen every two hours at the beach.",
+    "在海邊每兩小時擦一次防曬乳。"
+  ],
+  [
+    "sunglasses",
+    "n.",
+    "太陽眼鏡",
+    "Wear UV-blocking sunglasses on bright days.",
+    "大晴天要戴防紫外線太陽眼鏡。"
+  ],
+  [
+    "adapter",
+    "n.",
+    "轉接頭",
+    "Pack a universal power adapter for Europe.",
+    "去歐洲記得帶萬用電源轉接頭。"
+  ],
+  [
+    "SIM card",
+    "n.",
+    "SIM 卡",
+    "Buy a local data SIM card at arrivals.",
+    "在入境大廳買一張當地網卡。"
+  ],
+  [
+    "roaming",
+    "n.",
+    "漫遊",
+    "Turn off costly data roaming before landing.",
+    "降落前先關掉昂貴的數據漫遊。"
+  ],
+  [
+    "Wi-Fi",
+    "n.",
+    "無線網路",
+    "Connect to free airport Wi-Fi to message home.",
+    "連上免費機場 Wi-Fi 跟家人報平安。"
+  ],
+  [
+    "translation",
+    "n.",
+    "翻譯",
+    "Use a translation app to read street signs.",
+    "用翻譯 App 看懂路邊招牌。"
+  ],
+  [
+    "accent",
+    "n.",
+    "口音",
+    "Listening to diverse accents trains your ear.",
+    "多聽不同口音能訓練你的聽力。"
+  ],
+  [
+    "phrasebook",
+    "n.",
+    "常用會話手冊",
+    "Learn ten polite phrases from a phrasebook.",
+    "從會話手冊學十句禮貌用語。"
+  ],
+  [
+    "postcard",
+    "n.",
+    "明信片",
+    "Send a postcard home from every city.",
+    "每到一個城市就寄一張明信片回家。"
+  ],
+  [
+    "stamp",
+    "n.",
+    "郵票",
+    "Buy international postage stamps at the counter.",
+    "在櫃檯買國際郵票。"
+  ],
+  [
+    "photography",
+    "n.",
+    "攝影",
+    "Golden hour light is best for photography.",
+    "日落前的黃金光線最適合攝影。"
+  ],
+  [
+    "tripod",
+    "n.",
+    "三腳架",
+    "Use a mini tripod for steady night shots.",
+    "用小三腳架拍出穩定的夜景。"
+  ],
+  [
+    "backpacker",
+    "n.",
+    "背包客",
+    "Experienced backpackers pack only light layers.",
+    "老練背包客只帶輕便分層衣物。"
+  ],
+  [
+    "destination",
+    "n.",
+    "目的地",
+    "Kyoto is a dream autumn destination.",
+    "京都夢幻的賞楓目的地。"
+  ],
+  [
+    "departure",
+    "n.",
+    "出發；起飛",
+    "Monitor the departure screen for updates.",
+    "留意起飛看板上的最新動態。"
+  ],
+  [
+    "arrival",
+    "n.",
+    "抵達；入境",
+    "Friends waited happily at the arrival gate.",
+    "朋友們在入境大廳開心地等著。"
+  ],
+  [
+    "journey",
+    "n.",
+    "旅程",
+    "Every journey starts with a single ticket.",
+    "每段旅程都從一張車票開始。"
+  ],
+  [
+    "adventure",
+    "n.",
+    "冒險",
+    "Try new local street food for an adventure.",
+    "嚐嚐當地街頭小吃來場美食冒險。"
+  ],
+  [
+    "tour guide",
+    "n.",
+    "導遊",
+    "Our tour guide shared fascinating history.",
+    "我們的導遊分享了精彩的歷史故事。"
+  ],
+  [
+    "group tour",
+    "n.",
+    "跟團旅遊",
+    "Seniors often enjoy stress-free group tours.",
+    "長輩常喜歡輕鬆免規劃的跟團旅遊。"
+  ],
+  [
+    "solo travel",
+    "n.",
+    "獨自旅行",
+    "Solo travel builds confidence and independence.",
+    "獨旅能培養自信與獨立性。"
+  ],
+  [
+    "cruise",
+    "n.",
+    "郵輪旅行",
+    "Book an ocean cruise along the fjord.",
+    "預訂一趟峽灣郵輪之旅。"
+  ],
+  [
+    "cabin",
+    "n.",
+    "機艙；船艙；小木屋",
+    "Store your coat in the overhead cabin bin.",
+    "把外套放進上方機艙行李櫃。"
+  ],
+  [
+    "seatbelt",
+    "n.",
+    "安全帶",
+    "Keep your seatbelt fastened while seated.",
+    "就座時請隨時繫好安全帶。"
+  ],
+  [
+    "jet lag",
+    "n.",
+    "時差反應",
+    "Sunlight helps recover from jet lag faster.",
+    "曬太陽有助於更快克服時差。"
+  ],
+  [
+    "local",
+    "adj./n.",
+    "當地的；當地人",
+    "Eat where local residents line up.",
+    "跟著當地人排隊的地方吃就對了。"
+  ],
+  [
+    "hospitality",
+    "n.",
+    "好客；款待",
+    "We loved the warm hospitality of the inn.",
+    "我們非常喜歡這家旅店的熱情款待。"
+  ],
+  [
+    "culture",
+    "n.",
+    "文化",
+    "Respect local culture and temple dress codes.",
+    "尊重當地文化與寺廟服裝規定。"
+  ],
+  [
+    "festival",
+    "n.",
+    "節慶；祭典",
+    "Summer lantern festivals light up the night.",
+    "夏夜的燈籠祭典點亮了夜空。"
+  ],
+  [
+    "parade",
+    "n.",
+    "遊行",
+    "Watch the colorful street parade on Sunday.",
+    "週日去看繽紛的街頭遊行。"
+  ],
+  [
+    "ticket booth",
+    "n.",
+    "售票亭",
+    "Line up at the ticket booth near the gate.",
+    "在入口附近的售票亭排隊買票。"
+  ],
+  [
+    "locker",
+    "n.",
+    "置物櫃",
+    "Store heavy bags in a station coin locker.",
+    "把重行李寄放在車站投幣置物櫃。"
+  ],
+  [
+    "restroom",
+    "n.",
+    "洗手間",
+    "Where is the nearest public restroom?",
+    "請問最近的洗手間在哪裡？"
+  ],
+  [
+    "drinking fountain",
+    "n.",
+    "飲水機",
+    "Refill your bottle at the drinking fountain.",
+    "去飲水機把水壺裝滿。"
+  ],
+  [
+    "information desk",
+    "n.",
+    "服務台",
+    "Ask the information desk for a free map.",
+    "去服務台拿一份免費地圖。"
+  ],
+  [
+    "lost and found",
+    "n.",
+    "失物招領處",
+    "Check lost and found if you drop your scarf.",
+    "圍巾掉了去失物招領處找找看。"
+  ],
+  [
+    "pickpocket",
+    "n.",
+    "扒手",
+    "Watch out for pickpockets in busy stations.",
+    "在擁擠車站要小心扒手。"
+  ],
+  [
+    "insurance claim",
+    "n.",
+    "保險理賠",
+    "Keep hospital receipts for your insurance claim.",
+    "保留醫院收據以便申請保險理賠。"
+  ],
+  [
+    "car rental",
+    "n.",
+    "租車服務",
+    "Compare car rental rates before flying.",
+    "出發前先比較各家租車價格。"
+  ],
+  [
+    "driver's license",
+    "n.",
+    "駕照",
+    "Bring an international driver's license to drive.",
+    "海外自駕記得帶國際駕照。"
+  ],
+  [
+    "gas station",
+    "n.",
+    "加油站",
+    "Fill up the tank at a gas station before return.",
+    "還車前先去加油站把油加滿。"
+  ],
+  [
+    "highway",
+    "n.",
+    "高速公路",
+    "Pay highway tolls automatically by pass.",
+    "高速公路過路費透過感應自動扣款。"
+  ],
+  [
+    "parking lot",
+    "n.",
+    "停車場",
+    "Remember which level you parked in the lot.",
+    "記住你在停車場停在第幾層樓。"
+  ],
+  [
+    "toll",
+    "n.",
+    "過路費",
+    "Keep small change ready for highway tolls.",
+    "準備零錢繳納高速公路過路費。"
+  ],
+  [
+    "traffic jam",
+    "n.",
+    "塞車",
+    "Leave early to avoid evening traffic jams.",
+    "早點出門避開傍晚塞車潮。"
+  ],
+  [
+    "pedestrian",
+    "n.",
+    "行人",
+    "Pedestrians always have priority at crosswalks.",
+    "行人在斑馬線上永遠享有優先權。"
+  ],
+  [
+    "subway map",
+    "n.",
+    "地鐵路線圖",
+    "Color-coded subway maps are easy to read.",
+    "分色地鐵圖非常容易看懂。"
+  ],
+  [
+    "ticket machine",
+    "n.",
+    "自動售票機",
+    "Select English on the ticket machine screen.",
+    "在自動售票機螢幕上切換成英文介面。"
+  ],
+  [
+    "fare",
+    "n.",
+    "車資；票價",
+    "Tap your transit card to pay the fare.",
+    "刷交通卡支付車資。"
+  ],
+  [
+    "transfer station",
+    "n.",
+    "轉乘站",
+    "Change lines at the main transfer station.",
+    "在主要轉乘站換線。"
+  ],
+  [
+    "last train",
+    "n.",
+    "末班車",
+    "Do not miss the last train back downtown.",
+    "別錯過回市中心的末班車。"
+  ],
+  [
+    "window seat",
+    "n.",
+    "靠窗座位",
+    "I always choose a window seat for cloud views.",
+    "我總是選靠窗座位看雲海。"
+  ],
+  [
+    "legroom",
+    "n.",
+    "腿部伸展空間",
+    "Exit row seats offer extra legroom.",
+    "逃生門那排座位腿部空間比較大。"
+  ],
+  [
+    "overhead bin",
+    "n.",
+    "上方行李櫃",
+    "Lift your backpack into the overhead bin.",
+    "把背包舉起來放進上方行李櫃。"
+  ],
+  [
+    "flight attendant",
+    "n.",
+    "空服員",
+    "The flight attendant offered water and blankets.",
+    "空服員遞來開水與毛毯。"
+  ],
+  [
+    "duty-free shop",
+    "n.",
+    "免稅商店",
+    "Pick up gifts at the airport duty-free shop.",
+    "在機場免稅店挑幾份伴手禮。"
+  ],
+  [
+    "currency exchange",
+    "n.",
+    "外幣兌換處",
+    "Compare fees at the currency exchange booth.",
+    "比較一下外幣兌換處的手續費。"
+  ],
+  [
+    "boarding gate",
+    "n.",
+    "登機門",
+    "Walk briskly to boarding gate twelve.",
+    "快步前往十二號登機門。"
+  ],
+  [
+    "passport control",
+    "n.",
+    "護照查驗處",
+    "Have your passport open at passport control.",
+    "過護照查驗處時先把護照翻開拿好。"
+  ],
+  [
+    "traveler",
+    "n.",
+    "旅人；旅客",
+    "Smart travelers carry digital copies of documents.",
+    "聰明的旅人會備份證件電子檔。"
+  ],
+  [
+    "explore",
+    "v.",
+    "探索",
+    "Walk down side alleys to explore hidden gems.",
+    "走進小巷弄探索隱藏美食與風景。"
+  ],
+  [
+    "wander",
+    "v.",
+    "漫步；閒逛",
+    "Wander freely through the old town.",
+    "在老城區裡自由自在地漫步。"
+  ],
+  [
+    "sightseeing",
+    "n.",
+    "觀光",
+    "Take a double-decker bus for city sightseeing.",
+    "搭雙層觀光巴士遊覽城市。"
+  ],
+  [
+    "landmark tour",
+    "n.",
+    "地標導覽",
+    "Join a walking landmark tour in the morning.",
+    "早上參加一場步行地標導覽。"
+  ],
+  [
+    "viewpoint",
+    "n.",
+    "觀景台",
+    "Watch city lights from the hilltop viewpoint.",
+    "從山頂觀景台俯瞰城市燈火。"
+  ],
+  [
+    "waterfall",
+    "n.",
+    "瀑布",
+    "Hear the roaring waterfall along the canyon.",
+    "沿著峽谷聽見轟隆作響的瀑布聲。"
+  ],
+  [
+    "glacier",
+    "n.",
+    "冰川",
+    "Blue ice glaciers are amazing to behold.",
+    "藍冰冰川看起來壯觀極了。"
+  ],
+  [
+    "volcano",
+    "n.",
+    "火山",
+    "Hot springs often form near dormant volcanoes.",
+    "休火山附近常常形成天然溫泉。"
+  ],
+  [
+    "canyon",
+    "n.",
+    "峽谷",
+    "Sunlight painted the deep canyon walls red.",
+    "陽光照得深邃的峽谷岩壁一片火紅。"
+  ],
+  [
+    "meadow",
+    "n.",
+    "草地；牧場",
+    "Wildflowers bloomed across the green meadow.",
+    "野花開滿了翠綠的草地。"
+  ],
+  [
+    "desert",
+    "n.",
+    "沙漠",
+    "Stargazing in the desert sky is unforgettable.",
+    "在沙漠夜空下觀星令人難忘。"
+  ],
+  [
+    "oasis",
+    "n.",
+    "綠洲",
+    "Palm trees surrounded the clear desert oasis.",
+    "棕櫚樹環繞著清澈的沙漠綠洲。"
+  ],
+  [
+    "camping",
+    "n.",
+    "露營",
+    "Bring a warm sleeping bag for mountain camping.",
+    "去山裡露營要帶保暖睡袋。"
+  ],
+  [
+    "tent",
+    "n.",
+    "帳篷",
+    "Set up the tent before dusk falls.",
+    "在天黑之前把帳篷搭好。"
+  ],
+  [
+    "campfire",
+    "n.",
+    "營火",
+    "Roast marshmallows around the warm campfire.",
+    "圍著溫暖營火烤棉花糖。"
+  ],
+  [
+    "flashlight",
+    "n.",
+    "手電筒",
+    "Pack a small flashlight for night walks.",
+    "夜行記得帶一支小手電筒。"
+  ],
+  [
+    "compassionate",
+    "adj.",
+    "友善熱心的",
+    "Friendly locals made us feel welcome.",
+    "熱心友善的當地人讓我們感到賓至如歸。"
+  ],
+  [
+    "memorable",
+    "adj.",
+    "難忘的",
+    "Every sunset on that island was memorable.",
+    "那座島上的每次日落都令人難忘。"
+  ],
+  [
+    "scenic",
+    "adj.",
+    "風景優美的",
+    "Take the scenic coastal train route.",
+    "搭乘風景優美的海線鐵路。"
+  ],
+  [
+    "historic",
+    "adj.",
+    "有歷史意義的",
+    "Stroll past historic brick buildings downtown.",
+    "漫步經過市中心歷史悠久的紅磚建築。"
+  ],
+  [
+    "authentic",
+    "adj.",
+    "道地的；正宗的",
+    "Taste authentic ramen at the tiny counter.",
+    "在小吧台品嚐道地拉麵。"
+  ],
+  [
+    "refreshing",
+    "adj.",
+    "清爽提神的",
+    "Cold lemon tea is refreshing after walking.",
+    "走完路喝杯冰檸檬茶超清爽。"
+  ],
+  [
+    "exhausted",
+    "adj.",
+    "筋疲力盡的",
+    "We felt happily exhausted after hiking all day.",
+    "爬山一整天後又累又滿足。"
+  ],
+  [
+    "comfortable",
+    "adj.",
+    "舒適的",
+    "Wear comfortable walking shoes on city trips.",
+    "城市旅行一定要穿好走的鞋子。"
+  ],
+  [
+    "convenient",
+    "adj.",
+    "方便的",
+    "Staying near the main station is very convenient.",
+    "住在總站附近交通非常方便。"
+  ],
+  [
+    "accessible",
+    "adj.",
+    "無障礙的；可到達的",
+    "Most stations provide accessible elevators now.",
+    "現在多數車站都設有無障礙電梯。"
+  ],
+  [
+    "crowdedness",
+    "n.",
+    "擁擠度",
+    "Apps even show real-time train crowdedness.",
+    "App 甚至會顯示即時車廂擁擠度。"
+  ],
+  [
+    "budget hotel",
+    "n.",
+    "平價飯店",
+    "Clean budget hotels save money for food.",
+    "乾淨平價飯店能省下錢吃大餐。"
+  ],
+  [
+    "boutique hotel",
+    "n.",
+    "精品旅店",
+    "Boutique hotels feature unique local art.",
+    "精品旅店常融入獨特的在地藝術。"
+  ],
+  [
+    "breakfast buffet",
+    "n.",
+    "自助早餐",
+    "The hotel breakfast buffet opens at six.",
+    "飯店自助早餐六點開門。"
+  ],
+  [
+    "room service",
+    "n.",
+    "客房服務",
+    "Order warm soup via room service at midnight.",
+    "半夜叫客房服務送一碗熱湯。"
+  ],
+  [
+    "do not disturb",
+    "phr.",
+    "請勿打擾",
+    "Hang the do not disturb sign to sleep late.",
+    "想睡晚一點就掛上請勿打擾牌子。"
+  ],
+  [
+    "wake-up call",
+    "n.",
+    "晨喚服務",
+    "Set a wake-up call for your early flight.",
+    "為早班機預約一個晨喚電話。"
+  ],
+  [
+    "extra blanket",
+    "n.",
+    "額外毛毯",
+    "Ask housekeeping for an extra blanket.",
+    "請房務多送一條毛毯來。"
+  ],
+  [
+    "hairdryer",
+    "n.",
+    "吹風機",
+    "A hairdryer is stored inside the bathroom drawer.",
+    "吹風機放在浴室抽屜裡。"
+  ],
+  [
+    "power outlet",
+    "n.",
+    "電源插座",
+    "Look for a power outlet beside the bed.",
+    "在床邊找一下電源插座。"
+  ],
+  [
+    "luggage storage",
+    "n.",
+    "行李寄放",
+    "Leave bags at luggage storage after checkout.",
+    "退房後把行李寄放在行李寄存處。"
+  ],
+  [
+    "airport lounge",
+    "n.",
+    "機場貴賓室",
+    "Relax in the quiet airport lounge before boarding.",
+    "登機前在安靜的機場貴賓室休息。"
+  ],
+  [
+    "duty-free allowance",
+    "n.",
+    "免稅額度",
+    "Check your country's duty-free allowance.",
+    "出發前確認一下本國的免稅額度。"
+  ],
+  [
+    "customs declaration",
+    "n.",
+    "海關申報單",
+    "Fill out the customs declaration honestly.",
+    "誠實填寫海關申報單。"
+  ],
+  [
+    "boarding time",
+    "n.",
+    "登機時間",
+    "Be at the gate before boarding time.",
+    "在登機時間前抵達登機門。"
+  ],
+  [
+    "direct flight",
+    "n.",
+    "直飛班機",
+    "Direct flights save hours of transit stress.",
+    "直飛班機能省下好幾小時轉機壓力。"
+  ],
+  [
+    "connecting flight",
+    "n.",
+    "轉接班機",
+    "Follow purple signs to your connecting flight.",
+    "沿著紫色指標前往你的轉機班機。"
+  ],
+  [
+    "baggage tag",
+    "n.",
+    "行李條",
+    "Keep your baggage tag stub until arrival.",
+    "抵達前要保管好行李條存根。"
+  ],
+  [
+    "travel guide",
+    "n.",
+    "旅遊攻略",
+    "Bookmark a local food travel guide online.",
+    "在網路上收藏一份在地美食旅遊攻略。"
+  ],
+  [
+    "safe travels",
+    "phr.",
+    "旅途平安",
+    "Wishing you safe travels and great photos!",
+    "祝你旅途平安、拍出滿滿美照！"
+  ],
+  [
+    "aisle seat",
+    "n.",
+    "靠走道座位",
+    "I prefer an aisle seat so I can stretch my legs easily.",
+    "我偏愛靠走道座位，方便隨時伸展雙腳。"
+  ],
+  [
+    "altitude",
+    "n.",
+    "海拔高度",
+    "At high altitude, even short walks feel breathless.",
+    "在高海拔地區，連走一小段路都會覺得喘。"
+  ],
+  [
+    "anchorage",
+    "n.",
+    "停泊處；下錨海灣",
+    "The sailboat paused in a calm island anchorage overnight.",
+    "帆船夜晚停泊在一座平靜的島嶼海灣。"
+  ],
+  [
+    "audio guide",
+    "n.",
+    "語音導覽機",
+    "Rent a Mandarin audio guide at the museum entrance.",
+    "可在博物館入口租借中文語音導覽機。"
+  ],
+  [
+    "avenue",
+    "n.",
+    "林蔭大道",
+    "Maple trees shade the historic central avenue.",
+    "楓樹替歷史悠久的中央大道遮蔭。"
+  ],
+  [
+    "backpack",
+    "n.",
+    "雙肩背包",
+    "Pack light snacks and water in a comfortable day backpack.",
+    "在舒適的單日背包裡裝點零食和水。"
+  ],
+  [
+    "bakery cafe",
+    "n.",
+    "烘焙咖啡館",
+    "Grab flaky pastries at the corner bakery cafe.",
+    "去轉角烘焙咖啡館買酥脆可頌。"
+  ],
+  [
+    "balcony view",
+    "n.",
+    "陽台景觀",
+    "Our corner suite featured a sunset harbor balcony view.",
+    "我們轉角套房的陽台能欣賞日落港景。"
+  ],
+  [
+    "bay",
+    "n.",
+    "海灣",
+    "Kayakers glided smoothly across the turquoise bay.",
+    "獨木舟選手滑過碧綠海灣。"
+  ],
+  [
+    "beachfront",
+    "adj./n.",
+    "緊鄰海灘的；海濱第一排",
+    "Families booked a quiet beachfront cottage for July.",
+    "這家人訂了七月一棟安靜的海濱小屋。"
+  ],
+  [
+    "bicycle lane",
+    "n.",
+    "自行車專用道",
+    "Follow the painted green bicycle lane beside the canal.",
+    "沿著運河旁漆成綠色的自行車道騎乘。"
+  ],
+  [
+    "binocular",
+    "n.",
+    "雙筒望遠鏡",
+    "Bring binoculars for whale watching off the coast.",
+    "出海賞鯨記得攜帶雙筒望遠鏡。"
+  ],
+  [
+    "boardwalk",
+    "n.",
+    "海濱木棧道",
+    "Evening strollers fill the lantern-lit boardwalk.",
+    "傍晚散步人群走滿掛著燈籠的海濱木棧道。"
+  ],
+  [
+    "boat tour",
+    "n.",
+    "遊船觀光行程",
+    "Sign up for the one-hour river architecture boat tour.",
+    "報名一小時的河岸建築遊船導覽吧。"
+  ],
+  [
+    "botanical garden",
+    "n.",
+    "植物園",
+    "Glasshouses inside the botanical garden bloom all winter.",
+    "植物園內的溫室整個冬天都在開花。"
+  ],
+  [
+    "boulevard",
+    "n.",
+    "寬闊林蔭大道",
+    "Outdoor cafes line the stone boulevard near the opera house.",
+    "歌劇院旁的石板林蔭大道滿是露天咖啡座。"
+  ],
+  [
+    "breakwater",
+    "n.",
+    "防波堤",
+    "Fishermen cast lines calmly along the harbor breakwater.",
+    "釣客沿著港口防波堤悠閒垂釣。"
+  ],
+  [
+    "bridge toll",
+    "n.",
+    "過橋費",
+    "Electronic tags collect the bridge toll automatically.",
+    "電子標籤會自動扣繳過橋費。"
+  ],
+  [
+    "brochure",
+    "n.",
+    "旅遊簡介摺頁",
+    "Pick up a waterproof trail brochure at the ranger station.",
+    "到遊客中心領取一份防水步道摺頁地圖。"
+  ],
+  [
+    "bunk bed",
+    "n.",
+    "上下舖",
+    "Each hostel bunk bed includes a reading lamp and curtain.",
+    "青年旅館每個上下舖都附閱讀燈和遮光簾。"
+  ],
+  [
+    "cable car",
+    "n.",
+    "纜車",
+    "Ride the scenic cable car up to the misty tea ridge.",
+    "搭景觀纜車登上雲霧繚繞的茶山稜線。"
+  ],
+  [
+    "campsite",
+    "n.",
+    "露營營地",
+    "Book lakeside campsites early ahead of summer holidays.",
+    "暑期前請提早預訂湖畔露營營地。"
+  ],
+  [
+    "canal",
+    "n.",
+    "運河",
+    "Stone bridges arch gracefully over the old town canal.",
+    "石橋優雅地橫跨在古城運河上。"
+  ],
+  [
+    "carpool",
+    "v./n.",
+    "共乘汽車",
+    "Four skiers carpooled north to share mountain parking fees.",
+    "四位滑雪客共乘北上分攤山區停車費。"
+  ],
+  [
+    "carry-on bag",
+    "n.",
+    "隨身登機箱",
+    "Verify carry-on bag dimensions before heading to security.",
+    "過安檢前先確認隨身行李尺寸符合規定。"
+  ],
+  [
+    "cascade",
+    "n.",
+    "階梯狀小瀑布",
+    "Mossy cascades tumble alongside the forest boardwalk.",
+    "長滿青苔的層疊小瀑布沿木棧道流洩。"
+  ],
+  [
+    "chapel",
+    "n.",
+    "小教堂",
+    "Sunlight filters through stained glass inside the hilltop chapel.",
+    "陽光穿過山頂小教堂的彩繪玻璃灑落。"
+  ],
+  [
+    "charter flight",
+    "n.",
+    "包機航班",
+    "Seasonal charter flights connect Taipei to coastal islands.",
+    "季節性包機連結台北與離島海岸。"
+  ],
+  [
+    "check-in kiosk",
+    "n.",
+    "自助報到機台",
+    "Scan your passport at the check-in kiosk to print tags.",
+    "在自助報到機掃描護照即可列印行李條。"
+  ],
+  [
+    "city pass",
+    "n.",
+    "城市觀光通行證",
+    "A 48-hour city pass covers buses and major museums.",
+    "48 小時城市通行證包含公車與各大博物館門票。"
+  ],
+  [
+    "cliff",
+    "n.",
+    "懸崖；峭壁",
+    "Stay inside marked safety rails above the sea cliff.",
+    "站在海崖上方時請留在安全護欄內側。"
+  ],
+  [
+    "coastguard",
+    "n.",
+    "海岸巡防隊",
+    "Always heed coastguard wave warnings before swimming.",
+    "下水游泳前請務必注意海巡浪況警示。"
+  ],
+  [
+    "cobblestone",
+    "n./adj.",
+    "鵝卵石路面",
+    "Sneakers feel much better than heels on cobblestone alleys.",
+    "走鵝卵石老巷弄時穿球鞋比高跟鞋舒服多了。"
+  ],
+  [
+    "compostable cup",
+    "n.",
+    "可堆肥環保杯",
+    "Street stalls switched smoothly to compostable cups.",
+    "街邊攤商全面換用可堆肥環保杯。"
+  ],
+  [
+    "connector train",
+    "n.",
+    "接駁轉乘列車",
+    "Board the fast connector train straight from Terminal 2.",
+    "直接從第二航廈搭乘快速轉乘列車。"
+  ],
+  [
+    "continental breakfast",
+    "n.",
+    "歐陸式早餐（麵包果醬咖啡）",
+    "The inn serves warm croissants with continental breakfast.",
+    "旅店提供的歐陸式早餐附有溫熱可頌。"
+  ],
+  [
+    "convertible",
+    "n.",
+    "敞篷車",
+    "Coastline winds feel amazing in a rented convertible.",
+    "開著租來的敞篷車吹海風真是太暢快了。"
+  ],
+  [
+    "courtyard",
+    "n.",
+    "庭院；中庭",
+    "Orange trees scent the quiet hotel courtyard.",
+    "橘子樹清香飄散在寧靜飯店中庭。"
+  ],
+  [
+    "crate",
+    "n.",
+    "木箱；運貨箱",
+    "Pack fragile pottery jars inside foam-lined crates.",
+    "把易碎陶罐放進有泡棉內襯的木箱。"
+  ],
+  [
+    "crosswind",
+    "n.",
+    "側風",
+    "Skilled pilots handle strong runway crosswinds smoothly.",
+    "經驗豐富的機師平穩應對跑道強側風。"
+  ],
+  [
+    "culinary tour",
+    "n.",
+    "美食導覽行程",
+    "Book a night-market culinary tour to sample twelve dishes.",
+    "報名夜市美食之旅一次品嘗十二道小吃。"
+  ],
+  [
+    "curfew",
+    "n.",
+    "門禁時間",
+    "The historic ryokan keeps an 11 p.m. front gate curfew.",
+    "這家百年溫泉旅館晚上十一點關大門。"
+  ],
+  [
+    "currency converter",
+    "n.",
+    "匯率換算小工具",
+    "Use an offline currency converter inside street markets.",
+    "逛街邊市集時可用離線匯率換算工具。"
+  ],
+  [
+    "cycle path",
+    "n.",
+    "自行車路線",
+    "Follow blue signs along the riverside cycle path.",
+    "沿著河濱自行車道的藍色指示牌前進。"
+  ],
+  [
+    "day trip",
+    "n.",
+    "一日輕旅行",
+    "Take an early train for a relaxing seaside day trip.",
+    "搭早班火車來場輕鬆的海邊一日遊。"
+  ],
+  [
+    "deckchair",
+    "n.",
+    "海灘躺椅",
+    "Reserve two shaded deckchairs facing the turquoise lagoon.",
+    "預留兩張面向碧綠潟湖的遮陽躺椅。"
+  ],
+  [
+    "delayed baggage",
+    "n.",
+    "延誤托運行李",
+    "Report delayed baggage at the arrival service desk right away.",
+    "若行李延誤請立即到入境服務檯登記。"
+  ],
+  [
+    "detour",
+    "n./v.",
+    "繞道；改道",
+    "Follow orange detour arrows around the street festival.",
+    "跟著橘色繞道指標避開街頭慶典封路區。"
+  ],
+  [
+    "dock",
+    "n./v.",
+    "碼頭；靠岸停泊",
+    "The wooden ferry will dock at pier four in ten minutes.",
+    "木造渡輪十分鐘後將停靠第四號碼頭。"
+  ],
+  [
+    "dormitory",
+    "n.",
+    "多人合宿房",
+    "Earplugs come in handy inside a shared hostel dormitory.",
+    "住在多人合宿青旅房時耳塞非常實用。"
+  ],
+  [
+    "downhill",
+    "adv./adj.",
+    "下坡地；向下的",
+    "Coasting downhill along orchard roads feels effortless.",
+    "沿著果園路順下坡滑行十分輕鬆。"
+  ],
+  [
+    "earplugs",
+    "n.",
+    "耳塞",
+    "Pack soft foam earplugs before overnight long-haul flights.",
+    "搭跨夜長途航班前記得帶泡棉耳塞。"
+  ],
+  [
+    "eco-lodge",
+    "n.",
+    "生態環保旅宿",
+    "Solar-powered eco-lodges blend quietly into forest hills.",
+    "太陽能生態旅宿安靜地融入森林山坡。"
+  ],
+  [
+    "en suite",
+    "adj.",
+    "套房內附獨立衛浴的",
+    "Every garden room comes with a bright en suite bathroom.",
+    "每間花園房都附設明亮獨立衛浴。"
+  ],
+  [
+    "estuary",
+    "n.",
+    "河口灣",
+    "Migratory spoonbills gather peacefully along the mudflat estuary.",
+    "黑面琵鷺每年冬季在泥灘河口聚集。"
+  ],
+  [
+    "excursion",
+    "n.",
+    "短途遠足遊覽",
+    "Book a half-day snorkeling excursion at the pier desk.",
+    "到碼頭櫃檯預訂半日浮潛遊覽。"
+  ],
+  [
+    "express train",
+    "n.",
+    "特快列車",
+    "Take the airport express train to reach downtown in 28 minutes.",
+    "搭機場快線只需二十八分鐘即可抵達市中心。"
+  ],
+  [
+    "fare card",
+    "n.",
+    "電子交通卡",
+    "Tap your fare card once at both entry and exit gates.",
+    "進出閘門時各輕觸感應一次交通卡。"
+  ],
+  [
+    "farmstay",
+    "n.",
+    "農場住宿體驗",
+    "Kids helped feed baby goats during our weekend farmstay.",
+    "週末農場民宿期間孩子們幫忙餵了小羊。"
+  ],
+  [
+    "flea market",
+    "n.",
+    "跳蚤市場",
+    "Hunt for vintage postcards at the Sunday flea market.",
+    "週日跳蚤市場很適合尋寶復古明信片。"
+  ],
+  [
+    "flight path",
+    "n.",
+    "飛行航線",
+    "Clear skies let us view snowy peaks along the flight path.",
+    "晴朗天空讓我們從航線俯瞰白雪群峰。"
+  ],
+  [
+    "foggy",
+    "adj.",
+    "起霧的",
+    "Mountain ferries slow down on foggy mornings.",
+    "起霧的清晨山區渡輪會放慢航速。"
+  ],
+  [
+    "footbridge",
+    "n.",
+    "人行天橋／步橋",
+    "Cross the bamboo footbridge to see rice terraces.",
+    "走過竹製步橋就能看見層層梯田。"
+  ],
+  [
+    "fountain",
+    "n.",
+    "噴泉；飲水機",
+    "Throw a lucky coin or refill bottles near the stone fountain.",
+    "在石頭噴泉旁拍照或於飲水台裝水。"
+  ],
+  [
+    "front desk",
+    "n.",
+    "飯店前台",
+    "Ask the front desk to call an early airport taxi.",
+    "請飯店前台幫忙預約早班機場計程車。"
+  ],
+  [
+    "gallery",
+    "n.",
+    "美術館；藝廊",
+    "Admission to the local watercolor gallery is free on Fridays.",
+    "這間在地水彩美術館每週五免費入館。"
+  ],
+  [
+    "gate change",
+    "n.",
+    "登機門變更",
+    "Keep airline app alerts on in case of a sudden gate change.",
+    "請開啟航空 App 通知以防臨時更換登機門。"
+  ],
+  [
+    "geysers",
+    "n.",
+    "間歇泉",
+    "Steam rose dramatically from boiling valley geysers.",
+    "熱氣從滾燙山谷間歇泉壯觀噴湧。"
+  ],
+  [
+    "gondola",
+    "n.",
+    "貢多拉平底船；纜車吊廂",
+    "Ride a glass-bottom gondola over green cedar canopies.",
+    "搭乘透明地板吊廂越過翠綠杉樹冠層。"
+  ],
+  [
+    "guest house",
+    "n.",
+    "民宿／賓館",
+    "The stone guest house serves homemade fig jam each morning.",
+    "這棟石屋民宿每天早上供應自製無花果醬。"
+  ],
+  [
+    "harbor cruise",
+    "n.",
+    "港灣遊船",
+    "Sunset harbor cruises glide right under the red suspension bridge.",
+    "夕陽港灣遊船會從紅色吊橋底下緩緩駛過。"
+  ],
+  [
+    "headlamp",
+    "n.",
+    "頭燈",
+    "Bring a bright headlamp when hiking out before dawn.",
+    "天亮前出發登山健行記得戴頭燈。"
+  ],
+  [
+    "heritage site",
+    "n.",
+    "文化遺產景點",
+    "Please stay off fragile stone steps at the heritage site.",
+    "參觀文化遺產古蹟時請勿踩踏脆弱石階。"
+  ],
+  [
+    "high season",
+    "n.",
+    "旅遊旺季",
+    "Book train seats three weeks ahead during cherry blossom high season.",
+    "櫻花旅遊旺季請提前三週訂火車票。"
+  ],
+  [
+    "hitchhike",
+    "v.",
+    "搭便車旅行",
+    "In remote canyons, always verify local transit before trying to hitchhike.",
+    "在偏遠峽谷請先查明交通而非冒險搭便車。"
+  ],
+  [
+    "homestay",
+    "n.",
+    "寄宿家庭",
+    "Living with a local homestay turns dinners into daily speaking class.",
+    "住在寄宿家庭讓每天晚餐都變成口說練習課。"
+  ],
+  [
+    "hot spring",
+    "n.",
+    "溫泉",
+    "Soaking in a mineral hot spring melts away hiking soreness.",
+    "泡礦物溫泉能迅速舒緩登山痠痛。"
+  ],
+  [
+    "icebreaker",
+    "n.",
+    "破冰活動／破冰船",
+    "A quick icebreaker helped solo travelers bond on day one.",
+    "簡短的破冰活動讓獨旅團員第一天就熟絡起來。"
+  ],
+  [
+    "in-flight meal",
+    "n.",
+    "機上餐點",
+    "Order vegetarian in-flight meals at least 24 hours ahead.",
+    "素食機上餐請至少於出發前二十四小時預訂。"
+  ],
+  [
+    "innkeeper",
+    "n.",
+    "旅店主人",
+    "The warm innkeeper marked three hidden noodle alleys on our map.",
+    "熱心旅店老闆在我們地圖上標了三條巷弄麵攤。"
+  ],
+  [
+    "isle",
+    "n.",
+    "小島（常用於地名或文學）",
+    "Ferries reach the misty emerald isle twice each morning.",
+    "渡輪每天早上有兩班開往雲霧翡翠小島。"
+  ],
+  [
+    "kayak",
+    "n./v.",
+    "單人獨木舟；划獨木舟",
+    "Rent a bright yellow kayak near the calm mangrove lagoon.",
+    "在平靜紅樹林潟湖旁租一艘亮黃色獨木舟。"
+  ],
+  [
+    "lantern",
+    "n.",
+    "燈籠；提燈",
+    "Red paper lanterns glow softly down the old tea street.",
+    "紅紙燈籠在老茶街上散發溫暖光芒。"
+  ],
+  [
+    "lavatory",
+    "n.",
+    "機上或公共洗手間",
+    "Check the green vacant sign above the cabin lavatory.",
+    "查看機艙洗手間上方綠色無人使用指示燈。"
+  ],
+  [
+    "life jacket",
+    "n.",
+    "救生衣",
+    "Buckle your life jacket snugly before boarding the speedboat.",
+    "登上快艇前請繫緊救生衣扣環。"
+  ],
+  [
+    "lighthouse",
+    "n.",
+    "燈塔",
+    "Climb the spiral lighthouse stairs for sweeping ocean views.",
+    "爬上燈塔螺旋階梯飽覽壯闊海景。"
+  ],
+  [
+    "local specialty",
+    "n.",
+    "地方特色名產",
+    "Pineapple cake is a famous local specialty from Taiwan.",
+    "鳳梨酥是享譽國際的台灣地方特色名產。"
+  ],
+  [
+    "lodge",
+    "n.",
+    "山林小屋；旅舍",
+    "Warm cedar fires crackled inside the alpine ski lodge.",
+    "高山滑雪木屋裡燃起溫暖的雪松木柴火。"
+  ],
+  [
+    "lost luggage",
+    "n.",
+    "遺失行李",
+    "Keep baggage tag stickers safe in case of lost luggage.",
+    "妥善保管行李條貼紙以防行李遺失。"
+  ],
+  [
+    "low season",
+    "n.",
+    "旅遊淡季",
+    "Airfares drop sharply during autumn low season.",
+    "秋季旅遊淡季機票價格會大幅下降。"
+  ],
+  [
+    "main street",
+    "n.",
+    "主要商店街",
+    "Wooden craft shops line both sides of the main street.",
+    "木作工藝小店排在主要商店街兩側。"
+  ],
+  [
+    "marina",
+    "n.",
+    "遊艇碼頭",
+    "Seafood bistros overlook white sailboats at the marina.",
+    "海鮮小館俯瞰遊艇碼頭上的白色帆船。"
+  ],
+  [
+    "monument",
+    "n.",
+    "紀念碑；歷史建築",
+    "Stroll around the illuminated stone monument after dinner.",
+    "晚飯後繞著點燈的石造紀念碑散步。"
+  ],
+  [
+    "motel",
+    "n.",
+    "汽車旅館",
+    "Road trippers pulled into a clean highway motel at midnight.",
+    "公路旅行者半夜駛入乾淨的高速公路汽車旅館。"
+  ],
+  [
+    "mountain pass",
+    "n.",
+    "山區埡口／隘口",
+    "Snow chains are required beyond the high mountain pass.",
+    "過了高山埡口後車輛必須加掛雪鏈。"
+  ],
+  [
+    "multi-day pass",
+    "n.",
+    "多日聯票",
+    "Save thirty percent with a three-day regional rail pass.",
+    "使用三日區域鐵路通票可省下三成車資。"
+  ],
+  [
+    "night train",
+    "n.",
+    "過夜臥鋪列車",
+    "Booking a sleeper cabin on the night train saves one hotel night.",
+    "訂過夜火車臥鋪能順便省下一晚住宿費。"
+  ],
+  [
+    "observatory",
+    "n.",
+    "觀景台；天文台",
+    "Spot distant islands from the glass tower observatory.",
+    "從玻璃高塔觀景台遠眺海岸離島。"
+  ],
+  [
+    "oceanfront",
+    "adj.",
+    "面向大海的",
+    "Ask if any oceanfront tables remain free for sunset dinner.",
+    "詢問看看日落晚餐還有沒有靠海座位。"
+  ],
+  [
+    "off-peak",
+    "adj.",
+    "離峰時段的",
+    "Subway fares cost less during weekday off-peak hours.",
+    "平日離峰時段搭地鐵票價更優惠。"
+  ],
+  [
+    "open-top bus",
+    "n.",
+    "雙層露天觀光巴士",
+    "Hop on the open-top bus to photograph historic arches.",
+    "搭上雙層露天觀光巴士拍攝歷史拱門。"
+  ],
+  [
+    "outing",
+    "n.",
+    "郊遊；戶外踏青",
+    "Pack cheese sandwiches for Saturday’s botanical outing.",
+    "為週六植物園踏青準備起司三明治。"
+  ],
+  [
+    "overbooked",
+    "adj.",
+    "超賣的（機位或客房）",
+    "Airlines offered travel vouchers when the flight was overbooked.",
+    "班機超賣機位時航空提供了旅遊抵用券。"
+  ],
+  [
+    "overnight stay",
+    "n.",
+    "過夜停留",
+    "The coastal hiking route requires an overnight stay at a cabin.",
+    "這條海岸健行路線需在山屋過夜一晚。"
+  ],
+  [
+    "overlook",
+    "n./v.",
+    "眺望觀景處；俯瞰",
+    "Pause at the pine-tree overlook to sip hot thermos tea.",
+    "停在松樹眺望台喝口保溫瓶裡的熱茶。"
+  ],
+  [
+    "package tour",
+    "n.",
+    "套裝跟團行程",
+    "A guided package tour covers flights, hotels, and tickets.",
+    "跟團套裝行程包含機票、住宿與門票。"
+  ],
+  [
+    "paddleboard",
+    "n.",
+    "立式划槳 (SUP)",
+    "Try morning stand-up paddleboarding on mirror-flat water.",
+    "趁早晨水面如鏡時體驗立式划槳。"
+  ],
+  [
+    "panoramic",
+    "adj.",
+    "全景視野的",
+    "Floor-to-ceiling windows offer panoramic glacier views.",
+    "落地窗提供冰川全景視野。"
+  ],
+  [
+    "park ranger",
+    "n.",
+    "國家公園巡守員",
+    "Ask a park ranger about today’s trail mud conditions.",
+    "向國家公園巡守員詢問今天步道的泥濘狀況。"
+  ],
+  [
+    "passenger seat",
+    "n.",
+    "副駕駛座／乘客座",
+    "The navigator reads street turns from the passenger seat.",
+    "副駕駛座上的領航員幫忙看路轉彎。"
+  ],
+  [
+    "patio",
+    "n.",
+    "露天陽台／庭院座",
+    "Reserve the shaded garden patio table for four.",
+    "預訂四人座的遮陽花園露天桌。"
+  ],
+  [
+    "peak season",
+    "n.",
+    "尖峰旺季",
+    "Secure ferry cabins two months ahead during peak season.",
+    "旺季期間請提前兩個月預訂渡輪船艙。"
+  ],
+  [
+    "pedestrian zone",
+    "n.",
+    "行人徒步區",
+    "No scooters enter the cobblestone pedestrian zone.",
+    "鵝卵石行人徒步區禁止機車進入。"
+  ],
+  [
+    "peninsula",
+    "n.",
+    "半島",
+    "Drive slowly around the windy southern peninsula.",
+    "沿著風大的南部半島海岸小心慢開。"
+  ],
+  [
+    "picnic basket",
+    "n.",
+    "野餐籃",
+    "Spread a plaid blanket beside the wicker picnic basket.",
+    "在藤編野餐籃旁鋪開格子野餐墊。"
+  ],
+  [
+    "pier",
+    "n.",
+    "木造碼頭／海濱棧橋",
+    "Pelicans perched quietly along the wooden fishing pier.",
+    "鵜鶘安靜地停在木頭漁人碼頭欄杆上。"
+  ],
+  [
+    "port of call",
+    "n.",
+    "（郵輪）停靠港口",
+    "Busan was our favorite port of call on the cruise.",
+    "釜山是我們這趟郵輪最喜歡的停靠港。"
+  ],
+  [
+    "rail pass",
+    "n.",
+    "鐵路周遊券",
+    "Reserve bullet train seats free with your national rail pass.",
+    "憑鐵路周遊券可免費劃位子彈列車座位。"
+  ],
+  [
+    "rebooking",
+    "n.",
+    "改簽班機／重新預訂",
+    "Airline staff helped with fast rebooking after fog cleared.",
+    "濃霧散去後地勤快速協助重新改簽班機。"
+  ],
+  [
+    "red-eye flight",
+    "n.",
+    "紅眼夜間航班",
+    "Neck pillows make sleeping on a red-eye flight much easier.",
+    "頸枕讓紅眼班機更好入眠。"
+  ],
+  [
+    "refundable",
+    "adj.",
+    "可退費的",
+    "Choose a refundable hotel rate if plans remain flexible.",
+    "若行程尚未確定請選可免費取消的房價。"
+  ],
+  [
+    "rent-a-car",
+    "n.",
+    "租車服務",
+    "Inspect scratches with photos at the rent-a-car lot.",
+    "在租車停車場先拍照紀錄車身刮痕。"
+  ],
+  [
+    "resort",
+    "n.",
+    "度假村",
+    "Kids swam in the heated lagoon pool at the hillside resort.",
+    "孩子們在山坡度假村的溫水泳池游泳。"
+  ],
+  [
+    "rest stop",
+    "n.",
+    "公路休息站",
+    "Grab warm roasted corn at the highway rest stop.",
+    "在高速公路休息站買一根香甜烤玉米。"
+  ],
+  [
+    "rickshaw",
+    "n.",
+    "人力三輪車",
+    "Ride a traditional rickshaw through lantern alleys.",
+    "搭乘傳統三輪車穿梭燈籠老街。"
+  ],
+  [
+    "riverbank",
+    "n.",
+    "河岸堤防",
+    "Cherry trees bloom brightly along the sunlit riverbank.",
+    "陽光灑落的河岸堤防開滿櫻花。"
+  ],
+  [
+    "road map",
+    "n.",
+    "公路地圖",
+    "Download an offline road map before entering canyon tunnels.",
+    "進入峽谷隧道前先下載離線公路地圖。"
+  ],
+  [
+    "roof terrace",
+    "n.",
+    "屋頂露台",
+    "Watch city fireworks sparkle from the cozy roof terrace.",
+    "在舒適屋頂露台看城市煙火閃耀。"
+  ],
+  [
+    "safari",
+    "n.",
+    "野生動物探索之旅",
+    "Keep voices low during dawn wildlife safari drives.",
+    "清晨野生動物探險車行駛時請保持低聲。"
+  ],
+  [
+    "scenic overlook",
+    "n.",
+    "風景眺望點",
+    "Every tour bus pauses ten minutes at the canyon scenic overlook.",
+    "每台遊覽車都會在峽谷眺望點停留十分鐘拍照。"
+  ]
 ]

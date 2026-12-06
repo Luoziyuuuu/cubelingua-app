@@ -70,42 +70,42 @@ export const VOCAB_PACKS: VocabPackMeta[] = [
     title: '詞根字首精選',
     subtitle: '高頻詞根家族字，拆解記憶秒懂字義',
     badgeColor: '#2dd4bf',
-    countHint: 221,
+    countHint: 279,
   },
   {
     id: 'daily',
     title: '日常生活英語',
     subtitle: '居家、飲食、情緒、動作與日常溝通高頻字',
     badgeColor: '#fbbf24',
-    countHint: 298,
+    countHint: 488,
   },
   {
     id: 'business',
     title: '商務職場多益',
     subtitle: 'TOEIC 會議簡報、合約財務、物流與職場實戰',
     badgeColor: '#38bdf8',
-    countHint: 451,
+    countHint: 592,
   },
   {
     id: 'travel',
     title: '旅遊交通實戰',
     subtitle: '機場飯店、點餐問路、觀光與緊急求助',
     badgeColor: '#fb7185',
-    countHint: 196,
+    countHint: 326,
   },
   {
     id: 'tech',
     title: '科技數位趨勢',
     subtitle: '軟體網路、AI 數據、影音創作與永續議題',
     badgeColor: '#a78bfa',
-    countHint: 209,
+    countHint: 296,
   },
   {
     id: 'ielts',
     title: '雅思學術高頻',
     subtitle: 'IELTS 環境永續、醫療政策、邏輯推演與學術寫作',
     badgeColor: '#34d399',
-    countHint: 332,
+    countHint: 497,
   },
 ];
 
@@ -123,7 +123,15 @@ const IELTS_WORDS = new Set([
   'framework', 'generate', 'latency', 'logic', 'metadata', 'open-source', 'parameter', 'privacy',
   'protocol', 'query', 'queue', 'renewable', 'repository', 'sustainability', 'sync', 'syntax',
   'virtual', 'fluent', 'fluctuate', 'influence', 'affluent', 'superfluous', 'influx', 'eloquent',
-  'analogous', 'equivalent', 'equity', 'disparity', 'credible', 'fidelity',
+  'analogous', 'equivalent', 'equity', 'disparity', 'credible', 'fidelity', 'anachronism',
+  'chronicle', 'chronicler', 'geothermal', 'hydroelectric', 'solstice', 'translucent', 'lucid',
+  'illuminate', 'metamorphosis', 'amorphous', 'apathy', 'philanthropy', 'philosophy', 'omniscient',
+  'omnipresent', 'polyglot', 'macroeconomic', 'microcosm', 'equilibrium', 'cognition',
+  'diagnose', 'consent', 'consensus', 'resolute', 'concur', 'elucidate', 'immutable',
+  'access token', 'accessibility tree', 'biometrics', 'cache busting', 'callstack',
+  'compression', 'data privacy', 'debounce', 'deployment', 'edge cache', 'endpoint',
+  'inline svg', 'keyframe', 'machine learning', 'noise cancellation', 'prefetch',
+  'progressive web app', 'tree shaking', 'web audio',
 ]);
 
 const TOEIC_WORDS = new Set([
@@ -158,6 +166,14 @@ const TOEIC_WORDS = new Set([
   'storage', 'stream', 'style', 'summary', 'system', 'tag', 'template', 'test', 'theme',
   'thumbnail', 'timeline', 'timer', 'toggle', 'tool', 'traffic', 'tutorial', 'update',
   'variable', 'vector', 'version', 'widget', 'workflow', 'workspace',
+  'thermostat', 'polygonal', 'magnify', 'magnitude', 'minimize', 'multitude', 'recognize',
+  'sensitive', 'sensible', 'resolve', 'dissolve', 'currency', 'incur', 'accurate',
+  'commute', 'mutual', 'rebooking', 'refundable', 'charter flight', 'connector train',
+  'continental breakfast', 'currency converter', 'delayed baggage', 'gate change',
+  'in-flight meal', 'lost luggage', 'multi-day pass', 'overbooked', 'rail pass',
+  'red-eye flight', 'analytics', 'audio codec', 'audit log', 'auto-save', 'backend',
+  'bitrate', 'breakpoint', 'cloud sync', 'codebase', 'gateway', 'localstorage',
+  'pagination', 'render', 'responsive grid', 'split screen',
 ]);
 
 function inferLevel(category: VocabCategoryId, word: string): VocabLevel {
@@ -174,21 +190,21 @@ function inferLevel(category: VocabCategoryId, word: string): VocabLevel {
 function inferAnimation(partsStr?: string, rootTag?: string): RootAnimationKind {
   const key = `${partsStr ?? ''} ${rootTag ?? ''}`.toLowerCase();
   if (key.includes('mit:') || key.includes('mis:') || key.includes('miss') || key.includes('ject')) return 'mit-send';
-  if (key.includes('dict') || key.includes('aud') || key.includes('log') || key.includes('loqu')) return 'dict-speak';
+  if (key.includes('dict') || key.includes('aud') || key.includes('log') || key.includes('loqu') || key.includes('sens') || key.includes('sent')) return 'dict-speak';
   if (key.includes('pend') || key.includes('pens') || key.includes('flu') || key.includes('flux')) return 'pend-hang';
-  if (key.includes('spec') || key.includes('vis') || key.includes('vid') || key.includes('cred') || key.includes('fid')) return 'spect-look';
+  if (key.includes('spec') || key.includes('vis') || key.includes('vid') || key.includes('cred') || key.includes('fid') || key.includes('cogn') || key.includes('gnos') || key.includes('lustr')) return 'spect-look';
   if (key.includes('tract')) return 'tract-pull';
   if (key.includes('press')) return 'press-squeeze';
-  if (key.includes('struct')) return 'struct-stack';
+  if (key.includes('struct') || key.includes('stitut') || key.includes('sta:')) return 'struct-stack';
   if (key.includes('rupt')) return 'rupt-break';
   if (key.includes('port')) return 'trans-across';
-  if (key.includes('ex:') || key.includes('e:')) return 'ex-out';
+  if (key.includes('ex:') || key.includes('e:') || key.includes('solv') || key.includes('solut') || key.includes('lumin') || key.includes('luc')) return 'ex-out';
   if (key.includes('sub:') || key.includes('sup:') || key.includes('under:')) return 'sub-under';
   if (key.includes('trans:') || key.includes('over:')) return 'trans-across';
-  if (key.includes('in:') && key.includes('vert')) return 'invert-flip';
+  if ((key.includes('in:') && key.includes('vert')) || key.includes('morph') || key.includes('mut')) return 'invert-flip';
   if (key.includes('re:')) return 'revert-back';
   if (key.includes('di:') || key.includes('dis:') || key.includes('se:')) return 'divert-branch';
-  if (key.includes('pre:') || key.includes('pro:') || key.includes('cede')) return 'precede-walk';
+  if (key.includes('pre:') || key.includes('pro:') || key.includes('cede') || key.includes('cur')) return 'precede-walk';
   if (key.includes('equ') || key.includes('par')) return 'root-spin';
   return 'root-spin';
 }
