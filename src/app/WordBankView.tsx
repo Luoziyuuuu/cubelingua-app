@@ -118,11 +118,24 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
     };
   }, [category]);
 
-  const startThemeQuiz = (sourceList: VocabEntry[]) => {
-    if (sourceList.length < 4) return;
-    const targets = shuffle(sourceList).slice(0, Math.min(THEME_QUIZ_LEN, sourceList.length));
+  const levelCounts = useMemo(() => {
+    const counts: Record<VocabLevel, number> = { basic: 0, toeic: 0, ielts: 0 };
+    for (const item of entries) {
+      counts[item.level] += 1;
+    }
+    return counts;
+  }, [entries]);
+
+  const startThemeQuiz = (sourceList: VocabEntry[], overrideLevel?: VocabLevel | 'all') => {
+    const pool =
+      overrideLevel && overrideLevel !== 'all'
+        ? sourceList.filter((item) => item.level === overrideLevel)
+        : sourceList;
+    if (pool.length < 4) return;
+    if (overrideLevel !== undefined) setLevelFilter(overrideLevel);
+    const targets = shuffle(pool).slice(0, Math.min(THEME_QUIZ_LEN, pool.length));
     const questions: ThemeQuizQuestion[] = targets.map((target) => {
-      const distractors = shuffle(sourceList.filter((w) => w.id !== target.id)).slice(0, 3);
+      const distractors = shuffle(pool.filter((w) => w.id !== target.id)).slice(0, 3);
       return {
         target,
         options: shuffle([target, ...distractors]),
@@ -141,14 +154,6 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
     startThemeQuiz(entries);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoStartQuizNonce, loading, category]);
-
-  const levelCounts = useMemo(() => {
-    const counts: Record<VocabLevel, number> = { basic: 0, toeic: 0, ielts: 0 };
-    for (const item of entries) {
-      counts[item.level] += 1;
-    }
-    return counts;
-  }, [entries]);
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -182,22 +187,60 @@ export const WordBankView: React.FC<WordBankViewProps> = ({
 
     return (
       <div className="panel" style={{ maxWidth: 680, margin: '0 auto' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 10 }}>
           <button
             type="button"
             className="icon-btn"
             onClick={() => setQuizActive(false)}
           >
-            <ArrowLeft size={15} /> 回單字圖鑑
+            <ArrowLeft size={15} /> 回圖鑑
           </button>
           <span className="quiz-type-tag">
-            主題單字快測 · {currentPackMeta?.title ?? '全部主題'}
+            {currentPackMeta?.title ?? '全部主題'} ·{' '}
+            {levelFilter === 'all'
+              ? '全部難度'
+              : `${VOCAB_LEVEL_META[levelFilter].emoji} ${VOCAB_LEVEL_META[levelFilter].label}`}
           </span>
           {!quizFinished && (
             <span style={{ color: 'var(--text-muted)', fontSize: '0.88rem', fontWeight: 700 }}>
               {quizIndex + 1} / {quizQueue.length}
             </span>
           )}
+        </div>
+
+        {/* Inline Difficulty Switcher inside Theme Quiz */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', marginBottom: 14, justifyContent: 'center' }}>
+          <button
+            type="button"
+            className={`icon-btn ${levelFilter === 'all' ? 'btn-teal-active' : ''}`}
+            style={{ fontSize: '0.74rem', padding: '4px 9px' }}
+            onClick={() => startThemeQuiz(entries, 'all')}
+          >
+            全部難度
+          </button>
+          {(['basic', 'toeic', 'ielts'] as VocabLevel[]).map((lvl) => {
+            const meta = VOCAB_LEVEL_META[lvl];
+            const active = levelFilter === lvl;
+            return (
+              <button
+                key={lvl}
+                type="button"
+                className="icon-btn"
+                disabled={levelCounts[lvl] < 4}
+                style={{
+                  fontSize: '0.74rem',
+                  padding: '4px 9px',
+                  color: active ? meta.color : 'var(--text-secondary)',
+                  background: active ? meta.bg : undefined,
+                  borderColor: active ? meta.border : undefined,
+                  fontWeight: active ? 800 : 600,
+                }}
+                onClick={() => startThemeQuiz(entries, lvl)}
+              >
+                {meta.emoji} {meta.label}
+              </button>
+            );
+          })}
         </div>
 
         {quizFinished ? (
