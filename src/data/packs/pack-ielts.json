@@ -1,5 +1,14 @@
 [
   [
+    "demographic",
+    "n./adj.",
+    "人口結構；人口學的",
+    "Aging populations alter pension budgets across East Asia.",
+    "高齡化人口結構正改變東亞各國的退休金預算。",
+    "demo+graph 人民描寫",
+    "demo:人民|graph:寫|ic:的"
+  ],
+  [
     "mitigate",
     "v.",
     "減輕；緩和",
@@ -88,13 +97,6 @@
     "作文評分不應給人武斷隨意的感覺。"
   ],
   [
-    "authentic",
-    "adj.",
-    "真實的；道地的",
-    "Visitors seek authentic cultural experiences.",
-    "旅客尋找道地的文化體驗。"
-  ],
-  [
     "biodiversity",
     "n.",
     "生物多樣性",
@@ -111,15 +113,6 @@
     "教育是促進社會流動的催化劑。",
     "cata + lyst = 釋放變化",
     "cata:向下|lyst:解開"
-  ],
-  [
-    "chronicle",
-    "n./v.",
-    "編年史；記錄",
-    "The museum chronicles a century of city growth.",
-    "博物館記錄了城市百年來的成長歷程。",
-    "chron = 時間",
-    "chron:時間|icle:紀錄"
   ],
   [
     "coherent",
@@ -248,13 +241,6 @@
     "cred:信|ible:可…的"
   ],
   [
-    "criteria",
-    "n.",
-    "評分標準（criterion 複數）",
-    "Clarity and coherence are key grading criteria.",
-    "清晰與連貫度是關鍵的評分標準。"
-  ],
-  [
     "cumulative",
     "adj.",
     "累積的；漸增的",
@@ -280,13 +266,6 @@
     "過度捕撈會迅速耗盡海洋生物資源。",
     "de + plete = 倒空",
     "de:向下/去掉|plete:裝滿"
-  ],
-  [
-    "deteriorate",
-    "v.",
-    "惡化；退化",
-    "Air quality may deteriorate without strict laws.",
-    "沒有嚴格法規，空氣品質可能會惡化。"
   ],
   [
     "diminish",
@@ -367,15 +346,6 @@
     "衛生官員追蹤季節性流感的流行情況。",
     "epi + dem = 降臨人群",
     "epi:在…上|dem:人群|ic:詞尾"
-  ],
-  [
-    "equilibrium",
-    "n.",
-    "平衡；均衡狀態",
-    "Forests maintain a delicate ecological equilibrium.",
-    "森林維持著微妙的生態平衡。",
-    "equ + libr = 相等秤重",
-    "equi:相等|libr:天平|ium:名詞尾"
   ],
   [
     "equivalent",
@@ -590,22 +560,6 @@
     "long:長|ev:時代|ity:名詞尾"
   ],
   [
-    "lucrative",
-    "adj.",
-    "獲利豐厚的",
-    "Clean energy has become a lucrative sector.",
-    "潔淨能源已成為獲利豐厚的產業。"
-  ],
-  [
-    "magnitude",
-    "n.",
-    "巨大規模；重要程度",
-    "Officials measured the magnitude of the quake.",
-    "官方測量了這次地震的規模。",
-    "magn = 大 (great)",
-    "magn:大|itude:程度"
-  ],
-  [
     "manifest",
     "v./adj.",
     "顯現；明顯的",
@@ -631,7 +585,9 @@
     "v./n.",
     "忽視；疏忽",
     "Never neglect regular equipment maintenance.",
-    "切勿忽視設備的定期保養。"
+    "切勿忽視設備的定期保養。",
+    "leg / lect",
+    "neg:不|lect:挑選關心"
   ],
   [
     "notable",
@@ -721,13 +677,6 @@
     "pre:超越|domin:支配|ant:詞尾"
   ],
   [
-    "preliminary",
-    "adj.",
-    "初步的；預備的",
-    "Preliminary findings point to strong progress.",
-    "初步研究結果顯示進度非常顯著。"
-  ],
-  [
     "prevalent",
     "adj.",
     "普遍盛行的",
@@ -770,13 +719,6 @@
     "多餘的；重複冗贅的",
     "Cut redundant sentences to sharpen your essay.",
     "刪去多餘句子能讓文章更精煉。"
-  ],
-  [
-    "repercussion",
-    "n.",
-    "深遠影響；後果",
-    "Deforestation has serious ecological repercussions.",
-    "濫伐森林會帶來嚴重的生態後果。"
   ],
   [
     "resilient",
@@ -935,32 +877,11 @@
     "ac:朝向|celer:快|ate:動詞"
   ],
   [
-    "accessible",
-    "adj.",
-    "易於取得的；可親近的",
-    "Public libraries make digital archives accessible to everyone.",
-    "公共圖書館讓每個人都能使用數位典藏。"
-  ],
-  [
     "accountable",
     "adj.",
     "負有責任的；應交代的",
     "Corporations must be held accountable for chemical runoff.",
     "企業必須為化學廢水排放負起責任。"
-  ],
-  [
-    "accumulate",
-    "v.",
-    "逐步累積；聚集",
-    "Microplastics accumulate rapidly along marine food chains.",
-    "塑膠微粒會在海洋食物鏈中迅速累積。"
-  ],
-  [
-    "acquisition",
-    "n.",
-    "習得（語言／知識）；獲得",
-    "Early reading fosters rapid vocabulary acquisition.",
-    "早期閱讀能促進詞彙的快速習得。"
   ],
   [
     "adaptable",
@@ -974,7 +895,9 @@
     "adj.",
     "充足的；勝任的",
     "Rural clinics often lack adequate diagnostic equipment.",
-    "偏鄉診所常缺乏充足的診斷設備。"
+    "偏鄉診所常缺乏充足的診斷設備。",
+    "equ / par",
+    "ad:達到|equ:對等/夠|ate:詞尾"
   ],
   [
     "adverse",
@@ -984,15 +907,6 @@
     "空氣汙染對呼吸道健康有不良影響。",
     "ad+verse 轉向相反",
     "ad:朝向|verse:轉"
-  ],
-  [
-    "advocate",
-    "v./n.",
-    "提倡；擁護者",
-    "Educators advocate play-based learning in early childhood.",
-    "教育學者提倡幼兒階段採遊戲化學習。",
-    "ad+voc 呼喊支持",
-    "ad:向|voc:聲音|ate:動詞"
   ],
   [
     "aesthetic",
@@ -1007,20 +921,6 @@
     "使惡化；加重",
     "Traffic gridlock aggravates urban heat island temperatures.",
     "交通壅塞加劇了都市熱島高溫現象。"
-  ],
-  [
-    "allocate",
-    "v.",
-    "分配（資源／經費）",
-    "Policymakers should allocate greater funds to preventive medicine.",
-    "決策者應將更多經費分配給預防醫學。"
-  ],
-  [
-    "alternative",
-    "n./adj.",
-    "替代方案；另類的",
-    "Solar grids offer a viable alternative to coal plants.",
-    "太陽能電網提供了替代燃煤電廠的可行方案。"
   ],
   [
     "ambient",
@@ -1062,13 +962,6 @@
     "anthropo:人類|gen:產生|ic:的"
   ],
   [
-    "anticipate",
-    "v.",
-    "預期；提早因應",
-    "Demographers anticipate sharper labor shortages by 2040.",
-    "人口學家預期到二零四零年勞力短缺將加劇。"
-  ],
-  [
     "apparatus",
     "n.",
     "儀器；組織架構",
@@ -1081,13 +974,6 @@
     "適於耕作的（土地）",
     "Soil erosion shrinks the world’s remaining arable land.",
     "土壤侵蝕縮減了全球僅存的可耕地。"
-  ],
-  [
-    "assess",
-    "v.",
-    "評估；評定（影響或價值）",
-    "Researchers assess long-term mental health outcomes.",
-    "研究人員評估長期的心理健康結果。"
   ],
   [
     "assimilate",
@@ -1111,22 +997,6 @@
     "經濟學家將生產力提升歸因於自動化。"
   ],
   [
-    "autonomous",
-    "adj.",
-    "自主的；自動駕駛的",
-    "Autonomous shuttles are undergoing urban safety trials.",
-    "自動駕駛接駁車正在進行都市安全測試。",
-    "auto+nom 自我規範",
-    "auto:自己|nom:法則|ous:的"
-  ],
-  [
-    "benchmark",
-    "n.",
-    "基準點；評估標準",
-    "Literacy surveys provide a reliable national benchmark.",
-    "識字率調查提供了可靠的國家基準數據。"
-  ],
-  [
     "beneficiary",
     "n.",
     "受益人；獲利方",
@@ -1143,13 +1013,6 @@
     "盲審同儕評閱有助於消除選拔偏見。"
   ],
   [
-    "bottleneck",
-    "n.",
-    "瓶頸；阻礙",
-    "Slow internet speeds create an educational bottleneck.",
-    "緩慢網速在偏鄉教育上造成了瓶頸。"
-  ],
-  [
     "burnout",
     "n.",
     "過勞；職業倦怠",
@@ -1162,13 +1025,6 @@
     "校準；微調評估",
     "Sensors calibrate air quality readings every ten minutes.",
     "感測器每十分鐘校準一次空氣品質讀數。"
-  ],
-  [
-    "capacity",
-    "n.",
-    "容量；理解與承受能力",
-    "Renewable capacity grew faster than fossil fuels this decade.",
-    "這十年間再生能源裝機容量成長超越了化石燃料。"
   ],
   [
     "chronic",
@@ -1187,15 +1043,6 @@
     "志工服務能增強社區的公民榮譽感。"
   ],
   [
-    "cognitive",
-    "adj.",
-    "認知的；大腦思維的",
-    "Bilingualism enhances cognitive flexibility later in life.",
-    "雙語能力能提升晚年時期的認知彈性。",
-    "cogn 知道／認知",
-    "cogn:認知|itive:的"
-  ],
-  [
     "cohesion",
     "n.",
     "凝聚力；緊密連結",
@@ -1203,25 +1050,11 @@
     "平價大眾運輸強化了各行政區之間的社會凝聚力。"
   ],
   [
-    "commodity",
-    "n.",
-    "商品；必需品",
-    "Clean drinking water must never be treated purely as a commodity.",
-    "乾淨飲用水絕不能僅被當成營利商品對待。"
-  ],
-  [
     "compatible",
     "adj.",
     "相容的；並存不悖的",
     "Industrial growth can be compatible with ecological preservation.",
     "工業發展可以與生態保育並存相容。"
-  ],
-  [
-    "compensate",
-    "v.",
-    "彌補；補償",
-    "Online simulations cannot fully compensate for hands-on labs.",
-    "線上模擬無法完全彌補實作實驗的缺口。"
   ],
   [
     "complement",
@@ -1291,13 +1124,6 @@
     "遠距學習需要相當高程度的自律能力。"
   ],
   [
-    "consistent",
-    "adj.",
-    "一貫的；吻合的",
-    "These lab results remain consistent with earlier surveys.",
-    "這些實驗結果與早前的調查維持一致。"
-  ],
-  [
     "contend",
     "v.",
     "主張；辯論；抗衡",
@@ -1347,13 +1173,6 @@
     "電動公車排放的懸浮微粒遠低於柴油公車。"
   ],
   [
-    "crucial",
-    "adj.",
-    "至關重要的",
-    "Early literacy intervention plays a crucial role in equity.",
-    "早期讀寫介入在教育公平上扮演關鍵角色。"
-  ],
-  [
     "cutting-edge",
     "adj.",
     "最尖端的；前沿的",
@@ -1366,13 +1185,6 @@
     "碎片；殘骸（垃圾）",
     "Orbital debris threatens active weather satellites.",
     "太空軌道碎片正威脅現役氣象衛星。"
-  ],
-  [
-    "decline",
-    "v./n.",
-    "衰退；下降；婉拒",
-    "Pollinator populations decline sharply when pesticides spread.",
-    "農藥擴散時授粉昆蟲數量急遽下滑。"
   ],
   [
     "deduce",
@@ -1396,22 +1208,6 @@
     "降級；退化；惡化",
     "Plastic bags take centuries to degrade in landfills.",
     "塑膠袋在掩埋場需數世紀才能分解退化。"
-  ],
-  [
-    "demographic",
-    "n./adj.",
-    "人口結構；人口學的",
-    "Aging populations alter pension budgets across East Asia.",
-    "高齡化人口結構正改變東亞各國的退休金預算。",
-    "demo+graph 人民描寫",
-    "demo:人民|graph:寫|ic:的"
-  ],
-  [
-    "demonstrate",
-    "v.",
-    "證實；示範說明",
-    "Clinical trials demonstrate the vaccine’s high efficacy.",
-    "臨床試驗證實了該疫苗的高度保護力。"
   ],
   [
     "denote",
@@ -1507,20 +1303,6 @@
     "dis:偏|tort:扭轉"
   ],
   [
-    "diverse",
-    "adj.",
-    "多元的；各式各樣的",
-    "A diverse curriculum fosters creative problem-solving.",
-    "多元化課程能培養創意解決問題的能力。"
-  ],
-  [
-    "domain",
-    "n.",
-    "領域；範疇",
-    "Quantum computing has moved from theory into commercial domains.",
-    "量子運算已從理論邁入商業應用領域。"
-  ],
-  [
     "dominant",
     "adj.",
     "佔主導地位的",
@@ -1542,25 +1324,11 @@
     "受試者在測驗全程皆維持高度專注。"
   ],
   [
-    "dynamic",
-    "adj.",
-    "動態變化的；充滿活力的",
-    "Global trade networks operate as dynamic systems.",
-    "全球貿易網絡如同一套動態變化的系統運作。"
-  ],
-  [
     "ecological",
     "adj.",
     "生態的；生態學的",
     "Coral bleaching marks a severe ecological crisis.",
     "珊瑚白化標誌著嚴重的生態危機。"
-  ],
-  [
-    "ecosystem",
-    "n.",
-    "生態系統",
-    "Wetlands act as natural filters for the coastal ecosystem.",
-    "濕地是沿海生態系統的天然過濾器。"
   ],
   [
     "efficacy",
@@ -1575,13 +1343,6 @@
     "詳盡闡述；精細複雜的",
     "Please elaborate on how subsidies benefit small clinics.",
     "請詳加說明補助如何嘉惠小型診所。"
-  ],
-  [
-    "eligible",
-    "adj.",
-    "合格的；具備資格的",
-    "Low-income households are eligible for solar grants.",
-    "低收入家庭符合太陽能補助申請資格。"
   ],
   [
     "elusive",
@@ -1654,32 +1415,11 @@
     "好奇心正是科學探索的核心本質。"
   ],
   [
-    "evaluate",
-    "v.",
-    "評估；檢定價值",
-    "Scholars evaluate both short-term costs and lifelong benefits.",
-    "學者同時評估短期成本與終身效益。"
-  ],
-  [
     "evident",
     "adj.",
     "顯而易見的",
     "Climate shifts are now evident across coastal glaciers.",
     "氣候變遷在沿岸冰川上已清晰可見。"
-  ],
-  [
-    "exceed",
-    "v.",
-    "超越；超出上限",
-    "Urban emissions frequently exceed safe WHO guidelines.",
-    "都市排放量經常超出世衛組織安全標準。"
-  ],
-  [
-    "exclude",
-    "v.",
-    "排除；不納入",
-    "High tuition fees exclude talented youth from poor areas.",
-    "高昂學費將貧困區的優秀青年拒於門外。"
   ],
   [
     "exhaustive",
@@ -1689,18 +1429,13 @@
     "顧問針對區域水管進行了徹底詳盡的檢查。"
   ],
   [
-    "expand",
-    "v.",
-    "擴大；擴張",
-    "Municipal transit aims to expand subway lines into suburbs.",
-    "市政交通致力於將地鐵線路延伸至郊區。"
-  ],
-  [
     "explicit",
     "adj.",
     "明確清楚的；毫不含糊的",
     "Research grants come with explicit ethical guidelines.",
-    "研究補助附有明確清楚的倫理準則。"
+    "研究補助附有明確清楚的倫理準則。",
+    "plet / ply",
+    "ex:完全展開|plic:折疊攤平|it:形容詞尾"
   ],
   [
     "exploit",
@@ -1722,13 +1457,6 @@
     "廣泛的；大規模的",
     "Rebuilding coral reefs requires extensive marine protection.",
     "復育珊瑚礁需要大規模的海洋保護區。"
-  ],
-  [
-    "extract",
-    "v./n.",
-    "提煉；開採；摘錄",
-    "Mining firms extract rare metals for battery cathodes.",
-    "礦業公司開採稀有金屬以製造電池正極。"
   ],
   [
     "facilitate",
@@ -1773,20 +1501,6 @@
     "北極苔原至今仍是極為脆弱的生態系。"
   ],
   [
-    "framework",
-    "n.",
-    "制度架構；理論框架",
-    "Governments drafted a privacy framework for medical AI.",
-    "政府為醫療 AI 起草了隱私保護架構。"
-  ],
-  [
-    "generate",
-    "v.",
-    "產生（電力、收益、想法）",
-    "Offshore turbines generate electricity for half a million homes.",
-    "離岸風機為五十萬戶家庭發電。"
-  ],
-  [
     "globalization",
     "n.",
     "全球化",
@@ -1822,25 +1536,11 @@
     "沒有兩套氣候模型會算出完全相同的地區預報。"
   ],
   [
-    "illuminate",
-    "v.",
-    "闡明；照亮",
-    "Case studies illuminate how micro-loans empower artisans.",
-    "個案研究闡明了微型貸款如何賦權工藝職人。"
-  ],
-  [
     "immerse",
     "v.",
     "沉浸；使全神貫注",
     "Exchange students immerse themselves in daily idioms.",
     "交換生將自己沉浸在日常道地用語中。"
-  ],
-  [
-    "implement",
-    "v.",
-    "實施；落實執行",
-    "Cities began to implement congestion pricing last spring.",
-    "各城市於去年春天起開始實施擁塞費制度。"
   ],
   [
     "implication",
@@ -1878,20 +1578,6 @@
     "學校應將理財素養納入數學課綱。"
   ],
   [
-    "incur",
-    "v.",
-    "招致（成本、風險）",
-    "Rushing bridges without safety checks incurs huge future costs.",
-    "省略安檢急造橋樑會招致巨大的未來修復成本。"
-  ],
-  [
-    "indicate",
-    "v.",
-    "顯示；表明",
-    "Survey findings indicate rising support for bike lanes.",
-    "調查結果顯示大眾對自行車道的支持度攀升。"
-  ],
-  [
     "indispensable",
     "adj.",
     "不可或缺的",
@@ -1913,13 +1599,6 @@
     "初始建置成本雖高，但太陽能很快就能回本。"
   ],
   [
-    "innovate",
-    "v.",
-    "創新；改革",
-    "Small startups often innovate faster than legacy firms.",
-    "小型新創往往比傳統老牌企業創新得更快。"
-  ],
-  [
     "innumerable",
     "adj.",
     "數不盡的；無數的",
@@ -1939,13 +1618,6 @@
     "不可或缺的；構成整體的",
     "Sleep is an integral part of athletic recovery.",
     "睡眠是運動恢復中不可或缺的一環。"
-  ],
-  [
-    "integrate",
-    "v.",
-    "整合；融入",
-    "Modern cities integrate parks directly into transit hubs.",
-    "現代城市將公園直接整合進交通樞紐之中。"
   ],
   [
     "intense",
@@ -1973,7 +1645,9 @@
     "adj.",
     "極其寶貴的；無價的",
     "Mentors provide invaluable guidance during early careers.",
-    "導師在職涯初期提供極其寶貴的指引。"
+    "導師在職涯初期提供極其寶貴的指引。",
+    "val / vail",
+    "in:無法|val:估價|uable:可以…的"
   ],
   [
     "irrelevant",
@@ -2008,7 +1682,9 @@
     "n.",
     "法規；立法",
     "Strict clean-air legislation lowered smog in major ports.",
-    "嚴格的潔淨空氣立法降低了大港口的霧霾。"
+    "嚴格的潔淨空氣立法降低了大港口的霧霾。",
+    "leg / lect",
+    "leg:法律|is+lation:制定提出"
   ],
   [
     "legitimate",
@@ -2067,13 +1743,6 @@
     "北極候鳥每年秋天遷徙數千英里。"
   ],
   [
-    "minimize",
-    "v.",
-    "使減至最小",
-    "Soundproof windows minimize highway noise in apartments.",
-    "隔音窗將公寓內的公路噪音降至最低。"
-  ],
-  [
     "modify",
     "v.",
     "修改；微調改善",
@@ -2102,18 +1771,13 @@
     "混合辦公迅速成為疫後職場新常態。"
   ],
   [
-    "objective",
-    "adj./n.",
-    "客觀的；目標",
-    "Scientific journalism aims to remain factual and objective.",
-    "科學新聞致力於保持事實根據與客觀立場。"
-  ],
-  [
     "obstacle",
     "n.",
     "障礙；阻力",
     "High upfront cost remains the main obstacle to heat pumps.",
-    "高昂的前期費用仍是推廣熱泵的主要障礙。"
+    "高昂的前期費用仍是推廣熱泵的主要障礙。",
+    "sta / stitut",
+    "ob:迎面擋住|sta:站立|cle:名詞物"
   ],
   [
     "offset",
@@ -2214,13 +1878,6 @@
     "扭轉碳排需要電網結構做出根本性的轉變。"
   ],
   [
-    "reconcile",
-    "v.",
-    "調和；化解衝突",
-    "Planners struggle to reconcile historic zoning with housing needs.",
-    "規劃師致力於在歷史古蹟與住房需求間取得平衡。"
-  ],
-  [
     "reinforce",
     "v.",
     "強化；加強鞏固",
@@ -2246,7 +1903,9 @@
     "v.",
     "複製重現；驗證實驗",
     "Independent labs failed to replicate the flawed study.",
-    "獨立實驗室未能重現那份有瑕疵的研究結果。"
+    "獨立實驗室未能重現那份有瑕疵的研究結果。",
+    "plet / ply",
+    "re:再次|plic:折疊疊印|ate:動詞尾"
   ],
   [
     "restrain",
@@ -2254,20 +1913,6 @@
     "克制；約束控制",
     "Clear speed cameras restrain reckless downtown driving.",
     "明確的測速照相能約束市區的危險駕駛。"
-  ],
-  [
-    "retain",
-    "v.",
-    "保留；記住；留任人才",
-    "Spaced repetition helps learners retain 90 percent of vocabulary.",
-    "間隔重複讓學習者記住九成以上的單字。"
-  ],
-  [
-    "revenue",
-    "n.",
-    "財政收入；營收",
-    "Tourism provides vital tax revenue for island towns.",
-    "觀光業為離島城鎮提供關鍵的稅收來源。"
   ],
   [
     "rigorous",
@@ -2312,13 +1957,6 @@
     "成功很少單純仰賴天賦而已。"
   ],
   [
-    "sophisticated",
-    "adj.",
-    "精密複雜的；見多識廣的",
-    "Climate satellites carry sophisticated thermal cameras.",
-    "氣象衛星搭載了精密的熱成像攝影機。"
-  ],
-  [
     "spur",
     "v.",
     "刺激；激勵推動",
@@ -2351,7 +1989,9 @@
     "n./v.",
     "補充品；增補完善",
     "Podcasts neatly supplement formal classroom listening.",
-    "Podcast 能妥善補充課堂上的聽力練習。"
+    "Podcast 能妥善補充課堂上的聽力練習。",
+    "plet / ply",
+    "sup:從下補上|ple:填滿|ment:補充物"
   ],
   [
     "surpass",
@@ -2417,13 +2057,6 @@
     "培訓基金能協助工業城鎮平順完成能源轉型。"
   ],
   [
-    "transparent",
-    "adj.",
-    "透明公開的；清澈的",
-    "Transparent supply chains boost ethical consumer trust.",
-    "透明公開的供應鏈能提升消費者的信任感。"
-  ],
-  [
     "trigger",
     "v./n.",
     "引發；觸發因素",
@@ -2443,20 +2076,6 @@
     "有效利用；運用",
     "Vertical greenhouses utilize rainwater captured on rooftops.",
     "垂直溫室善加利用屋頂收集的雨水。"
-  ],
-  [
-    "variable",
-    "n./adj.",
-    "變數；易變的",
-    "Income inequality remains a key variable in health outcomes.",
-    "所得不均仍是影響健康結果的關鍵變數。"
-  ],
-  [
-    "versatile",
-    "adj.",
-    "多才多藝的；多用途的",
-    "Bamboo is an astonishingly versatile building material.",
-    "竹子是用途驚人多變的建築材料。"
   ],
   [
     "vital",
@@ -2487,15 +2106,6 @@
     "許多國家著手立法廢除一次性塑膠餐具。"
   ],
   [
-    "abstract",
-    "adj./n.",
-    "抽象的；論文摘要",
-    "Submit a 250-word research abstract prior to November.",
-    "請於十一月前提交兩百五十字研究摘要。",
-    "abs+tract 抽出核心",
-    "abs:離開|tract:拉"
-  ],
-  [
     "abundant",
     "adj.",
     "豐富充沛的",
@@ -2508,13 +2118,6 @@
     "學術誠信",
     "Universities emphasize academic integrity in AI-assisted writing.",
     "大學強調在 AI 輔助寫作下恪守學術誠信。"
-  ],
-  [
-    "accommodate",
-    "v.",
-    "容納適應；兼顧滿足",
-    "Cities must widen sidewalks to accommodate aging residents.",
-    "城市必須拓寬人行道以因應高齡化住民需求。"
   ],
   [
     "accompany",
@@ -2566,13 +2169,6 @@
     "所得富裕化往往使飲食習慣轉向攝取更多肉類。"
   ],
   [
-    "aggregate",
-    "adj./v.",
-    "總和的；匯聚",
-    "Aggregate emissions fell slightly after bus routes electrified.",
-    "公車路線全面電動化後總體碳排微幅下降。"
-  ],
-  [
     "alleviation",
     "n.",
     "緩和減輕（貧窮／痛苦）",
@@ -2620,13 +2216,6 @@
     "安撫平息（不滿）",
     "Cosmetic pledges fail to appease climate activists.",
     "表面功夫的減碳承諾無法安撫氣候倡議者。"
-  ],
-  [
-    "appraisal",
-    "n.",
-    "價值評估；鑑評",
-    "Environmental appraisals precede any mountain highway tunnel.",
-    "任何山區公路隧道動工前都須先完成環評。"
   ],
   [
     "apprehensive",
@@ -2866,15 +2455,6 @@
     "儲能電網加速國家的潔淨能源轉型。"
   ],
   [
-    "coexist",
-    "v.",
-    "和平共存",
-    "Wildlife corridors help foxes and suburbs coexist peacefully.",
-    "野生動物廊道協助狐狸與郊區社區和平共存。",
-    "co+exist 共同存在",
-    "co:共同|exist:存在"
-  ],
-  [
     "cognizant",
     "adj.",
     "認知察覺到的",
@@ -2910,13 +2490,6 @@
     "樹木年輪岩芯提供了過往乾旱的強力證據。"
   ],
   [
-    "concede",
-    "v.",
-    "承認（事實）；讓步妥協",
-    "Critics concede that transit bikes eased downtown congestion.",
-    "批評者也不得不承認公共單車紓解了市中心塞車。"
-  ],
-  [
     "conceptualize",
     "v.",
     "概念化構想",
@@ -2938,25 +2511,11 @@
     "將經過驗證的實驗數據與空泛臆測區分開來。"
   ],
   [
-    "consensus",
-    "n.",
-    "多數共識",
-    "Climate panels reflect overwhelming scientific consensus.",
-    "氣候報告反映了壓倒性的科學界共識。"
-  ],
-  [
     "conservationist",
     "n.",
     "生態保育人士",
     "Conservationists tagged sea turtles along sandy nesting bays.",
     "生態保育人士在產卵沙灣替海龜裝設追蹤標記。"
-  ],
-  [
-    "consolidate",
-    "v.",
-    "鞏固深化（記憶或知識）",
-    "Deep uninterrupted sleep helps consolidate new vocabulary.",
-    "沉穩無中斷的睡眠能鞏固新學的單字記憶。"
   ],
   [
     "conspicuous",
@@ -2970,7 +2529,9 @@
     "v.",
     "構成；佔據比例",
     "Older adults soon constitute a quarter of urban residents.",
-    "高齡長輩很快將構成都市人口的四分之一。"
+    "高齡長輩很快將構成都市人口的四分之一。",
+    "sta / stitut",
+    "con:共同|stitut:站立設置|e:詞尾"
   ],
   [
     "contaminate",
@@ -3178,13 +2739,6 @@
     "防風林帶能減緩乾燥平原上的農地沙漠化。"
   ],
   [
-    "designate",
-    "v.",
-    "劃定指定（保護區或用途）",
-    "Cities should designate zero-emission zones around primary schools.",
-    "城市應在小學周邊劃定零排放交通區。"
-  ],
-  [
     "despondent",
     "adj.",
     "沮喪失望的",
@@ -3246,13 +2800,6 @@
     "正式討論；學術論述",
     "Civic discourse thrives when listeners focus on shared facts.",
     "當聽眾聚焦共同事實時公民討論就能良性發展。"
-  ],
-  [
-    "discrepancy",
-    "n.",
-    "差距不符",
-    "Census checks uncovered a discrepancy in rural clinic counts.",
-    "普查發現偏鄉診所數量統計存有落差。"
   ],
   [
     "discrete",
@@ -3378,7 +2925,9 @@
     "adj.",
     "雄辯動人的；流利貼切的",
     "Her eloquent speech moved donors to fund clean water.",
-    "她動人的演講打動捐款人出資淨水計畫。"
+    "她動人的演講打動捐款人出資淨水計畫。",
+    "log / loqu",
+    "e(ex):向外說出|loqu:說|ent:形容詞尾"
   ],
   [
     "embark",
@@ -3498,13 +3047,6 @@
     "過高的；漫天要價的",
     "Exorbitant dorm deposits force students far from campus.",
     "過高的宿舍押金迫使學生搬往遠離校園處。"
-  ],
-  [
-    "expedite",
-    "v.",
-    "加速推動處理",
-    "Digital permits expedite rooftop solar hookups.",
-    "數位申請審批能加速屋頂太陽能併網。"
   ],
   [
     "explicitly",
@@ -3645,5 +3187,747 @@
     "節儉節約的",
     "Frugal design wastes neither raw metal nor energy.",
     "節約簡樸的設計既不浪費金屬原料也不耗能。"
+  ],
+  [
+    "bookshelf",
+    "n.",
+    "書架／期刊櫃",
+    "Reference journals line the upper library bookshelf.",
+    "參考期刊整齊排在圖書館上層書架上。"
+  ],
+  [
+    "projector screen",
+    "n.",
+    "投影布幕",
+    "Charts appeared clearly on the wide projector screen.",
+    "統計圖表清晰地顯示在寬敞的投影布幕上。"
+  ],
+  [
+    "globe",
+    "n.",
+    "地球儀",
+    "The seminar explored trade routes on a world globe.",
+    "這堂研討會透過地球儀探討跨國貿易航線。"
+  ],
+  [
+    "lectern",
+    "n.",
+    "講台／演講桌",
+    "The professor placed her lecture notes on the lectern.",
+    "教授將授課講義放在講台上。"
+  ],
+  [
+    "textbook",
+    "n.",
+    "教科書",
+    "Download supplementary slides alongside the core textbook.",
+    "除了核心教科書外也請下載補充簡報。"
+  ],
+  [
+    "study lamp",
+    "n.",
+    "閱讀檯燈",
+    "Turn on the warm study lamp for comfortable reading.",
+    "打開暖光閱讀檯燈讓看書更不傷眼。"
+  ],
+  [
+    "diploma",
+    "n.",
+    "畢業證書／文憑",
+    "She received her honors diploma at the June ceremony.",
+    "她在六月典禮上獲頒榮譽畢業證書。"
+  ],
+  [
+    "student ID",
+    "n.",
+    "學生證",
+    "Tap your student ID card to enter the quiet reading hall.",
+    "感應學生證即可進入安靜閱覽室。"
+  ],
+  [
+    "study carrel",
+    "n.",
+    "個人自習桌",
+    "Reserve a quiet study carrel ahead of final exams.",
+    "期末考前請先預約安靜的個人自習座。"
+  ],
+  [
+    "abdicate",
+    "v.",
+    "推卸（職責）；退位",
+    "Municipalities must not abdicate water-pipe upgrades.",
+    "市政府絕不應推卸老舊水管汰換的責任。"
+  ],
+  [
+    "aberration",
+    "n.",
+    "反常脫軌現象；偏差",
+    "Record spring heat is no longer a rare statistical aberration.",
+    "破紀錄的春季高溫已不再只是罕見異常值。"
+  ],
+  [
+    "abhor",
+    "v.",
+    "深惡痛絕（不公或浪費）",
+    "Conscious diners increasingly abhor excess plastic packaging.",
+    "有環保意識的消費者越發排斥過度塑膠包裝。"
+  ],
+  [
+    "abstain",
+    "v.",
+    "戒除；棄權不投票",
+    "Young drivers should abstain strictly from late-night racing.",
+    "年輕駕駛應徹底遠離深夜危險競速。"
+  ],
+  [
+    "acclimatize",
+    "v.",
+    "逐步適應（氣候或環境）",
+    "Trekking crews pause two days to acclimatize to thin mountain air.",
+    "登山隊伍會停兩天逐步適應高山稀薄空氣。"
+  ],
+  [
+    "acquiesce",
+    "v.",
+    "默許勉為接受",
+    "Citizens rarely acquiesce quietly to park land sell-offs.",
+    "市民很少會默默容忍公園綠地被變賣。"
+  ],
+  [
+    "acrimonious",
+    "adj.",
+    "激烈尖銳的（爭論）",
+    "Fact-based panels prevent acrimonious zoning arguments.",
+    "以事實為基準的公聽會能避免劍拔弩張的土地爭議。"
+  ],
+  [
+    "adamant",
+    "adj.",
+    "堅決不動搖的",
+    "Marine scientists remain adamant about expanding reef no-take zones.",
+    "海洋科學家堅決主張擴大珊瑚礁禁捕保護區。"
+  ],
+  [
+    "addiction",
+    "n.",
+    "成癮；過度依賴",
+    "Short-video loops engineer youth attention addiction.",
+    "短影音循環演算法容易誘發青少年成癮。"
+  ],
+  [
+    "adept",
+    "adj.",
+    "熟練內行的",
+    "Modern journalists must be adept at verifying raw census tables.",
+    "當代記者必須精熟如何查證原始人口普查表。"
+  ],
+  [
+    "admonish",
+    "v.",
+    "告誡；規勸警告",
+    "Pediatricians admonish parents against late-evening caffeine.",
+    "兒科醫師告誡家長切勿讓孩童傍晚喝含咖啡因飲料。"
+  ],
+  [
+    "adulation",
+    "n.",
+    "過度崇拜盲捧",
+    "Algorithmic adulation can distort teenagers’ body image.",
+    "演算法吹捧潮流可能扭曲青少年的身體意象。"
+  ],
+  [
+    "adversarial",
+    "adj.",
+    "對立抗衡的",
+    "Collaborative clinics outperform adversarial courtroom claims.",
+    "合作醫療調解比對立訴訟法庭更有效率。"
+  ],
+  [
+    "adversity",
+    "n.",
+    "逆境；困苦處境",
+    "Community solidarity helps coastal villages rebuild after adversity.",
+    "社區團結力量讓沿海村落從逆境後重建新生。"
+  ],
+  [
+    "aesthetic appeal",
+    "n.",
+    "美學吸引力",
+    "Timber bridges blend ecological safety with warm aesthetic appeal.",
+    "木構橋樑兼具生態友善與溫暖美學吸引力。"
+  ],
+  [
+    "affliction",
+    "n.",
+    "困擾痛苦；病痛折磨",
+    "Urban loneliness has become a quiet modern affliction.",
+    "都市孤獨感已成為安靜蔓延的當代心理困擾。"
+  ],
+  [
+    "agglomeration",
+    "n.",
+    "都市群聚集中現象",
+    "Mega-city agglomeration pressures outlying commuter lines.",
+    "巨型城市人口高度集聚讓郊區通勤鐵路吃緊。"
+  ],
+  [
+    "agnostic",
+    "adj.",
+    "不可知論的；開放兼容的",
+    "Smart grids stay technology-agnostic across solar or wind sources.",
+    "智慧電網對太陽能或風電保持高度技術相容性。"
+  ],
+  [
+    "agrarian",
+    "adj.",
+    "農業的；耕作社會的",
+    "Rapid highways transformed quiet agrarian townships.",
+    "高速道路網迅速改變了寧靜的農村鄉鎮面貌。"
+  ],
+  [
+    "alienation",
+    "n.",
+    "疏離感；孤立疏遠",
+    "Digital errands without chats deepen neighborhood alienation.",
+    "全程零交談的數位跑腿加深了鄰里疏離感。"
+  ],
+  [
+    "allay",
+    "v.",
+    "減輕緩和（恐懼或疑慮）",
+    "Open emission dashboards allay neighborhood health fears.",
+    "公開透明的排放監測看板能消弭居民健康疑慮。"
+  ],
+  [
+    "allegiance",
+    "n.",
+    "忠誠度；歸屬支持",
+    "Quality local parks cultivate civic pride and allegiance.",
+    "優質鄰里公園能培養居民對社區的認同歸屬感。"
+  ],
+  [
+    "alleviate poverty",
+    "phr.",
+    "減緩貧窮困境",
+    "Free vocational stipends effectively alleviate youth poverty.",
+    "免費職訓津貼能有效減緩青年貧困。"
+  ],
+  [
+    "allocate funds",
+    "phr.",
+    "撥款分配經費",
+    "Cities should allocate funds first to safe pedestrian crossings.",
+    "城市應優先撥款改善安全行人穿越道。"
+  ],
+  [
+    "allude",
+    "v.",
+    "間接提及；暗指",
+    "Historical novels allude subtly to shifting trade winds.",
+    "歷史小說巧妙暗指貿易航運時代轉變。"
+  ],
+  [
+    "altruistic",
+    "adj.",
+    "無私利他的",
+    "Altruistic organ donation registries save thousands yearly.",
+    "利他精神的器官捐贈登錄每年拯救無數生命。"
+  ],
+  [
+    "amelioration",
+    "n.",
+    "（環境或制度的）逐步改善",
+    "Wetland filtration yields measurable water amelioration.",
+    "濕地淨化帶來清晰可測的水質改善成效。"
+  ],
+  [
+    "amenity",
+    "n.",
+    "生活便利公共設施",
+    "Walkable corner clinics rank as a top neighborhood amenity.",
+    "步行可達的轉角診所是最受重視的生活機能。"
+  ],
+  [
+    "amiable",
+    "adj.",
+    "和藹友善的",
+    "Amiable library staff put hesitant freshmen at ease.",
+    "親切和藹的館員讓緊張新生瞬間放輕鬆。"
+  ],
+  [
+    "amnesia",
+    "n.",
+    "健忘失憶；集體遺忘",
+    "Ecological amnesia makes each generation think thinned forests are normal.",
+    "生態失憶症讓每一代人誤以為稀疏森林本來就是常態。"
+  ],
+  [
+    "amnesty",
+    "n.",
+    "特赦；寬限免罰期",
+    "Public libraries used fine-free amnesty weeks to bring lost books back.",
+    "公共圖書館藉免罰歸還週讓失蹤圖書重新上架。"
+  ],
+  [
+    "anecdotal",
+    "adj.",
+    "傳聞軼事的（非嚴謹科學證據）",
+    "Policy requires clinical proof beyond anecdotal stories.",
+    "公共政策需要臨床實證，不能只憑零星軼事。"
+  ],
+  [
+    "animosity",
+    "n.",
+    "敵意；怨恨情緒",
+    "Youth sports exchanges dissolve cross-town animosity.",
+    "青少年體育交流化解了城鎮間的隔閡對立。"
+  ],
+  [
+    "annihilate",
+    "v.",
+    "徹底消滅摧毀",
+    "Bottom trawling can annihilate century-old seabed sponges.",
+    "底拖網捕撈會徹底毀滅百年深海海綿棲地。"
+  ],
+  [
+    "antecedent",
+    "n./adj.",
+    "前因先例；在先的",
+    "Childhood curiosity is often an antecedent to lifelong science joy.",
+    "童年好奇心常是日後愛上科學的重要開端。"
+  ],
+  [
+    "antithesis",
+    "n.",
+    "對立面；完全相反物",
+    "Slow handmade tea offers the antithesis of rushed fast food.",
+    "慢工手沖茶飲正與匆忙速食文化形成對比。"
+  ],
+  [
+    "apex",
+    "n.",
+    "頂點；生態鏈最高級",
+    "Sea otters guard kelp forests near the coastal apex.",
+    "海獺在沿海食物鏈高層守護著海帶森林。"
+  ],
+  [
+    "appalling",
+    "adj.",
+    "駭人聽聞的；糟透的",
+    "Appalling air spikes closed elementary playgrounds for days.",
+    "駭人的空汙紫爆讓小學操場連續關閉好幾天。"
+  ],
+  [
+    "appealing",
+    "adj.",
+    "吸引人的；迷人的",
+    "Shaded riverside bike paths make green commuting appealing.",
+    "林蔭河濱單車道讓綠色通勤變得超級迷人。"
+  ],
+  [
+    "arbitrary rule",
+    "n.",
+    "任意武斷規定",
+    "Schools replaced arbitrary rules with fair student charters.",
+    "學校以公平學生自治憲章取代武斷校規。"
+  ],
+  [
+    "archaic",
+    "adj.",
+    "過時古老的",
+    "Archaic zoning laws block neighborhood corner bakeries.",
+    "過時分區法規常擋住社區轉角開設麵包小店。"
+  ],
+  [
+    "ardent",
+    "adj.",
+    "熱心的；充滿熱忱的",
+    "Ardent volunteers restored ten kilometers of hillside trails.",
+    "熱心志工聯手修復了十公里山林步道。"
+  ],
+  [
+    "aristocracy",
+    "n.",
+    "貴族階層",
+    "Public museums opened palace art beyond the old aristocracy.",
+    "公共美術館將宮廷藝術開放給全民共享。"
+  ],
+  [
+    "artifact",
+    "n.",
+    "手工歷史文物",
+    "Careful glazing preserves delicate ceramic artifacts for centuries.",
+    "妥善恆濕展櫃讓脆弱陶藝文物保存數百年。"
+  ],
+  [
+    "artisan",
+    "n.",
+    "手工藝匠人",
+    "Night bazaars link village bamboo artisans directly to tourists.",
+    "夜間市集直接連結鄉村竹藝匠人與旅客。"
+  ],
+  [
+    "ascend",
+    "v.",
+    "攀升上升；登高",
+    "Electric output curves ascend steeply around noon.",
+    "太陽能發電曲線在正午前後急劇攀升。"
+  ],
+  [
+    "ascribe",
+    "v.",
+    "把…歸因於（原因或作者）",
+    "Historians ascribe rapid literacy gains to cheap pocket paperbacks.",
+    "歷史學家將識字率暴衝歸功於平價口袋書普及。"
+  ],
+  [
+    "assiduous",
+    "adj.",
+    "勤奮堅持、一絲不苟的",
+    "Assiduous forest wardens spotted sprouting saplings early.",
+    "細心巡山員提早記錄到復育樹苗萌芽。"
+  ],
+  [
+    "assuage",
+    "v.",
+    "安撫減輕（憂慮或飢渴）",
+    "Fair wage transparency helps assuage staff uncertainty.",
+    "透明薪資結構能安撫員工的不確定焦慮。"
+  ],
+  [
+    "astute",
+    "adj.",
+    "敏銳精明的；洞察力強的",
+    "Astute planners convert empty rail yards into rain parks.",
+    "敏銳的規劃師把廢棄鐵路機廠改造成滯洪公園。"
+  ],
+  [
+    "asymmetry",
+    "n.",
+    "資訊或權力不對稱",
+    "Patient leaflets reduce information asymmetry inside clinics.",
+    "白話醫病須知能消弭診間的資訊不對稱。"
+  ],
+  [
+    "atrophy",
+    "v./n.",
+    "萎縮；衰退退化",
+    "Unused language muscles atrophy unless refreshed weekly.",
+    "語言能力若不每週複習很快就會生疏退化。"
+  ],
+  [
+    "attestation",
+    "n.",
+    "官方證明宣誓紀錄",
+    "Independent safety attestation precedes bridge reopening.",
+    "橋樑重開前須先取得獨立結構安全證明。"
+  ],
+  [
+    "attrition",
+    "n.",
+    "人員自然耗損流失",
+    "High teacher attrition destabilizes rural primary classrooms.",
+    "教師高流失率使偏鄉小學課堂難以穩定。"
+  ],
+  [
+    "auspicious",
+    "adj.",
+    "吉利好兆頭的；前景看好的",
+    "Calm spring rains marked an auspicious opening for orchards.",
+    "柔順春雨為果園迎來前景看好的開季。"
+  ],
+  [
+    "austerity",
+    "n.",
+    "財政緊縮政策",
+    "Short-sighted austerity underfunds preventive public transit.",
+    "短視財政緊縮會讓預防性公共運輸投資不足。"
+  ],
+  [
+    "authoritarian",
+    "adj.",
+    "權威式的；獨斷專制的",
+    "Playful dialogue beats authoritarian rote drills every time.",
+    "互動引導對話永遠勝過權威填鴨背誦。"
+  ],
+  [
+    "avant-garde",
+    "adj.",
+    "前衛實驗性的（藝術或建築）",
+    "Avant-garde wooden domes reshaped the waterfront library.",
+    "前衛木構穹頂重新定義了水岸圖書館天際線。"
+  ],
+  [
+    "avarice",
+    "n.",
+    "貪婪無度",
+    "Unchecked timber avarice strips slopes needed against mudslides.",
+    "無度伐木貪婪剝奪了阻擋土石流的山坡保護。"
+  ],
+  [
+    "avert",
+    "v.",
+    "設法避免（危機或災難）",
+    "Flood sensors help towns avert midnight bridge washouts.",
+    "水位感測器協助城鎮避免半夜斷橋危機。"
+  ],
+  [
+    "avid",
+    "adj.",
+    "熱衷入迷的（讀者或學習者）",
+    "Avid young readers finish forty chapter books a year.",
+    "熱愛閱讀的少年一年能讀完四十本故事書。"
+  ],
+  [
+    "baleful",
+    "adj.",
+    "帶來危害的；陰森不利的",
+    "Plastic microfibers exert a baleful effect on filter-feeding clams.",
+    "塑膠微纖維對濾食性貝類產生深遠危害。"
+  ],
+  [
+    "banal",
+    "adj.",
+    "陳腔濫調、毫無新意的",
+    "Specific concrete examples elevate essays past banal clichés.",
+    "具體寫實範例讓文章跳脫陳腔濫調。"
+  ],
+  [
+    "barometric",
+    "adj.",
+    "氣壓計的；指標性的",
+    "Housing affordability serves as a barometric test of urban equity.",
+    "居住可負擔性是衡量都市公平性的重要晴雨表。"
+  ],
+  [
+    "bastion",
+    "n.",
+    "最後堡壘；堅強捍衛陣地",
+    "Public libraries stay a welcoming bastion of lifelong learning.",
+    "公共圖書館始終是終身學習的親切堡壘。"
+  ],
+  [
+    "bedlam",
+    "n.",
+    "極度混亂吵雜場面",
+    "Clear platform signs turned rush-hour bedlam into calm flow.",
+    "清楚月台指標讓尖峰混亂人潮化為井然有序。"
+  ],
+  [
+    "belabor",
+    "v.",
+    "過度反覆說明",
+    "Move forward quickly instead of belaboring minor typos.",
+    "抓出重點快速前進，別在小錯字上過度糾結。"
+  ],
+  [
+    "belie",
+    "v.",
+    "掩蓋；與表面現象矛盾不符",
+    "Warm wooden walls belie the clinic’s advanced medical scanners.",
+    "溫暖木質牆面令人幾乎沒察覺診間內精密的高階掃描儀。"
+  ],
+  [
+    "bellicose",
+    "adj.",
+    "好戰挑釁的",
+    "Constructive climate summits drop bellicose finger-pointing.",
+    "務實的氣候高峰會不再只做挑釁式相互指責。"
+  ],
+  [
+    "benevolent",
+    "adj.",
+    "仁慈行善的；善意的",
+    "Benevolent neighborhood kitchens ensure no elder dines alone.",
+    "善意社區共餐廚房確保沒有長輩孤單用餐。"
+  ],
+  [
+    "beset",
+    "adj./v.",
+    "被問題重重困擾",
+    "Coastal highways are increasingly beset by king-tide flooding.",
+    "沿海公路愈來愈常受天文大潮淹水困擾。"
+  ],
+  [
+    "bifurcate",
+    "v.",
+    "一分為二；產生分岔",
+    "Career tracks bifurcate gently between craft specialists and managers.",
+    "職涯路徑在專業職人與管理職間優雅分流。"
+  ],
+  [
+    "blatant",
+    "adj.",
+    "公然明顯的（違規或造假）",
+    "Independent audits stop blatant carbon greenwashing ads.",
+    "獨立稽核能遏止公然漂綠的不實廣告。"
+  ],
+  [
+    "bleak",
+    "adj.",
+    "荒涼暗淡的；前景悲觀的",
+    "Desertification leaves once-green grazing valleys looking bleak.",
+    "土地沙漠化讓昔日綠意牧場顯得一片荒涼。"
+  ],
+  [
+    "boisterous",
+    "adj.",
+    "喧鬧充滿活力的",
+    "Boisterous night-market alleys simmer till midnight.",
+    "熱鬧滾滾的夜市巷弄一路沸騰到深夜。"
+  ],
+  [
+    "bolster morale",
+    "phr.",
+    "振奮提振士氣",
+    "Visible progress streaks reliably bolster learner morale.",
+    "看得見的連續打卡天數能穩定鼓舞學習者士氣。"
+  ],
+  [
+    "bombastic",
+    "adj.",
+    "誇大浮誇空洞的（言詞）",
+    "Simple active verbs read far crisper than bombastic jargon.",
+    "簡潔主動動詞比空洞浮誇行話好讀得多。"
+  ],
+  [
+    "boon",
+    "n.",
+    "及時雨；莫大恩惠好處",
+    "Affordable city trains are a huge boon for night-shift nurses.",
+    "平價夜間通勤火車對夜班護理師簡直是一大福音。"
+  ],
+  [
+    "bountiful",
+    "adj.",
+    "豐饒充沛的",
+    "Spring monsoons bring a bountiful tea harvest.",
+    "春雨為高山茶園帶來豐饒收成。"
+  ],
+  [
+    "brandish",
+    "v.",
+    "揮舞展現（口號或證據）",
+    "Critics brandish outdated data rather than checking new figures.",
+    "評論者常拿過時數字大做文章，卻不查閱最新統計。"
+  ],
+  [
+    "breach of trust",
+    "n.",
+    "背信行為；破壞信任",
+    "Selling private learner emails constitutes a severe breach of trust.",
+    "販售學習者電子信箱是嚴重的背信行為。"
+  ],
+  [
+    "brink",
+    "n.",
+    "邊緣；瀕臨臨界點",
+    "Marine reserves pulled giant sea bass back from the extinction brink.",
+    "海洋保護區把大石斑魚從滅絕邊緣拉了回來。"
+  ],
+  [
+    "brittle",
+    "adj.",
+    "脆弱易折的；缺乏彈性的",
+    "Rote test habits break fast like brittle winter twigs.",
+    "死記硬背的應考習慣像冬天枯枝一樣一折就斷。"
+  ],
+  [
+    "broker peace",
+    "phr.",
+    "斡旋促成和平",
+    "Neutral town mediators helped broker peace over parking hours.",
+    "中立社區調解員斡旋平息了停車時段爭議。"
+  ],
+  [
+    "bucolic",
+    "adj.",
+    "田園牧歌般的",
+    "Bicycle trails wind through bucolic lotus paddies.",
+    "自行車道蜿蜒穿過詩意般的蓮花田野。"
+  ],
+  [
+    "buffet",
+    "v./n.",
+    "反覆衝擊拍打；自助餐",
+    "Winter typhoons buffet northern lighthouse piers fiercely.",
+    "冬颱巨浪猛烈拍打北部燈塔防波堤。"
+  ],
+  [
+    "buttress",
+    "v./n.",
+    "支撐鞏固（論點或高牆）",
+    "Quantitative surveys buttress qualitative interview stories.",
+    "量化問卷數據有力支撐起質性訪談故事。"
+  ],
+  [
+    "cacophony",
+    "n.",
+    "刺耳雜音交響",
+    "Electric buses replace diesel roar and horn cacophony with hush.",
+    "電動公車用寧靜取代原本柴油引擎與喇叭的刺耳噪音。"
+  ],
+  [
+    "callous",
+    "adj.",
+    "冷酷無情的",
+    "Cities reject callous designs lacking curb ramps for strollers.",
+    "城市不應出現無視嬰兒車與輪椅斜坡的冷酷設計。"
+  ],
+  [
+    "candor",
+    "n.",
+    "坦率真誠",
+    "Teachers value honest essay candor over recycled templates.",
+    "老師更看重作文裡的真誠反思，勝過套用模板。"
+  ],
+  [
+    "capitulate",
+    "v.",
+    "屈服投降放棄",
+    "Persistent builders never capitulate when testing prototypes fail twice.",
+    "堅持的建造者在原型失敗兩次時也不會輕言放棄。"
+  ],
+  [
+    "chart trend",
+    "n.",
+    "統計圖表走勢",
+    "Summarize the steepest chart trend right inside sentence two.",
+    "在圖表寫作第二句就直接點出最顯著的趨勢走向。"
+  ],
+  [
+    "plateau",
+    "v./n.",
+    "進入高原期趨於平穩",
+    "After surging in May, wind output began to plateau in August.",
+    "風力發電五月急升後在八月開始趨於平穩。"
+  ],
+  [
+    "plummet",
+    "v.",
+    "直線暴跌（圖表專用）",
+    "Single-use cup trash plummeted 45% after bottle rebates began.",
+    "實施環保杯折扣後，一次性紙杯垃圾量暴跌四成五。"
+  ],
+  [
+    "surge",
+    "v./n.",
+    "激增暴漲；浪湧（圖表專用）",
+    "Morning transit ridership surged right after express gates opened.",
+    "快速感應閘門啟用後早班捷運旅運量隨之激增。"
+  ],
+  [
+    "outstrip",
+    "v.",
+    "遠遠超越（速度或產量）",
+    "EV battery demand quickly outstripped legacy mineral refining.",
+    "電動車電池需求很快超越了傳統礦產精煉速度。"
+  ],
+  [
+    "stagnation",
+    "n.",
+    "停滯停頓狀態",
+    "Smart skills retraining lifts regional towns out of wage stagnation.",
+    "數位再培訓協助地方城鎮走出薪資停滯。"
   ]
 ]

@@ -91,32 +91,11 @@
     "把我們的速度與業界標竿比較。"
   ],
   [
-    "benefit",
-    "n.",
-    "員工福利；好處",
-    "Health insurance is a key job benefit.",
-    "健康保險是一項重要的工作福利。"
-  ],
-  [
-    "board",
-    "n.",
-    "董事會",
-    "The board approved the new expansion plan.",
-    "董事會批准了新的擴張計畫。"
-  ],
-  [
     "bonus",
     "n.",
     "獎金；紅利",
     "Staff received a year-end performance bonus.",
     "員工領到了年終績效獎金。"
-  ],
-  [
-    "branch",
-    "n.",
-    "分公司；分店",
-    "They opened a new branch in Osaka.",
-    "他們在大阪開了一家新分店。"
   ],
   [
     "brand",
@@ -200,7 +179,9 @@
     "v.",
     "承諾；投入",
     "Commit to clear deadlines with your team.",
-    "與團隊約定明確的截止日期。"
+    "與團隊約定明確的截止日期。",
+    "mit / miss",
+    "com:共同|mit:送出 / 託付"
   ],
   [
     "committee",
@@ -228,7 +209,9 @@
     "v.",
     "遵守；符合",
     "All products must comply with safety rules.",
-    "所有產品都必須符合安全規範。"
+    "所有產品都必須符合安全規範。",
+    "plet / ply",
+    "com:共同配合|ply:折滿・順從"
   ],
   [
     "confirm",
@@ -242,7 +225,9 @@
     "n.",
     "共識",
     "The team reached consensus on the launch date.",
-    "團隊對上線日期達成了共識。"
+    "團隊對上線日期達成了共識。",
+    "sens / sent",
+    "con:共同|sens:感受意見|us:名詞尾"
   ],
   [
     "consultant",
@@ -378,13 +363,6 @@
     "潤飾文案前先寫一份初稿。"
   ],
   [
-    "earn",
-    "v.",
-    "賺取；獲得",
-    "Creators earn revenue from ads and courses.",
-    "創作者透過廣告與課程賺取收入。"
-  ],
-  [
     "economy",
     "n.",
     "經濟",
@@ -459,7 +437,9 @@
     "n.",
     "股權；公平",
     "Early founders hold company equity.",
-    "早期創辦人持有公司股權。"
+    "早期創辦人持有公司股權。",
+    "equ / par",
+    "equ:平正|ity:名詞尾"
   ],
   [
     "estimate",
@@ -473,7 +453,9 @@
     "v.",
     "評估；評價",
     "Evaluate user feedback after every release.",
-    "每次改版後都要評估用戶回饋。"
+    "每次改版後都要評估用戶回饋。",
+    "val / vail",
+    "e:向外拿出|val:價值|uate:動詞尾"
   ],
   [
     "executive",
@@ -487,7 +469,9 @@
     "v.",
     "擴展；擴大",
     "Expand your market to Southeast Asia.",
-    "把市場擴展到東南亞。"
+    "把市場擴展到東南亞。",
+    "ex-",
+    "ex:向外|pand:展開"
   ],
   [
     "expense",
@@ -592,7 +576,9 @@
     "v.",
     "實施；實作",
     "Implement the new quiz feature this week.",
-    "這週把新的測驗功能實作出來。"
+    "這週把新的測驗功能實作出來。",
+    "plet / ply",
+    "im:放入其中|ple:填滿完成|ment:工具動作"
   ],
   [
     "incentive",
@@ -844,7 +830,9 @@
     "n.",
     "機會",
     "Every mistake is an opportunity to improve.",
-    "每次犯錯都是進步的機會。"
+    "每次犯錯都是進步的機會。",
+    "port",
+    "op:朝向|port:港口 / 帶來|unity:名詞尾"
   ],
   [
     "organization",
@@ -935,7 +923,9 @@
     "n.",
     "職位；位置",
     "Apply for a frontend developer position.",
-    "應徵前端工程師職位。"
+    "應徵前端工程師職位。",
+    "pos / pon",
+    "pos:放|ition:名詞尾"
   ],
   [
     "potential",
@@ -978,13 +968,6 @@
     "利潤；獲利",
     "Reinvest early profit into better art.",
     "把早期利潤再投資到更好的插畫。"
-  ],
-  [
-    "project",
-    "n.",
-    "專案",
-    "Host the project on Cloudflare Pages.",
-    "把專案託管在 Cloudflare Pages 上。"
   ],
   [
     "promotion",
@@ -1069,13 +1052,6 @@
     "報銷；補償",
     "The company will reimburse travel tickets.",
     "公司會報銷你的車票費用。"
-  ],
-  [
-    "reliable",
-    "adj.",
-    "可靠的",
-    "Pick a reliable host with fast global CDN.",
-    "選一個有全球高速快取的可靠主機。"
   ],
   [
     "remark",
@@ -1362,7 +1338,9 @@
     "v./n.",
     "升級",
     "Upgrade hosting only when traffic grows huge.",
-    "等流量真的很大時再升級主機方案。"
+    "等流量真的很大時再升級主機方案。",
+    "grad / gress",
+    "up:向上|grade:等級/步"
   ],
   [
     "utility",
@@ -1383,7 +1361,9 @@
     "n.",
     "價值",
     "Deliver real learning value every single day.",
-    "每天提供真正有感的學習價值。"
+    "每天提供真正有感的學習價值。",
+    "val / vail",
+    "val:價值・值得|ue:名詞尾"
   ],
   [
     "vendor",
@@ -1540,13 +1520,6 @@
     "試著用視覺化方法教文法。"
   ],
   [
-    "arrange",
-    "v.",
-    "安排",
-    "Arrange a quick kickoff call on Monday.",
-    "週一安排一場簡短的啟動會議。"
-  ],
-  [
     "assemble",
     "v.",
     "組裝；召集",
@@ -1601,20 +1574,6 @@
     "態度",
     "A learning attitude beats starting talent.",
     "學習態度勝過起跑點的天賦。"
-  ],
-  [
-    "attract",
-    "v.",
-    "吸引",
-    "Useful free tools attract loyal audiences.",
-    "好用的免費工具能吸引忠實觀眾。"
-  ],
-  [
-    "available",
-    "adj.",
-    "可取得的；有空的",
-    "Let me know when you are available to chat.",
-    "告訴我你什麼時候方便聊聊。"
   ],
   [
     "average",
@@ -1684,7 +1643,9 @@
     "adj.",
     "有能力的",
     "Small teams are capable of shipping big apps.",
-    "小團隊也有能力做出很棒的 App。"
+    "小團隊也有能力做出很棒的 App。",
+    "cap / cept / ceive",
+    "cap:容納/掌握|able:能…的"
   ],
   [
     "caution",
@@ -1701,13 +1662,6 @@
     "把每日背單字變成有趣的挑戰。"
   ],
   [
-    "clarify",
-    "v.",
-    "釐清",
-    "Clarify pricing details on the FAQ page.",
-    "在常見問題頁把定價細節寫清楚。"
-  ],
-  [
     "classify",
     "v.",
     "分類",
@@ -1715,25 +1669,11 @@
     "把單字分類成生活、職場與旅遊。"
   ],
   [
-    "collect",
-    "v.",
-    "收集",
-    "Collect user suggestions via a short form.",
-    "透過簡短表單收集使用者建議。"
-  ],
-  [
     "combine",
     "v.",
     "結合",
     "Combine animations with active recall quizzes.",
     "把動畫結合主動回憶測驗。"
-  ],
-  [
-    "compare",
-    "v.",
-    "比較",
-    "Compare free hosting limits side by side.",
-    "並排比較各家免費託管的限制。"
   ],
   [
     "compete",
@@ -1771,32 +1711,11 @@
     "透明地回應隱私顧慮。"
   ],
   [
-    "conclude",
-    "v.",
-    "總結",
-    "Conclude every video with one takeaway line.",
-    "每支影片最後留下一句重點總結。"
-  ],
-  [
     "condition",
     "n.",
     "條件；狀況",
     "Check terms and conditions before publishing.",
     "發布前確認一下條款與條件。"
-  ],
-  [
-    "conduct",
-    "v.",
-    "進行；執行",
-    "Conduct A/B tests on video thumbnails.",
-    "對影片縮圖進行 A/B 測試。"
-  ],
-  [
-    "confident",
-    "adj.",
-    "有信心的",
-    "Feel confident presenting in English at work.",
-    "在職場上自信地用英文簡報。"
   ],
   [
     "conflict",
@@ -1824,7 +1743,9 @@
     "adj.",
     "一致的；持續的",
     "Consistent weekly uploads build loyal fans.",
-    "穩定每週更新能累積忠實粉絲。"
+    "穩定每週更新能累積忠實粉絲。",
+    "sta / stitut",
+    "con:共同站穩|sist:站立|ent:形容詞尾"
   ],
   [
     "consult",
@@ -1862,13 +1783,6 @@
     "真實產品展示比廣告更容易說服人。"
   ],
   [
-    "cooperate",
-    "v.",
-    "合作",
-    "Cooperate with illustrators on themed packs.",
-    "與插畫師合作推出主題包。"
-  ],
-  [
     "correct",
     "adj./v.",
     "正確的；批改",
@@ -1894,7 +1808,9 @@
     "adj.",
     "目前的",
     "Keep the current version fast and reliable.",
-    "讓目前版本保持快速且穩定。"
+    "讓目前版本保持快速且穩定。",
+    "cur / cour",
+    "curr:奔跑流動|ent:正在…的"
   ],
   [
     "customer",
@@ -2254,13 +2170,6 @@
     "我們的東京子公司負責亞洲客服。"
   ],
   [
-    "affordable",
-    "adj.",
-    "負擔得起的；平價的",
-    "We aim to deliver reliable software at an affordable price.",
-    "我們致力於以實惠價格提供穩定軟體。"
-  ],
-  [
     "aftermath",
     "n.",
     "後果；餘波",
@@ -2350,13 +2259,6 @@
     "資產負債表",
     "Investors examined the startup balance sheet carefully.",
     "投資人仔細檢視了這家新創的資產負債表。"
-  ],
-  [
-    "bargain",
-    "n./v.",
-    "議價；划算交易",
-    "Purchasing in bulk helped us bargain for a lower rate.",
-    "大量採購讓我們談到了更低的價格。"
   ],
   [
     "bidder",
@@ -2632,13 +2534,6 @@
     "關鍵交付項目列在合約第二頁。"
   ],
   [
-    "demographic",
-    "n./adj.",
-    "目標客群；人口統計的",
-    "Young professionals form our fastest-growing demographic.",
-    "年輕上班族是我們成長最快的客群。"
-  ],
-  [
     "demote",
     "v.",
     "降職",
@@ -2799,7 +2694,9 @@
     "v.",
     "招致（費用、損失）",
     "Overdue balances will incur a 2 percent monthly charge.",
-    "逾期未繳餘額將產生每月百分之二的費用。"
+    "逾期未繳餘額將產生每月百分之二的費用。",
+    "cur / cour",
+    "in:跑進承受|cur:跑動"
   ],
   [
     "indemnify",
@@ -2814,13 +2711,6 @@
     "膨脹；抬高價格",
     "Speculation inflated warehouse rents in the district.",
     "炒作推高了該區的倉庫租金。"
-  ],
-  [
-    "infrastructure",
-    "n.",
-    "基礎設施",
-    "The city invested heavily in fiber-optic infrastructure.",
-    "市府大舉投資光纖網路基礎建設。"
   ],
   [
     "insolvency",
@@ -2953,7 +2843,9 @@
     "adj.",
     "待定的；等待核准的",
     "Your expense reimbursement is currently pending approval.",
-    "您的費用報銷目前正在等待主管核准。"
+    "您的費用報銷目前正在等待主管核准。",
+    "pend",
+    "pend:懸掛未定|ing:進行中"
   ],
   [
     "payroll tax",
@@ -3012,13 +2904,6 @@
     "購買任一促銷組合即贈免費馬克杯一個。"
   ],
   [
-    "prospect",
-    "n.",
-    "潛在客戶；展望",
-    "Sales leads turned three major prospects into annual clients.",
-    "業務線索將三位主要潛在客戶轉化為年度合約戶。"
-  ],
-  [
     "provision",
     "n.",
     "合約條文；準備金",
@@ -3040,13 +2925,6 @@
     "顧客完成註冊後可獲得五十美元退費回饋。"
   ],
   [
-    "receipt",
-    "n.",
-    "收據；簽收憑證",
-    "Keep your itemized hotel receipt for corporate accounting.",
-    "請保留飯店明細收據以供公司報帳。"
-  ],
-  [
     "recession",
     "n.",
     "經濟衰退",
@@ -3059,13 +2937,6 @@
     "冗員裁撤；備援系統",
     "Cloud redundancy prevents data loss during power cuts.",
     "雲端備援機制可在停電時防止資料遺失。"
-  ],
-  [
-    "refund",
-    "n./v.",
-    "退款",
-    "Unopened electronics qualify for a full refund within 14 days.",
-    "未拆封電子產品於十四天內可享全額退款。"
   ],
   [
     "relocate",
@@ -3157,13 +3028,6 @@
     "政府補貼；津貼",
     "EV tax subsidies boosted showroom orders across Europe.",
     "電動車稅賦補貼推升了歐洲展間訂單。"
-  ],
-  [
-    "supervise",
-    "v.",
-    "監督；指導管理",
-    "Floor managers supervise safety compliance on all lines.",
-    "現場經理監督每條產線的安全法規落實。"
   ],
   [
     "tenant",
@@ -3544,13 +3408,6 @@
     "即時回收應收帳款能保護新創公司現金流。"
   ],
   [
-    "catalog",
-    "n.",
-    "商品目錄",
-    "Spring furniture arrives online in next week’s catalog.",
-    "春季家具將於下週線上型錄上架。"
-  ],
-  [
     "cease",
     "v.",
     "停止；終止作業",
@@ -3733,13 +3590,6 @@
     "本飯店提供前往會展中心的免費接駁車服務。"
   ],
   [
-    "credential",
-    "n.",
-    "證書憑據；登入權限",
-    "Verify trade credentials before viewing wholesale prices.",
-    "檢視批發價目表前須先驗證經銷憑據。"
-  ],
-  [
     "creditor",
     "n.",
     "債權人",
@@ -3752,13 +3602,6 @@
     "專案關鍵路徑",
     "Any delay on the critical path pushes the launch date back.",
     "關鍵路徑上任一延誤都會推遲上市日期。"
-  ],
-  [
-    "currency",
-    "n.",
-    "貨幣；通貨",
-    "Hold multi-currency cards when sourcing across continents.",
-    "跨洲採購時可持有多幣別支付卡。"
   ],
   [
     "custodian",
@@ -4172,5 +4015,810 @@
     "存貨週轉率",
     "Faster inventory turnover keeps fresh goods from spoiling.",
     "更高的存貨週轉率能防止生鮮商品過期損耗。"
+  ],
+  [
+    "whiteboard",
+    "n.",
+    "白板",
+    "Let us sketch the project timeline on the whiteboard.",
+    "我們把專案時程畫在白板上吧。"
+  ],
+  [
+    "meeting room",
+    "n.",
+    "會議室",
+    "Our weekly sync is in meeting room B.",
+    "我們的每週同步會議在 B 會議室。"
+  ],
+  [
+    "laptop",
+    "n.",
+    "筆記型電腦",
+    "Bring your laptop to the presentation.",
+    "簡報時請帶著你的筆電。"
+  ],
+  [
+    "printer",
+    "n.",
+    "印表機",
+    "The printer is out of paper again.",
+    "印表機又沒紙了。"
+  ],
+  [
+    "coffee mug",
+    "n.",
+    "馬克杯",
+    "Every developer has a favorite coffee mug on their desk.",
+    "每位工程師桌上都有一個最愛的馬克杯。"
+  ],
+  [
+    "exchange rate board",
+    "n.",
+    "匯率看板",
+    "Check the live dollar quote on the exchange rate board.",
+    "在匯率看板上查看即時美元報價。"
+  ],
+  [
+    "bank teller",
+    "n.",
+    "銀行行員／櫃員",
+    "The bank teller verified my signature before wiring funds.",
+    "銀行櫃員在電匯前核對了我的簽名。"
+  ],
+  [
+    "bank vault",
+    "n.",
+    "銀行金庫",
+    "Safe-deposit boxes sit inside the steel bank vault.",
+    "保管箱置於鋼製銀行金庫之內。"
+  ],
+  [
+    "credit card",
+    "n.",
+    "信用卡",
+    "Activate travel notifications on your credit card before flying.",
+    "搭機前請先開啟信用卡海外刷卡通知。"
+  ],
+  [
+    "bankbook",
+    "n.",
+    "存摺",
+    "Insert your bankbook to print recent payroll deposits.",
+    "放入存摺即可補登近期的薪資入帳明細。"
+  ],
+  [
+    "deposit slip",
+    "n.",
+    "存款單",
+    "Fill out the account number neatly on the deposit slip.",
+    "請在存款單上工整填寫帳號。"
+  ],
+  [
+    "loan desk",
+    "n.",
+    "貸款諮詢檯",
+    "Small business owners meet advisors at the loan desk.",
+    "中小企業主會在貸款諮詢檯與專員洽談。"
+  ],
+  [
+    "security guard",
+    "n.",
+    "保全警衛",
+    "The security guard assists guests at the main lobby.",
+    "保全人員在銀行主大廳協助引導訪客。"
+  ],
+  [
+    "savings",
+    "n.",
+    "儲蓄／存款",
+    "Automated monthly transfers steadily grow your savings.",
+    "每月自動轉帳能穩定累積您的儲蓄。"
+  ],
+  [
+    "advisory board",
+    "n.",
+    "顧問委員會",
+    "Industry elders sit on the quarterly advisory board.",
+    "產業界前輩擔任每季召開的顧問委員會委員。"
+  ],
+  [
+    "affidavit",
+    "n.",
+    "書面宣誓保證書",
+    "Submit a notarized affidavit replacing lost title papers.",
+    "提交公證宣誓書取代遺失的產權文件。"
+  ],
+  [
+    "after-sales service",
+    "n.",
+    "售後服務",
+    "Responsive after-sales service doubles hardware renewals.",
+    "即時到位的售後服務讓硬體續約率翻倍。"
+  ],
+  [
+    "agenda-setting",
+    "n.",
+    "議程制定；主導議題",
+    "Effective project leads master agenda-setting before calls.",
+    "優秀專案主管在會議前精熟議程主導規劃。"
+  ],
+  [
+    "amortization",
+    "n.",
+    "分期攤還／攤銷額",
+    "Check equipment amortization schedules in sheet three.",
+    "請於第三工作表確認設備攤銷時程表。"
+  ],
+  [
+    "annual leave",
+    "n.",
+    "年度特休假",
+    "Employees may carry five unused annual leave days forward.",
+    "員工可將最多五天未休年假遞延使用。"
+  ],
+  [
+    "arbitrator",
+    "n.",
+    "獨立仲裁人",
+    "Both firms trusted a retired judge as contract arbitrator.",
+    "雙方企業信任退休法官擔任合約仲裁人。"
+  ],
+  [
+    "asset allocation",
+    "n.",
+    "資產配置",
+    "Diversified asset allocation lowers quarterly portfolio swings.",
+    "分散資產配置能降低季度投資組合波動。"
+  ],
+  [
+    "attachment",
+    "n.",
+    "電子郵件附件；附件檔",
+    "See the PDF floor map inside my second email attachment.",
+    "詳情請見我第二封信所附 PDF 樓層平面圖。"
+  ],
+  [
+    "attorney-in-fact",
+    "n.",
+    "授權委託代理人",
+    "An overseas attorney-in-fact signed port customs deeds.",
+    "駐外委託代理人代簽了港口海關契據。"
+  ],
+  [
+    "auditor",
+    "n.",
+    "稽核師；審計員",
+    "External auditors arrive Tuesday to inspect stock receipts.",
+    "外部稽核師將於週二前來查驗進貨憑證。"
+  ],
+  [
+    "backorder",
+    "n./v.",
+    "缺貨待補訂單",
+    "High holiday demand put espresso grinders on brief backorder.",
+    "節慶需求大增讓磨豆機暫時進入缺貨待補。"
+  ],
+  [
+    "bartering",
+    "n.",
+    "實物互換貿易",
+    "Direct bartering helped rural co-ops swap grain for lumber.",
+    "以物易物協助農業合作社換取所需木材。"
+  ],
+  [
+    "batch",
+    "n./v.",
+    "一批貨物；分批處理",
+    "Print serial tags for the October battery batch first.",
+    "先印十月電池批次的序號貼紙。"
+  ],
+  [
+    "bear market",
+    "n.",
+    "空頭熊市（價格下跌期）",
+    "Defensive cash reserves shield firms during a bear market.",
+    "充裕防禦現金能在空頭市場保護企業營運。"
+  ],
+  [
+    "benchmarking",
+    "n.",
+    "標竿基準比較法",
+    "Monthly benchmarking keeps logistics delays below 1 percent.",
+    "每月標竿對比確保物流延誤率低於百分之一。"
+  ],
+  [
+    "beneficiary bank",
+    "n.",
+    "受款人往來銀行",
+    "Enter the SWIFT code for the beneficiary bank carefully.",
+    "匯款時請仔細填入受款人往來銀行的 SWIFT 代碼。"
+  ],
+  [
+    "bid bond",
+    "n.",
+    "投標保證金履約書",
+    "Construction applicants enclose a 5 percent bid bond.",
+    "工程投標廠商須附上百分之五投標保證書。"
+  ],
+  [
+    "bill of lading",
+    "n.",
+    "海運提單；裝貨憑證",
+    "Present the original bill of lading before unloading crates.",
+    "卸櫃前須出示正本海運提單。"
+  ],
+  [
+    "blackout period",
+    "n.",
+    "交易禁止閉鎖期（員工不得買賣股票或特休受限期）",
+    "Retail teams avoid long vacations during December’s blackout period.",
+    "門市團隊於十二月旺季凍結期避開長假。"
+  ],
+  [
+    "board minutes",
+    "n.",
+    "董事會會議正式紀錄",
+    "Secretary teams file certified board minutes yearly.",
+    "秘書團隊每年歸檔經認證的董事會紀錄。"
+  ],
+  [
+    "book value",
+    "n.",
+    "帳面淨值",
+    "Machinery sells close to book value after four years.",
+    "機具四年後的市場殘值接近帳面價值。"
+  ],
+  [
+    "bottlenecking",
+    "n.",
+    "產線卡關瓶頸效應",
+    "Clear labeling stops pallet bottlenecking near loading dock B.",
+    "清楚標籤能消除 B 卸貨區的棧板壅塞瓶頸。"
+  ],
+  [
+    "bottom-up",
+    "adj.",
+    "由下而上的（管理與提案）",
+    "Bottom-up workshops collected 90 smart packing shortcuts.",
+    "由下而上的提案工作坊收集到九十個聰明包裝妙招。"
+  ],
+  [
+    "brand equity",
+    "n.",
+    "品牌資產價值",
+    "Honest safety recalls protect long-term brand equity.",
+    "誠實產品召回能守住長期品牌資產價值。"
+  ],
+  [
+    "brick-and-mortar",
+    "adj.",
+    "實體店面的（對比純電商）",
+    "Flagship brick-and-mortar showrooms lift online conversion.",
+    "實體旗艦體驗店反而帶動線上下單轉換率。"
+  ],
+  [
+    "briefcase",
+    "n.",
+    "公事包",
+    "Carry laminated contracts neatly inside your slim briefcase.",
+    "將護貝合約工整放進輕薄公事包。"
+  ],
+  [
+    "budget deficit",
+    "n.",
+    "預算赤字",
+    "Shared municipal tools trimmed the transit budget deficit.",
+    "跨局處共享工具縮小了交通預算赤字。"
+  ],
+  [
+    "bulk discount",
+    "n.",
+    "大量批發折扣",
+    "Ordering 500 mugs unlocks an automatic 20% bulk discount.",
+    "訂購五百只馬克杯直接解鎖八折批發優惠。"
+  ],
+  [
+    "burn rate",
+    "n.",
+    "（新創）資金消耗速度",
+    "Cloud credits kept the startup’s monthly burn rate low.",
+    "雲端補助額度讓新創每月燒錢速度維持在低檔。"
+  ],
+  [
+    "business acumen",
+    "n.",
+    "商業敏銳度與判斷力",
+    "Internships build strong negotiation and business acumen.",
+    "實習培養扎實談判與商業判斷力。"
+  ],
+  [
+    "buyback",
+    "n.",
+    "股票回購；商品買回承諾",
+    "Guaranteed bike buyback programs attract short-stay expats.",
+    "保證期滿回購單車方案很受短期外派者歡迎。"
+  ],
+  [
+    "call center",
+    "n.",
+    "客服電話中心",
+    "Bilingual call center desks operate daily until midnight.",
+    "雙語客服中心每天服務至午夜十二點。"
+  ],
+  [
+    "cancellation fee",
+    "n.",
+    "退訂手續違約金",
+    "Bookings changed 7 days ahead pay zero cancellation fee.",
+    "七天前更改預訂免收任何退訂手續費。"
+  ],
+  [
+    "capital expenditure",
+    "n.",
+    "資本支出（買設備廠房）",
+    "Solar warehouse roofs lead next year’s capital expenditure.",
+    "倉庫太陽能屋頂領銜明年度資本支出計畫。"
+  ],
+  [
+    "career ladder",
+    "n.",
+    "職涯晉升階梯",
+    "Clear skill rubrics demystify the engineering career ladder.",
+    "明確能力評分標準讓工程師晉升路徑一目了然。"
+  ],
+  [
+    "cargo manifest",
+    "n.",
+    "貨物艙單明細",
+    "Verify serial weights match page one of the cargo manifest.",
+    "確認貨箱實際重量與艙單第一頁一致。"
+  ],
+  [
+    "case-by-case",
+    "adj./adv.",
+    "逐案審理的",
+    "Refunds past thirty days are judged on a case-by-case basis.",
+    "超過三十天的退費將依實際情況逐案審理。"
+  ],
+  [
+    "cashier check",
+    "n.",
+    "銀行本票",
+    "Commercial leases require an initial cashier check deposit.",
+    "商業租約通常須以銀行本票支付首筆押金。"
+  ],
+  [
+    "catering order",
+    "n.",
+    "外燴餐盒訂單",
+    "Confirm dietary allergies two days before the catering order.",
+    "確認外燴訂單前兩天需先統計飲食過敏原。"
+  ],
+  [
+    "certificate of origin",
+    "n.",
+    "原產地證明書",
+    "Exporters attach a stamped certificate of origin for reduced tariffs.",
+    "出口商檢附蓋章產地證明以享關稅減免。"
+  ],
+  [
+    "chain of command",
+    "n.",
+    "指揮層級鏈",
+    "Emergency alerts bypass slow chain-of-command sign-offs.",
+    "緊急災害通報可跳過繁複層層呈核直達決策者。"
+  ],
+  [
+    "chargeback",
+    "n.",
+    "信用卡爭議退單扣款",
+    "Signed courier delivery photos cut fraudulent chargebacks.",
+    "簽收快遞照片能大幅減少惡意信用卡爭議扣款。"
+  ],
+  [
+    "check-out time",
+    "n.",
+    "飯店退房時間",
+    "Silver card members enjoy complimentary 2 p.m. check-out time.",
+    "銀卡會員享有免費延遲至下午兩點退房禮遇。"
+  ],
+  [
+    "chief executive",
+    "n.",
+    "執行長；最高行政首長",
+    "The chief executive toured three assembly plants Monday.",
+    "執行長週一巡視了三座組裝工廠。"
+  ],
+  [
+    "claim form",
+    "n.",
+    "理賠／申請表單",
+    "Attach original pharmacy receipts to your claim form.",
+    "請將藥局收據正本附在理賠申請表上。"
+  ],
+  [
+    "clause review",
+    "n.",
+    "合約條文審閱",
+    "Legal flagged liability language during final clause review.",
+    "法務在最終條文審閱時標出了責任歸屬文字。"
+  ],
+  [
+    "clearance sale",
+    "n.",
+    "清倉大特賣",
+    "Out-of-season coats move briskly at the March clearance sale.",
+    "換季大衣在三月清倉特賣上迅速售罄。"
+  ],
+  [
+    "client retention",
+    "n.",
+    "客戶留存率",
+    "Quarterly check-ins lifted B2B client retention to 94%.",
+    "每季定期回訪讓企業客戶留存率升至九成四。"
+  ],
+  [
+    "closing date",
+    "n.",
+    "結案／截標日期",
+    "Note Friday’s closing date for early-bird booth booking.",
+    "請留意週五展位早鳥預訂截止日。"
+  ],
+  [
+    "co-founder",
+    "n.",
+    "共同創辦人",
+    "Two engineering co-founders pitched prototypes in Tokyo.",
+    "兩位工程師出身的共同創辦人在東京簡報原型。"
+  ],
+  [
+    "collective bargaining",
+    "n.",
+    "勞資集體談判",
+    "Fair collective bargaining secured extra parental leave.",
+    "理性勞資集體協商爭取到了額外育嬰假。"
+  ],
+  [
+    "commission rate",
+    "n.",
+    "佣金抽成比率",
+    "Travel agents earn a higher commission rate on group packages.",
+    "旅行社業務在團體套裝行程享有較高抽成率。"
+  ],
+  [
+    "company policy",
+    "n.",
+    "公司規章制度",
+    "Review travel meal caps inside updated company policy.",
+    "查看最新公司規章裡的出差餐費上限。"
+  ],
+  [
+    "competitiveness",
+    "n.",
+    "市場競爭力",
+    "Zero-defect packaging bolsters overseas export competitiveness.",
+    "零瑕疵包裝強化海外出口競爭力。"
+  ],
+  [
+    "complimentary",
+    "adj.",
+    "免費招待贈送的",
+    "Conference guests enjoy complimentary high-speed Wi-Fi.",
+    "研討會來賓享有免費高速無線網路。"
+  ],
+  [
+    "confidentiality",
+    "n.",
+    "保密原則",
+    "All testers sign strict product confidentiality pledges.",
+    "所有測試員皆簽署嚴格產品保密協議。"
+  ],
+  [
+    "consignment",
+    "n.",
+    "寄售委託商品；託運貨物",
+    "Local boutiques sell handmade leather wallets on consignment.",
+    "在地選物店以寄售方式販售手工皮夾。"
+  ],
+  [
+    "construction site",
+    "n.",
+    "建築工地現場",
+    "Hard hats and reflective vests protect staff on the construction site.",
+    "安全帽與反光背心保護工地現場人員。"
+  ],
+  [
+    "consumer goods",
+    "n.",
+    "消費性日用品",
+    "Eco-friendly consumer goods gained 18% shelf share.",
+    "環保消費日用品貨架市佔率提升了百分之十八。"
+  ],
+  [
+    "contingency plan",
+    "n.",
+    "緊急應變備案",
+    "Have a generator contingency plan ready before typhoon season.",
+    "颱風季前先備妥備用發電機應變方案。"
+  ],
+  [
+    "contract renewal",
+    "n.",
+    "合約續約",
+    "Proactive onboarding ensures seamless annual contract renewal.",
+    "主動貼心導入服務能促成每年無痛續約。"
+  ],
+  [
+    "convene a meeting",
+    "phr.",
+    "召開會議",
+    "Operations will convene a meeting to inspect shipping routes.",
+    "營運部將召開會議檢視海運路線。"
+  ],
+  [
+    "cost-cutting",
+    "n./adj.",
+    "成本削減的",
+    "Smart LED refits deliver painless energy cost-cutting.",
+    "換裝智慧 LED 燈具帶來不傷品質的省電降本。"
+  ],
+  [
+    "counter-signature",
+    "n.",
+    "雙方會簽／複簽確認",
+    "Wire transfers unlock automatically after partner counter-signature.",
+    "合作方會簽確認後系統便自動核撥匯款。"
+  ],
+  [
+    "credit limit",
+    "n.",
+    "信用額度上限",
+    "Contact corporate finance to raise travel card credit limits.",
+    "聯繫財務部即可臨時調高差旅卡刷卡額度。"
+  ],
+  [
+    "cross-functional",
+    "adj.",
+    "跨部門協作的",
+    "Cross-functional squads shipped the mobile app twice as fast.",
+    "跨部門小組讓手機 App 開發速度翻倍。"
+  ],
+  [
+    "customer retention",
+    "n.",
+    "顧客留存維繫",
+    "Helpful support chats turn complaints into customer retention.",
+    "耐心客服對話能把客訴轉化為長期回頭客。"
+  ],
+  [
+    "customs broker",
+    "n.",
+    "報關行／報關專員",
+    "Hire a licensed customs broker for chilly perishable air freight.",
+    "生鮮冷鏈空運建議委任有執照的專業報關行。"
+  ],
+  [
+    "cutoff time",
+    "n.",
+    "當日收件截止時間",
+    "Parcels scanned prior to the 4 p.m. cutoff time fly tonight.",
+    "下午四點截單前掃描的包裹今晚就能搭機出發。"
+  ],
+  [
+    "damage report",
+    "n.",
+    "貨損異常報告",
+    "Log container dents inside a timestamped damage report.",
+    "將貨櫃凹痕記錄進附時間戳記的貨損報告。"
+  ],
+  [
+    "data entry",
+    "n.",
+    "資料登打作業",
+    "Barcode handhelds eliminate slow manual data entry.",
+    "手持條碼機徹底省去緩慢人工登打。"
+  ],
+  [
+    "day shift",
+    "n.",
+    "白班／早班輪值",
+    "Assembly supervisors rotate monthly between night and day shift.",
+    "產線領班每月在早班與夜班間輪調。"
+  ],
+  [
+    "debt-free",
+    "adj.",
+    "零負債的",
+    "Prudent cash savings kept the boutique studio completely debt-free.",
+    "謹慎儲蓄讓這間精品工作室保持零負債經營。"
+  ],
+  [
+    "decision-maker",
+    "n.",
+    "決策關鍵拍板者",
+    "Prepare a crisp one-page brief for busy decision-makers.",
+    "替忙碌的拍板決策者準備一頁精簡重點摘要。"
+  ],
+  [
+    "defect rate",
+    "n.",
+    "產品不良率",
+    "Optical cameras halved solder defect rates within one quarter.",
+    "光學相機檢測在一季內讓焊接不良率減半。"
+  ],
+  [
+    "delivery window",
+    "n.",
+    "預計配送時段窗口",
+    "Customers pick a convenient two-hour delivery window online.",
+    "顧客可線上指定方便的兩小時收貨時段。"
+  ],
+  [
+    "department head",
+    "n.",
+    "部門主管",
+    "Department heads meet Tuesday mornings for staffing plans.",
+    "各部門主管每週二早會協調人力安排。"
+  ],
+  [
+    "direct deposit",
+    "n.",
+    "薪資銀行直接匯入",
+    "Set up direct deposit during onboarding for Friday payroll.",
+    "到職時設定直接匯入帳戶方便週五自動領薪。"
+  ],
+  [
+    "disbursement",
+    "n.",
+    "款項撥付支出",
+    "Audits verify every travel disbursement carries a receipt.",
+    "稽核確認每筆差旅撥款皆附有正式收據。"
+  ],
+  [
+    "disclaimer",
+    "n.",
+    "免責聲明",
+    "Print battery handling cautions clearly under the safety disclaimer.",
+    "把電池安全注意事項清楚印在免責聲明底下。"
+  ],
+  [
+    "discontinue",
+    "v.",
+    "停產；停止供應",
+    "Legacy paper vouchers will discontinue on September 30.",
+    "舊版紙本禮券將於九月三十日停止流通。"
+  ],
+  [
+    "distribution network",
+    "n.",
+    "配銷物流網",
+    "Electric vans strengthen our urban distribution network.",
+    "電動貨車強化我們的都會配銷物流網。"
+  ],
+  [
+    "due diligence",
+    "n.",
+    "盡職調查（併購審慎評估）",
+    "Accountants ran six weeks of thorough due diligence.",
+    "會計師進行了為期六週的詳盡盡職調查。"
+  ],
+  [
+    "duplicate invoice",
+    "n.",
+    "重複請款發票",
+    "Software flags duplicate invoices automatically before payout.",
+    "系統在付款前會自動攔截重複發票。"
+  ],
+  [
+    "early retirement",
+    "n.",
+    "提早退休方案",
+    "Senior machinists opted cleanly for phased early retirement.",
+    "資深技師順暢選擇階段性提早退休。"
+  ],
+  [
+    "eco-certification",
+    "n.",
+    "環保標章認證",
+    "Recycled paper mailers earned EU eco-certification.",
+    "再生紙破壞袋獲得歐盟環保標章認證。"
+  ],
+  [
+    "efficiency gain",
+    "n.",
+    "效率提升成效",
+    "One-click templates produced immediate efficiency gains.",
+    "一鍵套用範本立刻帶來顯著效率提升。"
+  ],
+  [
+    "electrical outage",
+    "n.",
+    "停電故障事故",
+    "Backup batteries protect cold storage during an electrical outage.",
+    "備用電池在停電期間保護冷藏庫不斷電。"
+  ],
+  [
+    "emergency exit",
+    "n.",
+    "緊急逃生出口",
+    "Keep packing pallets clear of every marked emergency exit.",
+    "所有標示的緊急逃生門前禁止堆放貨物棧板。"
+  ],
+  [
+    "employee morale",
+    "n.",
+    "員工工作士氣",
+    "Transparent Friday townhalls boost overall employee morale.",
+    "公開透明的週五全體茶會提升了團隊士氣。"
+  ],
+  [
+    "end user",
+    "n.",
+    "終端實際使用者",
+    "Prototype testing always starts by interviewing real end users.",
+    "原型測試永遠從訪談真正終端使用者開始。"
+  ],
+  [
+    "entry-level",
+    "adj.",
+    "入門初階的（職缺）",
+    "Mentorship turns entry-level hires into confident leads.",
+    "導師制度將初階新人培育成獨當一面的幹部。"
+  ],
+  [
+    "equipment lease",
+    "n.",
+    "設備租賃方案",
+    "Cafes choose an equipment lease with free quarterly maintenance.",
+    "咖啡店選擇含免費季保養的設備租賃合約。"
+  ],
+  [
+    "ergonomic",
+    "adj.",
+    "符合人體工學的",
+    "Ergonomic keyboards save wrists during heavy coding days.",
+    "人體工學鍵盤在密集寫程式時保護手腕。"
+  ],
+  [
+    "escrow account",
+    "n.",
+    "銀行履約保證專戶",
+    "Real estate deposits remain protected inside a state escrow account.",
+    "買房訂金受銀行履約保證專戶妥善保障。"
+  ],
+  [
+    "estate agent",
+    "n.",
+    "不動產經紀人（房仲）",
+    "A licensed estate agent walked us through three sunny lofts.",
+    "合格房仲帶我們參觀了三間採光極佳的閣樓宅。"
+  ],
+  [
+    "executive summary",
+    "n.",
+    "高層摘要報告",
+    "Open long annual reports with a crisp one-page executive summary.",
+    "厚重年報開頭應附上一頁俐落的高階主管摘要。"
+  ],
+  [
+    "expense cap",
+    "n.",
+    "費用報帳上限",
+    "Check nightly hotel expense caps by city tier.",
+    "依不同城市等級查看每晚出差住宿上限。"
+  ],
+  [
+    "export license",
+    "n.",
+    "出口許可證",
+    "Specialized lab sensors require an approved export license.",
+    "精密實驗室感測器出口前須申請出口許可證。"
+  ],
+  [
+    "extension cord",
+    "n.",
+    "電源延長線",
+    "Use heavy-duty surge-protected extension cords safely.",
+    "使用附防突波保護的工業級安全延長線。"
   ]
 ]

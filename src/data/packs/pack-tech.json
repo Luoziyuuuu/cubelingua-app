@@ -14,13 +14,6 @@
     "為學習者打造快速的網頁應用程式。"
   ],
   [
-    "archive",
-    "n./v.",
-    "封存；檔案庫",
-    "Archive old projects to keep folders tidy.",
-    "把舊專案封存起來保持資料夾整齊。"
-  ],
-  [
     "artificial intelligence",
     "n.",
     "人工智慧",
@@ -28,25 +21,11 @@
     "人工智慧能加速腳本撰寫。"
   ],
   [
-    "audio",
-    "n.",
-    "音訊",
-    "Preload crisp audio files for smooth playback.",
-    "預載清晰音檔讓播放更順暢。"
-  ],
-  [
     "authenticate",
     "v.",
     "驗證身分",
     "Authenticate your GitHub account once.",
     "驗證一次你的 GitHub 帳號。"
-  ],
-  [
-    "automate",
-    "v.",
-    "自動化",
-    "Automate video rendering with a Node script.",
-    "用 Node 腳本把影片渲染自動化。"
   ],
   [
     "avatar",
@@ -147,13 +126,6 @@
     "點擊商店裡的任何物品就能聽發音。"
   ],
   [
-    "cloud",
-    "n.",
-    "雲端",
-    "Sync your code safely in the cloud.",
-    "把程式碼安全同步到雲端。"
-  ],
-  [
     "cluster",
     "n.",
     "叢集",
@@ -182,25 +154,11 @@
     "請觀眾在留言區點菜下一個主題。"
   ],
   [
-    "compile",
-    "v.",
-    "編譯",
-    "TypeScript checks errors when you compile.",
-    "編譯時 TypeScript 會幫你檢查錯誤。"
-  ],
-  [
     "component",
     "n.",
     "元件",
     "Reuse the cube component across screens.",
     "在不同畫面重複使用小方塊元件。"
-  ],
-  [
-    "compress",
-    "v.",
-    "壓縮",
-    "Compress audio files to keep downloads tiny.",
-    "壓縮音檔讓下載容量保持極小。"
   ],
   [
     "compute",
@@ -217,13 +175,6 @@
     "把主機規則放進單一設定檔。"
   ],
   [
-    "connect",
-    "v.",
-    "連接",
-    "Connect your repository to Cloudflare Pages.",
-    "把你的倉庫連接到 Cloudflare Pages。"
-  ],
-  [
     "console",
     "n.",
     "控制台；主控台",
@@ -236,13 +187,6 @@
     "內容",
     "Focus on helpful educational content first.",
     "先專注於製作對人有幫助的教學內容。"
-  ],
-  [
-    "cookie",
-    "n.",
-    "Cookie 資料",
-    "Explain clearly if the site uses cookies.",
-    "若網站使用 Cookie 要清楚說明。"
   ],
   [
     "copy",
@@ -299,13 +243,6 @@
     "除錯",
     "Test on a real phone to debug touch issues.",
     "用真實手機測試來排除觸控問題。"
-  ],
-  [
-    "default",
-    "n./adj.",
-    "預設值",
-    "Quiz mode opens cleanly by default.",
-    "預設會直接呈現乾淨的畫面。"
   ],
   [
     "deploy",
@@ -441,13 +378,6 @@
     "優雅處理找不到音檔的錯誤。"
   ],
   [
-    "export",
-    "v.",
-    "匯出",
-    "Export your study data anytime you want.",
-    "隨時匯出你的學習紀錄。"
-  ],
-  [
     "feature",
     "n.",
     "功能",
@@ -501,7 +431,9 @@
     "n.",
     "格式",
     "Render 9:16 vertical format for Shorts.",
-    "輸出 9:16 直式格式給 Shorts。"
+    "輸出 9:16 直式格式給 Shorts。",
+    "form",
+    "form:形狀/結構|at:名詞尾"
   ],
   [
     "framework",
@@ -651,27 +583,6 @@
     "邊緣網路將載入延遲降到最低。"
   ],
   [
-    "launch",
-    "v.",
-    "啟動；發布",
-    "Launch your channel with ten solid videos.",
-    "準備好十支紮實影片再開張頻道。"
-  ],
-  [
-    "layout",
-    "n.",
-    "排版",
-    "Test mobile layout before every push.",
-    "每次推送前都檢查一下手機排版。"
-  ],
-  [
-    "library",
-    "n.",
-    "程式庫；資料庫",
-    "Explore the built-in vocabulary library.",
-    "探索內建的單字資料庫。"
-  ],
-  [
     "link",
     "n.",
     "連結",
@@ -686,18 +597,13 @@
     "懶載入能讓網頁開啟速度更快。"
   ],
   [
-    "local",
-    "adj.",
-    "本機的",
-    "Store progress in local browser storage.",
-    "把進度存在瀏覽器的本機空間。"
-  ],
-  [
     "logic",
     "n.",
     "邏輯",
     "Keep quiz logic clean and predictable.",
-    "讓測驗邏輯保持乾淨好預測。"
+    "讓測驗邏輯保持乾淨好預測。",
+    "log / loqu",
+    "log:理則/話語|ic:名詞尾"
   ],
   [
     "loop",
@@ -719,20 +625,6 @@
     "媒體",
     "Offload heavy media files to object storage.",
     "把大型媒體檔外移到物件儲存。"
-  ],
-  [
-    "memory",
-    "n.",
-    "記憶體",
-    "Only load packs currently viewed into memory.",
-    "只把正在瀏覽的主題包載入記憶體。"
-  ],
-  [
-    "menu",
-    "n.",
-    "選單",
-    "Use dropdown menus when lists grow long.",
-    "清單變長時改用下拉選單。"
   ],
   [
     "metadata",
@@ -812,25 +704,11 @@
     "Remotion 與 FSRS 都是很棒的開源工具。"
   ],
   [
-    "optimize",
-    "v.",
-    "最佳化",
-    "Optimize bundle size with code splitting.",
-    "用程式碼分割來最佳化檔案大小。"
-  ],
-  [
     "output",
     "n.",
     "輸出",
     "Check the dist folder for final build output.",
     "到 dist 資料夾確認最終打包輸出。"
-  ],
-  [
-    "package",
-    "n.",
-    "套件",
-    "Install packages safely via npm.",
-    "透過 npm 安全安裝開發套件。"
   ],
   [
     "parameter",
@@ -866,13 +744,6 @@
     "像素",
     "Vector artwork looks crisp at any pixel size.",
     "向量插畫在任何像素尺寸都清晰。"
-  ],
-  [
-    "platform",
-    "n.",
-    "平台",
-    "Publish shorts across multiple platforms.",
-    "把短片發布到多個影音平台。"
   ],
   [
     "playback",
@@ -935,7 +806,9 @@
     "n.",
     "進度",
     "Track daily study progress visually.",
-    "視覺化追蹤每天的學習進度。"
+    "視覺化追蹤每天的學習進度。",
+    "grad / gress",
+    "pro:向前|gress:走"
   ],
   [
     "prompt",
@@ -1029,13 +902,6 @@
     "響應式 CSS 會自動適配手機與電腦。"
   ],
   [
-    "script",
-    "n.",
-    "腳本",
-    "Run the generator script after adding words.",
-    "加完單字後執行一下生成腳本。"
-  ],
-  [
     "scroll",
     "v.",
     "捲動",
@@ -1062,13 +928,6 @@
     "伺服器",
     "Static sites need no always-on backend server.",
     "靜態網站不需維護常駐後端伺服器。"
-  ],
-  [
-    "session",
-    "n.",
-    "學習階段",
-    "Complete a five-question session in two minutes.",
-    "兩分鐘就能完成一局五題小測驗。"
   ],
   [
     "settings",
@@ -1155,20 +1014,6 @@
     "讓整個 App 維持一致的視覺風格。"
   ],
   [
-    "submit",
-    "v.",
-    "送出",
-    "Tap an option to submit your answer.",
-    "點擊選項送出你的答案。"
-  ],
-  [
-    "subscribe",
-    "v.",
-    "訂閱",
-    "Ask viewers to subscribe for daily roots.",
-    "邀請觀眾訂閱看每日詞根動畫。"
-  ],
-  [
     "summary",
     "n.",
     "總結",
@@ -1230,13 +1075,6 @@
     "模板",
     "One animation template renders dozens of words.",
     "一個動畫模板就能套用幾十個單字。"
-  ],
-  [
-    "terminal",
-    "n.",
-    "終端機",
-    "Run npm commands inside the terminal.",
-    "在終端機裡執行 npm 指令。"
   ],
   [
     "test",
@@ -1428,13 +1266,6 @@
     "投資可再生的太陽能與風能。"
   ],
   [
-    "recycle",
-    "v.",
-    "回收",
-    "Sort bottles and paper to recycle properly.",
-    "做好瓶罐與紙類分類回收。"
-  ],
-  [
     "education",
     "n.",
     "教育",
@@ -1484,13 +1315,6 @@
     "乾淨的 HTML 標籤能強化瀏覽器的無障礙架構。"
   ],
   [
-    "adapter",
-    "n.",
-    "轉接頭；適配器",
-    "Pack a universal USB-C power adapter for trips.",
-    "旅行時帶一顆萬用 USB-C 電源轉接頭。"
-  ],
-  [
     "adblocker",
     "n.",
     "廣告攔截器",
@@ -1517,13 +1341,6 @@
     "動畫緩動曲線",
     "A smooth cubic animation curve makes buttons feel alive.",
     "滑順的三次貝茲曲線讓按鈕動起來更自然。"
-  ],
-  [
-    "antivirus",
-    "n.",
-    "防毒軟體",
-    "Real-time antivirus scanning catches infected email attachments.",
-    "即時防毒掃描能攔截有毒郵件附件。"
   ],
   [
     "aspect ratio",
@@ -1587,13 +1404,6 @@
     "藍牙無線連線",
     "Pair Bluetooth headphones quickly before listening.",
     "開始聽力練習前先配對藍牙耳機。"
-  ],
-  [
-    "boot",
-    "v./n.",
-    "開機啟動；系統引導",
-    "Solid-state drives let laptops boot in under five seconds.",
-    "固態硬碟讓筆電不到五秒就完成開機。"
   ],
   [
     "breakpoint",
@@ -1960,13 +1770,6 @@
     "每次挑戰用清晰選項卡挑出一種題型。"
   ],
   [
-    "resolution",
-    "n.",
-    "螢幕解析度",
-    "Vector illustrations look flawless at 4K monitor resolution.",
-    "向量插畫在 4K 螢幕解析度下依然無瑕。"
-  ],
-  [
     "responsive grid",
     "n.",
     "響應式彈性網格",
@@ -2070,5 +1873,61 @@
     "瀏覽器即時音效合成",
     "Zero-file web audio generates joyful marimba melodies softly.",
     "零檔案 Web Audio 能柔和合成木琴旋律。"
+  ],
+  [
+    "podium",
+    "n.",
+    "演講台",
+    "Keynote speakers stepped up to the podium at nine.",
+    "主題演講者於九點整走上演講台。"
+  ],
+  [
+    "bar chart",
+    "n.",
+    "長條圖表",
+    "Notice the quarterly revenue surge on this bar chart.",
+    "請看這張長條圖上明顯的季度營收躍升。"
+  ],
+  [
+    "server rack",
+    "n.",
+    "伺服器機櫃",
+    "Hardware teams demonstrated a liquid-cooled server rack.",
+    "硬體團隊展示了全新的液冷伺服器機櫃。"
+  ],
+  [
+    "name badge",
+    "n.",
+    "參會識別證",
+    "Wear your printed name badge throughout the summit.",
+    "論壇期間請全程配戴參會名牌識別證。"
+  ],
+  [
+    "VR headset",
+    "n.",
+    "VR 頭戴裝置",
+    "Attendees lined up to test the spatial VR headset.",
+    "與會者排隊體驗最新的空間運算 VR 頭盔。"
+  ],
+  [
+    "roundtable",
+    "n.",
+    "圓桌會議",
+    "Founders joined an afternoon AI safety roundtable.",
+    "創辦人們參加了下午的 AI 安全圓桌論壇。"
+  ],
+  [
+    "notebook",
+    "n.",
+    "筆記本",
+    "Jot down key takeaways in your conference notebook.",
+    "將演講重點隨手記在會議筆記本裡。"
+  ],
+  [
+    "refreshment station",
+    "n.",
+    "茶水點心吧",
+    "Network with guests over espresso at the refreshment station.",
+    "在茶水點心吧喝杯咖啡與來賓交流。"
   ]
 ]

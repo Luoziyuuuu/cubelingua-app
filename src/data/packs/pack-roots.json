@@ -2509,5 +2509,581 @@
     "再三核對每筆藥量以保持精準。",
     "ac+cur 用心照料",
     "ac:朝向|cur:照顧|ate:的"
+  ],
+  [
+    "vert",
+    "詞根",
+    "轉",
+    "Words built on vert all carry the core idea of turning.",
+    "由 vert 構成的單字，核心概念都離不開「轉」。",
+    "vert",
+    "vert:轉"
+  ],
+  [
+    "cede",
+    "詞根 / 動詞",
+    "走；讓步",
+    "The team refused to cede any ground to their rivals.",
+    "這支隊伍拒絕向對手讓出任何領地。",
+    "cede",
+    "cede:走 / 退讓"
+  ],
+  [
+    "substitute",
+    "名詞/動詞",
+    "替代品；代替",
+    "You can substitute honey for sugar in tea.",
+    "泡茶時可以用蜂蜜代替糖。",
+    "sub-",
+    "sub:在下 / 替|stitute:放置"
+  ],
+  [
+    "suburb",
+    "名詞",
+    "郊區",
+    "Many families enjoy living in a quiet suburb.",
+    "許多家庭喜歡住在安靜的郊區。",
+    "sub-",
+    "sub:在…外圍/下|urb:城市"
+  ],
+  [
+    "transit",
+    "名詞",
+    "運輸；轉乘",
+    "Public transit makes commuting much easier.",
+    "大眾運輸讓通勤方便許多。",
+    "trans-",
+    "trans:跨過|it:走"
+  ],
+  [
+    "suspect",
+    "動詞/名詞",
+    "懷疑；嫌疑人",
+    "Police suspect the door was left unlocked.",
+    "警方懷疑當時門沒有鎖上。",
+    "spect",
+    "su(sub):暗中 / 在下|spect:看"
+  ],
+  [
+    "aspect",
+    "名詞",
+    "面向；方面",
+    "Safety is the most important aspect of flying.",
+    "安全是搭飛機最重要的一個面向。",
+    "spect",
+    "a(ad):朝向|spect:看"
+  ],
+  [
+    "subtract",
+    "動詞",
+    "減去；扣除",
+    "Subtract the discount from the total price.",
+    "從總價中扣掉折扣金額。",
+    "tract",
+    "sub:從下|tract:拉走"
+  ],
+  [
+    "tractor",
+    "名詞",
+    "拖拉機",
+    "A tractor pulls heavy equipment across the farm.",
+    "拖拉機在農場裡拉動重型設備。",
+    "tract",
+    "tract:拉|or:機器/人"
+  ],
+  [
+    "press",
+    "動詞 / 名詞",
+    "按壓；媒體界",
+    "Press the green button to start the quiz.",
+    "按下綠色按鈕開始測驗。",
+    "press",
+    "press:壓"
+  ],
+  [
+    "obstruct",
+    "動詞",
+    "阻擋；妨礙",
+    "Do not let luggage obstruct the hallway.",
+    "不要讓行李擋住走廊通道。",
+    "struct",
+    "ob:迎面擋住|struct:堆疊/建造"
+  ],
+  [
+    "reconstruct",
+    "動詞",
+    "重建；修復",
+    "Engineers will reconstruct the historic bridge.",
+    "工程師們將重建這座歷史古橋。",
+    "struct",
+    "re:再次|con:一起|struct:建造"
+  ],
+  [
+    "advise",
+    "動詞",
+    "建議；忠告",
+    "Doctors advise sleeping eight hours a night.",
+    "醫生建議每晚睡足八小時。",
+    "vis / vid",
+    "ad:朝向|vise:看 / 考量"
+  ],
+  [
+    "audition",
+    "名詞 / 動詞",
+    "試鏡；試音",
+    "She nailed her voice-acting audition yesterday.",
+    "她昨天在配音試鏡中表現得非常出色。",
+    "aud",
+    "aud:聽審|ition:名詞字尾"
+  ],
+  [
+    "inscribe",
+    "動詞",
+    "雕刻；題字",
+    "They inscribe winners names on the gold trophy.",
+    "他們把得獎者的名字刻在金獎盃上。",
+    "scrib / script",
+    "in:在…上|scribe:寫"
+  ],
+  [
+    "differ",
+    "動詞",
+    "不同；有差異",
+    "Opinions may differ across team members.",
+    "團隊成員之間的意見可能會有所不同。",
+    "fer",
+    "dif(dis):分開|fer:拿 / 帶"
+  ],
+  [
+    "oppose",
+    "動詞",
+    "反對",
+    "Residents oppose building a noisy highway nearby.",
+    "居民反對在附近蓋吵雜的高速公路。",
+    "pos / pon",
+    "op(ob):對面|pose:放"
+  ],
+  [
+    "purpose",
+    "名詞",
+    "目的；用途",
+    "What is the main purpose of your visit?",
+    "您這次造訪的主要目的是什麼？",
+    "pos / pon",
+    "pur(pro):向前|pose:放置/設定"
+  ],
+  [
+    "biography",
+    "名詞",
+    "傳記",
+    "I finished reading a biography of a famous inventor.",
+    "我讀完了一位知名發明家的傳記。",
+    "bio",
+    "bio:生命/生平|graph:寫|y:名詞尾"
+  ],
+  [
+    "microbe",
+    "名詞",
+    "微生物",
+    "You need a microscope to see a tiny microbe.",
+    "你需要用顯微鏡才能看到微小的微生物。",
+    "bio",
+    "micro:微小|b(bio):生命"
+  ],
+  [
+    "symbiosis",
+    "名詞",
+    "共生關係",
+    "Clownfish and sea anemones live in symbiosis.",
+    "小丑魚與海葵之間是共生的關係。",
+    "bio",
+    "sym:共同|bio:生活|sis:狀態"
+  ],
+  [
+    "television",
+    "名詞",
+    "電視",
+    "Live sports on television bring fans together.",
+    "電視現場轉播把球迷凝聚在一起。",
+    "tele",
+    "tele:遠|vis:看|ion:名詞尾"
+  ],
+  [
+    "autograph",
+    "名詞/動詞",
+    "親筆簽名",
+    "Fans waited to get the singer autograph.",
+    "歌迷排隊等著拿歌手的親筆簽名。",
+    "tele",
+    "auto:自己|graph:寫"
+  ],
+  [
+    "paragraph",
+    "名詞",
+    "段落",
+    "Start each new idea with a clear paragraph.",
+    "每個新想法都用清楚的段落來寫。",
+    "tele",
+    "para:旁邊|graph:寫"
+  ],
+  [
+    "geography",
+    "名詞",
+    "地理學",
+    "Geography helps us read maps and mountain ranges.",
+    "地理學幫助我們看懂地圖與山脈分布。",
+    "tele",
+    "geo:地球/土地|graph:描繪|y:學科"
+  ],
+  [
+    "chronology",
+    "名詞",
+    "年表；時間順序",
+    "The museum shows events in clear chronology.",
+    "博物館依清楚的時間順序展示歷史事件。",
+    "chron",
+    "chron:時間|o:連接母音|logy:研究"
+  ],
+  [
+    "thermometer",
+    "名詞",
+    "溫度計",
+    "Check your temperature with a digital thermometer.",
+    "用電子體溫計測量一下體溫。",
+    "chron",
+    "thermo:熱/溫度|meter:測量器"
+  ],
+  [
+    "diameter",
+    "名詞",
+    "直徑",
+    "The pizza has a diameter of thirty centimeters.",
+    "這份披薩的直徑是三十公分。",
+    "chron",
+    "dia:穿過|meter:量"
+  ],
+  [
+    "receive",
+    "動詞",
+    "收到；接待",
+    "You will receive a confirmation email shortly.",
+    "你很快就會收到一封確認信。",
+    "cap / cept / ceive",
+    "re:回|ceive:拿"
+  ],
+  [
+    "participate",
+    "動詞",
+    "參與；參加",
+    "Students actively participate in speaking games.",
+    "學生們積極參與口說互動遊戲。",
+    "cap / cept / ceive",
+    "part:部分|cip(cap):拿取|ate:動詞尾"
+  ],
+  [
+    "effect",
+    "名詞",
+    "效果；影響",
+    "Visual learning has a powerful effect on memory.",
+    "視覺學習對記憶力有強大的效果。",
+    "fac / fect / fic",
+    "ef(ex):做出來|fect:做"
+  ],
+  [
+    "affect",
+    "動詞",
+    "影響",
+    "Enough sleep can positively affect your focus.",
+    "充足睡眠能正向影響你的專注力。",
+    "fac / fect / fic",
+    "af(ad):朝向|fect:做/作用於"
+  ],
+  [
+    "perfect",
+    "形容詞",
+    "完美的",
+    "Practice makes your pronunciation clear and perfect.",
+    "練習讓你的發音清晰又完美。",
+    "fac / fect / fic",
+    "per:徹底|fect:做好"
+  ],
+  [
+    "artificial",
+    "形容詞",
+    "人造的；人工的",
+    "Artificial intelligence powers smart translation.",
+    "人工智慧為智慧翻譯提供動力。",
+    "fac / fect / fic",
+    "arti:技術/手藝|fic:製造|ial:形容詞尾"
+  ],
+  [
+    "graduate",
+    "動詞/名詞",
+    "畢業；畢業生",
+    "She will graduate from college next June.",
+    "她明年六月就要大學畢業了。",
+    "grad / gress",
+    "grad:階級/步|uate:完成"
+  ],
+  [
+    "congress",
+    "名詞",
+    "國會；代表大會",
+    "Leaders gathered at the annual tech congress.",
+    "領袖們齊聚年度科技代表大會。",
+    "grad / gress",
+    "con:一起|gress:走來聚會"
+  ],
+  [
+    "aggressive",
+    "形容詞",
+    "積極進取的；具侵略性的",
+    "They launched an aggressive marketing plan.",
+    "他們推出了非常積極的行銷方案。",
+    "grad / gress",
+    "ag(ad):朝向|gress:逼近/走|ive:形容詞尾"
+  ],
+  [
+    "grade",
+    "名詞/動詞",
+    "成績；年級；分級",
+    "She earned a top grade on the English quiz.",
+    "她在英文測驗中拿到了最高分。",
+    "grad / gress",
+    "grade:步階/等級"
+  ],
+  [
+    "bilingual",
+    "形容詞",
+    "雙語的",
+    "The museum provides bilingual audio guides.",
+    "博物館提供雙語語音導覽。",
+    "uni(1) / bi(2) / tri(3) / multi(多)",
+    "bi:雙|lingu:語言|al:形容詞尾"
+  ],
+  [
+    "fluent",
+    "形容詞",
+    "流利的；流暢的",
+    "Daily listening makes your speaking more fluent.",
+    "每天聽說練習能讓口說更流暢。",
+    "flu / flux",
+    "flu:流|ent:形容詞尾"
+  ],
+  [
+    "influence",
+    "名詞/動詞",
+    "影響；影響力",
+    "Color and motion strongly influence memory.",
+    "色彩與動態強烈影響大腦記憶力。",
+    "flu / flux",
+    "in:進入|flu:流入|ence:名詞尾"
+  ],
+  [
+    "affluent",
+    "形容詞",
+    "富裕的；豐富的",
+    "Public transit connects both affluent and rural areas.",
+    "大眾運輸連結了富裕都會與鄉村地區。",
+    "flu / flux",
+    "af(ad):朝向|flu:資源湧流|ent:形容詞尾"
+  ],
+  [
+    "superfluous",
+    "形容詞",
+    "過剩的；多餘的",
+    "Remove superfluous words to write crisp IELTS essays.",
+    "刪掉多餘贅字讓雅思作文更俐落。",
+    "flu / flux",
+    "super:超出|flu:滿溢流出|ous:形容詞尾"
+  ],
+  [
+    "influx",
+    "名詞",
+    "湧入（人潮／資金）",
+    "Spring brings a large influx of tourists.",
+    "春天會迎來大量湧入的觀光客。",
+    "flu / flux",
+    "in:向內|flux:流"
+  ],
+  [
+    "analogous",
+    "形容詞",
+    "類似的；可類比的",
+    "Root memory is analogous to building Lego blocks.",
+    "詞根記憶就跟拼樂高積木很類似。",
+    "log / loqu",
+    "ana:依照|log:比例/理則|ous:形容詞尾"
+  ],
+  [
+    "fidelity",
+    "名詞",
+    "忠實度；高傳真",
+    "Studio headphones deliver high-fidelity audio.",
+    "專業耳罩耳機能呈現高傳真音質。",
+    "cred / fid",
+    "fid:信任/忠實|elity:名詞尾"
+  ],
+  [
+    "valid",
+    "adj.",
+    "有效的；站得住腳的",
+    "Your boarding pass must remain valid until arrival.",
+    "您的登機證必須在抵達前維持有效。",
+    "val / vail",
+    "val:強壯有效|id:形容詞尾"
+  ],
+  [
+    "prevail",
+    "v.",
+    "盛行；戰勝占上風",
+    "Long-term ecological wisdom must prevail over short-term profit.",
+    "長遠的生態智慧必須戰勝短視近利的眼前利潤。",
+    "val / vail",
+    "pre:在前面勝出|vail:強大"
+  ],
+  [
+    "establish",
+    "v.",
+    "建立；確立",
+    "Studies establish a clear link between sleep and memory.",
+    "研究確立了睡眠與記憶之間的明確關聯。",
+    "sta / stitut",
+    "e:向外穩固|sta:站立|blish:使成立"
+  ],
+  [
+    "institute",
+    "n. / v.",
+    "學院；研究所；制定制度",
+    "The research institute published new clean-water guidelines.",
+    "該研究所發表了最新的潔淨水資源準則。",
+    "sta / stitut",
+    "in:在內|stitut:設立站立|e:詞尾"
+  ],
+  [
+    "stability",
+    "n.",
+    "穩定性；穩固",
+    "Grid batteries improve power stability during windy nights.",
+    "電網儲能電池提升了大風夜晚的供電穩定性。",
+    "sta / stitut",
+    "sta:穩站|bility:性質名詞"
+  ],
+  [
+    "select",
+    "v. / adj.",
+    "精選；挑選",
+    "HR will select top portfolios before Friday interviews.",
+    "人資將於週五面試前挑選出最優秀的作品集。",
+    "leg / lect",
+    "se:分開挑出|lect:選擇"
+  ],
+  [
+    "elect",
+    "v.",
+    "選舉；推選",
+    "Shareholders elect new board directors every spring.",
+    "股東每年春天選舉新的董事會成員。",
+    "leg / lect",
+    "e:向外推舉|lect:選擇"
+  ],
+  [
+    "intellect",
+    "n.",
+    "智力；理解思考力",
+    "Debate clubs sharpen both writing clarity and intellect.",
+    "辯論社團能磨練寫作清晰度與思辨智力。",
+    "leg / lect",
+    "intel:在其中領悟|lect:挑選理解"
+  ],
+  [
+    "elucidate",
+    "v.",
+    "釐清；詳加說明",
+    "Case notes elucidate each tax deduction rule.",
+    "範例筆記釐清了每條減稅規定。",
+    "lum / luc",
+    "e:向外說清|lucid:光明清晰|ate:動詞尾"
+  ],
+  [
+    "illustrate",
+    "v.",
+    "舉例說明；配插畫",
+    "Cube graphics illustrate every prefix vividly.",
+    "方塊圖像生動舉例說明每個字首。",
+    "lum / luc",
+    "il:打光呈現|lustr:光亮|ate:動詞尾"
+  ],
+  [
+    "mutual",
+    "adj.",
+    "相互的；共同的",
+    "Partners signed deals built on mutual respect.",
+    "合作夥伴簽署基於互敬互重的協議。",
+    "morph / mut",
+    "mut:交換彼此|ual:形容詞尾"
+  ],
+  [
+    "mutate",
+    "v.",
+    "變異；轉變形態",
+    "Seasonal viruses can slowly mutate over winters.",
+    "季節性病毒可能會在幾個冬天後逐步變異。",
+    "morph / mut",
+    "mut:改變|ate:動詞尾"
+  ],
+  [
+    "immutable",
+    "adj.",
+    "不可變的；永恆不改的",
+    "Clear safety laws protect immutable human rights.",
+    "明確的法律保護不可改變的基本人權。",
+    "morph / mut",
+    "im:不|mut:改變|able:可…的"
+  ],
+  [
+    "sense",
+    "n. / v.",
+    "感官；意義；察覺",
+    "Context examples make every abstract root make sense.",
+    "情境例句讓每個抽象詞根都變得有道理。",
+    "sens / sent",
+    "sens:感受知覺|e:詞尾"
+  ],
+  [
+    "solve",
+    "v.",
+    "解決（難題）；解答",
+    "Smart habits solve forgetfulness step by step.",
+    "好習慣一步步解決背完就忘的困擾。",
+    "solv / solut",
+    "solv:解開鬆綁|e:詞尾"
+  ],
+  [
+    "solution",
+    "n.",
+    "解決方案；溶液",
+    "Green buses offer a practical solution for city smog.",
+    "電動公車為都市霧霾提供務實解法。",
+    "solv / solut",
+    "solut:解開|ion:名詞尾"
+  ],
+  [
+    "absolute",
+    "adj.",
+    "絕對的；完全無條件的",
+    "Absolute silence is unnecessary with gentle study music.",
+    "有輕柔學習背景音樂時並不需要絕對靜音。",
+    "solv / solut",
+    "ab:脫離一切限制|solut:完全釋放|e:詞尾"
+  ],
+  [
+    "occur",
+    "v.",
+    "發生；突然浮現念頭",
+    "Rainstorms rarely occur without shifting barometers.",
+    "暴風雨很少在氣壓沒變化下突然發生。",
+    "cur / cour",
+    "oc:迎面遇到|cur:跑來發生"
   ]
 ]

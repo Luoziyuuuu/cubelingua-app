@@ -80,6 +80,8 @@ interface RootQuizProps {
   onOpenShop: () => void;
   launchRequest?: { targetId: string; nonce: number } | null;
   sfxEnabled?: boolean;
+  listeningEnabled?: boolean;
+  onRecordCalendar?: (isReview: boolean) => void;
 }
 
 function shuffle<T>(arr: T[]): T[] {
@@ -109,10 +111,15 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
   onOpenShop,
   launchRequest,
   sfxEnabled = true,
+  listeningEnabled = true,
+  onRecordCalendar,
 }) => {
   const [playMode, setPlayMode] = useState<PlayMode>('stage-map');
   const [activeStageId, setActiveStageId] = useState<string>('all');
   const [prepStageId, setPrepStageId] = useState<string>('all');
+  const [isPreviewRound, setIsPreviewRound] = useState<boolean>(false);
+  const [postAnswerTab, setPostAnswerTab] = useState<'example' | 'roots' | 'fsrs'>('example');
+  const [ratedThisQuestion, setRatedThisQuestion] = useState<boolean>(false);
   const [earnedWordStarLastQ, setEarnedWordStarLastQ] = useState<boolean>(false);
   const [stageSearch, setStageSearch] = useState<string>('');
   const [activePoolOverride, setActivePoolOverride] = useState<QuizItem[] | null>(null);
@@ -193,14 +200,20 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     const options = shuffle([target, ...distractors]);
 
     const canAssemble = target.card.parts.length >= 2;
-    const availableTypes: QuizQuestionType[] = canAssemble
+    const rawTypes: QuizQuestionType[] = canAssemble
       ? ['meaning', 'fill-blank', 'listening', 'assemble']
       : ['meaning', 'fill-blank', 'listening'];
+    const availableTypes = listeningEnabled
+      ? rawTypes
+      : rawTypes.filter((t) => t !== 'listening');
 
     let type: QuizQuestionType =
       typeMode === 'mixed'
         ? availableTypes[Math.floor(Math.random() * availableTypes.length)]
         : typeMode;
+    if (!listeningEnabled && type === 'listening') {
+      type = 'meaning';
+    }
     if (type === 'assemble' && !canAssemble) {
       type = 'meaning';
     }
@@ -253,8 +266,25 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     return () => window.clearInterval(id);
   });
 
-  const startStage = async (stageId: string, isRush = false) => {
+  const isStageUnlockedByStars = (stageId: string): boolean => {
+    if (
+      stageId === 'all' ||
+      stageId === 'rush-60s' ||
+      stageId === 'due-review' ||
+      stageId.startsWith('pack:')
+    ) {
+      return true;
+    }
+    const idx = rootAffixLessons.findIndex((l) => l.id === stageId);
+    if (idx < 0) return true;
+    const totalStars = getTotalStars(gameProgress);
+    const ch = ROOT_CHAPTERS.find((c) => idx >= c.startIdx && idx <= c.endIdx);
+    return ch ? totalStars >= ch.minStars : true;
+  };
+
+  const startStage = async (stageId: string, isRush = false, previewOnly = false) => {
     if (sfxEnabled) playClickTick();
+    const actuallyPreview = previewOnly || !isStageUnlockedByStars(stageId);
 
     let pool: QuizItem[];
     if (stageId.startsWith('pack:')) {
@@ -291,6 +321,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     const firstQ = buildQuestion(pool, quizTypeFilter);
 
     setActiveStageId(stageId);
+    setIsPreviewRound(actuallyPreview);
     setRushMode(isRush);
     setTimeLeft(60);
     setRoundTotal(total);
@@ -304,10 +335,12 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     setSelectedOptionId(null);
     setSelectedOutcome(null);
     setPickedTiles([]);
+    setPostAnswerTab('example');
+    setRatedThisQuestion(false);
     setQuestion(firstQ);
     setPlayMode('playing');
 
-    if (firstQ.type === 'listening') {
+    if (firstQ.type === 'listening' && listeningEnabled) {
       speakEnglish(firstQ.target.card.word, getRootWordAudioUrl(firstQ.target.card.id));
     }
   };
@@ -319,6 +352,11 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
   }, [launchRequest?.nonce]);
 
   const finishStage = (finalCorrect: number, totalAnswered: number, coinsSoFar: number) => {
+    if (isPreviewRound) {
+      setEarnedStars(0);
+      setPlayMode('stage-result');
+      return;
+    }
     const accuracy = totalAnswered > 0 ? Math.round((finalCorrect / totalAnswered) * 100) : 0;
     const bonus = accuracy >= 80 ? 6 : accuracy >= 50 ? 3 : 1;
     const { nextState, stars } = recordStageClear(
@@ -338,12 +376,14 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     if (selectedOutcome !== null) return;
     setSelectedOptionId(chosenId);
     setSelectedOutcome(isRight ? 'correct' : 'wrong');
+    setPostAnswerTab('example');
+    setRatedThisQuestion(false);
 
     const nextCombo = isRight ? combo + 1 : 0;
-    const coinReward = isRight ? (nextCombo >= 3 ? 3 : 2) : 0;
-    const wordUnits = isRight ? 1 : 0;
+    const coinReward = isPreviewRound ? 0 : isRight ? (nextCombo >= 3 ? 3 : 2) : 0;
+    const wordUnits = isPreviewRound ? 0 : isRight ? 1 : 0;
     const prevCarry = gameProgress.wordStarCarry ?? 0;
-    const gainedStarNow = isRight && prevCarry + wordUnits >= WORDS_PER_STAR;
+    const gainedStarNow = !isPreviewRound && isRight && prevCarry + wordUnits >= WORDS_PER_STAR;
     const nextCoinsTotal = roundCoins + coinReward;
     const nextCorrectTotal = roundCorrect + (isRight ? 1 : 0);
 
@@ -353,8 +393,12 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     setRoundCoins(nextCoinsTotal);
     setEarnedWordStarLastQ(gainedStarNow);
 
-    const updatedProgress = recordAnsweredQuestion(gameProgress, coinReward, wordUnits);
-    onUpdateGameProgress(updatedProgress);
+    if (!isPreviewRound) {
+      const updatedProgress = recordAnsweredQuestion(gameProgress, coinReward, wordUnits);
+      onUpdateGameProgress(updatedProgress);
+      const fsrsKeyForLog = `root-${question.target.card.id}`;
+      onRecordCalendar?.(Boolean(reviewMap[fsrsKeyForLog]));
+    }
 
     if (sfxEnabled) {
       if (isRight) playCorrectDing(nextCombo);
@@ -365,10 +409,12 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
       setHearts((prev) => Math.max(0, prev - 1));
     }
 
-    speakEnglish(
-      question.target.card.word,
-      getRootWordAudioUrl(question.target.card.id)
-    );
+    if (listeningEnabled) {
+      speakEnglish(
+        question.target.card.word,
+        getRootWordAudioUrl(question.target.card.id)
+      );
+    }
   };
 
   const handleChoiceAnswer = (optionId: string) => {
@@ -391,6 +437,11 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
   };
 
   const handleNextStep = () => {
+    // Ensure FSRS never drops an answered word completely unscheduled
+    if (answered && !ratedThisQuestion && !isPreviewRound) {
+      onRate(fsrsKey, isCorrect ? Rating.Good : Rating.Hard);
+    }
+
     const answeredCount = roundIndex + 1;
     if (!rushMode && (hearts <= 0 || answeredCount >= roundTotal)) {
       finishStage(roundCorrect, answeredCount, roundCoins);
@@ -403,9 +454,11 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
     setSelectedOutcome(null);
     setSelectedOptionId(null);
     setPickedTiles([]);
+    setPostAnswerTab('example');
+    setRatedThisQuestion(false);
     setQuestion(nextQ);
 
-    if (nextQ.type === 'listening') {
+    if (nextQ.type === 'listening' && listeningEnabled) {
       speakEnglish(nextQ.target.card.word, getRootWordAudioUrl(nextQ.target.card.id));
     }
   };
@@ -681,8 +734,10 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                               setPlayMode('stage-prep');
                             }}
                           >
-                            {chapterUnlocked ? (
+                            {totalStars >= chapter.minStars ? (
                               '挑戰此關 →'
+                            ) : freeBrowseChapters ? (
+                              '👀 預覽字卡'
                             ) : (
                               <>
                                 <Lock size={13} /> 需 {chapter.minStars} ⭐
@@ -706,15 +761,16 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
         const prepLesson = prepLessonIdx >= 0 ? rootAffixLessons[prepLessonIdx] : null;
         const prepItems = getPoolForStage(prepStageId);
         const questionCount = Math.min(8, Math.max(STAGE_SIZE, prepItems.length));
+        const unlocked = isStageUnlockedByStars(prepStageId);
 
         return (
           <div className="panel" style={{ maxWidth: 760, margin: '0 auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
               <span className="quiz-type-tag">
-                {prepLesson ? `STAGE ${prepLessonIdx + 1} · 出擊前準備` : '綜合詞根試煉 · 出擊前準備'}
+                {prepLesson ? `STAGE ${prepLessonIdx + 1} · ${unlocked ? '準備出擊' : '預覽字卡（不計星幣）'}` : '綜合詞根試煉'}
               </span>
               <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 700 }}>
-                本次共 {questionCount} 題 · 通關可拿 1～3 ⭐
+                {unlocked ? `共 ${questionCount} 題 · 通關贈 1～3 ⭐` : '🔒 尚未解鎖本區，僅開放預覽'}
               </span>
             </div>
 
@@ -727,23 +783,26 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
             {prepLesson && (
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
                 {prepLesson.cards.map((c) => (
-                  <span
+                  <button
                     key={c.id}
+                    type="button"
                     className="morpheme-pill"
-                    style={{ fontSize: '0.78rem', padding: '3px 9px' }}
+                    style={{ fontSize: '0.78rem', padding: '4px 10px', cursor: 'pointer' }}
+                    onClick={() => speakEnglish(c.word, getRootWordAudioUrl(c.id))}
+                    title="點擊聽發音"
                   >
-                    <strong>{c.word}</strong> {c.meaningZh}
-                  </span>
+                    <strong>{c.word}</strong> {c.meaningZh} <Volume2 size={11} style={{ verticalAlign: '-1px' }} />
+                  </button>
                 ))}
               </div>
             )}
 
             <div style={{ marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--border-subtle)' }}>
               <div style={{ fontSize: '0.94rem', fontWeight: 800, marginBottom: 10, color: 'var(--text-primary)' }}>
-                Step 1 · 選擇這關要玩的題型：
+                選擇題型：
               </div>
               <div className="prep-mode-grid">
-                {QUIZ_MODE_CARDS.map((mode) => {
+                {QUIZ_MODE_CARDS.filter((m) => listeningEnabled || m.id !== 'listening').map((mode) => {
                   const selected = quizTypeFilter === mode.id;
                   return (
                     <button
@@ -760,11 +819,11 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                           {mode.badge}
                         </span>
                         {selected && (
-                          <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#2dd4bf' }}>✓ 已選擇</span>
+                          <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#2dd4bf' }}>✓</span>
                         )}
                       </div>
-                      <div style={{ fontSize: '0.98rem', fontWeight: 800 }}>{mode.title}</div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+                      <div style={{ fontSize: '0.96rem', fontWeight: 800 }}>{mode.title}</div>
+                      <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', lineHeight: 1.35 }}>
                         {mode.desc}
                       </div>
                     </button>
@@ -784,10 +843,10 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
               <button
                 type="button"
                 className="tab-btn active"
-                style={{ padding: '11px 22px', fontSize: '1rem', fontWeight: 800 }}
-                onClick={() => startStage(prepStageId, false)}
+                style={{ padding: '11px 22px', fontSize: '0.98rem', fontWeight: 800 }}
+                onClick={() => startStage(prepStageId, false, !unlocked)}
               >
-                <Sparkles size={17} /> 立即開始挑戰（{questionCount} 題）→
+                <Sparkles size={17} /> {unlocked ? `立即開始挑戰（${questionCount} 題）→` : '👀 預覽練習（不計星幣）'}
               </button>
             </div>
           </div>
@@ -1122,36 +1181,25 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
 
             {answered ? (
               <>
-                <button
-                  type="button"
-                  className="tab-btn active"
-                  style={{ width: '100%', justifyContent: 'center', marginBottom: 14 }}
-                  onClick={handleNextStep}
-                >
-                  {!rushMode && (hearts <= 0 || roundIndex + 1 >= roundTotal)
-                    ? '查看本關結算 🏆'
-                    : '下一題 →'}
-                </button>
-
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <VocabVectorBadge
                     entry={{ word: target.card.word, category: 'roots' }}
                     size={54}
                   />
                   <div>
-                    <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--text-teal)' }}>
+                    <div style={{ fontSize: '1.7rem', fontWeight: 800, color: 'var(--text-teal)' }}>
                       {target.card.word}
                     </div>
-                    <div style={{ color: 'var(--text-muted)', marginTop: 2 }}>
+                    <div style={{ color: 'var(--text-muted)', marginTop: 2, fontSize: '0.86rem' }}>
                       {target.card.partOfSpeech} · {target.card.ipa}
                     </div>
                   </div>
                 </div>
-                <div style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-gold)', marginTop: 8 }}>
+                <div style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-gold)', marginTop: 8 }}>
                   {target.card.meaningZh}
                 </div>
 
-                <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+                <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
                   <button
                     type="button"
                     className="icon-btn"
@@ -1172,56 +1220,96 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
                   </button>
                 </div>
 
-                <div
-                  style={{
-                    marginTop: 14,
-                    padding: 14,
-                    borderRadius: 12,
-                    background: 'var(--bg-inset)',
-                    border: '1px solid var(--border-subtle)',
-                    borderLeft: '4px solid #2dd4bf',
-                  }}
-                >
-                  <div style={{ fontSize: '0.96rem', lineHeight: 1.5 }}>
-                    {target.card.exampleEn}
-                  </div>
-                  <div style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: 6 }}>
-                    {target.card.exampleZh}
-                  </div>
+                {/* Section 6: Clean Tabbed Detail (Example | Roots | FSRS) */}
+                <div style={{ display: 'flex', gap: 6, marginTop: 14, flexWrap: 'wrap' }}>
+                  <button
+                    type="button"
+                    className={`icon-btn ${postAnswerTab === 'example' ? 'btn-teal-active' : ''}`}
+                    style={{ fontSize: '0.76rem', padding: '4px 10px' }}
+                    onClick={() => setPostAnswerTab('example')}
+                  >
+                    例句
+                  </button>
+                  {target.card.parts.length > 0 && (
+                    <button
+                      type="button"
+                      className={`icon-btn ${postAnswerTab === 'roots' ? 'btn-teal-active' : ''}`}
+                      style={{ fontSize: '0.76rem', padding: '4px 10px' }}
+                      onClick={() => setPostAnswerTab('roots')}
+                    >
+                      詞根拆解
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className={`icon-btn ${postAnswerTab === 'fsrs' ? 'btn-teal-active' : ''}`}
+                    style={{ fontSize: '0.76rem', padding: '4px 10px' }}
+                    onClick={() => setPostAnswerTab('fsrs')}
+                  >
+                    記憶評分
+                  </button>
                 </div>
 
-                <div style={{ marginTop: 18 }}>
-                  <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
-                    記憶熟悉度（FSRS 排程）
+                {postAnswerTab === 'example' && (
+                  <div
+                    style={{
+                      marginTop: 10,
+                      padding: 12,
+                      borderRadius: 12,
+                      background: 'var(--bg-inset)',
+                      border: '1px solid var(--border-subtle)',
+                      borderLeft: '4px solid #2dd4bf',
+                    }}
+                  >
+                    <div style={{ fontSize: '0.95rem', lineHeight: 1.5 }}>{target.card.exampleEn}</div>
+                    <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: 6 }}>{target.card.exampleZh}</div>
                   </div>
-                  <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 4 }}>
-                    {currentReview
-                      ? `下次複習：${formatDueDelta(currentReview.card.due)}（已複習 ${currentReview.card.reps} 次）`
-                      : '標記熟悉程度，系統會在遺忘前提醒你複習：'}
+                )}
+
+                {postAnswerTab === 'roots' && (
+                  <div style={{ marginTop: 10, padding: 12, borderRadius: 12, background: 'var(--bg-inset)', border: '1px solid var(--border-subtle)', display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                    {target.card.parts.map((p, idx) => (
+                      <span key={idx} className={`morpheme-pill ${p.highlight ? 'highlight' : ''}`}>
+                        <strong>{p.text}</strong> {p.meaning}
+                      </span>
+                    ))}
                   </div>
-                  <div className="fsrs-row">
-                    <button type="button" className="fsrs-btn again" onClick={() => onRate(fsrsKey, Rating.Again)}>
-                      忘記
-                    </button>
-                    <button type="button" className="fsrs-btn hard" onClick={() => onRate(fsrsKey, Rating.Hard)}>
-                      困難
-                    </button>
-                    <button type="button" className="fsrs-btn good" onClick={() => onRate(fsrsKey, Rating.Good)}>
-                      記得
-                    </button>
-                    <button type="button" className="fsrs-btn easy" onClick={() => onRate(fsrsKey, Rating.Easy)}>
-                      簡單
-                    </button>
+                )}
+
+                {postAnswerTab === 'fsrs' && (
+                  <div style={{ marginTop: 10 }}>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                      {currentReview
+                        ? `下次複習：${formatDueDelta(currentReview.card.due)}（已複習 ${currentReview.card.reps} 次）`
+                        : '選一項記憶程度（未點也會自動排入間隔複習）：'}
+                    </div>
+                    <div className="fsrs-row">
+                      <button type="button" className="fsrs-btn again" onClick={() => { setRatedThisQuestion(true); onRate(fsrsKey, Rating.Again); }}>忘記</button>
+                      <button type="button" className="fsrs-btn hard" onClick={() => { setRatedThisQuestion(true); onRate(fsrsKey, Rating.Hard); }}>困難</button>
+                      <button type="button" className="fsrs-btn good" onClick={() => { setRatedThisQuestion(true); onRate(fsrsKey, Rating.Good); }}>記得</button>
+                      <button type="button" className="fsrs-btn easy" onClick={() => { setRatedThisQuestion(true); onRate(fsrsKey, Rating.Easy); }}>簡單</button>
+                    </div>
                   </div>
-                </div>
+                )}
+
+                <button
+                  type="button"
+                  className="tab-btn active"
+                  style={{ width: '100%', justifyContent: 'center', marginTop: 16 }}
+                  onClick={handleNextStep}
+                >
+                  {!rushMode && (hearts <= 0 || roundIndex + 1 >= roundTotal)
+                    ? '查看本關結算 🏆'
+                    : '下一題 →'}
+                </button>
               </>
             ) : (
               <div style={{ color: 'var(--text-muted)', lineHeight: 1.7, fontSize: '0.92rem' }}>
                 <p style={{ marginTop: 0 }}>
-                  觀察左方的 **耳機小方塊動畫**，答對可累積 Combo 連擊與方塊金幣！
+                  觀察左方的 <strong>耳機小方塊動畫</strong>，答對可累積 Combo 連擊與金幣！
                 </p>
                 <p style={{ marginBottom: 0 }}>
-                  金幣可以在上方「**換造型**」替小方塊解鎖黃金皮膚、櫻花耳罩與小皇冠。
+                  獲得的金幣可隨時到「<strong>方塊造型屋</strong>」替角色換上配件與零食。
                 </p>
               </div>
             )}
@@ -1234,7 +1322,11 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
         <div className="panel result-card">
           <Award size={44} color="#fbbf24" />
           <h2 style={{ margin: '10px 0 6px' }}>
-            {earnedStars > 0 ? '關卡挑戰完成！' : '差一點點，再試一次！'}
+            {isPreviewRound
+              ? '預覽體驗結束'
+              : earnedStars > 0
+              ? '關卡挑戰完成！'
+              : '差一點點，再試一次！'}
           </h2>
 
           <div className="stars-row" style={{ justifyContent: 'center', margin: '12px 0' }}>
@@ -1267,7 +1359,7 @@ export const RootQuiz: React.FC<RootQuizProps> = ({
             <button
               type="button"
               className="tab-btn active"
-              onClick={() => startStage(activeStageId, rushMode)}
+              onClick={() => startStage(activeStageId, rushMode, isPreviewRound)}
             >
               <RotateCcw size={16} /> 再挑戰一次
             </button>

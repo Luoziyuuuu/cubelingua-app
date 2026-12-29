@@ -487,14 +487,9 @@
     "adj.",
     "有自信的",
     "Practice speaking out loud to feel confident.",
-    "大聲唸出來能讓你更有自信。"
-  ],
-  [
-    "creative",
-    "adj.",
-    "有創意的",
-    "Try a creative approach to solve the puzzle.",
-    "試試有創意的方法解開這題。"
+    "大聲唸出來能讓你更有自信。",
+    "cred / fid",
+    "con:完全|fid:信任|ent:形容詞尾"
   ],
   [
     "honest",
@@ -1078,13 +1073,6 @@
     "和互相打氣的同學一起讀書。"
   ],
   [
-    "friendship",
-    "n.",
-    "友情",
-    "Shared hobbies strengthen childhood friendship.",
-    "共同興趣讓童年友情更深厚。"
-  ],
-  [
     "promise",
     "v./n.",
     "承諾",
@@ -1215,7 +1203,9 @@
     "v.",
     "比較",
     "Compare two prefixes to spot the difference.",
-    "比較兩個字首就能看出差異。"
+    "比較兩個字首就能看出差異。",
+    "equ / par",
+    "com:共同|par(pare):放在一起比對"
   ],
   [
     "repair",
@@ -1600,7 +1590,9 @@
     "adj.",
     "有空的；可用的",
     "Are seats still available near the window?",
-    "靠窗的位置還有空位嗎？"
+    "靠窗的位置還有空位嗎？",
+    "val / vail",
+    "a:朝向|vail:有用・價值|able:能夠…的"
   ],
   [
     "possible",
@@ -1636,13 +1628,6 @@
     "簡單的",
     "Keep your daily routine simple and steady.",
     "讓每天的作息簡單又穩定。"
-  ],
-  [
-    "polite",
-    "adj.",
-    "禮貌的",
-    "Give a polite nod to the bus driver.",
-    "對公車司機禮貌地點頭致意。"
   ],
   [
     "careful",
@@ -2100,25 +2085,11 @@
     "有兩位學生因為大雨而缺席。"
   ],
   [
-    "accept",
-    "v.",
-    "接受；答應",
-    "She gladly accepted our invitation to the dinner party.",
-    "她欣然接受了我們的晚餐派對邀請。"
-  ],
-  [
     "accident",
     "n.",
     "意外事故",
     "Drive slowly near schools to avoid any traffic accident.",
     "在學校附近請慢速行駛以避免交通事故。"
-  ],
-  [
-    "active",
-    "adj.",
-    "活躍的；積極的",
-    "My grandfather stays active by walking his dog every morning.",
-    "我爺爺每天早起遛狗以保持活力。"
   ],
   [
     "activity",
@@ -2469,13 +2440,6 @@
     "長椅",
     "Let us rest on that wooden bench under the oak tree.",
     "我們去橡樹下那張木長椅休息吧。"
-  ],
-  [
-    "bicycle",
-    "n.",
-    "腳踏車",
-    "Riding a bicycle saves gas and keeps you fit.",
-    "騎腳踏車既省油又能保持健康。"
   ],
   [
     "bird",
@@ -3399,7 +3363,9 @@
     "adj.",
     "相等的；平等的",
     "Split the fresh pizza into six equal slices.",
-    "把剛烤好的披薩平分成六片。"
+    "把剛烤好的披薩平分成六片。",
+    "equ / par",
+    "equ:平等|al:形容詞尾"
   ],
   [
     "eraser",
@@ -3414,5 +3380,985 @@
     "例子；示範",
     "Reading a natural example cements every word meaning.",
     "讀一段自然例句能牢牢記住每個單字字意。"
+  ],
+  [
+    "entrance",
+    "n.",
+    "入口",
+    "Meet me at the store entrance in five minutes.",
+    "五分鐘後在超商入口等我。"
+  ],
+  [
+    "beverage cooler",
+    "n.",
+    "飲料冷藏櫃",
+    "Grab a cold tea from the beverage cooler.",
+    "去飲料冷藏櫃拿一瓶冰茶吧。"
+  ],
+  [
+    "oden",
+    "n.",
+    "關東煮",
+    "Hot oden is great on a chilly night.",
+    "微涼的夜晚吃熱呼呼的關東煮最棒了。"
+  ],
+  [
+    "boxed meal",
+    "n.",
+    "盒飯／便當",
+    "Let us pick up a boxed meal for lunch.",
+    "我們買個便當當午餐吧。"
+  ],
+  [
+    "cash register",
+    "n.",
+    "收銀機",
+    "Please pay at the cash register over there.",
+    "請到那邊的收銀機結帳。"
+  ],
+  [
+    "rice ball",
+    "n.",
+    "飯糰",
+    "I always buy a tuna rice ball for breakfast.",
+    "我早餐常常買一個鮪魚飯糰。"
+  ],
+  [
+    "snacks",
+    "n.",
+    "零食",
+    "We bought chips and snacks for movie night.",
+    "我們買了洋芋片和零食準備看電影。"
+  ],
+  [
+    "shopping bag",
+    "n.",
+    "購物袋",
+    "Do you need a shopping bag for two dollars?",
+    "您需要加購兩元的購物袋嗎？"
+  ],
+  [
+    "cough syrup",
+    "n.",
+    "止咳糖漿",
+    "Take one spoonful of cough syrup after dinner.",
+    "晚餐後服用一湯匙止咳糖漿。"
+  ],
+  [
+    "capsule",
+    "n.",
+    "膠囊",
+    "Swallow the capsule whole with warm water.",
+    "請配溫開水整顆吞服膠囊。"
+  ],
+  [
+    "pharmacist",
+    "n.",
+    "藥劑師",
+    "Ask the pharmacist if this medicine causes drowsiness.",
+    "問問藥劑師這顆藥會不會讓人想睡覺。"
+  ],
+  [
+    "pills",
+    "n.",
+    "藥片／藥丸",
+    "Take two pills every six hours for pain.",
+    "如果疼痛，每六小時服用兩顆藥片。"
+  ],
+  [
+    "gauze",
+    "n.",
+    "紗布",
+    "Wrap the injured ankle gently with sterile gauze.",
+    "用無菌紗布輕輕包紮受傷的腳踝。"
+  ],
+  [
+    "mask",
+    "n.",
+    "口罩",
+    "Wearing a mask helps protect yourself and others.",
+    "戴口罩有助於保護自己與他人。"
+  ],
+  [
+    "first-aid kit",
+    "n.",
+    "急救箱",
+    "Every car and home should keep a first-aid kit.",
+    "每輛車與每個家庭都應該準備一個急救箱。"
+  ],
+  [
+    "menu board",
+    "n.",
+    "價目表／菜單板",
+    "Look at the menu board above the counter to choose a drink.",
+    "看看櫃檯上方的菜單板來選一杯飲料吧。"
+  ],
+  [
+    "espresso machine",
+    "n.",
+    "義式咖啡機",
+    "The barista makes fresh coffee with the espresso machine.",
+    "咖啡師用義式咖啡機煮出新鮮咖啡。"
+  ],
+  [
+    "cake display",
+    "n.",
+    "甜點櫃",
+    "Pick a slice of cake from the cake display.",
+    "從甜點櫃裡挑一塊蛋糕吧。"
+  ],
+  [
+    "barista",
+    "n.",
+    "咖啡師",
+    "The barista drew a cute heart on my coffee.",
+    "咖啡師在我的咖啡上拉了一顆可愛的愛心。"
+  ],
+  [
+    "latte",
+    "n.",
+    "拿鐵咖啡",
+    "Could I have an iced oat milk latte, please?",
+    "請給我一杯冰燕麥奶拿鐵好嗎？"
+  ],
+  [
+    "croissant",
+    "n.",
+    "可頌麵包",
+    "A warm croissant pairs perfectly with black coffee.",
+    "熱騰騰的可頌配黑咖啡最搭了。"
+  ],
+  [
+    "takeaway cup",
+    "n.",
+    "外帶杯",
+    "May I get my coffee in a takeaway cup?",
+    "可以幫我用外帶杯裝咖啡嗎？"
+  ],
+  [
+    "tip jar",
+    "n.",
+    "小費箱",
+    "She dropped some coins into the tip jar.",
+    "她把一些零錢投進小費箱裡。"
+  ],
+  [
+    "salad",
+    "n.",
+    "沙拉",
+    "I would like a fresh green salad with olive oil.",
+    "我想要一份淋橄欖油的新鮮蔬菜沙拉。"
+  ],
+  [
+    "steak",
+    "n.",
+    "牛排",
+    "How would you like your steak cooked? Medium rare, please.",
+    "請問牛排要幾分熟？三分熟，謝謝。"
+  ],
+  [
+    "wine glass",
+    "n.",
+    "紅酒杯",
+    "The waiter poured red wine into the wine glass.",
+    "服務生將紅酒倒入紅酒杯中。"
+  ],
+  [
+    "fork and knife",
+    "n.",
+    "刀叉餐具",
+    "Could I have a clean fork and knife, please?",
+    "可以麻煩給我一副乾淨的刀叉嗎？"
+  ],
+  [
+    "fresh fruit",
+    "n.",
+    "新鮮水果",
+    "Seasonal fresh fruit is near the entrance.",
+    "當季新鮮水果擺在入口處附近。"
+  ],
+  [
+    "bakery bread",
+    "n.",
+    "現烤麵包",
+    "Pick up some warm bakery bread for breakfast.",
+    "買一點溫熱的現烤麵包當早餐。"
+  ],
+  [
+    "price tag",
+    "n.",
+    "價格標籤",
+    "Always check the price tag for member discounts.",
+    "記得看一下價格標籤上的會員折扣。"
+  ],
+  [
+    "shopping cart",
+    "n.",
+    "購物推車",
+    "Grab a shopping cart before walking down the aisle.",
+    "進賣場走道前先推一台購物車。"
+  ],
+  [
+    "dairy",
+    "n.",
+    "乳製品／鮮乳",
+    "Milk and yogurt are in the dairy section.",
+    "牛奶和優格都在乳製品區。"
+  ],
+  [
+    "checkout lane",
+    "n.",
+    "結帳通道",
+    "Please line up at the express checkout lane.",
+    "請在快速結帳通道排隊結帳。"
+  ],
+  [
+    "vegetables",
+    "n.",
+    "生鮮蔬菜",
+    "Wash fresh vegetables thoroughly before cooking.",
+    "烹調前先將生鮮蔬菜徹底清洗乾淨。"
+  ],
+  [
+    "frozen food",
+    "n.",
+    "冷凍食品",
+    "Buy frozen food last so it stays cold.",
+    "冷凍食品留到最後再拿才能保鮮。"
+  ],
+  [
+    "barcode scanner",
+    "n.",
+    "條碼掃描器",
+    "Hold the item under the barcode scanner.",
+    "把商品條碼對準條碼掃描器掃描。"
+  ],
+  [
+    "treadmill",
+    "n.",
+    "跑步機",
+    "Warm up for ten minutes on the treadmill.",
+    "先在跑步機上慢跑熱身十分鐘。"
+  ],
+  [
+    "wall clock",
+    "n.",
+    "牆上掛鐘",
+    "Glance at the wall clock to time your rest.",
+    "看一下牆上的掛鐘計算組間休息時間。"
+  ],
+  [
+    "lockers",
+    "n.",
+    "健身房置物櫃",
+    "Store your backpack safely inside the lockers.",
+    "把後背包安全鎖在置物櫃裡。"
+  ],
+  [
+    "dumbbell",
+    "n.",
+    "啞鈴",
+    "Start with a lighter dumbbell to learn good form.",
+    "先用較輕的啞鈴練習正確姿勢。"
+  ],
+  [
+    "kettlebell",
+    "n.",
+    "壺鈴",
+    "Kettlebell swings build great core stability.",
+    "壺鈴擺盪能有效訓練核心穩定度。"
+  ],
+  [
+    "yoga mat",
+    "n.",
+    "瑜珈墊",
+    "Roll out a yoga mat for stretching after lifting.",
+    "重訓後鋪開瑜珈墊做伸展放鬆。"
+  ],
+  [
+    "water bottle",
+    "n.",
+    "運動水壺",
+    "Keep a water bottle nearby to stay hydrated.",
+    "隨手放著運動水壺提醒自己補充水分。"
+  ],
+  [
+    "reception desk",
+    "n.",
+    "掛號櫃檯",
+    "Check in at the reception desk with your health card.",
+    "請攜帶健保卡到掛號櫃檯報到。"
+  ],
+  [
+    "X-ray",
+    "n.",
+    "X 光片",
+    "The doctor reviewed the chest X-ray carefully.",
+    "醫師仔細檢視了胸部 X 光片。"
+  ],
+  [
+    "medicine cabinet",
+    "n.",
+    "藥品櫃",
+    "Nurses store sterilized supplies inside the medicine cabinet.",
+    "護理師將消毒用品存放在藥品櫃裡。"
+  ],
+  [
+    "stethoscope",
+    "n.",
+    "聽診器",
+    "She listened to the heartbeat with a stethoscope.",
+    "她用聽診器聽心跳聲。"
+  ],
+  [
+    "blood pressure monitor",
+    "n.",
+    "血壓計",
+    "Please relax your arm for the blood pressure monitor.",
+    "測血壓時請放輕鬆手臂。"
+  ],
+  [
+    "syringe",
+    "n.",
+    "針筒／注射器",
+    "Every vaccine dose uses a brand-new sterile syringe.",
+    "每一劑疫苗都使用全新無菌針筒。"
+  ],
+  [
+    "bandage",
+    "n.",
+    "繃帶",
+    "Wrap a clean elastic bandage gently around the ankle.",
+    "請用乾淨的彈性繃帶輕輕包紮腳踝。"
+  ],
+  [
+    "wheelchair",
+    "n.",
+    "輪椅",
+    "An orderly pushed the wheelchair to the elevator.",
+    "勤務人員推著輪椅前往電梯。"
+  ],
+  [
+    "IV drip",
+    "n.",
+    "點滴架",
+    "The nurse adjusted the flow rate on the IV drip.",
+    "護理師調整了點滴流速。"
+  ],
+  [
+    "hospital bed",
+    "n.",
+    "病床",
+    "Adjust the backrest of the hospital bed for comfort.",
+    "可調整病床靠背高度讓休養更舒適。"
+  ],
+  [
+    "abandon",
+    "v.",
+    "放棄；遺棄",
+    "Heavy fog forced hikers to abandon the summit ridge.",
+    "濃霧迫使登山客放棄登頂稜線。"
+  ],
+  [
+    "abroad",
+    "adv.",
+    "在國外；往海外",
+    "Studying abroad teaches independence and empathy.",
+    "出國留學教會人獨立與同理心。"
+  ],
+  [
+    "absorb",
+    "v.",
+    "吸收；專心沉浸",
+    "Cotton towels absorb shower moisture very quickly.",
+    "純棉毛巾能迅速吸乾沐浴後的濕氣。"
+  ],
+  [
+    "ache",
+    "n./v.",
+    "持續隱隱作痛；痠痛",
+    "Stretching loosens shoulder aches after desk work.",
+    "伸展能舒緩久坐辦公後的肩膀痠痛。"
+  ],
+  [
+    "across",
+    "prep./adv.",
+    "橫過；在對面",
+    "There is a sunny bakery right across from the station.",
+    "車站正對面就有一家陽光麵包店。"
+  ],
+  [
+    "act",
+    "v./n.",
+    "行動；表現；一幕",
+    "Small daily acts of kindness brighten busy streets.",
+    "日常小善舉點亮繁忙街道。"
+  ],
+  [
+    "adopt",
+    "v.",
+    "領養；採納使用",
+    "Our family plans to adopt an older golden retriever.",
+    "我們家計畫領養一隻年長黃金獵犬。"
+  ],
+  [
+    "ago",
+    "adv.",
+    "在…以前（距今）",
+    "We planted that magnolia tree five springs ago.",
+    "我們五個春天前種下了那棵玉蘭花樹。"
+  ],
+  [
+    "aim",
+    "v./n.",
+    "瞄準；目標致力於",
+    "Aim for ten steady review minutes instead of weekend cramming.",
+    "以每天穩穩複習十分鐘為目標，別週末抱佛腳。"
+  ],
+  [
+    "air conditioner",
+    "n.",
+    "冷氣機；空調設備",
+    "Clean the air conditioner filter before June arrives.",
+    "六月到來前先把冷氣濾網清洗乾淨。"
+  ],
+  [
+    "alarm clock",
+    "n.",
+    "鬧鐘",
+    "Place your alarm clock across the bedroom so you stand up.",
+    "把鬧鐘放在房間另一頭讓自己一定會起床。"
+  ],
+  [
+    "altogether",
+    "adv.",
+    "完全地；總共合計",
+    "Altogether, four classmates baked twelve trays of cookies.",
+    "四位同學總共烤了十二盤手工餅乾。"
+  ],
+  [
+    "amazed",
+    "adj.",
+    "大為驚奇的；驚喜的",
+    "Kids felt amazed watching fireflies light up the creek.",
+    "孩子們看著螢火蟲點亮溪流感到驚喜不已。"
+  ],
+  [
+    "amusing",
+    "adj.",
+    "有趣好笑的；逗樂的",
+    "Grandpa told amusing childhood stories after dinner.",
+    "爺爺晚飯後講了好多有趣的童年故事。"
+  ],
+  [
+    "ancient",
+    "adj.",
+    "古老的；遠古時期的",
+    "Banyan roots wrapped gently around ancient stone gates.",
+    "榕樹氣根溫柔地包覆著古老石門。"
+  ],
+  [
+    "angry",
+    "adj.",
+    "生氣的；發怒的",
+    "Counting to ten helps cool down angry reactions.",
+    "心裡默數十秒能緩和生氣的情緒反應。"
+  ],
+  [
+    "anniversary",
+    "n.",
+    "週年紀念日",
+    "Parents celebrated their wedding anniversary with homemade pie.",
+    "父母用自製派慶祝結婚週年紀念日。"
+  ],
+  [
+    "annoyed",
+    "adj.",
+    "感到惱怒心煩的",
+    "Neighbors felt annoyed by loud construction at 6 a.m.",
+    "鄰居對早上六點就施工感到十分惱火。"
+  ],
+  [
+    "antique",
+    "n./adj.",
+    "古董；古董老件的",
+    "She spotted an antique brass clock at the market.",
+    "她在市集發現了一座復古黃銅古董鐘。"
+  ],
+  [
+    "anywhere",
+    "adv.",
+    "任何地方；無論何處",
+    "Podcasts let you study English almost anywhere.",
+    "Podcast 讓你幾乎在任何地方都能學英文。"
+  ],
+  [
+    "apartment building",
+    "n.",
+    "集合式公寓大樓",
+    "Packages arrive at the shared apartment building lobby.",
+    "包裹會送到公寓大樓共用大廳。"
+  ],
+  [
+    "appearance",
+    "n.",
+    "外貌出現；外觀",
+    "Healthy sleep refreshes skin appearance faster than pricey creams.",
+    "充足睡眠比昂貴保養品更能讓氣色變好。"
+  ],
+  [
+    "appetite",
+    "n.",
+    "食慾；胃口",
+    "Long mountain walks always build a hearty appetite.",
+    "長距離山路健行總是讓人胃口大開。"
+  ],
+  [
+    "applause",
+    "n.",
+    "掌聲；喝采",
+    "Warm applause greeted the youth violin soloist.",
+    "熱烈掌聲迎接年輕小提琴獨奏家。"
+  ],
+  [
+    "arm",
+    "n./v.",
+    "手臂；武裝配備",
+    "Carry shopping bags evenly across both arms.",
+    "提購物袋時雙手平均分攤重量。"
+  ],
+  [
+    "around",
+    "prep./adv.",
+    "圍繞；大約在…附近",
+    "Walk around the lake once before breakfast.",
+    "早餐前繞著湖邊散步一圈。"
+  ],
+  [
+    "art gallery",
+    "n.",
+    "藝廊；美術館",
+    "Weekend sunlight brightens the glass art gallery.",
+    "週末陽光把玻璃藝廊照得明亮溫暖。"
+  ],
+  [
+    "ash",
+    "n.",
+    "灰燼；火山灰",
+    "Rinse fine campfire ash away completely with water.",
+    "用水把營火殘留灰燼徹底澆熄沖淨。"
+  ],
+  [
+    "aside",
+    "adv.",
+    "在旁邊；留出空位",
+    "Set twenty minutes aside nightly for quiet reading.",
+    "每晚留出二十分鐘安靜閱讀。"
+  ],
+  [
+    "ask",
+    "v.",
+    "詢問；請求",
+    "Ask for less sugar when ordering bubble milk tea.",
+    "點珍珠奶茶時可以請店家減糖。"
+  ],
+  [
+    "assistant",
+    "n.",
+    "助手；助理",
+    "The lab assistant neatly labeled all water bottles.",
+    "實驗室助理整齊貼好了所有水瓶標籤。"
+  ],
+  [
+    "atlantic",
+    "n./adj.",
+    "大西洋（的）",
+    "Cool ocean currents swirl across the North Atlantic.",
+    "冷海流在北大西洋海域循環流動。"
+  ],
+  [
+    "aunt",
+    "n.",
+    "阿姨；姑姑；伯母",
+    "Aunt Mei brings warm pineapple cakes every festival.",
+    "梅阿姨每次過節都會帶溫熱鳳梨酥來。"
+  ],
+  [
+    "author",
+    "n.",
+    "作者；作家",
+    "The local author signed twenty books at the fair.",
+    "那位在地作家在書展簽了二十本書。"
+  ],
+  [
+    "autumnal",
+    "adj.",
+    "秋天的；秋意濃的",
+    "Crisp autumnal mornings call for warm cinnamon tea.",
+    "涼爽的秋日清晨最適合喝一杯暖肉桂茶。"
+  ],
+  [
+    "awful",
+    "adj.",
+    "糟糕的；可怕的",
+    "Standing outside without rain boots feels awful in storms.",
+    "暴風雨沒穿雨靴站在外頭感覺超糟。"
+  ],
+  [
+    "backache",
+    "n.",
+    "背痛；腰痠",
+    "Support your lower back properly to prevent desk backache.",
+    "支撐好下背部才不會久坐腰痠背痛。"
+  ],
+  [
+    "baker",
+    "n.",
+    "麵包師傅",
+    "The morning baker pulls crusty loaves out at six.",
+    "早班麵包師傅六點就烤出酥脆麵包。"
+  ],
+  [
+    "balcony plant",
+    "n.",
+    "陽台盆栽",
+    "Water balcony plants gently at dusk rather than noon.",
+    "傍晚而非正午替陽台盆栽澆水。"
+  ],
+  [
+    "bald",
+    "adj.",
+    "禿頭的；光禿無葉的",
+    "Winter winds leave maple branches temporarily bald.",
+    "冬風讓楓樹枝椏暫時變得光禿。"
+  ],
+  [
+    "bamboo",
+    "n.",
+    "竹子",
+    "Pandas snack happily on crisp green bamboo shoots.",
+    "熊貓開心地啃食清脆綠竹筍。"
+  ],
+  [
+    "banana bread",
+    "n.",
+    "香蕉蛋糕麵包",
+    "Overripe bananas make moist cinnamon banana bread.",
+    "熟透香蕉最適合烤出濕潤香濃的肉桂香蕉蛋糕。"
+  ],
+  [
+    "barber",
+    "n.",
+    "理髮師",
+    "Dad visits the neighborhood barber every four weeks.",
+    "爸爸每四週去一次家附近理髮店。"
+  ],
+  [
+    "barefoot",
+    "adv./adj.",
+    "光著腳的",
+    "Walk barefoot across cool clean beach sand at sunset.",
+    "夕陽時光腳踩在涼爽乾淨的沙灘上散步。"
+  ],
+  [
+    "bark",
+    "v./n.",
+    "（狗）吠叫；樹皮",
+    "Friendly farm dogs bark once to greet arriving cars.",
+    "親切農莊小狗會吠一聲迎接來車。"
+  ],
+  [
+    "barn",
+    "n.",
+    "穀倉；農舍",
+    "Red wooden barns shelter hay bales through snowy winters.",
+    "紅木穀倉在雪冬裡保護乾草堆不受潮。"
+  ],
+  [
+    "baseball cap",
+    "n.",
+    "棒球帽",
+    "Wear a cotton baseball cap to shield eyes from noon sun.",
+    "戴棉質棒球帽遮擋正午強光。"
+  ],
+  [
+    "bathrobe",
+    "n.",
+    "浴袍",
+    "Slip into a fluffy cotton bathrobe right after hot springs.",
+    "泡完溫泉穿上蓬鬆純棉浴袍最舒服。"
+  ],
+  [
+    "bathtub",
+    "n.",
+    "浴缸",
+    "Soaking tired legs in a warm bathtub eases soreness.",
+    "用溫水浴缸泡雙腿能舒緩走整天的痠痛。"
+  ],
+  [
+    "beach towel",
+    "n.",
+    "沙灘大浴巾",
+    "Spread a colorful striped beach towel under the palm tree.",
+    "在棕櫚樹下鋪開彩色條紋大沙灘巾。"
+  ],
+  [
+    "bead",
+    "n.",
+    "珠子；露珠",
+    "Dew beads shimmered along spider webs at dawn.",
+    "清晨露珠在蜘蛛網上閃閃發亮。"
+  ],
+  [
+    "bedtime",
+    "n.",
+    "就寢睡覺時間",
+    "Turn blue screens off thirty minutes before bedtime.",
+    "睡前三十分鐘關掉藍光螢幕。"
+  ],
+  [
+    "beef",
+    "n.",
+    "牛肉",
+    "Simmer tender beef stew slowly with carrots and onions.",
+    "將嫩牛肉與紅蘿蔔洋蔥慢燉成濃郁燉菜。"
+  ],
+  [
+    "behave",
+    "v.",
+    "表現舉止；規矩行事",
+    "Polite travelers behave respectfully inside quiet temples.",
+    "有禮旅人在安靜寺廟裡都會舉止端莊。"
+  ],
+  [
+    "belief",
+    "n.",
+    "信念；信仰",
+    "Firm belief in steady growth beats natural shortcuts.",
+    "深信穩步成長勝過尋找捷徑。"
+  ],
+  [
+    "berry",
+    "n.",
+    "莓果（草莓藍莓等）",
+    "Top morning oats with fresh blueberries and raspberries.",
+    "在早安燕麥上撒滿新鮮藍莓與覆盆莓。"
+  ],
+  [
+    "beyond",
+    "prep./adv.",
+    "超越；在更遠處",
+    "Snowy mountain ridges glitter far beyond the green valley.",
+    "雪白山稜在翠綠山谷更遠處閃耀。"
+  ],
+  [
+    "billboard",
+    "n.",
+    "戶外大型看板",
+    "Neon signs and billboards light up downtown avenues.",
+    "霓虹燈牌與大型看板點亮鬧區大道。"
+  ],
+  [
+    "biology class",
+    "n.",
+    "生物課",
+    "Students observed pond algae droplets in biology class.",
+    "學生在生物課用顯微鏡觀察池水藻類。"
+  ],
+  [
+    "birthplace",
+    "n.",
+    "出生地；發源地",
+    "Tainan is famous as the birthplace of many classic snacks.",
+    "台南以眾多經典美食的發源地聞名。"
+  ],
+  [
+    "bite",
+    "v./n.",
+    "咬一口；蚊蟲叮咬",
+    "Take a crunchy bite of warm cinnamon apple toast.",
+    "大口咬下酥脆溫熱的肉桂蘋果吐司。"
+  ],
+  [
+    "bitterly",
+    "adv.",
+    "刺骨地；極度傷心地",
+    "North winds blew bitterly across exposed mountain passes.",
+    "北風在空曠山口吹得刺骨寒冷。"
+  ],
+  [
+    "blame",
+    "v./n.",
+    "責怪；歸咎",
+    "Instead of blaming memory, use FSRS spacing.",
+    "別怪自己記性差，善用 FSRS 間隔重複複習。"
+  ],
+  [
+    "bleed",
+    "v.",
+    "流血；滲色",
+    "Dark denim jeans sometimes bleed blue dye in first washes.",
+    "深色牛仔褲第一次下水洗偶爾會輕微掉色。"
+  ],
+  [
+    "blend",
+    "v./n.",
+    "混合攪拌；調配茶咖啡",
+    "Blend frozen mango cubes with cold milk in thirty seconds.",
+    "三十秒把冷凍芒果塊和冰牛奶打成冰沙。"
+  ],
+  [
+    "bless",
+    "v.",
+    "祝福；保佑",
+    "Warm sunshine blessed the entire weekend street fair.",
+    "溫暖陽光眷顧了整場週末街頭市集。"
+  ],
+  [
+    "bloom",
+    "v./n.",
+    "開花；綻放繁盛",
+    "Peach blossoms bloom pink across high orchard terraces.",
+    "桃花在高山果園梯田上粉嫩綻放。"
+  ],
+  [
+    "blow",
+    "v.",
+    "吹動；吹熄（蠟燭）",
+    "Make a birthday wish before blowing out the candles.",
+    "吹熄生日蠟燭前先許個願望。"
+  ],
+  [
+    "blush",
+    "v./n.",
+    "臉紅；害羞泛紅",
+    "She blushed happily when the teacher praised her essay.",
+    "老師稱讚她作文寫得好時她開心地臉紅了。"
+  ],
+  [
+    "boast",
+    "v.",
+    "誇耀自誇；擁有值得驕傲的事物",
+    "This quiet harbor town boasts three famous pastry shops.",
+    "這座寧靜港鎮擁有三家遠近馳名的甜點名店。"
+  ],
+  [
+    "bold",
+    "adj.",
+    "大膽的；粗體字",
+    "Try bold mustard yellow socks to brighten dark jeans.",
+    "試著穿亮眼芥末黃襪子替深色牛仔褲增添亮點。"
+  ],
+  [
+    "bonfire",
+    "n.",
+    "戶外營火堆",
+    "We toasted marshmallows slowly above the evening bonfire.",
+    "晚上我們在營火上方慢慢烤棉花糖。"
+  ],
+  [
+    "bookshop",
+    "n.",
+    "書店",
+    "Rainy Saturdays feel cozy inside corner used bookshops.",
+    "下雨的週六待在轉角二手書店裡好溫暖。"
+  ],
+  [
+    "borderline",
+    "adj./n.",
+    "接近邊界；勉強及格",
+    "Sleepy eyes turned reading focus borderline blurry.",
+    "想睡的雙眼讓閱讀專注力快糊掉了。"
+  ],
+  [
+    "bore",
+    "v.",
+    "使感到無聊",
+    "Story-driven examples never bore beginner readers.",
+    "故事化例句絕不會讓初學者覺得無聊。"
+  ],
+  [
+    "bother",
+    "v./n.",
+    "打擾麻煩；費心",
+    "Please do not bother cleaning plates—just relax outside.",
+    "別忙著洗盤子了，去外頭休息聊天吧。"
+  ],
+  [
+    "bounce",
+    "v.",
+    "彈跳；反彈",
+    "Cheerful green tennis balls bounce cleanly off hard courts.",
+    "亮綠色網球在硬地球場上清脆彈跳。"
+  ],
+  [
+    "bow",
+    "v./n.",
+    "鞠躬；蝴蝶結；弓",
+    "Musicians bow warmly after finishing their encore.",
+    "樂手在安可曲演奏完畢後熱情鞠躬致謝。"
+  ],
+  [
+    "braid",
+    "n./v.",
+    "辮子；編辮子",
+    "She braided her hair neatly before biking in the wind.",
+    "騎單車吹風前她把頭髮整齊編成了辮子。"
+  ],
+  [
+    "brake",
+    "n./v.",
+    "煞車；踩煞車",
+    "Check bicycle hand brakes before riding steep slopes.",
+    "騎上陡坡前先檢查腳踏車手煞車。"
+  ],
+  [
+    "brighten",
+    "v.",
+    "照亮；使心情開朗",
+    "Fresh yellow sunflowers brighten up small study desks.",
+    "新鮮黃向日葵讓小書桌頓時明亮開朗。"
+  ],
+  [
+    "brilliant",
+    "adj.",
+    "燦爛極佳的；聰穎過人的",
+    "Using visual roots is a brilliant shortcut for long words.",
+    "用圖像詞根記長單字真是絕妙捷徑。"
+  ],
+  [
+    "broad",
+    "adj.",
+    "寬廣的；廣泛多樣的",
+    "A broad vocabulary opens doors across work and travel.",
+    "廣泛詞彙量為職場與旅行打開大門。"
+  ],
+  [
+    "broccoli",
+    "n.",
+    "綠花椰菜",
+    "Steam crisp green broccoli florets for three brief minutes.",
+    "把翠綠花椰菜小朵清蒸短短三分鐘保有爽脆。"
+  ],
+  [
+    "broken",
+    "adj.",
+    "壞掉的；破碎的",
+    "Tape a cardboard label onto broken chairs for repair.",
+    "在壞掉椅子貼上紙板標籤方便報修。"
+  ],
+  [
+    "bubble",
+    "n.",
+    "泡泡；泡沫；波霸珍珠",
+    "Giant soap bubbles drifted softly over park grass.",
+    "大肥皂泡泡輕飄過公園綠地。"
+  ],
+  [
+    "buddy",
+    "n.",
+    "夥伴；麻吉好友",
+    "Having a study buddy keeps weekly streaks fun.",
+    "有個共學夥伴讓維持每週打卡變得更有趣。"
   ]
 ]

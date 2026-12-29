@@ -4,7 +4,9 @@
     "n.",
     "機場",
     "Arrive at the airport two hours before takeoff.",
-    "起飛前兩小時抵達機場。"
+    "起飛前兩小時抵達機場。",
+    "port",
+    "air:航空|port:港口"
   ],
   [
     "airline",
@@ -32,7 +34,9 @@
     "n.",
     "護照",
     "Make sure your passport is valid for six months.",
-    "確認護照效期還有六個月以上。"
+    "確認護照效期還有六個月以上。",
+    "port",
+    "pass:通過|port:港口 / 通行"
   ],
   [
     "visa",
@@ -147,20 +151,6 @@
     "濃霧導致班機延誤兩小時。"
   ],
   [
-    "cancel",
-    "v.",
-    "取消",
-    "You can cancel the hotel booking for free.",
-    "你可以免費取消這筆飯店訂房。"
-  ],
-  [
-    "itinerary",
-    "n.",
-    "行程表",
-    "Share the trip itinerary with your family.",
-    "把旅遊行程表分享給家人。"
-  ],
-  [
     "reservation",
     "n.",
     "預訂；預約",
@@ -270,7 +260,9 @@
     "v./n.",
     "通勤",
     "How long is your daily morning commute?",
-    "你每天早上的通勤時間多長？"
+    "你每天早上的通勤時間多長？",
+    "morph / mut",
+    "com:來回共同|mut:交換位置|e:詞尾"
   ],
   [
     "ferry",
@@ -427,25 +419,11 @@
     "漁船靜靜停泊在海港裡。"
   ],
   [
-    "bridge",
-    "n.",
-    "橋樑",
-    "Walk across the stone bridge at dusk.",
-    "黃昏時走過這座石橋。"
-  ],
-  [
     "square",
     "n.",
     "廣場",
     "Street musicians played in the main square.",
     "街頭藝人在主廣場演奏。"
-  ],
-  [
-    "market",
-    "n.",
-    "市集",
-    "Sample fresh fruit at the weekend market.",
-    "在週末市集品嚐新鮮水果。"
   ],
   [
     "menu",
@@ -546,13 +524,6 @@
     "佐餐要礦泉水還是氣泡水？"
   ],
   [
-    "currency",
-    "n.",
-    "貨幣",
-    "Exchange some local currency at the airport.",
-    "在機場先換一點當地貨幣。"
-  ],
-  [
     "exchange rate",
     "n.",
     "匯率",
@@ -565,13 +536,6 @@
     "自動櫃員機",
     "Withdraw cash from a bank ATM safely.",
     "去銀行的提款機安全領現金。"
-  ],
-  [
-    "duty-free",
-    "adj.",
-    "免稅的",
-    "Browse duty-free chocolates before boarding.",
-    "登機前逛逛免稅店買巧克力。"
   ],
   [
     "tax refund",
@@ -747,13 +711,6 @@
     "旅程",
     "Every journey starts with a single ticket.",
     "每段旅程都從一張車票開始。"
-  ],
-  [
-    "adventure",
-    "n.",
-    "冒險",
-    "Try new local street food for an adventure.",
-    "嚐嚐當地街頭小吃來場美食冒險。"
   ],
   [
     "tour guide",
@@ -1054,7 +1011,9 @@
     "v.",
     "探索",
     "Walk down side alleys to explore hidden gems.",
-    "走進小巷弄探索隱藏美食與風景。"
+    "走進小巷弄探索隱藏美食與風景。",
+    "ex-",
+    "ex:向外|plore:喊 / 尋"
   ],
   [
     "wander",
@@ -1209,20 +1168,6 @@
     "筋疲力盡的",
     "We felt happily exhausted after hiking all day.",
     "爬山一整天後又累又滿足。"
-  ],
-  [
-    "comfortable",
-    "adj.",
-    "舒適的",
-    "Wear comfortable walking shoes on city trips.",
-    "城市旅行一定要穿好走的鞋子。"
-  ],
-  [
-    "convenient",
-    "adj.",
-    "方便的",
-    "Staying near the main station is very convenient.",
-    "住在總站附近交通非常方便。"
   ],
   [
     "accessible",
@@ -1407,13 +1352,6 @@
     "楓樹替歷史悠久的中央大道遮蔭。"
   ],
   [
-    "backpack",
-    "n.",
-    "雙肩背包",
-    "Pack light snacks and water in a comfortable day backpack.",
-    "在舒適的單日背包裡裝點零食和水。"
-  ],
-  [
     "bakery cafe",
     "n.",
     "烘焙咖啡館",
@@ -1496,13 +1434,6 @@
     "過橋費",
     "Electronic tags collect the bridge toll automatically.",
     "電子標籤會自動扣繳過橋費。"
-  ],
-  [
-    "brochure",
-    "n.",
-    "旅遊簡介摺頁",
-    "Pick up a waterproof trail brochure at the ranger station.",
-    "到遊客中心領取一份防水步道摺頁地圖。"
   ],
   [
     "bunk bed",
@@ -2280,5 +2211,103 @@
     "風景眺望點",
     "Every tour bus pauses ten minutes at the canyon scenic overlook.",
     "每台遊覽車都會在峽谷眺望點停留十分鐘拍照。"
+  ],
+  [
+    "airplane",
+    "n.",
+    "飛機",
+    "Our airplane is scheduled to take off at noon.",
+    "我們的飛機預計在中午起飛。"
+  ],
+  [
+    "departure board",
+    "n.",
+    "航班時刻表",
+    "Check the departure board for your gate number.",
+    "去航班時刻表確認你的登機門號碼。"
+  ],
+  [
+    "check-in counter",
+    "n.",
+    "報到櫃檯",
+    "Please arrive at the check-in counter two hours early.",
+    "請提前兩小時抵達報到櫃檯。"
+  ],
+  [
+    "security check",
+    "n.",
+    "安全檢查",
+    "Take out your laptop during the security check.",
+    "過安檢時請將筆記型電腦拿出來。"
+  ],
+  [
+    "chandelier",
+    "n.",
+    "水晶吊燈",
+    "A bright chandelier hangs in the hotel lobby.",
+    "飯店大廳掛著一盞明亮的吊燈。"
+  ],
+  [
+    "luggage cart",
+    "n.",
+    "行李推車",
+    "Put the heavy suitcases on the luggage cart.",
+    "把沉重的行李箱放到行李推車上。"
+  ],
+  [
+    "bellhop",
+    "n.",
+    "飯店行李員",
+    "The bellhop helped carry our bags upstairs.",
+    "行李員幫忙把我們的行李送到樓上。"
+  ],
+  [
+    "queen bed",
+    "n.",
+    "雙人床",
+    "We booked a quiet room with a queen bed.",
+    "我們訂了一間附雙人床的安靜房間。"
+  ],
+  [
+    "route map",
+    "n.",
+    "捷運路線圖",
+    "Check the route map for the red line transfer.",
+    "看一下路線圖確認紅線轉乘站。"
+  ],
+  [
+    "exit sign",
+    "n.",
+    "出口標示牌",
+    "Follow the green exit sign toward the museum.",
+    "沿著綠色出口標示牌前往博物館。"
+  ],
+  [
+    "turnstile",
+    "n.",
+    "驗票閘門",
+    "Wait for the turnstile gate to open fully.",
+    "等驗票閘門完全打開再通過。"
+  ],
+  [
+    "metro card",
+    "n.",
+    "交通儲值卡",
+    "Scan your metro card on the reader.",
+    "把交通卡放在感應區逼一下。"
+  ],
+  [
+    "subway train",
+    "n.",
+    "捷運列車",
+    "The next subway train arrives in two minutes.",
+    "下一班捷運列車兩分鐘後進站。"
+  ],
+  [
+    "platform bench",
+    "n.",
+    "月台候車椅",
+    "Take a seat on the platform bench while waiting.",
+    "等車時先在月台長椅上休息一下。"
   ]
 ]

@@ -189,6 +189,7 @@ export interface StageRecord {
 }
 
 export interface GameProgressState {
+  schemaVersion?: number;
   coins: number;
   cumulativeStars?: number;
   wordStarCarry?: number;
@@ -199,6 +200,8 @@ export interface GameProgressState {
   lastPlayedDate: string | null; // YYYY-MM-DD
   todayAnswered: number;
   dailyBonusClaimedDate?: string | null;
+  diagnosticLevel?: 1 | 2 | 3 | 4 | 5;
+  diagnosticEstVocab?: number;
 }
 
 export const SHOP_ITEMS: ShopItem[] = [
@@ -331,6 +334,7 @@ export function loadGameProgress(): GameProgressState {
     return syncStarUnlocks({
       ...DEFAULT_STATE,
       ...parsed,
+      schemaVersion: 2,
       loadout: mergedLoadout,
       unlockedIds: Array.from(new Set(migratedUnlocked)),
       todayAnswered: sameDay ? parsed.todayAnswered ?? 0 : 0,

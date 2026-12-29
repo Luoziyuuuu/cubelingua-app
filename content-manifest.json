@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-29T12:21:16.954Z",
+  "milestone": "Reconciled Canonical Schema + Batch 2 Expansion",
+  "audit": {
+    "crossPackDuplicatesRemoved": 139,
+    "missingRootStageCardsReconciled": 64,
+    "missingSceneHotspotsReconciled": 98,
+    "sceneExamplesAlignedWithCanonicalBank": 33
+  },
+  "batch2Added": {
+    "daily": 87,
+    "business": 101,
+    "ielts": 97
+  },
+  "canonicalTotals": {
+    "uniqueHeadwords": 2786,
+    "byPack": {
+      "roots": 343,
+      "daily": 622,
+      "business": 680,
+      "travel": 329,
+      "tech": 275,
+      "ielts": 537
+    },
+    "rootStages": 46,
+    "rootStageCards": 271,
+    "interactiveScenes": 14,
+    "sceneHotspots": 131,
+    "byExamTrack": {
+      "shared": 1366,
+      "toeic": 807,
+      "ielts": 613
+    },
+    "byDifficulty": {
+      "L1": 691,
+      "L2": 694,
+      "L3": 685,
+      "L4": 519,
+      "L5": 197
+    }
+  },
+  "roadmapGaps": {
+    "phase1TargetWords": 5000,
+    "remainingToPhase1": 2214,
+    "targetScenes": 24,
+    "remainingScenes": 10
+  }
+}
